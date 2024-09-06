@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=3 uid="uid://b1lrm1bbeayy8"]
+
+[ext_resource type="Script" path="res://system/gui/gui.gd" id="1_8b7p3"]
+[ext_resource type="Script" path="res://system/core/services/logger/native_log.gd" id="2_fuqrj"]
+[ext_resource type="Script" path="res://system/gui/console/console_input.gd" id="2_ilhs6"]
+[ext_resource type="Script" path="res://system/gui/console/log.gd" id="2_jbdfd"]
+[ext_resource type="PackedScene" uid="uid://c06v6cimfhuha" path="res://system/gui/crosshair/crosshair.tscn" id="5_hox2b"]
+[ext_resource type="PackedScene" uid="uid://bmeqba14dy7ye" path="res://system/gui/character_setup/character_setup_menu.tscn" id="6_dvkll"]
+[ext_resource type="Script" path="res://system/gui/window/window.gd" id="6_lph21"]
+[ext_resource type="PackedScene" uid="uid://ccndey0ym416n" path="res://system/gui/crosshair_setup/crosshair_setup_menu.tscn" id="8_43uco"]
+
+[node name="GUI" type="CanvasLayer"]
+script = ExtResource("1_8b7p3")
+
+[node name="Menu" type="CanvasLayer" parent="."]
+
+[node name="MainMenu" type="Control" parent="Menu"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="panel" type="Panel" parent="Menu/MainMenu"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="elements" type="HBoxContainer" parent="Menu/MainMenu/panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="menu" type="MenuBar" parent="Menu/MainMenu/panel/elements"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="play" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
+unique_name_in_owner = true
+item_count = 2
+item_0/text = "play"
+item_1/text = "quit"
+item_1/id = 1
+
+[node name="network" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
+auto_translate_mode = 1
+item_count = 2
+item_0/text = "join server"
+item_1/text = "host server"
+item_1/id = 1
+
+[node name="user" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
+auto_translate_mode = 1
+item_count = 2
+item_0/text = "character"
+item_1/text = "crosshair"
+item_1/id = 1
+
+[node name="Console" type="CanvasLayer" parent="."]
+
+[node name="Console" type="Control" parent="Console"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="console_input" type="LineEdit" parent="Console/Console"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 2
+script = ExtResource("2_ilhs6")
+
+[node name="console_output" type="RichTextLabel" parent="Console/Console" node_paths=PackedStringArray("log", "console_input")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+script = ExtResource("2_jbdfd")
+log = NodePath("NativeLog")
+console_input = NodePath("../console_input")
+
+[node name="NativeLog" type="Node" parent="Console/Console/console_output"]
+script = ExtResource("2_fuqrj")
+
+[node name="Crosshair" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" parent="Crosshair" instance=ExtResource("5_hox2b")]
+
+[node name="CharacterSetup" type="Window" parent="."]
+unique_name_in_owner = true
+title = "Character"
+initial_position = 1
+size = Vector2i(500, 500)
+visible = false
+script = ExtResource("6_lph21")
+
+[node name="CharacterSetupMenu" parent="CharacterSetup" instance=ExtResource("6_dvkll")]
+
+[node name="CrosshairSetup" type="Window" parent="."]
+unique_name_in_owner = true
+auto_translate_mode = 1
+title = "Crosshair"
+initial_position = 1
+size = Vector2i(500, 500)
+visible = false
+script = ExtResource("6_lph21")
+
+[node name="CrosshairSetupMenu" parent="CrosshairSetup" instance=ExtResource("8_43uco")]
+
+[connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/play" to="." method="_on_play_index_pressed"]
+[connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/user" to="." method="_on_user_index_pressed"]
+[connection signal="text_submitted" from="Console/Console/console_input" to="Console/Console/console_input" method="_on_text_submitted"]

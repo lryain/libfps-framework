@@ -1,0 +1,2 @@
+class_name Geometry
+extends PhysicsBody3D

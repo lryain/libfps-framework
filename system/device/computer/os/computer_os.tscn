@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://dlr6kyo1lkaj7"]
+
+[ext_resource type="Script" path="res://system/device/computer/os/computer_os.gd" id="1_dxxku"]
+
+[sub_resource type="Gradient" id="Gradient_0n3cu"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.00353357, 0.321555, 0.667845)
+colors = PackedColorArray(0.751445, 2.18995e-06, 6.73831e-07, 1, 0, 0.733902, 5.77569e-07, 1, 3.94672e-06, 0, 0.852493, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_65tyd"]
+gradient = SubResource("Gradient_0n3cu")
+width = 256
+height = 9
+repeat = 1
+
+[node name="ComputerOS" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dxxku")
+
+[node name="ColorRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_65tyd")
+stretch_mode = 1

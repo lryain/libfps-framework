@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3 uid="uid://bow4y2mk0731u"]
+
+[ext_resource type="Script" path="res://system/gui/3d_viewport_button.gd" id="1_4w3hp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4dhb2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_220vd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2vyh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oldvb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1jgtk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sugyy"]
+
+[sub_resource type="Environment" id="Environment_0gg6i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0aprc"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0, 0.678431, 1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_lcp2f"]
+material = SubResource("StandardMaterial3D_0aprc")
+radius = 3.0
+height = 6.0
+
+[node name="ViewportButton" type="Button"]
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4dhb2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_220vd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_b2vyh")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_oldvb")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1jgtk")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sugyy")
+script = ExtResource("1_4w3hp")
+button_size = Vector2i(64, 64)
+
+[node name="container" type="SubViewportContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="viewport" type="SubViewport" parent="container"]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+debug_draw = 4
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="container/viewport"]
+environment = SubResource("Environment_0gg6i")
+
+[node name="Node3D" type="Node3D" parent="container/viewport"]
+
+[node name="Camera3D" type="Camera3D" parent="container/viewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.0534)
+
+[node name="mesh" type="MeshInstance3D" parent="container/viewport/Node3D"]
+unique_name_in_owner = true
+transform = Transform3D(0.844776, 0, 0.535119, 0, 1, 0, -0.53512, 0, 0.844775, 0, 0, 0)
+mesh = SubResource("SphereMesh_lcp2f")

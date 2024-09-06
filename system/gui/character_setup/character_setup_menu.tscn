@@ -1,0 +1,256 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmeqba14dy7ye"]
+
+[ext_resource type="Script" path="res://system/gui/character_setup/character_setup.gd" id="1_q3xje"]
+[ext_resource type="PackedScene" uid="uid://dnei6lhosxo0y" path="res://data/models/character/bot01.gltf" id="2_2tkhh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rt16p"]
+size = Vector3(25, 0.5, 25)
+
+[sub_resource type="Environment" id="Environment_7de27"]
+background_mode = 1
+
+[node name="CharacterSetupMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q3xje")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModelView" type="SubViewportContainer" parent="HBoxContainer/Control/CenterContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Control/CenterContainer/ModelView"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(512, 600)
+render_target_update_mode = 4
+
+[node name="Full" type="Camera3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.991689, 0.128657, 0, -0.128657, 0.991689, 0, 1.27711, 2.0005)
+projection = 1
+fov = 45.0
+size = 2.305
+
+[node name="Head" type="Camera3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
+unique_name_in_owner = true
+transform = Transform3D(0.864766, 0.0646083, -0.498001, 1.01845e-08, 0.991689, 0.128657, 0.502175, -0.111258, 0.857579, -0.351991, 1.7762, 0.583148)
+fov = 45.0
+size = 0.5
+
+[node name="SpotLight3D" type="SpotLight3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.464657, 0.885491, 0, -0.885491, 0.464657, 0, 6, 3.02802)
+spot_range = 12.0368
+spot_attenuation = -0.09
+
+[node name="World" type="Node3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
+unique_name_in_owner = true
+
+[node name="bot01" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World" instance=ExtResource("2_2tkhh")]
+
+[node name="Skeleton3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/Bot01" index="0"]
+bones/0/position = Vector3(0, 1.0099, -0.0552)
+bones/0/rotation = Quaternion(0.12582, 0, 0, 0.992053)
+bones/1/rotation = Quaternion(-0.221587, 0.00814492, 0.0428622, 0.974164)
+bones/2/rotation = Quaternion(-0.179401, 0.00129349, 0.0282693, 0.983369)
+bones/3/rotation = Quaternion(-0.0126377, 1.15428e-07, -5.18444e-09, 0.99992)
+bones/4/rotation = Quaternion(-0.172541, 0.1373, 0.0292266, 0.974948)
+bones/5/position = Vector3(1.76951e-08, 0.0532324, -6.7331e-08)
+bones/5/rotation = Quaternion(-0.272815, -0.000155025, -0.00373011, 0.962059)
+bones/5/scale = Vector3(1, 1, 1)
+bones/6/position = Vector3(1.11759e-08, 0.0791487, 1.92014e-07)
+bones/6/rotation = Quaternion(-0.0103561, -7.1262e-10, -1.36057e-09, 0.999946)
+bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428507, 0.601834)
+bones/8/rotation = Quaternion(0.278853, 0.12815, -0.508274, 0.804659)
+bones/9/rotation = Quaternion(0.319027, -0.517923, -0.623881, 0.490662)
+bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127266, 0.999239)
+bones/11/rotation = Quaternion(-0.0429756, -0.00389136, -0.114312, 0.992507)
+bones/12/rotation = Quaternion(0.28209, 0.00380143, -0.0861259, 0.955507)
+bones/13/rotation = Quaternion(-0.0753675, 1.77094e-08, -0.0158437, 0.99703)
+bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
+bones/15/rotation = Quaternion(-0.132166, -0.483949, 0.623996, 0.599128)
+bones/16/rotation = Quaternion(0.81447, 0.101381, 0.303215, 0.48417)
+bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
+bones/19/rotation = Quaternion(0.28209, -0.00380146, 0.0861259, 0.955507)
+bones/25/rotation = Quaternion(0.98801, 0.0148764, -0.00231485, 0.153657)
+bones/26/rotation = Quaternion(0.0987718, 0.00189558, 0.0106818, 0.995051)
+bones/27/rotation = Quaternion(-0.469276, -0.00200937, 0.00382337, 0.883041)
+bones/28/rotation = Quaternion(5.54757e-08, 0.940742, -0.339123, 2.95314e-07)
+bones/30/rotation = Quaternion(0.98801, -0.0148764, 0.00231485, 0.153657)
+bones/31/rotation = Quaternion(0.0987718, -0.00189558, -0.0106818, 0.995051)
+bones/32/rotation = Quaternion(-0.469276, 0.00200937, -0.00382337, 0.883041)
+bones/33/rotation = Quaternion(-5.54757e-08, 0.940742, -0.339123, -2.95314e-07)
+
+[node name="Floor" type="MeshInstance3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.252796, 0)
+mesh = SubResource("BoxMesh_rt16p")
+
+[node name="Env" type="Node3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/Env"]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+light_energy = 0.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/Env"]
+environment = SubResource("Environment_7de27")
+
+[node name="Menu" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Cosmetics" type="Panel" parent="HBoxContainer/Menu"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Contents" type="VBoxContainer" parent="HBoxContainer/Menu/Cosmetics"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="HBoxContainer/Menu/Cosmetics/Contents"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Cosmetic"
+
+[node name="Name" type="HBoxContainer" parent="HBoxContainer/Menu/Cosmetics/Contents"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Menu/Cosmetics/Contents/Name"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Name"
+
+[node name="Name" type="LineEdit" parent="HBoxContainer/Menu/Cosmetics/Contents/Name"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player"
+
+[node name="Colors" type="VBoxContainer" parent="HBoxContainer/Menu/Cosmetics/Contents"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="View" type="Panel" parent="HBoxContainer/Menu"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Contents" type="VBoxContainer" parent="HBoxContainer/Menu/View"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="HBoxContainer/Menu/View/Contents"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "View"
+
+[node name="Camera" type="HBoxContainer" parent="HBoxContainer/Menu/View/Contents"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Menu/View/Contents/Camera"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Camera:"
+
+[node name="Camera" type="OptionButton" parent="HBoxContainer/Menu/View/Contents/Camera"]
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 2
+popup/item_0/text = "Full View"
+popup/item_1/text = "Helmet"
+popup/item_1/id = 1
+
+[node name="Animation" type="HBoxContainer" parent="HBoxContainer/Menu/View/Contents"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Menu/View/Contents/Animation"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Animation:"
+
+[node name="AnimationOption" type="OptionButton" parent="HBoxContainer/Menu/View/Contents/Animation"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RotateWorld" type="HBoxContainer" parent="HBoxContainer/Menu/View/Contents"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Menu/View/Contents/RotateWorld"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Rotate:"
+
+[node name="Rotating" type="CheckBox" parent="HBoxContainer/Menu/View/Contents/RotateWorld"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Animate" type="HBoxContainer" parent="HBoxContainer/Menu/View/Contents"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Menu/View/Contents/Animate"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Animate:"
+
+[node name="Animate" type="CheckBox" parent="HBoxContainer/Menu/View/Contents/Animate"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RotationSpeed" type="HBoxContainer" parent="HBoxContainer/Menu/View/Contents"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Menu/View/Contents/RotationSpeed"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Rotate:"
+
+[node name="Rotating" type="HSlider" parent="HBoxContainer/Menu/View/Contents/RotationSpeed"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.001
+max_value = 0.1
+step = 0.001
+value = 0.001
+
+[connection signal="item_selected" from="HBoxContainer/Menu/View/Contents/Camera/Camera" to="." method="_on_camera_item_selected"]
+[connection signal="toggled" from="HBoxContainer/Menu/View/Contents/RotateWorld/Rotating" to="." method="_on_rotating_toggled"]
+[connection signal="toggled" from="HBoxContainer/Menu/View/Contents/Animate/Animate" to="." method="_on_animate_toggled"]
+[connection signal="value_changed" from="HBoxContainer/Menu/View/Contents/RotationSpeed/Rotating" to="." method="_on_rotating_value_changed"]
+
+[editable path="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01"]

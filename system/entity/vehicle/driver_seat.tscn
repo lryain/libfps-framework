@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckkm4y27v8dp6"]
+
+[ext_resource type="Script" path="res://system/entity/seat/vehicle_seat.gd" id="1_8rulg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d16bv"]
+
+[node name="driver_seat" type="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.7, 0.582, 0.967)
+script = ExtResource("1_8rulg")
+is_driver = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+size = Vector3(0.790039, 1, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.134218, 0.226921, -5.86686e-09)
+operation = 2
+size = Vector3(0.79, 1, 1.1)
+
+[node name="interact" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000313997, 0.000364065, 1.33699)
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="interact"]
+shape = SubResource("BoxShape3D_d16bv")
+
+[connection signal="body_entered" from="interact" to="." method="_on_interact_body_entered"]
+[connection signal="body_exited" from="interact" to="." method="_on_interact_body_exited"]

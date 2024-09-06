@@ -1,0 +1,194 @@
+[gd_scene load_steps=19 format=3 uid="uid://ca2he5ebqos37"]
+
+<<<<<<< Updated upstream:src/core_prototype/system/entity/vehicle/car.tscn
+[ext_resource type="Script" path="res://data/vehicles/vehicle/vehicle.gd" id="1_xerox"]
+[ext_resource type="PackedScene" uid="uid://c0olf3y7whfjq" path="res://system/entity/seat/seat.tscn" id="2_0wj8j"]
+[ext_resource type="Script" path="res://system/device/computer/computer.gd" id="2_mcbkg"]
+[ext_resource type="Script" path="res://system/entity/seat/vehicle_seat.gd" id="3_i478u"]
+[ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://system/device/display/display.tscn" id="3_xtwqc"]
+[ext_resource type="PackedScene" uid="uid://chsig3c4t7pbk" path="res://system/helpers/debug_indicator.tscn" id="4_oomy1"]
+=======
+[ext_resource type="Script" path="res://core/system/entity/vehicle/vehicle.gd" id="1_xerox"]
+[ext_resource type="PackedScene" uid="uid://c0olf3y7whfjq" path="res://core/system/entity/seat/seat.tscn" id="2_0wj8j"]
+[ext_resource type="Script" path="res://core/system/device/computer/computer.gd" id="2_mcbkg"]
+[ext_resource type="Script" path="res://core/system/entity/seat/vehicle_seat.gd" id="3_i478u"]
+[ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://core/system/device/display/display.tscn" id="3_xtwqc"]
+[ext_resource type="PackedScene" uid="uid://chsig3c4t7pbk" path="res://core/system/helpers/debug_indicator.tscn" id="4_oomy1"]
+>>>>>>> Stashed changes:src/game/core/system/entity/vehicle/car.tscn
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tngd8"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_do86x"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_tngd8")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g0hq3"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_do86x")
+size = Vector2(0.75, 0.5)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sf4o2"]
+albedo_color = Color(0.153616, 0.153616, 0.153616, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6c6h1"]
+material = SubResource("StandardMaterial3D_sf4o2")
+size = Vector3(3, 0.25, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_503vi"]
+size = Vector3(3, 0.25, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sruev"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.221393, 0.221393, 0.221393, 1)
+grow_amount = 0.005
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rfyy7"]
+material = SubResource("StandardMaterial3D_sruev")
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.01
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jo0vp"]
+height = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_71tlc"]
+size = Vector3(3, 1, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ls60"]
+size = Vector3(3, 2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dngvs"]
+size = Vector3(3, 5, 0.2)
+
+[node name="vehicle" type="VehicleBody3D" node_paths=PackedStringArray("seats")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.81647, 0)
+collision_layer = 6
+collision_mask = 7
+script = ExtResource("1_xerox")
+seats = [NodePath("seats/Seat"), NodePath("seats/Seat2")]
+
+[node name="Computer" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, -4.37114e-08, 0.866025, 0.5, 7.57103e-08, 0.5, -0.866025, 0.667727, 1.34419, 2.1838)
+script = ExtResource("2_mcbkg")
+
+[node name="Display" parent="Computer" instance=ExtResource("3_xtwqc")]
+transform = Transform3D(1, 0, 1.42109e-14, -3.55271e-15, 1, 5.96046e-08, 0, -5.96046e-08, 1, 0, -0.0676532, -0.093362)
+mesh = SubResource("PlaneMesh_g0hq3")
+skeleton = NodePath("../../col")
+
+[node name="base" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6c6h1")
+
+[node name="col" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_503vi")
+
+[node name="steering_wheel" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.680638, 0.480908, 2.08158)
+size = Vector3(0.25, 0.746429, 0.25)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="steering_wheel"]
+transform = Transform3D(0.5, 0.866025, -2.18557e-08, -0.866025, 0.5, -3.78552e-08, -2.18557e-08, 3.78552e-08, 1, 0.155174, 0.455189, 1.78814e-07)
+mesh = SubResource("CylinderMesh_rfyy7")
+
+[node name="seats" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.159032, 0)
+
+[node name="Seat" parent="seats" instance=ExtResource("2_0wj8j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.752478, 0.657254, 0.345831)
+script = ExtResource("3_i478u")
+is_pilot = true
+
+[node name="DebugIndicator" parent="seats/Seat" instance=ExtResource("4_oomy1")]
+label_text = "driver"
+
+[node name="Seat2" parent="seats" instance=ExtResource("2_0wj8j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.747522, 0.657254, 0.345831)
+script = ExtResource("3_i478u")
+is_pilot = false
+
+[node name="DebugIndicator" parent="seats/Seat2" instance=ExtResource("4_oomy1")]
+label_text = "seat"
+
+[node name="Seat3" parent="seats" instance=ExtResource("2_0wj8j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.747522, 0.657254, -1.65417)
+script = ExtResource("3_i478u")
+is_pilot = false
+
+[node name="DebugIndicator" parent="seats/Seat3" instance=ExtResource("4_oomy1")]
+label_text = "seat"
+
+[node name="Seat4" parent="seats" instance=ExtResource("2_0wj8j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.752478, 0.657254, -1.65417)
+script = ExtResource("3_i478u")
+is_pilot = false
+
+[node name="DebugIndicator" parent="seats/Seat4" instance=ExtResource("4_oomy1")]
+label_text = "seat"
+
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -0.157066, 2)
+use_as_steering = true
+suspension_travel = 0.05
+suspension_stiffness = 150.0
+damping_compression = 1.0
+damping_relaxation = 0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_jo0vp")
+
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.157066, 2)
+use_as_steering = true
+suspension_travel = 0.05
+suspension_stiffness = 150.0
+damping_compression = 1.0
+damping_relaxation = 0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D4"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_jo0vp")
+
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -0.157066, -2)
+use_as_traction = true
+suspension_travel = 0.05
+suspension_stiffness = 150.0
+damping_compression = 1.0
+damping_relaxation = 0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_jo0vp")
+
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.157066, -2)
+use_as_traction = true
+suspension_travel = 0.05
+suspension_stiffness = 150.0
+damping_compression = 1.0
+damping_relaxation = 0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D3"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_jo0vp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.616515, 2.44539)
+visible = false
+mesh = SubResource("BoxMesh_71tlc")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13338, -2.38878)
+visible = false
+mesh = SubResource("BoxMesh_5ls60")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 2.2496, 0.147894)
+visible = false
+mesh = SubResource("BoxMesh_dngvs")

@@ -1,0 +1,58 @@
+[gd_resource type="VisualShader" load_steps=6 format=3 uid="uid://dp4wfe0v8dn3k"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_88lbl"]
+input_name = "sky_coords"
+
+[sub_resource type="Gradient" id="Gradient_atgcd"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.978933)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2cqgo"]
+noise_type = 5
+seed = 1300
+frequency = 1.0
+offset = Vector3(0, -81.61, 0)
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bawoj"]
+width = 2048
+height = 2048
+color_ramp = SubResource("Gradient_atgcd")
+noise = SubResource("FastNoiseLite_2cqgo")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_icj8n"]
+texture = SubResource("NoiseTexture2D_bawoj")
+texture_type = 1
+
+[resource]
+code = "shader_type sky;
+uniform sampler2D tex_sky_3 : source_color;
+
+
+
+void sky() {
+// Input:2
+	vec2 n_out2p0 = SKY_COORDS;
+
+
+// Texture2D:3
+	vec4 n_out3p0 = texture(tex_sky_3, n_out2p0);
+
+
+// Output:0
+	COLOR = vec3(n_out3p0.xyz);
+
+
+}
+"
+mode = 3
+flags/use_half_res_pass = false
+flags/use_quarter_res_pass = false
+flags/disable_fog = false
+flags/use_debanding = false
+nodes/sky/0/position = Vector2(60, 280)
+nodes/sky/2/node = SubResource("VisualShaderNodeInput_88lbl")
+nodes/sky/2/position = Vector2(-740, 300)
+nodes/sky/3/node = SubResource("VisualShaderNodeTexture_icj8n")
+nodes/sky/3/position = Vector2(-500, 180)
+nodes/sky/connections = PackedInt32Array(3, 0, 0, 0, 2, 0, 3, 0)

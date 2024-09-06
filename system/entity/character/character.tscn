@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://6a8agta4he3o"]
+
+[ext_resource type="Script" path="res://system/entity/character/character.gd" id="1_ldby3"]
+[ext_resource type="Script" path="res://system/components/interaction.gd" id="2_xipcx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3by87"]
+
+[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "collision", "interaction")]
+physics_interpolation_mode = 1
+collision_layer = 6
+collision_mask = 7
+script = ExtResource("1_ldby3")
+camera = NodePath("Head/Camera3D")
+collision = NodePath("CollisionShape3D")
+joypad_deadzone = 0.5
+interaction = NodePath("Head/Interaction")
+
+[node name="Head" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.721754, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
+current = true
+
+[node name="Interaction" type="RayCast3D" parent="Head" node_paths=PackedStringArray("character")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
+target_position = Vector3(0, 0, -4)
+collision_mask = 7
+script = ExtResource("2_xipcx")
+character = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_hqqxb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_3by87")
+skeleton = NodePath("../Head/Camera3D")

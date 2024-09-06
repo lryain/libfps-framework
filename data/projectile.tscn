@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://c1wixq5ce6yt1"]
+
+[ext_resource type="Script" path="res://system/entity/projectile/projectile.gd" id="1_ytpc7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbo6i"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dhngh"]
+material = SubResource("StandardMaterial3D_hbo6i")
+radius = 0.05
+height = 0.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hwq3d"]
+radius = 0.05
+height = 0.2
+
+[node name="Projectile" type="CharacterBody3D"]
+motion_mode = 1
+script = ExtResource("1_ytpc7")
+speed = 6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_dhngh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_hwq3d")
