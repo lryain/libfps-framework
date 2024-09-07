@@ -10,7 +10,7 @@ func _process(delta):
 		%World.rotation.y += rotation_speed
 ##TODO what the feck.
 @onready var anim = $HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/AnimationPlayer
-@onready var body_mesh = $HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/Bot01/Skeleton3D/Body
+@onready var body_mesh = $HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/bot_01/Skeleton3D/Body
 
 @onready var color_picker_scene = preload("res://system/gui/character_setup/color_picker.tscn")
 

@@ -1,6 +1,6 @@
 ## A plane that has a 2D viewport
 class_name Display
-extends MeshInstance3D
+extends Device
 
 @export var size: float = 1.0  # Size of the display, controls the aspect ratio
 
