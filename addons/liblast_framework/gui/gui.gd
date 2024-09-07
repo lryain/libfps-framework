@@ -37,8 +37,8 @@ func _ready() -> void:
 
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		services.Commands.play("res://data/maps/test_map.tscn")
-		
+		services.Commands.play("res://addons/liblast_framework/data/maps/test_map.tscn")
+
 func _on_user_index_pressed(selection):
 	if selection == 0:
 		%CharacterSetup.show()
