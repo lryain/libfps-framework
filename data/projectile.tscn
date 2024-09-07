@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://c1wixq5ce6yt1"]
 
-[ext_resource type="Script" path="res://system/entity/projectile/projectile.gd" id="1_ytpc7"]
+[ext_resource type="Script" path="res://addons/liblast_framework/entity/projectile/projectile.gd" id="1_ytpc7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbo6i"]
 albedo_color = Color(0, 1, 1, 1)

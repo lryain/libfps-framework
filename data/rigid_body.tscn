@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://di8l26jptbks8"]
 
-[ext_resource type="Script" path="res://system/entity/entity.gd" id="1_k76m7"]
+[ext_resource type="Script" path="res://addons/liblast_framework/entity/entity.gd" id="1_k76m7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7lsck"]
 size = Vector3(0.5, 0.5, 0.5)

@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://ci48gsgaoaikq"]
-
-[ext_resource type="Script" path="res://system/gui/console/console.gd" id="1_ueenm"]
-
-[node name="Console" type="CanvasLayer"]
-script = ExtResource("1_ueenm")

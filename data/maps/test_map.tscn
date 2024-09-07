@@ -1,8 +1,8 @@
 [gd_scene load_steps=9 format=3 uid="uid://c82mumtesepdj"]
 
-[ext_resource type="Script" path="res://system/map/map.gd" id="1_f8pe1"]
+[ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="Material" uid="uid://bgadv3gyvkpps" path="res://data/materials/debug/basic_material.tres" id="1_knqvq"]
-[ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://system/entity/character/character.tscn" id="3_f5p3q"]
+[ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="3_f5p3q"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)

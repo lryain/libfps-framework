@@ -11,8 +11,10 @@ func _enter_tree() -> void:
 	var ext: GLTFDocumentExtension
 	ext = GLTFDocumentExtensionOMISeat.new()
 	GLTFDocument.register_gltf_document_extension(ext, true)
+	
 	ext = GLTFDocumentExtensionOMISpawnPoint.new()
 	GLTFDocument.register_gltf_document_extension(ext)
+	
 	ext = GLTFDocumentExtensionOMIPhysicsJoint.new()
 	GLTFDocument.register_gltf_document_extension(ext)
 	add_node_3d_gizmo_plugin(seat_gizmo_plugin)

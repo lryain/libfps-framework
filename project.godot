@@ -18,20 +18,23 @@ config/icon="res://icon.svg"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/liblast-framework/plugin.cfg", "res://addons/liblast_framework/plugin.cfg")
+enabled=PackedStringArray("res://addons/liblast-framework/plugin.cfg", "res://addons/liblast_framework/plugin.cfg", "res://addons/omi_extensions/plugin.cfg")
 
 [file_customization]
 
 folder_colors={
+"res://addons/bless/": "orange",
+"res://addons/gltf_khr_xmp_copyright/": "orange",
+"res://addons/gltfx_reference_format/": "orange",
 "res://addons/liblast_framework/": "red",
+"res://addons/liblast_framework/device/": "pink",
+"res://addons/liblast_framework/device/computer/os/": "green",
+"res://addons/liblast_framework/entity/vehicle/": "pink",
+"res://addons/liblast_framework/gui/": "orange",
+"res://addons/liblast_framework/networking/": "blue",
+"res://addons/liblast_framework/replays/": "yellow",
 "res://audio/": "pink",
-"res://data/": "green",
-"res://replays/": "yellow",
-"res://system/": "red",
-"res://system/device/": "pink",
-"res://system/device/computer/os/": "green",
-"res://system/entity/vehicle/": "pink",
-"res://system/gui/": "orange"
+"res://data/": "green"
 }
 
 [filesystem]
