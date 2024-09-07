@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bfrfgpwxueac1"
-path="res://.godot/imported/bot01.gltf-564d40fadf8b753a1de4929423c3e0e5.scn"
+path="res://.godot/imported/bot01.gltf-009c80d05c8c4609442c7190bafac7da.scn"
 
 [deps]
 
-source_file="res://data/models/character/bot01.gltf"
-dest_files=["res://.godot/imported/bot01.gltf-564d40fadf8b753a1de4929423c3e0e5.scn"]
+source_file="res://addons/liblast_framework/data/models/character/bot01.gltf"
+dest_files=["res://.godot/imported/bot01.gltf-009c80d05c8c4609442c7190bafac7da.scn"]
 
 [params]
 

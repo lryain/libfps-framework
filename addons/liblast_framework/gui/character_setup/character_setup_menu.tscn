@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bmeqba14dy7ye"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/character_setup/character_setup.gd" id="1_q3xje"]
-[ext_resource type="PackedScene" uid="uid://bfrfgpwxueac1" path="res://data/models/character/bot01.gltf" id="2_2tkhh"]
+[ext_resource type="PackedScene" uid="uid://bfrfgpwxueac1" path="res://addons/liblast_framework/data/models/character/bot01.gltf" id="2_2tkhh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_rt16p"]
 size = Vector3(25, 0.5, 25)
