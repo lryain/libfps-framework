@@ -1,5 +1,5 @@
 @tool
-class_name CustomModifier
+class_name AimIK
 extends SkeletonModifier3D
 
 @export var target: Node3D
@@ -19,14 +19,13 @@ func _process_modification() -> void:
 	var bone_idx: int = skeleton.find_bone(bone)
 	var parent_idx: int = skeleton.get_bone_parent(bone_idx)
 	var pose: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(bone_idx)
-	var looked_at: Transform3D = _y_look_at(pose, target.global_position)
+	var looked_at: Transform3D = _z_look_at(pose, target.global_position)
 	skeleton.set_bone_global_pose(bone_idx, Transform3D(looked_at.basis.orthonormalized(), skeleton.get_bone_global_pose(bone_idx).origin))
 
-func _y_look_at(from: Transform3D, target: Vector3) -> Transform3D:
+func _z_look_at(from: Transform3D, target: Vector3) -> Transform3D:
 	var t_v: Vector3 = target - from.origin
-	var v_y: Vector3 = t_v.normalized()
-	var v_z: Vector3 = from.basis.x.cross(v_y)
-	v_z = v_z.normalized()
-	var v_x: Vector3 = v_y.cross(v_z)
+	var v_z: Vector3 = t_v.normalized()
+	var v_x: Vector3 = Vector3.UP.cross(v_z).normalized()
+	var v_y: Vector3 = v_z.cross(v_x)
 	from.basis = Basis(v_x, v_y, v_z)
 	return from
