@@ -4,7 +4,7 @@ extends Node
 
 var services : Dictionary
 
-var lfa_token : PackedByteArray
+var _lfa_token : PackedByteArray
 
 #@onready var uuid := UUID.new()
 

@@ -1,9 +1,10 @@
 extends LineEdit
 
+var services: Dictionary
+var _lfa_token : PackedByteArray
 
 func _on_text_submitted(new_text):
-	for command in Commands.console_commands:
+	for command in services.Commands.commands:
 		if new_text == command:
-			Commands.run_command(new_text)
+			Commands.run_command(_lfa_token, new_text)
 	text = ""
-	

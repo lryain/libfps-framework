@@ -29,15 +29,22 @@ func game_changed(new_game: Game):
 func leave_game(selection):
 	if selection == 0:
 		game.queue_free()
+#
+#func _init() -> void:
+	#await ready
+	#%Console.services = services
+
 
 func _ready() -> void:
 	if services.size() <= 1:
 		print("No core services available")
 		return
 
+	#services.Commands.callv_command(_lfa_token, &"_test_core_perms", ["ghghg"])
+
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		services.Commands.play("res://addons/liblast_framework/data/maps/test_map.tscn")
+		services.Commands.callv_command(_lfa_token, &"play", ["res://addons/liblast_framework/data/maps/test_map.tscn"])
 
 func _on_user_index_pressed(selection):
 	if selection == 0:

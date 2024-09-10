@@ -9,20 +9,81 @@ const LF_VERSION = {
 	&"patch" : 0,
 }
 
-enum LFAccessLevel {LFA_CORE, LFA_USER, LFA_GAME, LFA_ANY}
+## Bit flags for determining who can access a specific Cvar or Command.
+## For CVars READ and WRITE are obvious, for Commands READ allows using commands that provide information,
+## and WRITE allows using commands that affect the game
+enum LFPermissionFlags {
+	LFP_CORE_READ = 1 << 0,
+	LFP_CORE_WRITE = 1 << 1,
+	LFP_USER_READ = 1 << 2,
+	LFP_USER_WRITE = 1 << 3,
+	LFP_SERVER_READ = 1 << 4,
+	LFP_SERVER_WRITE = 1 << 5,
+	LFP_CLIENT_READ = 1 << 6,
+	LFP_CLIENT_WRITE = 1 << 7,
+	}
+
+## This enum specifies 4 levels of access privilages that units in the game can posess.
+enum LFAccessLevel {
+	LFA_CORE, ## framwework core and services (via code) - these components have full read/write access outside of some key internal cvars like framework version etc.
+	LFA_USER, ## game user - menu, in-game console etc, player's preferences, as well as anonymous usage statistics etc.
+	LFA_SERVER, ## game logic, game mode, balance, cheats etc - things that are server-enforced in games
+	LFA_CLIENT, ## client-side game logic and code run from maps, mods, mutators etc
+	}
 
 
-var _lfa_level_by_token: Dictionary = {
-	PackedByteArray() : LFAccessLevel.LFA_CORE,
-	PackedByteArray() : LFAccessLevel.LFA_USER,
-	PackedByteArray() : LFAccessLevel.LFA_GAME,
-	PackedByteArray() : LFAccessLevel.LFA_ANY,
+const MAX_LFA_TOKENS = 32
+var lfa_tokens_issued_count : int = 0
+
+static var _lfa_level_by_token: Dictionary = {
+	# PackedByteArray : LFAccessLevel
 }
+
+## Gives back information if a holder of a given LFA Token has read or write access to a resource protected with given permissions
+static func lfa_check_access(lfa_token: PackedByteArray, permissions: LFPermissionFlags, write_access: bool = false) -> bool:
+	if not _lfa_level_by_token.keys().has(lfa_token):
+		push_error("Unknown LFA Token used: ", lfa_token.hex_encode())
+		return false
+
+	var privilage = get_lfa_level(lfa_token)
+
+	match privilage:
+		LFAccessLevel.LFA_CORE:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_CORE_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_CORE_READ
+		LFAccessLevel.LFA_USER:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_USER_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_USER_READ
+		LFAccessLevel.LFA_SERVER:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_SERVER_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_SERVER_READ
+		LFAccessLevel.LFA_CLIENT:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_CLIENT_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_CLIENT_READ
+	return true
+
+
+static func get_lfa_level(lfa_token: PackedByteArray) -> LFAccessLevel:
+	return _lfa_level_by_token[lfa_token]
 
 
 func _generate_lfa_token(lf_access_level: LFAccessLevel):
+	lfa_tokens_issued_count += 1
+	assert(lfa_tokens_issued_count <= MAX_LFA_TOKENS, "LFA Token count limit exceded")
+
 	var c = Crypto.new()
-	return c.generate_random_bytes(64)
+	var token = c.generate_random_bytes(64)
+	_lfa_level_by_token[token] = lf_access_level
+	#print("Issued token nr. ", lfa_tokens_issued_count)
+	return token
 
 
 @export var services_path = "res://addons/liblast_framework/core/services/"
@@ -75,7 +136,16 @@ func spawn_main_menu():
 	var main_menu = load("res://addons/liblast_framework/gui/gui.tscn").instantiate()
 	main_menu.name = "MainMenu"
 	main_menu.services = services
+	main_menu._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
 	add_child(main_menu)
+
+
+func spawn_console():
+	var console = load("res://addons/liblast_framework/gui/console/console.tscn").instantiate()
+	console.name = "Console"
+	console.services = services
+	console._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
+	add_child(console)
 
 
 func _init() -> void:
@@ -97,7 +167,10 @@ func _init() -> void:
 	if game_ver:
 		lf_log("v. %s" % [game_ver])
 
-	lf_log("loading core components...")
+	lf_log("core self-test...")
+	_self_test()
+
+	lf_log("loading core services...")
 
 	var errors : int = 0
 
@@ -109,18 +182,84 @@ func _init() -> void:
 			var node = Node.new()
 			node.set_script(component)
 			node.name = component_name
+			node._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
 			add_child(node)
 			services[component_name] = node
 		else:
-			lf_log_error("FAILED to load component from path %s " % [[i]])
+			lf_log_error("FAILED to load service from path %s " % [[i]])
 			errors += 1
 
-	assert(errors == 0, "%d errors occured while loading core framework components" % [errors])
+	assert(errors == 0, "%d errors occured while loading core services" % [errors])
 
 	# pass service references to other services
 	for i in services.keys():
 		services[i].services = services
 
 	spawn_main_menu()
+	spawn_console()
 
 	 #pass the core services to all direct children of the core
+
+#func _ready():
+	#pass
+
+
+func _self_test():
+	var error = "CORE SELF TEST FAILURE!"
+
+	# test the binary flags for proper values
+
+	for i in LFPermissionFlags.keys():
+		#print("LFPermissionFlag.%s == %d" % [i, LFPermissionFlags[i]])
+		assert(pow(2, LFPermissionFlags.keys().find(i)) == LFPermissionFlags[i], error)
+
+	# test permission checking
+
+	var token_core = _generate_lfa_token(LFAccessLevel.LFA_CORE)
+	var token_user = _generate_lfa_token(LFAccessLevel.LFA_USER)
+	var token_server = _generate_lfa_token(LFAccessLevel.LFA_SERVER)
+	var token_client = _generate_lfa_token(LFAccessLevel.LFA_CLIENT)
+
+	var core_r_perms : int = LFPermissionFlags.LFP_CORE_READ
+	var user_rw_perms : int =\
+			LFPermissionFlags.LFP_USER_READ +\
+			LFPermissionFlags.LFP_USER_WRITE
+	var anon_stats_perms : int =\
+			LFPermissionFlags.LFP_USER_READ +\
+			LFPermissionFlags.LFP_CORE_WRITE +\
+			LFPermissionFlags.LFP_SERVER_WRITE +\
+			LFPermissionFlags.LFP_CLIENT_WRITE
+
+	var balance_perms : int =\
+			LFPermissionFlags.LFP_USER_READ +\
+			#LFPermissionFlags.LFP_USER_WRITE +\
+			#LFPermissionFlags.LFP_CORE_WRITE +\
+			LFPermissionFlags.LFP_CORE_READ +\
+			LFPermissionFlags.LFP_SERVER_WRITE +\
+			LFPermissionFlags.LFP_SERVER_READ +\
+			LFPermissionFlags.LFP_CLIENT_READ
+
+	assert(lfa_check_access(token_core, core_r_perms) == true, error)
+	assert(lfa_check_access(token_core, core_r_perms, true) == false, error)
+	assert(lfa_check_access(token_user, core_r_perms) == false, error)
+
+	assert(lfa_check_access(token_user, anon_stats_perms) == true, error)
+	assert(lfa_check_access(token_user, anon_stats_perms, true) == false, error)
+	assert(lfa_check_access(token_core, anon_stats_perms) == false, error)
+	assert(lfa_check_access(token_server, anon_stats_perms) == false, error)
+	assert(lfa_check_access(token_client, anon_stats_perms) == false, error)
+	assert(lfa_check_access(token_core, anon_stats_perms, true) == true, error)
+	assert(lfa_check_access(token_server, anon_stats_perms, true) == true, error)
+	assert(lfa_check_access(token_client, anon_stats_perms, true) == true, error)
+	assert(lfa_check_access(token_client, anon_stats_perms, true) == true, error)
+
+	assert(lfa_check_access(token_core, balance_perms) == true, error)
+	assert(lfa_check_access(token_user, balance_perms) == true, error)
+	assert(lfa_check_access(token_server, balance_perms) == true, error)
+	assert(lfa_check_access(token_client, balance_perms) == true, error)
+	assert(lfa_check_access(token_core, balance_perms, true) == false, error)
+	assert(lfa_check_access(token_user, balance_perms, true) == false, error)
+	assert(lfa_check_access(token_server, balance_perms, true) == true, error)
+	assert(lfa_check_access(token_client, balance_perms, true) == false, error)
+
+	#lfa_check_access("DEADBEEF".hex_decode(), Core.LFPermissionFlags.LFP_USER_WRITE, true) # Testing if invalid tokens will be detected

@@ -1,12 +1,28 @@
 class_name Console
 extends CanvasLayer
 
+@export var console_input: LineEdit
+@export var console_output: RichTextLabel
+
+var services : Dictionary
+
+var _lfa_token : PackedByteArray
+
 var list = []
 
+func _init():
+	await ready
+	console_input.services = services
+	console_input._lfa_token = _lfa_token
+
+
 func _ready():
-	Commands.add_command("clear", clear)
+	var lf_perms_user_only : int =\
+			Core.LFPermissionFlags.LFP_USER_READ +\
+			Core.LFPermissionFlags.LFP_USER_WRITE
+
+	services.Commands.add_command(_lfa_token, "clear", lf_perms_user_only, clear)
 
 
 func clear():
-	for label in list:
-		label.queue_free()
+	console_output.clear()
