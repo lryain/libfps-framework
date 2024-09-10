@@ -1,13 +1,12 @@
 class_name Interaction
 extends RayCast3D
 
-@export var material : StandardMaterial3D
 @export var character : Character
 var current_target : Node3D
 
 func _ready():
-	character.connect("use_pressed", start_interaction)
-	character.connect("use_pressed", finish_interaction)
+	character.connect(&"use_pressed", start_interaction)
+	#character.connect("use_pressed", finish_interaction)
 
 
 var highlighted_node : MeshInstance3D

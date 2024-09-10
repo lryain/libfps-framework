@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cf5cofusq5d2x"]
+[gd_scene load_steps=6 format=3 uid="uid://cf5cofusq5d2x"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/device/display/display.gd" id="1_0beup"]
+[ext_resource type="PackedScene" uid="uid://3mirwsrnfv8t" path="res://addons/liblast_framework/device/display/display_missing.tscn" id="2_x6k7t"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_au0lx"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52e7p"]
 resource_local_to_scene = true
@@ -14,9 +16,11 @@ material = SubResource("StandardMaterial3D_52e7p")
 size = Vector2(3, 2)
 orientation = 2
 
-[node name="Display" type="MeshInstance3D" node_paths=PackedStringArray("viewport")]
+[node name="Display" type="MeshInstance3D"]
 mesh = SubResource("PlaneMesh_3xu72")
 script = ExtResource("1_0beup")
-viewport = NodePath("SubViewport")
 
 [node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1080, 720)
+
+[node name="DisplayMissing" parent="SubViewport" instance=ExtResource("2_x6k7t")]

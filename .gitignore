@@ -2,3 +2,4 @@
 .godot/
 /android/
 /addons/anthonyec.camera_preview
+*.tmp
