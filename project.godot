@@ -37,6 +37,7 @@ folder_colors={
 "res://addons/liblast_framework/device/": "pink",
 "res://addons/liblast_framework/device/computer/os/": "green",
 "res://addons/liblast_framework/entity/vehicle/": "pink",
+"res://addons/liblast_framework/experiments/": "gray",
 "res://addons/liblast_framework/gui/": "orange",
 "res://addons/liblast_framework/gui/replays/": "yellow",
 "res://addons/liblast_framework/networking/": "blue"
