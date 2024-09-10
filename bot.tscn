@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dw28426vcq7w"]
+
+[ext_resource type="PackedScene" uid="uid://dymqtpon8cetn" path="res://addons/liblast_framework/data/models/character/bot_2/bot_2.gltf" id="1_a6vik"]
+
+[node name="Bot" type="Node3D"]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+
+[node name="bot_2" parent="." instance=ExtResource("1_a6vik")]
+
+[editable path="bot_2"]

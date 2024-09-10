@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=6 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
+[ext_resource type="Script" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
@@ -20,6 +21,9 @@ camera = NodePath("Head/Camera3D")
 collision = NodePath("CollisionShape3D")
 joypad_deadzone = 0.5
 interaction = NodePath("Head/Interaction")
+
+[node name="Radio" type="Node" parent="."]
+script = ExtResource("2_170a7")
 
 [node name="Head" type="Node3D" parent="."]
 unique_name_in_owner = true

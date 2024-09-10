@@ -89,5 +89,5 @@ func process_control_signals():
 		var is_pressed = control.ends_with("_pressed")
 		var check_func = Input.is_action_just_pressed if is_pressed else Input.is_action_just_released
 		if check_func.call(action):
-			print(control)
+			#print(control)
 			emit_signal("input_action", control)

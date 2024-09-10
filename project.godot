@@ -22,7 +22,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/gltf_extensions/omi_extensions/plugin.cfg", "res://addons/internet_radio/plugin.cfg", "res://addons/internetradiostream/plugin.cfg", "res://addons/liblast_framework/plugin.cfg")
+enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/gltf_extensions/omi_extensions/plugin.cfg", "res://addons/internet_radio/plugin.cfg", "res://addons/liblast_framework/plugin.cfg")
 
 [file_customization]
 
@@ -38,8 +38,8 @@ folder_colors={
 "res://addons/liblast_framework/device/computer/os/": "green",
 "res://addons/liblast_framework/entity/vehicle/": "pink",
 "res://addons/liblast_framework/gui/": "orange",
-"res://addons/liblast_framework/networking/": "blue",
-"res://addons/liblast_framework/replays/": "yellow"
+"res://addons/liblast_framework/gui/replays/": "yellow",
+"res://addons/liblast_framework/networking/": "blue"
 }
 
 [filesystem]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://b6c5rtjtas0ki"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/replays/replay_gui.gd" id="1_mkmyg"]
-[ext_resource type="Script" path="res://addons/liblast_framework/replays/replay_list.gd" id="2_iabax"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/replays/replay_gui.gd" id="1_mkmyg"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/replays/replay_list.gd" id="2_iabax"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_m7m0k"]
 
