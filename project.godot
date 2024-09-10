@@ -22,7 +22,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/liblast-framework/plugin.cfg", "res://addons/liblast_framework/plugin.cfg", "res://addons/omi_extensions/plugin.cfg")
+enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/gltf_extensions/omi_extensions/plugin.cfg", "res://addons/internet_radio/plugin.cfg", "res://addons/internetradiostream/plugin.cfg", "res://addons/liblast_framework/plugin.cfg")
 
 [file_customization]
 
