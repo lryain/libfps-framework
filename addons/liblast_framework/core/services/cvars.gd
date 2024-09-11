@@ -2,54 +2,155 @@
 class_name CVars
 extends CoreService
 
-
+## CVarDirectory - a container for CVars and other CVarDirectories, used to build a hierarchy
 class CVarDirectory:
-	var path_name : StringName
+	var directory_name : StringName
+	var parent_directory : CVarDirectory
+	var description : String
 	var permissions: Core.LFPermissionFlags
 	var db : Dictionary
 
+	func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "") -> void:
+		self.directory_name = directory_name
+		self.permissions = permissions
 
+
+## CVar a.k.a Configuration Variable. An arbitrary
 class CVar:
 	signal value_changed(value:Variant)
-	var value : Variant
-	var type: Variant.Type
 	var cvar_name: StringName
-	var cvar_parent_path : StringName
-	var cvar_parent_path_permissions : Core.LFPermissionFlags
-	var creation_time : int # unix time
-	var modification_time : int
-	var original_cvar_ref: CVar # if this is not NULL, then the cvar is a local instance, meaning it should listen to updates from the original
+	var uuid : PackedByteArray:
+		set(value):
+			if uuid.size() == 0:
+				uuid = value
+			else:
+				push_warning("Cannot alter CVar's UUID")
+				return
+	var cvar_parent_dir : CVarDirectory
+	var cvar_parent_path : String
+	var value : Variant:
+		set(value):
+			set_value(value)
+			return value
+	var value_default : Variant
+	var value_type: Variant.Type:
+		set(value):
+			if value_type == Variant.Type.TYPE_NIL:
+				value_type = value
+			else:
+				push_warning("Cannot alter CVar's type")
+				return
+	var value_min : Variant
+	var value_max : Variant
+	var value_step : Variant
+	var description : String
+	var owner_uuid : PackedByteArray ## Unique identifier of the owner of this CVar
+	var owner_name : String ## Name
+	var permissions : Core.LFPermissionFlags
+	var permissions_inherited : bool # if true, permissions of the parent CVarDir uis used instead
+	var creation_time : int:
+		set(value):
+			if creation_time == 0:
+				creation_time = value
+			else:
+				push_warning("Cannot alter CVar's creation time")
+				return
+	var modification_time : int:
+		set(value):
+			if value > modification_time:
+				modification_time = value
+			else:
+				push_warning("Cannot push back CVar's modification time")
 
 
-var db:Dictionary = {
-	&"core": {}, # encryption/signing keys, home server adresses, release_versions, framework_version
-	&"user": {}, # user-defined not moddable, mutatable: FOV, accesibility, user name, customizations, user online account name, user-online-account-seession-token
-	&"game": {} # balancing , moddable, mutatable, etc
-}
+	func _init(cvar_name: StringName, default_value: Variant, description: String = "",\
+			owner_uuid := PackedByteArray(), owner_name: String = "", derive_type: bool = true,\
+			custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
+		self.cvar_name = cvar_name
+		self.value = default_value
+		self.value_default = default_value
+		if derive_type:
+			self.value_type = typeof(default_value)
+		elif custom_type != Variant.Type.TYPE_NIL:
+			self.value_type = custom_type
+		if not description.is_empty():
+			self.description = description
+		self.owner_uuid = owner_uuid
+		self.owner_name = owner_name
+		creation_time = Time.get_unix_time_from_system() as int
 
 
-signal cvar_changed(cvar:StringName, value:Variant)
+	func set_value(new_value: Variant) -> bool:
+		if typeof(new_value) != value_type:
+			var value_converted = type_convert(new_value, value_type)
+			if value_converted == null:
+				return false # failure to accept new value
+			else:
+				self.value = value_converted
+				return true
+		else:
+			self.value = new_value
+			return true
+
+	func get_value() -> Variant:
+		return value
 
 
-func create_cvar_directory(path: String, permissions: Core.LFPermissionFlags):
+## Cvar lightweight reference. Survives renaming and moving the source
+class CVarRef:
+	var cvar_name : StringName
+	var uuid : PackedByteArray
+	var cvar_parent_path : String
+
+# Emitted every time a Cvar is changed
+#signal cvar_changed(cvar_uuid:PackedByteArray, value:Variant)
+
+## CVar directory tree structure starting with root
+var tree: Dictionary ## directory_name : CVarDirectory / cvar_name : CVar
+
+## Stores hashed cvar paths mapped to Cvars directly for fast access
+var hash_map: Dictionary
+var uuid_map: Dictionary
+
+
+func _hash_path(cvar_path:String) -> PackedByteArray:
+	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
+	return sanitized_path.sha1_buffer()
+
+
+func get_from_path(path:String):
+	var path_hash: PackedByteArray = _hash_path(path)
+
+	# try the fast way first
+	if hash_map.keys().has(path_hash):
+		return hash_map[path_hash]
+
+	# now the slow way
+
+
+func get_from_uuid(uuid: PackedByteArray):
+	# try the fast way first
+	if uuid_map.keys().has(uuid):
+		return uuid_map[uuid]
+
+	# now the slow way...
+
+
+## High level method to create a cvar and insert it into the CVar tree
+func create_cvar(path: String, permissions: Core.LFPermissionFlags):
 	pass
 
 
-func create_cvar(path: String, type:= Variant.Type.TYPE_NIL):
-	match type:
-		Variant.Type.TYPE_NIL:
-			print("cvar path created")
-		_:
-			print("value cvar created")
+## High level method to insert a new directory into the CVar tree
+func create_cvar_directory(path: String, permissions: Core.LFPermissionFlags, description: String):
+	pass
 
 
-func set_cvar(cvar: StringName, value: Variant) -> bool:
-	db[cvar] = value
-	return true
+## High level method to move or rename a CVar or CVarDirectory
+func move(source_path: String, destination_path: String):
+	pass
 
 
-func get_cvar(cvar: StringName) -> Variant:
-	if db.has(cvar):
-		return db[cvar]
-	else:
-		return null
+## High level method to delete a CVar or CVar Directory
+func delete(path: String, uuid := PackedByteArray()):
+	pass
