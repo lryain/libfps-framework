@@ -1,10 +1,11 @@
-[gd_scene load_steps=15 format=3 uid="uid://c82mumtesepdj"]
+[gd_scene load_steps=19 format=3 uid="uid://c82mumtesepdj"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="Material" uid="uid://bgadv3gyvkpps" path="res://addons/liblast_framework/data/materials/debug/basic_material.tres" id="1_knqvq"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="3_f5p3q"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
+[ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -37,6 +38,19 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_vxb5m"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6qfn"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_vxb5m")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_74a8b"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_e6qfn")
+size = Vector2(3, 2)
+orientation = 2
+
 [node name="TestMap" type="Node3D"]
 script = ExtResource("1_f8pe1")
 
@@ -62,11 +76,12 @@ shape = SubResource("ConvexPolygonShape3D_w72td")
 [node name="Character" parent="." instance=ExtResource("3_f5p3q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
-[node name="Computer" type="StaticBody3D" parent="."]
+[node name="Computer" type="StaticBody3D" parent="." node_paths=PackedStringArray("device_list")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.9195)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("4_nku6c")
+device_list = [NodePath("../Display"), NodePath("LED/LED")]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Computer"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -83,3 +98,7 @@ script = ExtResource("4_cqn6b")
 
 [node name="LED" type="Node" parent="Computer/LED"]
 script = ExtResource("4_cqn6b")
+
+[node name="Display" parent="." instance=ExtResource("6_eg46t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.190157, 2.64654, -13.7786)
+mesh = SubResource("PlaneMesh_74a8b")

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://addons/liblast_framework/entity/character/character.gd" id="1_nqa7l"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/interaction.gd" id="2_txlfv"]
-[ext_resource type="Script" path="res://addons/liblast_framework/experiments/IK/ik_test.gd" id="3_dhw7w"]
-[ext_resource type="Script" path="res://addons/liblast_framework/experiments/IK/ik_marker.gd" id="4_8awew"]
+[ext_resource type="Script" path="res://addons/liblast_framework/experiments/ik/ik_test.gd" id="3_dhw7w"]
+[ext_resource type="Script" path="res://addons/liblast_framework/experiments/ik/ik_marker.gd" id="4_8awew"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
