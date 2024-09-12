@@ -3,40 +3,31 @@ extends Device
 
 
 @export var device_list : Array[Device]
+@export var storage_drives : Array[StorageDrive]
+
 
 @export var powered := false
 
-signal set_powered(value : bool)
+signal powered_on
+signal powered_off
 
 
-var bios = BIOS.new(self)
-var bios_loaded := false
-# this is the computer's main loop
-func _process(delta):
-	if powered:
-		
-		if bios_loaded:
-			pass
-		else:
-			bios.check_devices()
-			bios_loaded = true
-	
-	else:
-		return
+func _ready():
+	powered_on.connect(initialize_devices)
 
 
 func initialize_devices():
 	for device in device_list:
-		device.connection_changed(self)
+		device.connect_device_to(self)
 
 func switch_on():
 	powered = true
-	set_powered.emit(powered)
+	powered_on.emit()
 	print("COMPUTER ON")
 
 func switch_off():
 	powered = false
-	set_powered.emit(powered)
+	powered_off.emit()
 	print("COMPUTER OFF")
 
 ## interact with a raycast:
@@ -46,5 +37,3 @@ func interact(user : Character):
 		switch_off()
 	else:
 		switch_on()
-
-	#print(user, " interacted with ", self.name)

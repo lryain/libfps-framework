@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://chvtjmqc88w3p"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/device/display/touchscreen/gui_3d.gd" id="1_5r846"]
+[ext_resource type="Script" path="res://addons/liblast_framework/device/display/display.gd" id="2_7hvit"]
+[ext_resource type="PackedScene" uid="uid://3mirwsrnfv8t" path="res://addons/liblast_framework/device/display/missing_content.tscn" id="2_ihic5"]
+[ext_resource type="PackedScene" uid="uid://dfuxfilyi152p" path="res://addons/liblast_framework/device/display/no_connection.tscn" id="3_vmn57"]
+
+[sub_resource type="QuadMesh" id="1"]
+size = Vector2(3, 2)
+
+[sub_resource type="ViewportTexture" id="2"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="3"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("2")
+
+[sub_resource type="BoxShape3D" id="4"]
+size = Vector3(3, 2, 0.1)
+
+[node name="GUIPanel3D" type="Node3D"]
+process_mode = 3
+script = ExtResource("1_5r846")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+gui_embed_subwindows = true
+size = Vector2i(1080, 800)
+render_target_update_mode = 4
+
+[node name="Content" type="Control" parent="SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MissingContent" parent="SubViewport" instance=ExtResource("2_ihic5")]
+
+[node name="NoConnection" parent="SubViewport" instance=ExtResource("3_vmn57")]
+
+[node name="Quad" type="MeshInstance3D" parent="."]
+mesh = SubResource("1")
+surface_material_override/0 = SubResource("3")
+script = ExtResource("2_7hvit")
+
+[node name="Area3D" type="Area3D" parent="Quad"]
+collision_layer = 2
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quad/Area3D"]
+shape = SubResource("4")

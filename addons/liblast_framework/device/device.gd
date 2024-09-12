@@ -5,13 +5,18 @@ extends Node
 
 
 ## connecting the device to another host device
-@export var connection : Device : set = connection_changed
+@export var connection : Device : set = connect_device_to
 var is_connected : bool = false
 
-func connection_changed(new_connection : Device):
+signal connected
+signal disconencted
+
+func connect_device_to(new_connection : Device):
 	connection = new_connection
 
 	if new_connection == null:
 		is_connected = false
+		connected.emit()
 	else:
 		is_connected = true
+		disconencted.emit()

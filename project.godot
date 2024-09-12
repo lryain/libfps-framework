@@ -22,7 +22,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/camera_preview/plugin.cfg", "res://addons/class_factory/plugin.cfg", "res://addons/gltf_extension_library/plugin.cfg", "res://addons/internet_radio/plugin.cfg")
+enabled=PackedStringArray("res://addons/camera_preview/plugin.cfg", "res://addons/class_factory/plugin.cfg", "res://addons/internet_radio/plugin.cfg")
 
 [file_customization]
 

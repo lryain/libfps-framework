@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dlr6kyo1lkaj7"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/device/computer/os/computer_os.gd" id="1_dxxku"]
+[ext_resource type="Script" path="res://addons/liblast_framework/device/computer/os/operating_system.gd" id="1_dxxku"]
 
 [node name="ComputerOS" type="Control"]
 layout_mode = 3
