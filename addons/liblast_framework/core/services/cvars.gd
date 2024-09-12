@@ -8,18 +8,29 @@ class CVarDirectory:
 	var parent_directory : CVarDirectory
 	var description : String
 	var permissions: Core.LFPermissionFlags
-	var db : Dictionary
+	var contents : Dictionary
+	var uuid : UUID:
+		set(value):
+			if uuid.size() == 0:
+				uuid = value
+			else:
+				push_warning("Cannot alter CVarDirectory's UUID")
+				return
 
 	func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "") -> void:
 		self.directory_name = directory_name
 		self.permissions = permissions
+
+		var uuid_inst = UUID.new()
+		uuid = uuid_inst.uuid
+		print("CVar tree root uuid: ", uuid)
 
 
 ## CVar a.k.a Configuration Variable. An arbitrary
 class CVar:
 	signal value_changed(value:Variant)
 	var cvar_name: StringName
-	var uuid : PackedByteArray:
+	var uuid : UUID:
 		set(value):
 			if uuid.size() == 0:
 				uuid = value
@@ -29,9 +40,7 @@ class CVar:
 	var cvar_parent_dir : CVarDirectory
 	var cvar_parent_path : String
 	var value : Variant:
-		set(value):
-			set_value(value)
-			return value
+		set = set_cvar_value
 	var value_default : Variant
 	var value_type: Variant.Type:
 		set(value):
@@ -80,20 +89,17 @@ class CVar:
 		creation_time = Time.get_unix_time_from_system() as int
 
 
-	func set_value(new_value: Variant) -> bool:
-		if typeof(new_value) != value_type:
-			var value_converted = type_convert(new_value, value_type)
+	func set_cvar_value(_value):
+		if typeof(_value) != value_type:
+			var value_converted = type_convert(_value, value_type)
 			if value_converted == null:
 				return false # failure to accept new value
 			else:
-				self.value = value_converted
+				value = value_converted
 				return true
 		else:
-			self.value = new_value
+			value = _value
 			return true
-
-	func get_value() -> Variant:
-		return value
 
 
 ## Cvar lightweight reference. Survives renaming and moving the source
@@ -106,7 +112,7 @@ class CVarRef:
 #signal cvar_changed(cvar_uuid:PackedByteArray, value:Variant)
 
 ## CVar directory tree structure starting with root
-var tree: Dictionary ## directory_name : CVarDirectory / cvar_name : CVar
+var tree_root: CVarDirectory ## directory_name : CVarDirectory / cvar_name : CVar
 
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
 var hash_map: Dictionary
@@ -118,6 +124,11 @@ func _hash_path(cvar_path:String) -> PackedByteArray:
 	return sanitized_path.sha1_buffer()
 
 
+func _dig_path(path_split: PackedStringArray, dir: CVarDirectory):
+	if path_split.is_empty():
+		return null
+
+
 func get_from_path(path:String):
 	var path_hash: PackedByteArray = _hash_path(path)
 
@@ -127,6 +138,7 @@ func get_from_path(path:String):
 
 	# now the slow way
 
+	path = path.split(".", false, 2)[0]
 
 func get_from_uuid(uuid: PackedByteArray):
 	# try the fast way first
@@ -153,4 +165,13 @@ func move(source_path: String, destination_path: String):
 
 ## High level method to delete a CVar or CVar Directory
 func delete(path: String, uuid := PackedByteArray()):
+	pass
+
+
+func _init():
+	tree_root = CVarDirectory.new("", Core.LFPermissionFlags.LFP_CORE_READ,"Root of the CVar tree")
+
+
+
+func _ready() -> void:
 	pass
