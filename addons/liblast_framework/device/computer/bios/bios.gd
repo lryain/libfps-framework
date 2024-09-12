@@ -17,5 +17,4 @@ func _init(loaded_from : Computer):
 func check_devices():
 	for device in computer.device_list:
 		if device is Display:
-			device.get_child(0).get_child(0).queue_free()
-			device.get_child(0).add_child(bios_scene.instantiate())
+			device.change_display(bios_scene)

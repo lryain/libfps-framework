@@ -1,0 +1,2 @@
+extends GLTFDocumentExtension
+class_name GLTFDocumentExtensionPackage

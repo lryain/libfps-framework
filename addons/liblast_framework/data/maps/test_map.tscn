@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://c82mumtesepdj"]
+[gd_scene load_steps=16 format=3 uid="uid://c82mumtesepdj"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="Material" uid="uid://bgadv3gyvkpps" path="res://addons/liblast_framework/data/materials/debug/basic_material.tres" id="1_knqvq"]
@@ -38,19 +38,6 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_vxb5m"]
-viewport_path = NodePath("SubViewport")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6qfn"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_vxb5m")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_74a8b"]
-resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_e6qfn")
-size = Vector2(3, 2)
-orientation = 2
-
 [node name="TestMap" type="Node3D"]
 script = ExtResource("1_f8pe1")
 
@@ -74,14 +61,12 @@ skeleton = NodePath("../../..")
 shape = SubResource("ConvexPolygonShape3D_w72td")
 
 [node name="Character" parent="." instance=ExtResource("3_f5p3q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
-[node name="Computer" type="StaticBody3D" parent="." node_paths=PackedStringArray("device_list")]
+[node name="Computer" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.9195)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("4_nku6c")
-device_list = [NodePath("../Display"), NodePath("LED/LED")]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Computer"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -99,6 +84,6 @@ script = ExtResource("4_cqn6b")
 [node name="LED" type="Node" parent="Computer/LED"]
 script = ExtResource("4_cqn6b")
 
-[node name="Display" parent="." instance=ExtResource("6_eg46t")]
+[node name="Display" parent="." node_paths=PackedStringArray("connection") instance=ExtResource("6_eg46t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.190157, 2.64654, -13.7786)
-mesh = SubResource("PlaneMesh_74a8b")
+connection = NodePath("../Computer")

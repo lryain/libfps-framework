@@ -25,9 +25,9 @@ func _process(delta):
 		return
 
 
-func _ready():
-	pass
-
+func initialize_devices():
+	for device in device_list:
+		device.connection_changed(self)
 
 func switch_on():
 	powered = true
@@ -47,4 +47,4 @@ func interact(user : Character):
 	else:
 		switch_on()
 
-	print(user, " interacted with ", self.name)
+	#print(user, " interacted with ", self.name)
