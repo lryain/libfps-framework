@@ -15,7 +15,7 @@ func _ready():
 	resized.connect(redraw.bind(null))
 	
 	# the main window maximising breaks the draw
-	draw_node.connect("size_changed", redraw)
+	#draw_node.connect("size_changed", redraw)
 func mod(new_alpha):
 	alpha = new_alpha
 	modulate.a = new_alpha

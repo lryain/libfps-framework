@@ -1,20 +1,27 @@
-## A plane that has a 2D viewport
+## A component to handle displays.
+## drop this script on a MeshInstance3D with a plane, or use it another way..
 class_name Display
 extends Device
 
-@export var size: float = 1.0  # Size of the display, controls the aspect ratio
+## the mesh can be "self", or another node somewhere else.
+var computer : Computer 
+
 
 @export var viewport : SubViewport
-var viewport_texture: ViewportTexture
+@export var content : Control
+@export var missing_content : CanvasItem
+@export var no_connection : CanvasItem
+
+var has_content = false
 
 func _ready():
-	create_viewport_texture()
+	if connection is Computer:
+		computer = connection
 
-func create_viewport_texture():
-	await get_tree().process_frame  # Ensure the viewport is ready
-	viewport_texture = $SubViewport.get_texture()
+func change_display(new_content):
+	if new_content is PackedScene:
+		new_content = new_content.instantiate(computer)
 
-func update(content: Control):
-	if $SubViewport.get_child_count() > 0:
-		$SubViewport.remove_child($SubViewport.get_child(0))
-	$SubViewport.add_child(content.duplicate())
+	missing_content.hide()
+	no_connection.hide()
+	content.add_child(new_content)

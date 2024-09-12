@@ -1,0 +1,107 @@
+[gd_scene load_steps=14 format=3 uid="uid://dw28426vcq7w"]
+
+[ext_resource type="PackedScene" uid="uid://dymqtpon8cetn" path="res://addons/liblast_framework/data/models/character/bot_2/bot_2.gltf" id="1_a6vik"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_nudwx"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f3d6m"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ev6n6"]
+animation = &"rest"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ksg6f"]
+animation = &"rest"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7xg1b"]
+animation = &"bob"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ysf25"]
+animation = &"swing"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w8m86"]
+animation = &"aim"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2a1s7"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_3cr3a"]
+
+[sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_8i4r0"]
+
+[sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_378mu"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kun7t"]
+graph_offset = Vector2(394.259, 166.72)
+nodes/Add2/node = SubResource("AnimationNodeAdd2_nudwx")
+nodes/Add2/position = Vector2(1011.76, 141.176)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_2a1s7")
+nodes/Animation/position = Vector2(329.412, 70.5882)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_f3d6m")
+"nodes/Animation 2/position" = Vector2(376.471, 188.235)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_ev6n6")
+"nodes/Animation 3/position" = Vector2(282.353, -47.0588)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_ksg6f")
+"nodes/Animation 4/position" = Vector2(376.471, 423.529)
+"nodes/Animation 5/node" = SubResource("AnimationNodeAnimation_7xg1b")
+"nodes/Animation 5/position" = Vector2(447.059, 541.176)
+"nodes/Animation 6/node" = SubResource("AnimationNodeAnimation_ysf25")
+"nodes/Animation 6/position" = Vector2(517.647, 658.823)
+"nodes/Animation 7/node" = SubResource("AnimationNodeAnimation_w8m86")
+"nodes/Animation 7/position" = Vector2(1082.35, 447.059)
+nodes/Blend2/node = SubResource("AnimationNodeBlend2_3cr3a")
+nodes/Blend2/position = Vector2(1270.59, 164.706)
+nodes/Blend3/node = SubResource("AnimationNodeBlend3_378mu")
+nodes/Blend3/position = Vector2(611.765, 0)
+"nodes/Blend3 2/node" = SubResource("AnimationNodeBlend3_8i4r0")
+"nodes/Blend3 2/position" = Vector2(729.412, 400)
+nodes/output/position = Vector2(1411.76, 70.5882)
+node_connections = [&"Add2", 0, &"Blend3", &"Add2", 1, &"Blend3 2", &"Blend2", 0, &"Add2", &"Blend2", 1, &"Animation 7", &"Blend3", 0, &"Animation 3", &"Blend3", 1, &"Animation", &"Blend3", 2, &"Animation 2", &"Blend3 2", 0, &"Animation 4", &"Blend3 2", 1, &"Animation 5", &"Blend3 2", 2, &"Animation 6", &"output", 0, &"Blend2"]
+
+[node name="Bot" type="Node3D"]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../bot_2")
+tree_root = SubResource("AnimationNodeBlendTree_kun7t")
+anim_player = NodePath("../bot_2/AnimationPlayer")
+parameters/Add2/add_amount = 0.0
+parameters/Blend2/blend_amount = 1.0
+parameters/Blend3/blend_amount = -1.0
+"parameters/Blend3 2/blend_amount" = 0.0
+
+[node name="bot_2" parent="." instance=ExtResource("1_a6vik")]
+
+[node name="Skeleton3D" parent="bot_2/Skeleton" index="0"]
+bones/8/position = Vector3(0.0394613, 0.188999, 0.0291805)
+bones/8/rotation = Quaternion(-0.403461, -0.0241659, -0.653308, 0.640175)
+bones/9/rotation = Quaternion(-0.242681, -0.295142, -0.341651, 0.858645)
+bones/10/rotation = Quaternion(-0.231633, 0.0554529, 0.0194602, 0.971026)
+bones/11/rotation = Quaternion(-0.0800457, -0.11976, -0.184605, 0.972199)
+bones/12/rotation = Quaternion(-0.00999712, 0.0880274, -0.098997, 0.991136)
+bones/15/position = Vector3(-0.0758637, 0.175633, 0.0194394)
+bones/15/rotation = Quaternion(-0.154417, -0.227775, 0.358266, 0.892143)
+bones/16/rotation = Quaternion(0.362688, -0.265159, 0.837176, 0.311905)
+bones/17/rotation = Quaternion(-0.0359034, 0.289772, -0.567105, 0.770153)
+bones/19/rotation = Quaternion(0.429845, -0.313249, -0.314154, 0.786394)
+bones/20/rotation = Quaternion(-0.578408, -0.0244892, -0.150916, 0.801292)
+bones/25/rotation = Quaternion(0.98801, 0.0148764, -0.00231485, 0.153657)
+bones/26/rotation = Quaternion(0.0987718, 0.00189558, 0.0106818, 0.995051)
+bones/27/rotation = Quaternion(-0.469276, -0.00200937, 0.00382337, 0.883041)
+bones/30/rotation = Quaternion(0.98801, -0.0148764, 0.00231485, 0.153657)
+bones/31/rotation = Quaternion(0.0987718, -0.00189558, -0.0106818, 0.995051)
+bones/32/rotation = Quaternion(-0.469276, 0.00200937, -0.00382337, 0.883041)
+bones/33/rotation = Quaternion(-5.54757e-08, 0.940742, -0.339123, -2.95314e-07)
+
+[node name="Marker3D" type="Marker3D" parent="bot_2/Skeleton/Skeleton3D" index="1"]
+transform = Transform3D(1, 3.48207e-15, 4.27911e-14, 7.18163e-15, 0.999937, -0.0112449, -4.27359e-14, 0.0112449, 0.999937, 1.00411e-15, 1.69678, 0.648223)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="bot_2/Skeleton/Skeleton3D" index="2"]
+transform = Transform3D(1, 3.48207e-15, 4.27911e-14, 7.18163e-15, 0.999937, -0.0112449, -4.27359e-14, 0.0112449, 0.999937, 1.00411e-15, 1.79631, -0.0119842)
+bone_name = "spine.006"
+bone_idx = 6
+
+[node name="Camera3D" type="Camera3D" parent="bot_2/Skeleton/Skeleton3D/BoneAttachment3D"]
+transform = Transform3D(-1.09575, -2.28266e-14, 9.57936e-08, 1.07578e-08, 1.08882, 0.123055, -9.51876e-08, 0.123055, -1.08882, -5.03096e-15, 0.0235387, 0.115655)
+fov = 90.0
+
+[editable path="bot_2"]

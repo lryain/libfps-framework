@@ -1,25 +1,50 @@
 class_name Computer
 extends Device
 
+
+@export var device_list : Array[Device]
+
 @export var powered := false
 
-@export var displays : Array[Display]
-@export var application : PackedScene #the scene to play
-@export var feeds : Array[Display]
+signal set_powered(value : bool)
 
-var computer_os : ComputerOS
 
-func _ready():
-	computer_os = ComputerOS.new()
-	computer_os.computer = self
-	add_child(computer_os)
+var bios = BIOS.new(self)
+var bios_loaded := false
+# this is the computer's main loop
+func _process(delta):
+	if powered:
+		
+		if bios_loaded:
+			pass
+		else:
+			bios.check_devices()
+			bios_loaded = true
+	
+	else:
+		return
 
-func interact(who : Character):
-	computer_os.show_interface()
 
-func update_display():
-	for display in displays:
-		display.update(computer_os.get_current_screen())
+func initialize_devices():
+	for device in device_list:
+		device.connection_changed(self)
 
-func process_input(input : String):
-	computer_os.process_input(input)
+func switch_on():
+	powered = true
+	set_powered.emit(powered)
+	print("COMPUTER ON")
+
+func switch_off():
+	powered = false
+	set_powered.emit(powered)
+	print("COMPUTER OFF")
+
+## interact with a raycast:
+func interact(user : Character):
+	## something like 
+	if powered:
+		switch_off()
+	else:
+		switch_on()
+
+	#print(user, " interacted with ", self.name)

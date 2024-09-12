@@ -1,4 +1,4 @@
-#class_name Seat
+class_name Seat
 extends StaticBody3D 
 
 @export var collision_disabled = true
@@ -62,7 +62,7 @@ func exit_seat():
 		occupant.reparent(occupant_exit_node)
 		
 		occupant.global_transform = exit_transform
-		if self == VehicleSeat:
+		if self is VehicleSeat:
 			occupant.rotation = Vector3.ZERO
 		else:
 			occupant.rotation = occupant_exit_rotation

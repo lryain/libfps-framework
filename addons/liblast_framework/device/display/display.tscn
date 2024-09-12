@@ -1,22 +1,33 @@
-[gd_scene load_steps=5 format=3 uid="uid://cf5cofusq5d2x"]
+[gd_scene load_steps=6 format=3 uid="uid://cf5cofusq5d2x"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/device/display/display.gd" id="1_0beup"]
+[ext_resource type="Material" uid="uid://ck26mkfmmhq4q" path="res://addons/liblast_framework/device/display/display_material.tres" id="1_8x3k2"]
+[ext_resource type="PackedScene" uid="uid://3mirwsrnfv8t" path="res://addons/liblast_framework/device/display/missing_content.tscn" id="2_x6k7t"]
+[ext_resource type="PackedScene" uid="uid://dfuxfilyi152p" path="res://addons/liblast_framework/device/display/no_connection.tscn" id="3_u18ta"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_au0lx"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52e7p"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_au0lx")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_3xu72"]
-resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_52e7p")
+[sub_resource type="QuadMesh" id="QuadMesh_itfuw"]
+material = ExtResource("1_8x3k2")
 size = Vector2(3, 2)
-orientation = 2
 
-[node name="Display" type="MeshInstance3D" node_paths=PackedStringArray("viewport")]
-mesh = SubResource("PlaneMesh_3xu72")
+[node name="Display" type="MeshInstance3D" node_paths=PackedStringArray("viewport", "content", "missing_content", "no_connection")]
+mesh = SubResource("QuadMesh_itfuw")
 script = ExtResource("1_0beup")
 viewport = NodePath("SubViewport")
+content = NodePath("SubViewport/Content")
+missing_content = NodePath("SubViewport/MissingContent")
+no_connection = NodePath("SubViewport/NoConnection")
 
 [node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1080, 720)
+
+[node name="Content" type="Control" parent="SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MissingContent" parent="SubViewport" instance=ExtResource("2_x6k7t")]
+
+[node name="NoConnection" parent="SubViewport" instance=ExtResource("3_u18ta")]

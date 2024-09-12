@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfuxfilyi152p"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_mb752"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rk10h"]
+bg_color = Color(0.755789, 0.753765, 0.767249, 1)
+
+[node name="NoConnection" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rk10h")
+
+[node name="NoConnection" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 106
+text = "No Connection"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_mb752")

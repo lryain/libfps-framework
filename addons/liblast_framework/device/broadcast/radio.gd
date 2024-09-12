@@ -15,3 +15,11 @@ class_name Radio
 extends Device
 
 @export var connected_channels : Array[RadioChannel]
+
+
+func _ready():
+	print("RADIO online.")
+	if connected_channels.size() == 0:
+		print("RADIO no channels connected..")
+	else:
+		print("RADIO connected to: %s" % [connected_channels])

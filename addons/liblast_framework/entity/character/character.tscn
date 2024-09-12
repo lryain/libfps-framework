@@ -1,13 +1,18 @@
-[gd_scene load_steps=5 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=6 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
+[ext_resource type="Script" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
+radius = 0.3
+height = 1.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3by87"]
+radius = 0.3
+height = 1.8
 
-[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "collision", "interaction")]
+[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "collision", "interaction", "radio")]
 physics_interpolation_mode = 1
 collision_layer = 6
 collision_mask = 7
@@ -16,10 +21,14 @@ camera = NodePath("Head/Camera3D")
 collision = NodePath("CollisionShape3D")
 joypad_deadzone = 0.5
 interaction = NodePath("Head/Interaction")
+radio = NodePath("Radio")
+
+[node name="Radio" type="Node" parent="."]
+script = ExtResource("2_170a7")
 
 [node name="Head" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.721754, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57453, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
@@ -33,8 +42,10 @@ script = ExtResource("2_xipcx")
 character = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_hqqxb")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_3by87")
 skeleton = NodePath("../Head/Camera3D")
