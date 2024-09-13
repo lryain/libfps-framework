@@ -172,4 +172,5 @@ func _init():
 
 
 func _ready() -> void:
+	super()
 	pass
