@@ -4,11 +4,17 @@ extends Resource
 
 var uuid : PackedByteArray
 
-func _init():
-	var rnd = RandomNumberGenerator.new()
-	rnd.randomize()
+func _init(zero:= false):
 	var uuid : PackedByteArray
 	uuid.resize(18)
+
+	if zero:
+		uuid.fill(0)
+		self.uuid = uuid
+		return
+
+	var rnd = RandomNumberGenerator.new()
+	rnd.randomize()
 	uuid.encode_u32(0, str(rnd.randf()).hash())
 	uuid.encode_u32(4, str(Time.get_ticks_usec()).hash())
 	uuid.encode_u32(8, str(Time.get_date_string_from_system()).hash())
