@@ -1,4 +1,6 @@
-// NOTE: Shader automatically converted from Godot Engine 4.3.stable's StandardMaterial3D.
+// Display Shader by unfa.
+// Written for Liblast on 2024-09-14
+// Based on Godot Engine 4.3.stable's StandardMaterial3D
 
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
