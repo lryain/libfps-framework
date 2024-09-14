@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://c82mumtesepdj"]
+[gd_scene load_steps=20 format=3 uid="uid://c82mumtesepdj"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="Material" uid="uid://bgadv3gyvkpps" path="res://addons/liblast_framework/data/materials/debug/basic_material.tres" id="1_knqvq"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
+[ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -37,6 +38,32 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 [sub_resource type="BoxMesh" id="BoxMesh_x0bqh"]
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_86os1"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ng5wi"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("7_qrwv7")
+shader_parameter/albedo = Color(0.113281, 0.113281, 0.113281, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 0.365
+shader_parameter/metallic_texture_channel = null
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/texture_emission = SubResource("ViewportTexture_86os1")
+
+[sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_ng5wi")
+size = Vector2(3, 2)
 
 [node name="TestMap" type="Node3D"]
 script = ExtResource("1_f8pe1")
@@ -77,7 +104,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("ConcavePolygonShape3D_jas34")
 
 [node name="LED" type="MeshInstance3D" parent="Computer"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.187367, 1.02567, 0.445217)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.189853, 1.05109, 0.435171)
 mesh = SubResource("BoxMesh_x0bqh")
 script = ExtResource("4_cqn6b")
 
@@ -86,4 +113,5 @@ script = ExtResource("4_cqn6b")
 
 [node name="Display" parent="." node_paths=PackedStringArray("connection") instance=ExtResource("6_eg46t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.190157, 2.64654, -13.7786)
+mesh = SubResource("QuadMesh_tlak1")
 connection = NodePath("../Computer")

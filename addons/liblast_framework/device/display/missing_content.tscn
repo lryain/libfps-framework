@@ -1,9 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://3mirwsrnfv8t"]
+[gd_scene load_steps=5 format=3 uid="uid://3mirwsrnfv8t"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_e0gxy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rk10h"]
-bg_color = Color(0.755789, 0.753765, 0.767249, 1)
+bg_color = Color(0.18, 0.18, 0.18, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_iyp3w"]
+font_names = PackedStringArray("Monospace")
+
+[sub_resource type="LabelSettings" id="LabelSettings_lt5ch"]
+font = SubResource("SystemFont_iyp3w")
+font_size = 128
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
 
 [node name="MissingContent" type="Panel"]
 anchors_preset = 15
@@ -22,6 +31,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 106
 text = "No Display"
+label_settings = SubResource("LabelSettings_lt5ch")
 horizontal_alignment = 1
 vertical_alignment = 1
+uppercase = true
 script = ExtResource("1_e0gxy")

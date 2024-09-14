@@ -1,13 +1,35 @@
-[gd_scene load_steps=6 format=3 uid="uid://cf5cofusq5d2x"]
+[gd_scene load_steps=8 format=3 uid="uid://cf5cofusq5d2x"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/device/display/display.gd" id="1_0beup"]
-[ext_resource type="Material" uid="uid://ck26mkfmmhq4q" path="res://addons/liblast_framework/device/display/display_material.tres" id="1_8x3k2"]
+[ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="1_xx514"]
 [ext_resource type="PackedScene" uid="uid://3mirwsrnfv8t" path="res://addons/liblast_framework/device/display/missing_content.tscn" id="2_x6k7t"]
 [ext_resource type="PackedScene" uid="uid://dfuxfilyi152p" path="res://addons/liblast_framework/device/display/no_connection.tscn" id="3_u18ta"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_1mrha"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dktk8"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_xx514")
+shader_parameter/albedo = Color(0.113281, 0.113281, 0.113281, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 0.365
+shader_parameter/metallic_texture_channel = null
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/texture_emission = SubResource("ViewportTexture_1mrha")
+
 [sub_resource type="QuadMesh" id="QuadMesh_itfuw"]
-material = ExtResource("1_8x3k2")
-size = Vector2(3, 2)
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_dktk8")
+size = Vector2(3, 1.64)
 
 [node name="Display" type="MeshInstance3D" node_paths=PackedStringArray("viewport", "content", "missing_content", "no_connection")]
 mesh = SubResource("QuadMesh_itfuw")
@@ -18,7 +40,8 @@ missing_content = NodePath("SubViewport/MissingContent")
 no_connection = NodePath("SubViewport/NoConnection")
 
 [node name="SubViewport" type="SubViewport" parent="."]
-size = Vector2i(1080, 720)
+disable_3d = true
+size = Vector2i(1280, 720)
 
 [node name="Content" type="Control" parent="SubViewport"]
 layout_mode = 3
