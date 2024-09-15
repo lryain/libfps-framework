@@ -1,12 +1,18 @@
-// Display Shader by unfa.
-// Written for Liblast on 2024-09-14
-// Based on Godot Engine 4.3.stable's StandardMaterial3D
+/* Subpixel-Perfect Display Shader by unfa (https://unfa.xyz)
+Based on Godot Engine 4.3.stable's StandardMaterial3D
+Written for Liblast (https://libla.st) on 2024-09-14
 
+This shader generates a subpixel grid using partial derivatives to introduce minimal aliasing
+while preserving highest sharpness and detail. It took a lot of work to make this look so natural in-game.
+Biggest challenges here were:
+1. horrible aliasing that also caused the image to dance when TAA was on,
+2. making the source texture use MIPmaps far out but change to "nearest" up close. This is done with UV manilualtion and a single texture lookup.
+*/
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
 uniform vec4 albedo : source_color;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
 uniform float point_size : hint_range(0.1, 128.0, 0.1);
 
 uniform float roughness : hint_range(0.0, 1.0);
@@ -30,101 +36,147 @@ void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
 }
 
+// a shortcut for smoothstep that takes threshold/width ratehr than tresh1/thresh2
 float aastep(float threshold, float width, float value) {
-	//return step(threshold, value);
+	//return step(threshold, value); // uncomment to compare how anti-aliased edges look vs non-anti-aliased ones
 	return smoothstep(threshold - width/2.0, threshold + width / 2.0, value);
 }
 
-float aastrip(float threshold1, float threshold2, float step_width, float value) {
+// a combination of two aasteps that takes a range out of the intut
+float aastrip(float threshold1, float threshold2, float step_width,  float value) {
 	return aastep(threshold1, step_width, value) * (1.0 - aastep(threshold2, step_width, value));
 }
 
 
 void fragment() {
-	bool preview = false;
-	vec2 base_uv = UV;
+	//// This is all StandardShader3D
+	vec2 base_uv = UV; // somehow somewhere we double the UVs ,so let's fix that here... for now
 	
 	vec4 albedo_tex = texture(texture_albedo, base_uv);
-	//vec4 albedo_tex = textureQueryLod(texture_albedo, base_uv);
 	ALBEDO = albedo.rgb * albedo_tex.rgb;
 
 	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
 	METALLIC = metallic_tex * metallic;
 	SPECULAR = specular;
+	
 
 	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
 	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
 	ROUGHNESS = roughness_tex * roughness;
 
-	// Emission: Enabled
-	//vec2 lod = textureQueryLod(texture_albedo, base_uv);
+	//// The display fun begins here
+	// Copy the base UV, before we mess with it
 	
-	vec2 raster_uv = base_uv;
-	
+	vec2 raster_uv = base_uv; // / vec2(2);
+	// store input texture resolution
 	ivec2 resolution = textureSize(texture_emission, 0);
+	vec2 texel_size = vec2(1.0) / vec2(resolution * 2);
 	// offset the image by half a pixel to align with the raster, but clamp off so it doesn't wrap around the screen
-	base_uv.x = clamp(base_uv.x + (0.5 / vec2(resolution).x), 0, 1.0 - (1.0 / float(resolution.x))); // offset by half a SUB-pixel horizontally to align texels with the screen raster
-	base_uv.y = clamp(base_uv.y + (0.5 / vec2(resolution).y), 0, 1.0 - (1.0 / float(resolution.y))); // offset by half a pixel vertically to align texels with the screen raster
-
-	vec2 base_uv_pixelated = round(base_uv * vec2(resolution)) / vec2(resolution);
 	
+	//base_uv = (base_uv * vec2(resolution) + vec2(0.3333,0)) / vec2(resolution);
+	
+	//base_uv.x = clamp(base_uv.x - (0.165 / vec2(resolution).x), 0, 1.0 - (1.0 / float(resolution.x))); // offset by half a SUB-pixel horizontally to align texels with the screen raster
+	//base_uv.y = clamp(base_uv.y - (0.5 / vec2(resolution).y), 0, 1.0 - (1.0 / float(resolution.y))); // offset by half a pixel vertically to align texels with the screen raster
+	
+	
+		
+	bool preview_enabled = false;
+	vec3 preview;
+	
+	vec2 base_uv_pixelated = base_uv;
+	base_uv_pixelated = floor(base_uv * vec2(resolution)
+		+ vec2(1.0 / 3.0 , 0))
+		/ vec2(resolution);// (vec2(-0.5 / 3.0 , 0.5 ) / vec2(resolution));
+	 //base_uv that firces hard edges between texel
+	base_uv = clamp(base_uv - vec2(0.7 / 3.0, 0.5) / vec2(resolution), vec2(0,0), vec2(1,1));
+	// calculate how much pielation adn raster should be applied based on scren-space UV derivatives
 	//                          this 0.01 offset prevents pixels from never getting fully black in close-ups
-	float pixelation_factor = 1.01 - clamp(mix(
+	float pixelation_factor = 1.05 - clamp(max( 
 		fwidth(UV.x) * float(resolution.x),
-		fwidth(UV.y) * float(resolution.y),
-		0.5) * 0.5,
-		0, 1);
-	//pixelation_factor = sin(TIME * 4.0) / 2.0 + 0.5;
+		fwidth(UV.y) * float(resolution.y)) * 0.9, 0.0, 1);
 	
-	vec3 emission_tex;
+	//pixelation_factor = step(mod(TIME / 3.0 , 1), 0.9);
 	
-	if (pixelation_factor < 0.001) {
-		emission_tex = texture(texture_emission, base_uv).rgb;
-		//EMISSION = vec3(1,0,0);
-	} else if (pixelation_factor < 0.99) {
-		//EMISSION = vec3(0,1,0);
-		emission_tex = texture(texture_emission, mix(base_uv, base_uv_pixelated, pixelation_factor)).rgb;
-	} else {
-		//EMISSION = vec3(0,0,1);
-		emission_tex = texture(texture_emission, base_uv_pixelated).rgb;
-	}
+	// sample the emission texture with optional pixelation
+	float texture_pixelation_factor = 1.0;
+	texture_pixelation_factor = smoothstep(0.75, 0.9, pixelation_factor);
+	//texture_pixelation_factor = aastep(0.9, length(fwidth(UV) * 2.0), pixelation_factor);
+	vec3 emission_tex = texture(texture_emission, (mix(base_uv, base_uv_pixelated, texture_pixelation_factor) + texel_size)).rgb;
+	//vec3 emission_tex;
 	
-	//emission_tex = texture(texture_emission, base_uv).rgb;
+	//if (mod(TIME, 1.0) > 0.5) {
+		//emission_tex = texture(texture_emission, base_uv).rgb;
+	//} else {
+		//emission_tex = texture(texture_emission, base_uv_pixelated).rgb;
+	//}	
+	//emission_tex = mix(emission_tex, emission_tex_lod0, pixelation_factor);
 	
+	
+	// This will hold our subpixel RGB raster mask
 	vec3 raster;
 	
+	// calculate how much width do we need to render smooth anti-aliased edges
 	vec2 step_width;
-	step_width.x = fwidth(raster_uv.x) * float(resolution.x * 6);// max(abs(dFdx(UV.x)),abs((dFdy(UV.x)))) * 4000.0;
-	step_width.y = fwidth(raster_uv.y) * float(resolution.y * 6);// max(abs(dFdx(UV.x)),abs((dFdy(UV.x)))) * 4000.0;
+	step_width.x = fwidth(raster_uv.x) * float(resolution.x * 8);
+	step_width.y = fwidth(raster_uv.y) * float(resolution.y * 12);
 	
+	//float bias = 0.0;
+	// slice 3 strips from the subpixel columns for R, G and B subpixels
 	raster.r = aastrip(1, 2, step_width.x, mod(raster_uv.x * float(resolution.x * 3) - 1.0, 3.0));
 	raster.g = aastrip(1, 2, step_width.x, mod(raster_uv.x * float(resolution.x * 3) + 0.0, 3.0));
 	raster.b = aastrip(1, 2, step_width.x, mod(raster_uv.x * float(resolution.x * 3) + 1.0, 3.0));
+	
+	// calculate a mask that separates subpixels
+	float raster_mask = pow(
+		smoothstep(0.3, step_width.x * 128.0,
+		sin(mod((UV.x * float(resolution.x * 3)), 1.0) * 3.2))
+		* smoothstep(0.2, step_width.y * 32.0,
+		sin(mod(UV.y * float(resolution.y), 1.0) * 3.2))
+		, 0.25) * (1.0 + pow(pixelation_factor, 6) * 4.0);
+	
+	// blend the raster_mask with the RGB raster
+	vec3 raster_combined = clamp(mix(vec3(1.0), (raster * 0.5), pixelation_factor) * 1.0, 0.0, 1.0);
+	raster_combined *= clamp(mix(1.0, raster_mask, pow(texture_pixelation_factor, 0.3)), 0, 1);
+	
+	
+	raster_combined = clamp(raster_combined, 0, 1);
+	
+	// this is necessary to avoid the screen dipping in brightness in the areas between 0.6 and 0.9 pixelization factor
+	//float anti_dim = aastrip(0.4, 1.5, 0.9, 0.05, pow(pixelation_factor, 12)) * 8.0;
+	//float anti_dim = 
+
+	//if ( mod(TIME, 1.0) > 0.5) {
+		//preview_enabled = true;
+	//}
+	
+	float screen_emission = 1.0;
+	
+	//screen_emission = (1.0 + 
+	//smoothstep(0.01, 0.9, pow(pixelation_factor, 2.4))
+	//+ (pow(pixelation_factor, 12) - 0.8)
+	//+ pow(texture_pixelation_factor, 0.35))
+	//+ pow(
+		//aastrip(0.9,1, 0.1, pixelation_factor + 0.07)
+		//, 2) * 2.0;
+	
+	screen_emission = 0.5 + 
+	smoothstep(0.01, 0.9, pow(pixelation_factor, 2.4))
+	+ (pow(pixelation_factor, 12) - 0.2)
+	+ pow(texture_pixelation_factor, 0.35)
+	+ pow(
+		aastrip(1.05,1.1, 0.5, pixelation_factor + 0.07)
+		, 1.5) * 160.0;
 		
-	//raster *= 2.0;
+	//screen_emission = 1.0;
+	//);
+	//preview = vec3(
+		//;.
+	//preview_enabled = true;
+	// bring everything together. anti-dim is offset to euqalize bringthess of the display unaffected by raster and the one that is
+	EMISSION = (emission.rgb * emission_tex * raster_combined) * (emission_energy * screen_emission);
 	
-	//float raster_strength = clamp(1.0 - fwidth(raster_uv.x) * float(resolution.x / 4), 0.0, 1.0);
-	float raster_strength = pixelation_factor;
-	//float raster_mask_strength = pow(smoothstep(0.002, 0.0, max(abs(dFdx(UV.x)), abs(dFdy(UV.y)))), 12.0);
-	//float raster_mask_strength = 0.0;
-	
-	//float raster_mask = smoothstep(0.0, 0.8, sin(mod((UV.x * float(resolution.x * 3)), 1.0) * 3.2)) * smoothstep(0.0, 0.3, sin(mod(UV.y * float(resolution.y), 1.0) * 3.2));
-	float raster_mask = pow(smoothstep(0.05, step_width.x * 12.0, sin(mod((UV.x * float(resolution.x * 3)), 1.0) * 3.2)) * smoothstep(0.0, step_width.y * 24.0, sin(mod(UV.y * float(resolution.y), 1.0) * 3.2)), 0.3);
-	
-	vec3 raster_combined = clamp(mix(vec3(1.0), (raster * 0.5), raster_strength) * 1.0, 0.0, 1.0) * mix(1.0, raster_mask, raster_strength);
-	
-	// this is necessary to avoid the screen dipping in brightness in the areas between no-rster and full-raster
-	float anti_dim = aastrip(0.6, 1, 0.9, pow(pixelation_factor, 4)) * 6.0;
-	//preview = true;
-	
-	// Emission Operator: Multiply
-	EMISSION = (emission.rgb * emission_tex * raster_combined) * (emission_energy * (1.0 + raster_strength + (anti_dim - 0.7)));
-	
-	if (preview == true) {
-		ALBEDO = vec3(0.0);
-		AO = 0.0;
-		METALLIC = 0.0;
-		EMISSION = vec3(anti_dim);
+	if (preview_enabled == true) {
+		EMISSION = preview;
 	}
 	
 }
