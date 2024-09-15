@@ -33,9 +33,9 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
      showgrid="true"
-     inkscape:zoom="2.8284271"
-     inkscape:cx="311.30376"
-     inkscape:cy="480.83261"
+     inkscape:zoom="0.70710678"
+     inkscape:cx="383.95898"
+     inkscape:cy="379.00923"
      inkscape:window-width="2560"
      inkscape:window-height="1364"
      inkscape:window-x="0"
@@ -242,7 +242,7 @@
        x2="508"
        y2="214.3125"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.66665127,0,0,0.66665127,0,1.0736259e-5)" />
+       gradientTransform="matrix(0.66665127,0,0,0.66665127,0,1.0766667e-5)" />
     <clipPath
        clipPathUnits="userSpaceOnUse"
        id="clipPath194">
@@ -254,6 +254,27 @@
          x="-202.40622"
          y="106.36248" />
     </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath269">
+      <rect
+         style="fill:#ff00ff;stroke:none;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
+         id="rect270"
+         width="6.3462782"
+         height="6.3499994"
+         x="47.624996"
+         y="111.65416" />
+    </clipPath>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient9"
+       id="linearGradient285"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.66665127,0,0,0.66665127,-169.32946,0.00417189)"
+       x1="254.00586"
+       y1="23.812662"
+       x2="762.00598"
+       y2="23.812662" />
   </defs>
   <g
      inkscape:label="Layer 1"
@@ -266,6 +287,30 @@
        height="158.74634"
        x="0"
        y="0" />
+    <path
+       id="path285"
+       style="fill:url(#linearGradient285);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 85.692444 0.0041341146 L 85.692444 31.753617 L 169.32972 31.753617 L 169.32972 0.0041341146 L 85.692444 0.0041341146 z " />
+    <path
+       id="rect285"
+       style="opacity:1;fill:url(#linearGradient21);fill-opacity:1;stroke:none;stroke-width:2.16501;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 169.33333 127 L 169.33333 158.74638 L 338.65892 158.74638 L 338.65892 127 L 169.33333 127 z " />
+    <path
+       id="rect284"
+       style="fill:url(#linearGradient16);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 0 95.247933 L 0 111.12242 L 169.33333 111.12242 L 169.33333 95.247933 L 0 95.247933 z " />
+    <path
+       id="rect283"
+       style="fill:url(#linearGradient14);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 0 63.49845 L 0 95.247933 L 169.33333 95.247933 L 169.33333 63.49845 L 0 63.49845 z " />
+    <path
+       id="rect282"
+       style="fill:url(#linearGradient12);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 0 31.749483 L 0 63.49845 L 169.33333 63.49845 L 169.33333 31.749483 L 0 31.749483 z " />
+    <path
+       id="path287"
+       style="fill:url(#linearGradient285);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 0.0036173503 0.0041341146 L 0.0036173503 31.749483 L 85.692444 31.753617 L 85.692444 0.0041341146 L 0.0036173503 0.0041341146 z " />
     <g
        id="g9"
        transform="scale(0.66665127)"
@@ -332,34 +377,22 @@
            y="-3.0079641e-14" />
       </g>
     </g>
-    <rect
-       style="fill:url(#linearGradient10);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+    <path
        id="rect9"
-       width="338.65884"
-       height="31.749268"
-       x="0"
-       y="0" />
-    <rect
-       style="fill:url(#linearGradient12);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       style="fill:url(#linearGradient10);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 169.33333 0 L 169.33333 31.749483 L 338.65892 31.749483 L 338.65892 0 L 169.33333 0 z " />
+    <path
        id="rect10"
-       width="338.65884"
-       height="31.749268"
-       x="0"
-       y="31.749268" />
-    <rect
-       style="fill:url(#linearGradient14);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       style="fill:url(#linearGradient12);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 169.33333 31.749483 L 169.33333 63.49845 L 338.65892 63.49845 L 338.65892 31.749483 L 169.33333 31.749483 z " />
+    <path
        id="rect12"
-       width="338.65884"
-       height="31.749268"
-       x="0"
-       y="63.498535" />
-    <rect
-       style="fill:url(#linearGradient16);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       style="fill:url(#linearGradient14);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 169.33333 63.49845 L 169.33333 95.247933 L 338.65892 95.247933 L 338.65892 63.49845 L 169.33333 63.49845 z " />
+    <path
        id="rect15"
-       width="338.65884"
-       height="15.874634"
-       x="0"
-       y="95.247803" />
+       style="fill:url(#linearGradient16);fill-opacity:1;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 169.33333 95.247933 L 169.33333 111.12242 L 338.65892 111.12242 L 338.65892 95.247933 L 169.33333 95.247933 z " />
     <rect
        style="opacity:0.5;fill:#000000;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
        id="rect16"
@@ -388,13 +421,10 @@
        height="1.9843292"
        x="0"
        y="188.51128" />
-    <rect
-       style="opacity:1;fill:url(#linearGradient21);fill-opacity:1;stroke:none;stroke-width:2.16501;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+    <path
        id="rect20"
-       width="338.65884"
-       height="31.749264"
-       x="0"
-       y="126.99707" />
+       style="opacity:1;fill:url(#linearGradient21);fill-opacity:1;stroke:none;stroke-width:2.16501;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+       d="M 0 127 L 0 158.74638 L 169.33333 158.74638 L 169.33333 127 L 0 127 z " />
     <rect
        style="opacity:1;fill:#ffffff;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
        id="rect36"
@@ -1064,41 +1094,6 @@
        x="112.97707"
        y="63.499996" />
     <g
-       id="g53"
-       transform="matrix(0.2500692,0,0,0.25,-183.49503,163.71094)"
-       style="stroke-width:3.99945">
-      <rect
-         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:2.11638;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:124.2;stroke-dasharray:none;stroke-opacity:1"
-         id="rect49"
-         width="63.5"
-         height="47.625"
-         x="0"
-         y="381" />
-      <rect
-         style="opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:2.11638;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:124.2;stroke-dasharray:none;stroke-opacity:1"
-         id="rect50"
-         width="63.511719"
-         height="47.625"
-         x="63.5"
-         y="381" />
-      <rect
-         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:2.11638;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:124.2;stroke-dasharray:none;stroke-opacity:1"
-         id="rect52"
-         width="63.5"
-         height="47.625"
-         x="-127.01172"
-         y="428.625"
-         transform="scale(-1,1)" />
-      <rect
-         style="opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:2.11638;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:124.2;stroke-dasharray:none;stroke-opacity:1"
-         id="rect53"
-         width="63.511719"
-         height="47.625"
-         x="-63.511719"
-         y="428.625"
-         transform="scale(-1,1)" />
-    </g>
-    <g
        id="g148"
        transform="matrix(0,0.99999954,-1.377492,0,135.8318,96.572925)"
        style="mix-blend-mode:multiply;stroke-width:0.852029">
@@ -1668,176 +1663,17 @@
        xlink:href="#use149"
        id="use150"
        transform="translate(84.659843,-0.00255564)" />
-    <g
-       id="g195"
-       transform="translate(-118.53342,21.166644)">
-      <rect
-         style="fill:#000000;stroke:none;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
-         id="rect193"
-         width="4.2373123"
-         height="4.2355175"
-         x="167.21268"
-         y="93.131142"
-         clip-path="none" />
-      <g
-         id="g191"
-         clip-path="url(#clipPath194)"
-         transform="translate(370.15214,-12.69998)">
-        <g
-           id="g177"
-           transform="translate(-0.00765028)">
-          <g
-             id="g173">
-            <rect
-               style="fill:#ff0000;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
-               id="rect1-5"
-               width="0.26466316"
-               height="0.26458478"
-               x="-202.92775"
-               y="107.68541" />
-            <rect
-               style="fill:#00ff00;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
-               id="rect2-6"
-               width="0.26466316"
-               height="0.26458478"
-               x="-202.66318"
-               y="107.68541" />
-            <rect
-               style="fill:#0000ff;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
-               id="rect3-2"
-               width="0.26466316"
-               height="0.26458478"
-               x="-202.39859"
-               y="107.68541" />
-            <rect
-               style="fill:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
-               id="rect156"
-               width="0.26458895"
-               height="0.26458594"
-               x="-202.134"
-               y="107.68541" />
-            <rect
-               style="fill:#ffffff;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
-               id="rect173"
-               width="0.26458821"
-               height="0.2645874"
-               x="-203.19234"
-               y="107.68541" />
-          </g>
-          <use
-             x="0"
-             y="0"
-             xlink:href="#g173"
-             id="use174"
-             transform="translate(0.26451111,0.2645874)" />
-          <use
-             x="0"
-             y="0"
-             xlink:href="#use174"
-             id="use175"
-             transform="translate(0.26458477,0.2645807)" />
-          <use
-             x="0"
-             y="0"
-             xlink:href="#use175"
-             id="use176"
-             transform="translate(0.26451111,0.2645874)" />
-        </g>
-        <use
-           x="0"
-           y="0"
-           xlink:href="#g177"
-           id="use177"
-           transform="translate(1.3229233)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use177"
-           id="use178"
-           transform="translate(1.3229218)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use178"
-           id="use179"
-           transform="translate(1.3229006)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#g177"
-           id="use180"
-           transform="translate(6.9204261e-5,1.0583429)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use177"
-           id="use181"
-           transform="translate(6.9204261e-5,1.0583429)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use178"
-           id="use182"
-           transform="translate(6.9204261e-5,1.0583429)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use179"
-           id="use183"
-           transform="translate(6.9204261e-5,1.0583429)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#g177"
-           id="use184"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use177"
-           id="use185"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use178"
-           id="use186"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use179"
-           id="use187"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use180"
-           id="use188"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use181"
-           id="use189"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use182"
-           id="use190"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-        <use
-           x="0"
-           y="0"
-           xlink:href="#use183"
-           id="use191"
-           transform="translate(-7.5922856e-5,-2.1166843)" />
-      </g>
-    </g>
+    <rect
+       style="fill:#000000;stroke:none;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
+       id="rect193"
+       width="4.2373123"
+       height="4.2355175"
+       x="47.225655"
+       y="114.29633"
+       clip-path="none" />
     <g
        id="g265"
-       transform="translate(-130.7043,26.987499)">
+       transform="translate(-130.70384,27.516687)">
       <rect
          style="fill:#000000;stroke:none;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
          id="rect265"
@@ -1931,77 +1767,77 @@
              y="0"
              xlink:href="#g177"
              id="use204"
-             transform="translate(1.3229233)"
+             transform="translate(1.0584278,2.588156e-5)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use177"
              id="use205"
-             transform="translate(1.3229218)"
+             transform="translate(1.0584263,2.588156e-5)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use178"
              id="use206"
-             transform="translate(1.3229006)"
+             transform="translate(1.0584051,2.588156e-5)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#g177"
              id="use207"
-             transform="translate(6.9204261e-5,1.0583429)"
+             transform="translate(-0.26442625,1.0583688)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use177"
              id="use208"
-             transform="translate(6.9204261e-5,1.0583429)"
+             transform="translate(-0.26442625,1.0583688)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use178"
              id="use209"
-             transform="translate(6.9204261e-5,1.0583429)"
+             transform="translate(-0.26442625,1.0583688)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use179"
              id="use210"
-             transform="translate(6.9204261e-5,1.0583429)"
+             transform="translate(-0.26442625,1.0583688)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#g177"
              id="use211"
-             transform="translate(-7.5922856e-5,-2.1166843)"
+             transform="translate(-0.26457138,-2.1166584)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use177"
              id="use212"
-             transform="translate(-7.5922856e-5,-2.1166843)"
+             transform="translate(-0.26457138,-2.1166584)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use178"
              id="use213"
-             transform="translate(-7.5922856e-5,-2.1166843)"
+             transform="translate(-0.26457138,-2.1166584)"
              style="stroke-width:0.5" />
           <use
              x="0"
              y="0"
              xlink:href="#use179"
              id="use214"
-             transform="translate(-7.5922856e-5,-2.1166843)"
+             transform="translate(-0.26457138,-2.1166584)"
              style="stroke-width:0.5" />
           <use
              x="0"
@@ -2033,6 +1869,184 @@
              style="stroke-width:0.5" />
         </g>
       </g>
+    </g>
+    <g
+       id="g269"
+       clip-path="url(#clipPath269)"
+       transform="translate(4.6586338e-4,0.52918822)">
+      <g
+         id="g191"
+         clip-path="none"
+         transform="translate(249.50229,8.4666839)">
+        <g
+           id="g177"
+           transform="translate(0.25684517,-2.588156e-5)">
+          <g
+             id="g173">
+            <rect
+               style="fill:#ff0000;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+               id="rect1-5"
+               width="0.26466316"
+               height="0.26458478"
+               x="-202.92775"
+               y="107.68541" />
+            <rect
+               style="fill:#00ff00;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+               id="rect2-6"
+               width="0.26466316"
+               height="0.26458478"
+               x="-202.66318"
+               y="107.68541" />
+            <rect
+               style="fill:#0000ff;stroke:none;stroke-width:2.165;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:124.2"
+               id="rect3-2"
+               width="0.26466316"
+               height="0.26458478"
+               x="-202.39859"
+               y="107.68541" />
+            <rect
+               style="fill:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
+               id="rect156"
+               width="0.26458895"
+               height="0.26458594"
+               x="-202.134"
+               y="107.68541" />
+            <rect
+               style="fill:#ffffff;stroke-width:0.264583;stroke-linecap:square;stroke-miterlimit:124.2"
+               id="rect173"
+               width="0.26458821"
+               height="0.2645874"
+               x="-203.19234"
+               y="107.68541" />
+          </g>
+          <use
+             x="0"
+             y="0"
+             xlink:href="#g173"
+             id="use174"
+             transform="translate(0.26451111,0.2645874)" />
+          <use
+             x="0"
+             y="0"
+             xlink:href="#use174"
+             id="use175"
+             transform="translate(0.26458477,0.2645807)" />
+          <use
+             x="0"
+             y="0"
+             xlink:href="#use175"
+             id="use176"
+             transform="translate(0.26451111,0.2645874)" />
+        </g>
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g177"
+           id="use177"
+           transform="translate(1.3229233)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use177"
+           id="use178"
+           transform="translate(1.3229218)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use178"
+           id="use179"
+           transform="translate(1.3229006)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g177"
+           id="use180"
+           transform="translate(-0.26442625,1.0583688)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use177"
+           id="use181"
+           transform="translate(-0.26442625,1.0583688)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use178"
+           id="use182"
+           transform="translate(-0.26442625,1.0583688)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use179"
+           id="use183"
+           transform="translate(-0.26442625,1.0583688)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g177"
+           id="use184"
+           transform="translate(-0.79334838,-2.1188285)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use177"
+           id="use185"
+           transform="translate(-0.79327171,-2.1188244)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use178"
+           id="use186"
+           transform="translate(-0.79333499,-2.118823)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use179"
+           id="use187"
+           transform="translate(-0.79294131,-2.1209972)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use180"
+           id="use188"
+           transform="translate(0.52908441,-2.1167243)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use181"
+           id="use189"
+           transform="translate(0.52930261,-2.1188666)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use182"
+           id="use190"
+           transform="translate(0.52908362,-2.1167132)" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#use183"
+           id="use191"
+           transform="translate(0.52908362,-2.1167132)" />
+      </g>
+      <use
+         x="0"
+         y="0"
+         xlink:href="#g191"
+         id="use267"
+         transform="translate(5.2898502,-0.00111233)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#g191"
+         id="use268"
+         transform="translate(-0.26511926,-4.2333686)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use267"
+         id="use269"
+         transform="translate(-0.26646632,-4.2377089)" />
     </g>
   </g>
   <metadata
