@@ -101,7 +101,7 @@ void fragment() {
 	float texture_pixelation_factor = 1.0;
 	texture_pixelation_factor = smoothstep(0.75, 0.9, pixelation_factor);
 	//texture_pixelation_factor = aastep(0.9, length(fwidth(UV) * 2.0), pixelation_factor);
-	vec3 emission_tex = texture(texture_emission, (mix(base_uv, base_uv_pixelated, texture_pixelation_factor) + texel_size)).rgb;
+	vec3 emission_tex = texture(texture_emission, (mix(base_uv, base_uv_pixelated, pow(texture_pixelation_factor, 0.5)) + texel_size)).rgb;
 	//vec3 emission_tex;
 	
 	//if (mod(TIME, 1.0) > 0.5) {
@@ -117,26 +117,26 @@ void fragment() {
 	
 	// calculate how much width do we need to render smooth anti-aliased edges
 	vec2 step_width;
-	step_width.x = fwidth(raster_uv.x) * float(resolution.x * 8);
-	step_width.y = fwidth(raster_uv.y) * float(resolution.y * 12);
+	step_width.x = pow(fwidth(raster_uv.x) * float(resolution.x * 8), 1.8);
+	step_width.y = pow(fwidth(raster_uv.y) * float(resolution.y * 12), 1);
 	
 	//float bias = 0.0;
 	// slice 3 strips from the subpixel columns for R, G and B subpixels
-	raster.r = aastrip(1, 2, step_width.x, mod(raster_uv.x * float(resolution.x * 3) - 1.0, 3.0));
-	raster.g = aastrip(1, 2, step_width.x, mod(raster_uv.x * float(resolution.x * 3) + 0.0, 3.0));
-	raster.b = aastrip(1, 2, step_width.x, mod(raster_uv.x * float(resolution.x * 3) + 1.0, 3.0));
+	raster.r = aastrip(1, 2, step_width.x * 0.8, mod(raster_uv.x * float(resolution.x * 3) - 1.0, 3.0));
+	raster.g = aastrip(1, 2, step_width.x * 0.8, mod(raster_uv.x * float(resolution.x * 3) + 0.0, 3.0));
+	raster.b = aastrip(1, 2, step_width.x * 0.8, mod(raster_uv.x * float(resolution.x * 3) + 1.0, 3.0));
 	
 	// calculate a mask that separates subpixels
 	float raster_mask = pow(
-		smoothstep(0.3, step_width.x * 128.0,
+		smoothstep(0.2, step_width.x * 128.0,
 		sin(mod((UV.x * float(resolution.x * 3)), 1.0) * 3.2))
 		* smoothstep(0.2, step_width.y * 32.0,
 		sin(mod(UV.y * float(resolution.y), 1.0) * 3.2))
-		, 0.25) * (1.0 + pow(pixelation_factor, 6) * 4.0);
+		, 0.25) * (1.0 + pow(pixelation_factor, 0.000000001) * 6.0);
 	
 	// blend the raster_mask with the RGB raster
 	vec3 raster_combined = clamp(mix(vec3(1.0), (raster * 0.5), pixelation_factor) * 1.0, 0.0, 1.0);
-	raster_combined *= clamp(mix(1.0, raster_mask, pow(texture_pixelation_factor, 0.3)), 0, 1);
+	raster_combined *= clamp(mix(1.0, raster_mask, pow(texture_pixelation_factor, 0.33)), 0, 1);
 	
 	
 	raster_combined = clamp(raster_combined, 0, 1);
@@ -160,12 +160,15 @@ void fragment() {
 		//, 2) * 2.0;
 	
 	screen_emission = 0.5 + 
-	smoothstep(0.01, 0.9, pow(pixelation_factor, 2.4))
-	+ (pow(pixelation_factor, 12) - 0.2)
+	smoothstep(0.01, 1.4, pow(pixelation_factor, 2.2))
+	+ (pow(pixelation_factor, 1.7) * 0.5 - 0.3)
 	+ pow(texture_pixelation_factor, 0.35)
 	+ pow(
-		aastrip(1.05,1.1, 0.5, pixelation_factor + 0.07)
-		, 1.5) * 160.0;
+		aastrip(1.055,1.1, 0.5, pixelation_factor + 0.07)
+		, 1.5) * 100.0
+	+ pow(
+		aastrip(0.95,1.03, 0.18, pixelation_factor + 0.085)
+		, 3.5) * 40.0;
 		
 	//screen_emission = 1.0;
 	//);
