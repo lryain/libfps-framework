@@ -4,12 +4,13 @@ extends Resource
 
 var uuid : PackedByteArray
 
-func _init(zero:= false):
+
+func _init(pre_generated_uuid = null):
 	var uuid : PackedByteArray
 	uuid.resize(18)
 
-	if zero:
-		uuid.fill(0)
+	if pre_generated_uuid is PackedByteArray:
+		assert(!pre_generated_uuid.is_empty(), "Pre-generated UUID is empty")
 		self.uuid = uuid
 		return
 

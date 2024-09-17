@@ -206,15 +206,11 @@ func _init() -> void:
 
 func _self_test():
 	var error = "CORE SELF TEST FAILURE!"
-
 	# test the binary flags for proper values
-
 	for i in LFPermissionFlags.keys():
-		#print("LFPermissionFlag.%s == %d" % [i, LFPermissionFlags[i]])
 		assert(pow(2, LFPermissionFlags.keys().find(i)) == LFPermissionFlags[i], error)
 
 	# test permission checking
-
 	var token_core = _generate_lfa_token(LFAccessLevel.LFA_CORE)
 	var token_user = _generate_lfa_token(LFAccessLevel.LFA_USER)
 	var token_server = _generate_lfa_token(LFAccessLevel.LFA_SERVER)
@@ -232,8 +228,6 @@ func _self_test():
 
 	var balance_perms : int =\
 			LFPermissionFlags.LFP_USER_READ +\
-			#LFPermissionFlags.LFP_USER_WRITE +\
-			#LFPermissionFlags.LFP_CORE_WRITE +\
 			LFPermissionFlags.LFP_CORE_READ +\
 			LFPermissionFlags.LFP_SERVER_WRITE +\
 			LFPermissionFlags.LFP_SERVER_READ +\
@@ -263,3 +257,5 @@ func _self_test():
 	assert(lfa_check_access(token_client, balance_perms, true) == false, error)
 
 	#lfa_check_access("DEADBEEF".hex_decode(), Core.LFPermissionFlags.LFP_USER_WRITE, true) # Testing if invalid tokens will be detected
+
+	print("core self-test passed.")
