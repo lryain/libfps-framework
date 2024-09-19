@@ -13,11 +13,11 @@ enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF, MAX }
 var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
 
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
-var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
-var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
+static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
+static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 
 
-func _hash_path(cvar_path:String) -> PackedByteArray:
+static func hash_path(cvar_path:String) -> PackedByteArray:
 	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
 	return sanitized_path.sha1_buffer()
 
@@ -28,7 +28,7 @@ func _dig_path(path_split: PackedStringArray, dir: CVarDirectory):
 
 
 func get_from_path(path:String):
-	var path_hash: PackedByteArray = _hash_path(path)
+	var path_hash: PackedByteArray = hash_path(path)
 
 	# try the fast way first
 	if hash_map.keys().has(path_hash):
@@ -67,21 +67,47 @@ func delete(path: String, uuid := PackedByteArray()):
 
 
 func _init():
-	tree = CVarTree.new("", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "Root of the CVar tree")
+	if FileAccess.file_exists("user://tree.txt"):
+		tree = CVarTree.load_from_file("user://tree.txt")
+	else:
+		tree = CVarTree.new("", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "Root of the CVar tree")
 
-	var core = CVarDirectory.new(&"core", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "core cvars")
-	var user = CVarDirectory.new(&"user", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "user cvars")
-	var server = CVarDirectory.new(&"server", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "server cvars")
-	var client = CVarDirectory.new(&"client", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "client cvars")
-	var other = CVarDirectory.new(&"other", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "other cvars")
+		var core = CVarDirectory.new(&"core", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "core cvars")
+		var user = CVarDirectory.new(&"user", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "user cvars")
+		var server = CVarDirectory.new(&"server", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "server cvars")
+		var client = CVarDirectory.new(&"client", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "client cvars")
+		var other = CVarDirectory.new(&"other", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "other cvars")
 
-	tree.add(core)
-	tree.add(user)
-	tree.add(server)
-	tree.add(client)
-	tree.add(other)
+		var balance = CVarDirectory.new(&"balance", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "game balane configuration")
+		var weapons = CVarDirectory.new(&"weapons", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "weapons balancing")
 
-	print(tree.to_dict())
+
+		tree.add(core)
+		tree.add(user)
+		tree.add(server)
+		tree.add(client)
+		tree.add(other)
+
+		server.add(balance)
+		balance.add(weapons)
+
+		var rl = CVarDirectory.new(&"rocket_launcher", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "rocket_launcher balance")
+		var ar = CVarDirectory.new(&"assault_rifle", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "assault rifle balancing")
+
+		weapons.add(rl)
+		weapons.add(ar)
+
+		var bd = CVar.new("base_damage", "35", "rocket_launcher base damage")
+		var ms = CVar.new("magazine_size", "1", "how many rockets in a mag")
+		var rt = CVar.new("reload_time_seconds", "0.6", "test")
+		rl.add([bd, ms, rt])
+
+		var ar_bd = CVar.new("base_damage", "7", "assault rifle base damage")
+		var ar_ms = CVar.new("magazine_size", "28", "assault rifle magazine size")
+		ar.add([ar_bd, ar_ms])
+
+		tree.file_path = "user://tree.txt"
+		tree.save_to_file()
 
 
 func _ready() -> void:

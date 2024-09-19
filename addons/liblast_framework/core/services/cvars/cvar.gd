@@ -12,8 +12,9 @@ signal value_changed(value:Variant)
 		else:
 			push_warning("Cannot alter CVar's UUID")
 			return
-@export var cvar_parent_dir : CVarDirectory
-@export var cvar_parent_path : String
+@export var parent_directory : CVarDirectory
+@export var parent_path : String
+#@export var cvar_parent_dir_uuid : UUID
 @export var value : String:
 	get = get_value, set = set_value
 @export var value_default : float
@@ -47,15 +48,15 @@ var modification_time : int:
 			push_warning("Cannot push back CVar's modification time")
 
 
-func _init(cvar_name: StringName = &"", default_value: Variant = "", description: String = "",\
+func _init(cvar_name: StringName = &"", value_default: Variant = "", description: String = "",\
 		owner_uuid := UUID.new(), owner_name: String = "", derive_type: bool = true,\
 		custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
 	self.cvar_name = cvar_name
 	self.uuid = UUID.new()
-	self.value = default_value
-	self.value_default = default_value
+	self.value = var_to_str(value_default)
+	self.value_default = value_default
 	if derive_type:
-		self.value_type = typeof(str_to_var(default_value))
+		self.value_type = typeof(value_default)
 	elif custom_type != Variant.Type.TYPE_NIL:
 		self.value_type = custom_type
 	if not description.is_empty():
@@ -86,21 +87,24 @@ func to_dict() -> Dictionary:
 	var dict := {}
 	dict["type"] = CVars.CVAR_OBJECT_TYPE.TYPE_CVAR
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
-	dict["cvar_name"] = self.cvar_name
-	dict["uuid"] = self.uuid.uuid.hex_encode()
-	dict["parent_dir_uuid"] = self.parent_directory.uuid.uuid.hex_encode()
-	dict["value_default"] = self.value_default
-	dict["value_type"] = self.value_type
-	dict["value_min"] = self.value_min
-	dict["value_max"] = self.value_max
-	dict["value_step"] = self.value_step
-	dict["description"] = self.description
-	dict["owner_uuid"] = self.owner_uuid.uuid.hex_encode()
-	dict["owner_name"] = self.owner_name
-	dict["permissions"] = self.permissions
-	dict["permissions_inherited"] = self.permissions_inherited
-	dict["creation_time"] = self.creation_time
-	dict["modification_time"] = self.modification_time
+	dict["cvar_name"] = cvar_name
+	dict["uuid"] = uuid.uuid.hex_encode()
+	dict["parent_path"] = parent_directory.get_path()
+	dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
+	dict["value_default"] = value_default
+	dict["value_type"] = value_type
+	dict["value_min"] = value_min
+	dict["value_max"] = value_max
+	dict["value_step"] = value_step
+	dict["description"] = description
+	if is_instance_valid(owner_uuid):
+		dict["owner_uuid"] = owner_uuid.uuid.hex_encode()
+	if owner_name:
+		dict["owner_name"] = owner_name
+	dict["permissions"] = permissions
+	dict["permissions_inherited"] = permissions_inherited
+	dict["creation_time"] = creation_time
+	dict["modification_time"] = modification_time
 	return dict
 
 
@@ -115,18 +119,21 @@ static func from_dict(dict: Dictionary) -> CVar:
 
 
 static func _deserialize_version_0(dict: Dictionary) -> CVar:
-	var cvar = CVar.new(dict.name, dict.default_value, dict.description)
+	var cvar = CVar.new(dict.cvar_name, dict.value_default, dict.description)
 	#cvar.cvar_name = dict["cvar_name"]
 	cvar.uuid = UUID.new(dict.uuid.hex_decode())
-	cvar.parent_directory.uuid = UUID.new(dict.parent_dir_uuid.hex_decode())
-	cvar.value_default = dict.value_default
+	cvar.parent_path = dict.parent_path
+	# this needs to find a directory by UUID instead
+	if CVars.uuid_map.keys().has(dict.parent_dir_uuid):
+		var parent_dir = CVars.uuid_map[dict.parent_dir_uuid]
+		cvar.parent_directory = parent_dir
 	cvar.value_type = dict.value_type
 	cvar.value_min = dict.value_min
 	cvar.value_max = dict.value_max
 	cvar.value_step = dict.value_step
-	cvar.description = dict.description
 	cvar.owner_uuid = UUID.new(dict.owner_uuid.hex_decode())
-	cvar.owner_name = dict.owner_name
+	if dict.keys().has("owner_name"):
+		cvar.owner_name = dict.owner_name
 	cvar.permissions = dict.permissions
 	cvar.permissions_inherited = dict.permissions_inherited
 	cvar.creation_time = dict.creation_time

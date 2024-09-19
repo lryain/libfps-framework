@@ -3,12 +3,14 @@
 class_name UUID
 extends Resource
 
+const UUID_SIZE_BYTES = 18
+
 @export var uuid : PackedByteArray:
 	set(value):
 		if uuid.is_empty():
 			if value is not PackedByteArray:
 				return
-			if value.size() != int(128/8): # 128-bit
+			if value.size() != UUID_SIZE_BYTES: # 128-bit
 				return
 			uuid = value
 		else:
@@ -17,9 +19,9 @@ extends Resource
 
 func _init(existing_uuid := PackedByteArray()):
 	var uuid : PackedByteArray
-	uuid.resize(18)
+	uuid.resize(UUID_SIZE_BYTES)
 
-	if not existing_uuid.is_empty():
+	if not existing_uuid.size() == 0:
 		#assert(!pre_generated_uuid.is_empty(), "Pre-generated UUID is empty")
 		self.uuid = existing_uuid
 		return

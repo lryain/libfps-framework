@@ -13,43 +13,74 @@ var uuid : UUID:
 		else:
 			push_warning("Cannot alter CVarDirectory's UUID")
 			return
-var owner_UUID : UUID:
+var owner_uuid : UUID:
 	set(value):
 		if not is_instance_valid(uuid):
 			uuid = value
 		else:
 			push_warning("Cannot alter CVarDirectory owner's UUID")
 			return
+var owner_name : String
+
+#func _init(cvar_name: StringName = &"", default_value: Variant = "", description: String = "",\
+		#owner_uuid := UUID.new(), owner_name: String = "", derive_type: bool = true,\
+		#custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
 
 
-func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "") -> void:
+func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
+		owner_uuid := UUID.new([0]), owner_name: String = "") -> void:
 	self.directory_name = directory_name
 	self.permissions = permissions
 	self.description = description
 	self.uuid = UUID.new()
+	self.owner_uuid = owner_uuid
+	self.owner_name = owner_name
 
 
 func add(what):
-	if what is CVar:
-		contents[what.cvar_name] = what
-		what.parent_directory = self
-	elif what is CVarDirectory:
-		contents[what.directory_name] = what
-		what.parent_directory = self
+	var items : Array
+	if what is Array:
+		items = what
 	else:
-		printerr("Can't attach %s to CVarDirectory %s" % [str(what), self.directory_name])
+		items = [what]
+	for item in items:
+		if item is CVar:
+			contents[item.cvar_name] = item
+			item.parent_directory = self
+		elif item is CVarDirectory:
+			contents[item.directory_name] = item
+			item.parent_directory = self
+		else:
+			printerr("Can't attach %s to CVarDirectory %s" % [str(item), self.directory_name])
+
+
+func get_path() -> String:
+	var path : String
+	if parent_directory:
+		path = parent_directory.get_path() + '.' + directory_name
+	else:
+		path = directory_name
+	print("get_path says: ", path)
+	return path
 
 
 func to_dict() -> Dictionary:
 	var dict := {}
 	dict["type"] = CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
-	dict["name"] = self.directory_name
-	dict["uuid"] = self.uuid.uuid.hex_encode()
-	dict["permissions"] = self.permissions
-	if self.parent_directory:
-		dict["parent_dir"] = self.parent_directory.uuid.uuid.hex_encode()
-	dict["description"] = self.description
+	dict["name"] = directory_name
+	dict["uuid"] = uuid.uuid.hex_encode()
+	dict["permissions"] = permissions
+	if is_instance_valid(parent_directory):
+		dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
+	if is_instance_valid(parent_directory):
+		dict["parent_path"] = parent_directory.get_path()
+	if is_instance_valid(owner_uuid):
+		dict["owner_uuid"] = owner_uuid.uuid.hex_encode()
+	if owner_name:
+		dict["owner_name"] = owner_name
+
+	dict["description"] = description
 	dict["contents"] = {}
 
 	if contents.is_empty():
@@ -63,7 +94,7 @@ func to_dict() -> Dictionary:
 
 static func from_dict(dict: Dictionary) -> CVarDirectory:
 	assert(dict.keys().has("type"), "Deserializing a CVarDirectory from an invalid dict")
-	assert(dict.type == "dir", "Deserializing a CVarDirectory from an invalid dict")
+	assert(dict.type == CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR, "Deserializing a CVarDirectory from an invalid dict")
 
 	match dict.version:
 		0:
@@ -80,7 +111,8 @@ static func _deserialize_version_0(dict) -> CVarDirectory:
 			dict.description)
 
 	dir.uuid = UUID.new(dict["uuid"].hex_decode())
-	dir.onwer_uuid = UUID.new(dict["owner_uuid"].hex_decode())
+	if dict.keys().has("owner_uuid"):
+		dir.owner_uuid = UUID.new(dict["owner_uuid"].hex_decode())
 
 	dir.contents = {}
 
@@ -97,4 +129,4 @@ static func _deserialize_version_0(dict) -> CVarDirectory:
 				var cvar_dir = CVarDirectory.from_dict(dict.contents[i])
 				dir.contents[i] = cvar_dir
 
-	return dict
+	return dir
