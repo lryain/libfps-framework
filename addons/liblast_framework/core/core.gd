@@ -148,6 +148,15 @@ func spawn_console():
 	add_child(console)
 
 
+func spawn_cvar_editor():
+	var cvar_editor = load("res://addons/liblast_framework/experiments/cvars/cvar_editor.tscn").instantiate()
+	cvar_editor.name = "CVarTree"
+	cvar_editor.services = services
+	cvar_editor._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
+	add_child(cvar_editor)
+
+
+
 func _init() -> void:
 	lf_log("[b]initializing...[/b]")
 
@@ -197,6 +206,7 @@ func _init() -> void:
 
 	spawn_main_menu()
 	spawn_console()
+	spawn_cvar_editor()
 
 	 #pass the core services to all direct children of the core
 

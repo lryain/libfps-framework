@@ -1,17 +1,27 @@
 ## Generates a 128-bit UUID based on current time, local machine unique ID, a random number and the program elapsed time
+@tool
 class_name UUID
 extends Resource
 
-var uuid : PackedByteArray
+@export var uuid : PackedByteArray:
+	set(value):
+		if uuid.is_empty():
+			if value is not PackedByteArray:
+				return
+			if value.size() != int(128/8): # 128-bit
+				return
+			uuid = value
+		else:
+			push_error("Cannot alter an existing UUID. Generate a new one or initialize passing an existing 128-bit value")
 
 
-func _init(pre_generated_uuid = null):
+func _init(existing_uuid := PackedByteArray()):
 	var uuid : PackedByteArray
 	uuid.resize(18)
 
-	if pre_generated_uuid is PackedByteArray:
-		assert(!pre_generated_uuid.is_empty(), "Pre-generated UUID is empty")
-		self.uuid = uuid
+	if not existing_uuid.is_empty():
+		#assert(!pre_generated_uuid.is_empty(), "Pre-generated UUID is empty")
+		self.uuid = existing_uuid
 		return
 
 	var rnd = RandomNumberGenerator.new()

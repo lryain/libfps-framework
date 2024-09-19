@@ -1,0 +1,42 @@
+extends Control
+
+var services = {}
+var _lfa_token : PackedByteArray
+
+@export var cvar : CVar
+@export var cvar_directory : CVarDirectory
+@export var cvar_ref : CVarRef
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+
+	var root : TreeItem = %Tree.create_item()
+	%Tree.hide_root = true
+	root.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
+	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
+	root.set_text(0, "root")
+	var dir1 : TreeItem = %Tree.create_item(root)
+	dir1.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
+	dir1.set_text(0, "dir_1")
+	var dir2 : TreeItem = %Tree.create_item(root)
+	dir2.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
+	dir2.set_text(0,"dir_2")
+	var dir3 : TreeItem = %Tree.create_item(root)
+	dir3.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
+	dir3.set_text(0, "dir_4")
+
+	var sdir1 : TreeItem = %Tree.create_item(dir2)
+	sdir1.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
+	sdir1.set_text(0, "dir_1")
+	var sdir2 : TreeItem = %Tree.create_item(dir2)
+	sdir2.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
+	sdir2.set_text(0,"dir_2")
+	var sdir3 : TreeItem = %Tree.create_item(dir3)
+	sdir3.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
+	sdir3.set_text(0, "dir_4")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
