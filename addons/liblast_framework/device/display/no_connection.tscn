@@ -1,17 +1,26 @@
-[gd_scene load_steps=3 format=3 uid="uid://dfuxfilyi152p"]
+[gd_scene load_steps=5 format=3 uid="uid://dfuxfilyi152p"]
 
+[ext_resource type="Texture2D" uid="uid://dwxmbyw4tq3t6" path="res://addons/liblast_framework/data/textures/test_card.svg" id="1_i6phn"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_mb752"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rk10h"]
-bg_color = Color(0.755789, 0.753765, 0.767249, 1)
+[sub_resource type="SystemFont" id="SystemFont_iyp3w"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
-[node name="NoConnection" type="Panel"]
+[sub_resource type="LabelSettings" id="LabelSettings_1x0dl"]
+font = SubResource("SystemFont_iyp3w")
+font_size = 100
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[node name="NoConnection" type="TextureRect"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_rk10h")
+texture = ExtResource("1_i6phn")
+expand_mode = 1
 
 [node name="NoConnection" type="Label" parent="."]
 layout_mode = 1
@@ -22,6 +31,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 106
 text = "No Connection"
+label_settings = SubResource("LabelSettings_1x0dl")
 horizontal_alignment = 1
 vertical_alignment = 1
+uppercase = true
 script = ExtResource("1_mb752")
