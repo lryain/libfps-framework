@@ -63,7 +63,7 @@ shader_parameter/texture_emission = SubResource("ViewportTexture_86os1")
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
 material = SubResource("ShaderMaterial_ng5wi")
-size = Vector2(3, 2)
+size = Vector2(3, 1.655)
 
 [node name="TestMap" type="Node3D"]
 script = ExtResource("1_f8pe1")

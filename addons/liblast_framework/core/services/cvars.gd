@@ -1,124 +1,23 @@
 ## Provides a CVar system that handles game configuration variables
+@tool
 class_name CVars
 extends CoreService
 
-## CVarDirectory - a container for CVars and other CVarDirectories, used to build a hierarchy
-class CVarDirectory:
-	var directory_name : StringName
-	var parent_directory : CVarDirectory
-	var description : String
-	var permissions: Core.LFPermissionFlags
-	var contents : Dictionary
-	var uuid : UUID:
-		set(value):
-			if not is_instance_valid(uuid):
-				uuid = value
-			else:
-				push_warning("Cannot alter CVarDirectory's UUID")
-				return
-
-	func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "") -> void:
-		self.directory_name = directory_name
-		self.permissions = permissions
-		uuid = UUID.new()
-		print("CVar tree root uuid: ", uuid)
-
-
-## CVar a.k.a Configuration Variable. An arbitrary
-class CVar:
-	signal value_changed(value:Variant)
-	var cvar_name: StringName
-	var uuid : UUID:
-		set(value):
-			if not is_instance_valid(uuid):
-				uuid = value
-			else:
-				push_warning("Cannot alter CVar's UUID")
-				return
-	var cvar_parent_dir : CVarDirectory
-	var cvar_parent_path : String
-	var value : Variant:
-		set = set_cvar_value
-	var value_default : Variant
-	var value_type: Variant.Type:
-		set(value):
-			if value_type == Variant.Type.TYPE_NIL:
-				value_type = value
-			else:
-				push_warning("Cannot alter CVar's type")
-				return
-	var value_min : Variant
-	var value_max : Variant
-	var value_step : Variant
-	var description : String
-	var owner_uuid : UUID ## Unique identifier of the owner of this CVar
-	var owner_name : String ## Name
-	var permissions : Core.LFPermissionFlags
-	var permissions_inherited : bool # if true, permissions of the parent CVarDir uis used instead
-	var creation_time : int:
-		set(value):
-			if creation_time == 0:
-				creation_time = value
-			else:
-				push_warning("Cannot alter CVar's creation time")
-				return
-	var modification_time : int:
-		set(value):
-			if value > modification_time:
-				modification_time = value
-			else:
-				push_warning("Cannot push back CVar's modification time")
-
-
-	func _init(cvar_name: StringName, default_value: Variant, description: String = "",\
-			owner_uuid := UUID.new(true), owner_name: String = "", derive_type: bool = true,\
-			custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
-		self.cvar_name = cvar_name
-		self.uuid = UUID.new()
-		self.value = default_value
-		self.value_default = default_value
-		if derive_type:
-			self.value_type = typeof(default_value)
-		elif custom_type != Variant.Type.TYPE_NIL:
-			self.value_type = custom_type
-		if not description.is_empty():
-			self.description = description
-		self.owner_uuid = owner_uuid
-		self.owner_name = owner_name
-		creation_time = Time.get_unix_time_from_system() as int
-
-
-	func set_cvar_value(_value):
-		if typeof(_value) != value_type:
-			var value_converted = type_convert(_value, value_type)
-			if value_converted == null:
-				return false # failure to accept new value
-			else:
-				value = value_converted
-				return true
-		else:
-			value = _value
-			return true
-
-
-## Cvar lightweight reference. Survives renaming and moving the source
-class CVarRef:
-	var cvar_name : StringName
-	var uuid : UUID
-	var cvar_parent_path : String
+const SERIALIZED_FORMAT_VERSION = 0
+enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF, MAX }
 
 # Emitted every time a Cvar is changed
 #signal cvar_changed(cvar_uuid:PackedByteArray, value:Variant)
 
 ## CVar directory tree structure starting with root
-var tree_root: CVarDirectory ## directory_name : CVarDirectory / cvar_name : CVar
+var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
 
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
-var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
-var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
+static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
+static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 
 
-func _hash_path(cvar_path:String) -> PackedByteArray:
+static func hash_path(cvar_path:String) -> PackedByteArray:
 	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
 	return sanitized_path.sha1_buffer()
 
@@ -129,15 +28,15 @@ func _dig_path(path_split: PackedStringArray, dir: CVarDirectory):
 
 
 func get_from_path(path:String):
-	var path_hash: PackedByteArray = _hash_path(path)
+	var path_hash: PackedByteArray = hash_path(path)
 
 	# try the fast way first
 	if hash_map.keys().has(path_hash):
 		return hash_map[path_hash]
 
 	# now the slow way
-
 	path = path.split(".", false, 2)[0]
+
 
 func get_from_uuid(uuid: PackedByteArray):
 	# try the fast way first
@@ -168,7 +67,47 @@ func delete(path: String, uuid := PackedByteArray()):
 
 
 func _init():
-	tree_root = CVarDirectory.new("", Core.LFPermissionFlags.LFP_CORE_READ,"Root of the CVar tree")
+	if FileAccess.file_exists("user://tree.txt"):
+		tree = CVarTree.load_from_file("user://tree.txt")
+	else:
+		tree = CVarTree.new("", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "Root of the CVar tree")
+
+		var core = CVarDirectory.new(&"core", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "core cvars")
+		var user = CVarDirectory.new(&"user", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "user cvars")
+		var server = CVarDirectory.new(&"server", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "server cvars")
+		var client = CVarDirectory.new(&"client", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "client cvars")
+		var other = CVarDirectory.new(&"other", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "other cvars")
+
+		var balance = CVarDirectory.new(&"balance", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "game balane configuration")
+		var weapons = CVarDirectory.new(&"weapons", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "weapons balancing")
+
+
+		tree.add(core)
+		tree.add(user)
+		tree.add(server)
+		tree.add(client)
+		tree.add(other)
+
+		server.add(balance)
+		balance.add(weapons)
+
+		var rl = CVarDirectory.new(&"rocket_launcher", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "rocket_launcher balance")
+		var ar = CVarDirectory.new(&"assault_rifle", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "assault rifle balancing")
+
+		weapons.add(rl)
+		weapons.add(ar)
+
+		var bd = CVar.new("base_damage", "35", "rocket_launcher base damage")
+		var ms = CVar.new("magazine_size", "1", "how many rockets in a mag")
+		var rt = CVar.new("reload_time_seconds", "0.6", "test")
+		rl.add([bd, ms, rt])
+
+		var ar_bd = CVar.new("base_damage", "7", "assault rifle base damage")
+		var ar_ms = CVar.new("magazine_size", "28", "assault rifle magazine size")
+		ar.add([ar_bd, ar_ms])
+
+		tree.file_path = "user://tree.txt"
+		tree.save_to_file()
 
 
 func _ready() -> void:
