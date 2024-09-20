@@ -17,9 +17,14 @@ const UUID_SIZE_BYTES = 18
 			push_error("Cannot alter an existing UUID. Generate a new one or initialize passing an existing 128-bit value")
 
 
-func _init(existing_uuid := PackedByteArray()):
+func _init(existing_uuid := PackedByteArray(), zero_out: bool = false):
 	var uuid : PackedByteArray
 	uuid.resize(UUID_SIZE_BYTES)
+
+	if zero_out:
+		uuid.fill(0)
+		self.uuid = uuid
+		return
 
 	if not existing_uuid.size() == 0:
 		#assert(!pre_generated_uuid.is_empty(), "Pre-generated UUID is empty")

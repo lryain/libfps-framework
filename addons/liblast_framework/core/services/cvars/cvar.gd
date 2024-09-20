@@ -5,54 +5,61 @@ class_name CVar extends Resource
 signal value_changed(value:Variant)
 
 @export var cvar_name: StringName
-@export var uuid : UUID:
-	set(value):
-		if not is_instance_valid(uuid):
-			uuid = value
-		else:
-			push_warning("Cannot alter CVar's UUID")
-			return
+@export var uuid : UUID#:
+	#set(value):
+		#if not is_instance_valid(uuid):
+			#uuid = value
+		#else:
+			#push_warning("Cannot alter CVar's UUID")
+			#return
 @export var parent_directory : CVarDirectory
 @export var parent_path : String
 #@export var cvar_parent_dir_uuid : UUID
 @export var value : String:
 	get = get_value, set = set_value
 @export var value_default : float
-@export var value_type: Variant.Type:
-	set(value):
-		if value_type == Variant.Type.TYPE_NIL:
-			value_type = value
-		else:
-			push_warning("Cannot alter CVar's type")
-			return
+@export var value_type: Variant.Type#:
+	#set(value):
+		#if value_type == Variant.Type.TYPE_NIL:
+			#value_type = value
+		#else:
+			#push_warning("Cannot alter CVar's type")
+			#return
 @export var value_min : float
 @export var value_max : float
 @export var value_step : float
 var description : String
 var owner_uuid : UUID ## Unique identifier of the owner of this CVar
 var owner_name : String ## Name
-var permissions : Core.LFPermissionFlags
-var permissions_inherited : bool # if true, permissions of the parent CVarDir uis used instead
-var creation_time : int:
+var permissions : Core.LFPermissionFlags:
 	set(value):
-		if creation_time == 0:
-			creation_time = value
+		if value:
+			permissions = value
+			permissions_inherited = false
 		else:
-			push_warning("Cannot alter CVar's creation time")
-			return
-var modification_time : int:
-	set(value):
-		if value > modification_time:
-			modification_time = value
-		else:
-			push_warning("Cannot push back CVar's modification time")
+			permissions_inherited = true
+
+var permissions_inherited : bool  = true# if true, permissions of the parent CVarDir uis used instead
+var creation_time : int#:
+	#set(value):
+		#if creation_time == 0:
+			#creation_time = value
+		#else:
+			#push_warning("Cannot alter CVar's creation time")
+			#return
+var modification_time : int#:
+	#set(value):
+		#if value > modification_time:
+			#modification_time = value
+		#else:
+			#push_warning("Cannot push back CVar's modification time")
 
 
 func _init(cvar_name: StringName = &"", value_default: Variant = "", description: String = "",\
-		owner_uuid := UUID.new(), owner_name: String = "", derive_type: bool = true,\
+		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "", derive_type: bool = true,\
 		custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
 	self.cvar_name = cvar_name
-	self.uuid = UUID.new()
+	self.uuid = uuid
 	self.value = var_to_str(value_default)
 	self.value_default = value_default
 	if derive_type:
@@ -73,9 +80,11 @@ func set_value(_value):
 			return false # failure to accept new value
 		else:
 			value = value_converted
+			modification_time = Time.get_unix_time_from_system() as int
 			return true
 	else:
 		value = _value
+		modification_time = Time.get_unix_time_from_system() as int
 		return true
 
 
