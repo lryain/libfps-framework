@@ -1,2 +1,2 @@
-class_name EntityComponent
-extends Node
+#class_name EntityComponent
+#extends Node
