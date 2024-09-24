@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://c82mumtesepdj"]
+[gd_scene load_steps=24 format=3 uid="uid://c82mumtesepdj"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="Material" uid="uid://bgadv3gyvkpps" path="res://addons/liblast_framework/data/materials/debug/basic_material.tres" id="1_knqvq"]
@@ -7,6 +7,9 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
+[ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
+[ext_resource type="Script" path="res://addons/liblast_framework/components/item/pickup/item_pickup.gd" id="8_jbujb"]
+[ext_resource type="PackedScene" uid="uid://di5jkjbpt3cky" path="res://addons/liblast_framework/data/models/weapon/springmore.gltf" id="9_vl8k3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -22,10 +25,10 @@ tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_su0qv"]
-size = Vector3(2000, 0.2, 2000)
+size = Vector3(2000, 0.1, 2000)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w72td"]
-points = PackedVector3Array(-1000, -0.1, -1000, -1000, 0.1, -1000, 1000, -0.1, -1000, -1000, -0.1, 1000, -1000, 0.1, 1000, 1000, 0.1, -1000, 1000, -0.1, 1000, 1000, 0.1, 1000)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gjnum"]
+points = PackedVector3Array(-1000, -0.05, -1000, -1000, 0.05, -1000, 1000, -0.05, -1000, -1000, -0.05, 1000, -1000, 0.05, 1000, 1000, 0.05, -1000, 1000, -0.05, 1000, 1000, 0.05, 1000)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4vjc"]
 size = Vector3(0.5, 1, 1)
@@ -39,10 +42,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_86os1"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_rwum3"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ng5wi"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5pwqn"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_qrwv7")
@@ -58,15 +61,24 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_86os1")
+shader_parameter/texture_emission = SubResource("ViewportTexture_rwum3")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_ng5wi")
+material = SubResource("ShaderMaterial_5pwqn")
 size = Vector2(3, 1.655)
 
-[node name="TestMap" type="Node3D"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]
+
+[node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
 script = ExtResource("1_f8pe1")
+preview_camera = NodePath("PreviewCamera")
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
+top_level = true
+current = true
+script = ExtResource("8_1cfq5")
 
 [node name="Environment" type="Node3D" parent="."]
 
@@ -85,12 +97,12 @@ mesh = SubResource("BoxMesh_su0qv")
 skeleton = NodePath("../../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor"]
-shape = SubResource("ConvexPolygonShape3D_w72td")
+shape = SubResource("ConvexPolygonShape3D_gjnum")
 
 [node name="Character" parent="." instance=ExtResource("3_f5p3q")]
 
 [node name="Computer" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.9195)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.4525)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("4_nku6c")
@@ -111,7 +123,17 @@ script = ExtResource("4_cqn6b")
 [node name="LED" type="Node" parent="Computer/LED"]
 script = ExtResource("4_cqn6b")
 
-[node name="Display" parent="." node_paths=PackedStringArray("connection") instance=ExtResource("6_eg46t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.190157, 2.64654, -13.7786)
+[node name="Display" parent="Computer" node_paths=PackedStringArray("connection") instance=ExtResource("6_eg46t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000811994, 2.54654, 0.140901)
 mesh = SubResource("QuadMesh_tlak1")
-connection = NodePath("../Computer")
+skeleton = NodePath("../..")
+connection = NodePath("..")
+
+[node name="ItemPickup" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.12137)
+script = ExtResource("8_jbujb")
+scene = ExtResource("9_vl8k3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemPickup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_6pulc")

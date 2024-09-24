@@ -7,4 +7,9 @@ func _on_text_submitted(new_text):
 	for command in services.Commands.commands:
 		if new_text == command:
 			Commands.run_command(_lfa_token, new_text)
+		else:
+			## send a radio message!!
+			## TODO!
+			pass
+			
 	text = ""

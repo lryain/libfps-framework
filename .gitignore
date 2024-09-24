@@ -3,3 +3,5 @@
 /android/
 /addons/anthonyec.camera_preview
 *.tmp
+/addons/liblast_framework/data/audio/sfx/Archive
+/addons/utilities/todo_manager

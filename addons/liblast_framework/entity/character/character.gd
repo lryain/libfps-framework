@@ -18,11 +18,6 @@ extends CharacterBody3D
 
 var seated := false # the character is sitting in a Seat
 
-@export_group("Components")
-@export var interaction: Interaction
-@export var weapon: Weapon
-@export var radio: Radio
-
 signal input_action(action_name: String)
 
 var control_signals : Array[String]

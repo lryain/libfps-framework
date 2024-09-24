@@ -16,6 +16,7 @@ func _input(event):
 
 func game_changed(new_game: Game):
 	if new_game:
+		# TODO what?
 		print("hey")
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		var pop = PopupMenu.new()
@@ -45,9 +46,13 @@ func _ready() -> void:
 func _on_play_index_pressed(selection):
 	if selection == 0:
 		services.Commands.callv_command(_lfa_token, &"play", ["res://addons/liblast_framework/data/maps/test_map.tscn"])
-
+	if selection == 1:
+		%Game.show()
+		
+		
+		
 func _on_user_index_pressed(selection):
 	if selection == 0:
-		%CharacterSetup.show()
+		%CharacterConfig.show()
 	if selection == 1:
-		%CrosshairSetup.show()
+		%CrosshairConfig.show()
