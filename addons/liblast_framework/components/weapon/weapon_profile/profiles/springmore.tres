@@ -1,25 +1,31 @@
-[gd_resource type="Resource" script_class="WeaponProfile" load_steps=3 format=3 uid="uid://cgnitqychwyxe"]
+[gd_resource type="Resource" script_class="WeaponProfile" load_steps=4 format=3 uid="uid://cgnitqychwyxe"]
 
 [ext_resource type="PackedScene" uid="uid://di5jkjbpt3cky" path="res://addons/liblast_framework/data/models/weapon/springmore.gltf" id="1_1h44p"]
+[ext_resource type="Resource" uid="uid://brb7ykxgd1sxf" path="res://addons/liblast_framework/lore/worldbuilding/corporations/golt.tres" id="1_64sq2"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/weapon_profile/weapon_profile.gd" id="2_vglco"]
 
 [resource]
 script = ExtResource("2_vglco")
 name = "Springmore"
-manufacturer = "Golt Mechanics"
+manufacturer = ExtResource("1_64sq2")
 model_code = "1941"
 scene = ExtResource("1_1h44p")
+projectile_per_shot = 1
 ammo_per_shot = 1
 rate_of_fire = 1.0
 reload_time = 2.5
 damage = 10.0
-amount = 1
 range = 1000.0
 projectile_speed = 100.0
 explosion_radius = 0.0
 recoil = 0.1
 capacity = 30
 total_ammo_capacity = 120
+explosion_type = 0
+thrown = false
+arc = false
+lob = false
+charge_throw = false
 iron_sight = false
 complex_projectile = false
 dual_wielding = false

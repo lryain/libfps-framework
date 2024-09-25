@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://gy2wcqd14qma"]
 
 [ext_resource type="PackedScene" uid="uid://dymqtpon8cetn" path="res://addons/liblast_framework/data/models/character/bot_2/bot_2.gltf" id="1_yqkln"]
-[ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="2_4neg7"]
+[ext_resource type="PackedScene" uid="uid://tor1r4faou17" path="res://addons/liblast_framework/lore/worldbuilding/stock_ticker.tscn" id="2_mm1j4"]
 
 [sub_resource type="Environment" id="Environment_5o8iv"]
 background_mode = 1
@@ -16,14 +16,14 @@ size = Vector3(5, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elc1a"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 85
-border_width_bottom = 15
+border_width_right = 65
 border_color = Color(0.537255, 0, 0, 1)
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dsw2j"]
 width = 64
 height = 64
 
-[node name="Node3D" type="Node3D"]
+[node name="News" type="Node3D"]
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.989193, 0.146618, 0, -0.146618, 0.989193, 0, 1.67742, 2.10573)
@@ -71,6 +71,7 @@ theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 50
 
 [node name="Panel" type="Panel" parent="Elements/Control/Split/MarginContainer"]
+clip_contents = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_elc1a")
@@ -116,12 +117,5 @@ size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.537255, 0, 0, 1)
 text = "what is love? baby don't hurt me, don't hurt me.. no more..."
 
-[node name="StockTicker" type="RichTextLabel" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline/VBoxContainer"]
-custom_minimum_size = Vector2(0, 15)
+[node name="StockTicker" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline/VBoxContainer" instance=ExtResource("2_mm1j4")]
 layout_mode = 2
-size_flags_vertical = 10
-theme_override_fonts/normal_font = ExtResource("2_4neg7")
-theme_override_font_sizes/normal_font_size = 10
-bbcode_enabled = true
-text = "SATCOM [color=green]▲[/color] 1244 / GOLT [color=red]▼[/color] 222 / POOP [color=red]▼[/color] 663 "
-autowrap_mode = 0

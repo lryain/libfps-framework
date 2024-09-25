@@ -27,9 +27,6 @@ enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/
 [file_customization]
 
 folder_colors={
-"res://addons/gltf_extension_library/": "green",
-"res://addons/gltf_extension_library/extensions/": "yellow",
-"res://addons/gltf_extension_library/gltfx/": "orange",
 "res://addons/gltf_extensions/bless/": "orange",
 "res://addons/liblast_framework/": "red",
 "res://addons/liblast_framework/audio/generator/": "teal",
@@ -43,9 +40,12 @@ folder_colors={
 "res://addons/liblast_framework/experiments/": "purple",
 "res://addons/liblast_framework/gui/": "orange",
 "res://addons/liblast_framework/gui/replays/": "yellow",
+"res://addons/liblast_framework/lore/worldbuilding/corporations/": "yellow",
 "res://addons/liblast_framework/networking/": "blue",
 "res://addons/utilities/": "gray",
-"res://addons/utilities/internet_radio/": "gray"
+"res://addons/utilities/gltf_extension_library/": "green",
+"res://addons/utilities/gltf_extension_library/extensions/": "yellow",
+"res://addons/utilities/gltf_extension_library/gltfx/": "orange"
 }
 
 [filesystem]

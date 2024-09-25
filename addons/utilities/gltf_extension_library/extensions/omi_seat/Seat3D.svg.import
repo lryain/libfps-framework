@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr11x5imv6k72"
-path="res://.godot/imported/PilotSeat3D.svg-d387c6c6bab07da0a16fd40435777e05.ctex"
+uid="uid://bjfhtqycsavp0"
+path="res://.godot/imported/Seat3D.svg-bff871c317fd33d14ec79203d540c442.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/gltf_extension_library/extensions/omi_vehicle/nodes/icons/PilotSeat3D.svg"
-dest_files=["res://.godot/imported/PilotSeat3D.svg-d387c6c6bab07da0a16fd40435777e05.ctex"]
+source_file="res://addons/utilities/gltf_extension_library/extensions/omi_seat/Seat3D.svg"
+dest_files=["res://.godot/imported/Seat3D.svg-bff871c317fd33d14ec79203d540c442.ctex"]
 
 [params]
 
@@ -32,6 +32,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=4.0
+svg/scale=2.0
 editor/scale_with_editor_scale=false
 editor/convert_colors_with_editor_theme=false

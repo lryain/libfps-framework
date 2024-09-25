@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Faction" load_steps=2 format=3 uid="uid://b8b1yjlp5g6sl"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/lore/worldbuilding/faction.gd" id="1_tj8rt"]
+
+[resource]
+script = ExtResource("1_tj8rt")
+name = "Blarp"
+type = "Company"
+shortcode = "BLP"
+established_since = 1912
+biography = "Creator of Blarp Cola and other food and drinks."
+industry = ""
+founders = Array[String]([])
+primary_color = Color(0.72549, 0, 0, 1)
+secondary_color = Color(0.790435, 0.790435, 0.790435, 1)
+tertiary_color = Color(0, 0, 0, 1)

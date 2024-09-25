@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctqm641v56pgp"
-path="res://.godot/imported/VehicleThruster3D.svg-d3072d72c55c76d3caddf11ebe720394.ctex"
+uid="uid://duyicn5d75dej"
+path="res://.godot/imported/PilotedVehicleBody3D.svg-3c9b53b71e7e7003a8da763697b797d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/gltf_extension_library/extensions/omi_vehicle/nodes/icons/VehicleThruster3D.svg"
-dest_files=["res://.godot/imported/VehicleThruster3D.svg-d3072d72c55c76d3caddf11ebe720394.ctex"]
+source_file="res://addons/utilities/gltf_extension_library/extensions/omi_vehicle/nodes/icons/PilotedVehicleBody3D.svg"
+dest_files=["res://.godot/imported/PilotedVehicleBody3D.svg-3c9b53b71e7e7003a8da763697b797d6.ctex"]
 
 [params]
 
