@@ -147,6 +147,7 @@ func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
 
 
 func play(what: String) -> Game:
+
 	var game = Game.new(Game.Role.SINGLE, {
 		"map" : what
 		})

@@ -4,7 +4,7 @@ class_name CVars
 extends CoreService
 
 const SERIALIZED_FORMAT_VERSION = 0
-enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF, MAX }
+enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
 # Emitted every time a Cvar is changed
 #signal cvar_changed(cvar_uuid:PackedByteArray, value:Variant)
@@ -15,7 +15,6 @@ var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
 static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
-
 
 static func hash_path(cvar_path:String) -> PackedByteArray:
 	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
@@ -105,6 +104,8 @@ func _init():
 		var ar_bd = CVar.new("base_damage", "7", "assault rifle base damage")
 		var ar_ms = CVar.new("magazine_size", "28", "assault rifle magazine size")
 		ar.add([ar_bd, ar_ms])
+
+		#print("PATH:" , ar_bd.parent_directory.get_path())
 
 		tree.file_path = "user://tree.txt"
 		tree.save_to_file()
