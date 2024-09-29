@@ -8,7 +8,7 @@ class_name WeaponProfile
 # Weapon Identity
 @export_group("Identity")
 @export var name: String
-@export var manufacturer: Corporation
+@export var manufacturer: Faction
 @export var model_code: String
 #@export var mesh: ArrayMesh
 @export var scene: PackedScene
@@ -47,10 +47,10 @@ class_name WeaponProfile
 
 @export_group("Flags")
 @export var iron_sight: bool = false
-@export var complex_projectile: bool = false  
-@export var dual_wielding: bool = false     
-@export var silenced: bool = false            
-@export var uses_energy: bool = false         
-@export var uses_hitscan: bool = false         
-@export var charge_time: float = 0.0      
+@export var complex_projectile: bool = false
+@export var dual_wielding: bool = false
+@export var silenced: bool = false
+@export var uses_energy: bool = false
+@export var uses_hitscan: bool = false
+@export var charge_time: float = 0.0
 @export var has_scope: bool = false

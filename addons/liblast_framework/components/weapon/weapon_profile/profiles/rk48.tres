@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponProfile" load_steps=6 format=3 uid="uid://cg1qcymkm0b5i"]
 
-[ext_resource type="PackedScene" uid="uid://ce7ec1a0ucxvi" path="res://addons/liblast_framework/data/models/weapon/RK48.gltf" id="1_gwo6w"]
+[ext_resource type="PackedScene" uid="uid://ckuvmajq6l4hw" path="res://addons/liblast_framework/data/models/weapon/rk48.gltf" id="1_gwo6w"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/weapon_profile/weapon_profile.gd" id="2_870q1"]
 [ext_resource type="AudioStream" uid="uid://lc23skxquw1u" path="res://addons/liblast_framework/data/audio/sfx/404561__superphat__assaultrifle2.wav" id="3_gya4b"]
 [ext_resource type="AudioStream" uid="uid://ch88si5kw8h4d" path="res://addons/liblast_framework/data/audio/sfx/170272__knova__gun-click.wav" id="3_vi73y"]
@@ -15,17 +15,22 @@ scene = ExtResource("1_gwo6w")
 sound_fire = ExtResource("3_gya4b")
 sound_reload = ExtResource("5_3ap6o")
 sound_empty = ExtResource("3_vi73y")
+projectile_per_shot = 1
 ammo_per_shot = 1
 rate_of_fire = 0.1
 reload_time = 2.5
 damage = 10.0
-amount = 1
 range = 1000.0
 projectile_speed = 100.0
 explosion_radius = 0.0
 recoil = 0.1
 capacity = 30
 total_ammo_capacity = 120
+explosion_type = 0
+thrown = false
+arc = false
+lob = false
+charge_throw = false
 iron_sight = true
 complex_projectile = false
 dual_wielding = false

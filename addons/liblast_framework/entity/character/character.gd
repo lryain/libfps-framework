@@ -32,14 +32,14 @@ func setup_control_signals():
 
 func _init():
 	setup_control_signals()
-	
+
 func _ready():
 	pass # Remove unused sprint_speed variable
 
 func _input(event):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
 		rotate_camera(-event.relative.x * mouse_sensitivity, -event.relative.y * mouse_sensitivity)
-	
+
 	process_control_signals()
 
 
@@ -49,11 +49,11 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("move_jump") and is_on_floor():
 		velocity.y = jump_force
-	
+
 	var current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
+
 	if direction:
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
