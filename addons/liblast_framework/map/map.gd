@@ -2,18 +2,18 @@
 extends Node3D
 class_name Map
 
-@export var content_uuid : UUID
-@export var metadata : ContentMetadata
-
 static var map_scene_files : Dictionary # name : file_path
-
-#func _ready():
-	#metadata.map_hash = hash(self)
-
 static var map_search_paths = [
 	"res://addons/liblast_framework/data/maps",
 	"res://data/maps",
+	"user://data/maps",
 ]
+
+@export var content_uuid : UUID
+@export var metadata : ContentMetadata
+@export var preview_camera : PreviewCamera
+@export var game_mode : GameMode
+var global_radio = RadioChannel.new()
 
 
 static func _static_init() -> void:
@@ -21,7 +21,6 @@ static func _static_init() -> void:
 	discover_maps()
 	print("Discovered maps:")
 	print(map_scene_files)
-
 
 
 static func discover_maps():
@@ -33,5 +32,11 @@ static func discover_maps():
 				map_scene_files[j.trim_suffix(".tscn")] = i.path_join(j)
 
 
-#static func find_map(what:String):
-	#for i in map
+func _init():
+	global_radio.channel_id = 0
+	global_radio.channel_name = str(name) + " global chat"
+
+	global_radio.welcome_message = "
+	welcome! please be nice and have fun!.
+	For more info: <link>
+	"
