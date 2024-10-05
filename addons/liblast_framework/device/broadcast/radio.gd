@@ -2,7 +2,7 @@
 # maps/game_modes will have a global radio device to connect users to the global chat channel
 # each team will have a radio channel
 
-# a user will have a radio and send/receive messages 
+# a user will have a radio and send/receive messages
 # on the channels they are currently tuned into
 # when a user sends a message, it gets added to the channel's broadcast log
 
@@ -23,16 +23,16 @@ func _ready():
 	print("RADIO ID:", id,  " owner ", str(owner.name))
 	print("RADIO connecting....")
 	print("RADIO trying map :", str(owner.owner.name))
-	
+
 	if owner.owner is Map:
 		var map = owner.owner
 		connected_channels.append(map.global_radio)
-		var global = map.global_radio as RadioChannel 
-		
-		
+		var global = map.global_radio as RadioChannel
+
+
 		global.broadcast_log
-		
-		
+
+
 	if connected_channels.size() == 0:
 		print("RADIO no channels connected..")
 	else:

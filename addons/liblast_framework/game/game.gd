@@ -29,11 +29,11 @@ func load_and_spawn_map():
 func spawn_character(owner_pid: int = 1) -> Character:
 	if not is_node_ready():
 		await ready
-	
+
 	var char = preload("res://addons/liblast_framework/entity/character/character.tscn").instantiate()
 	char.global_transform = map.get_spawn_transform()
 	char.services = services
-	
+
 	return char
 
 
@@ -55,8 +55,8 @@ func _init(role: Role, params: Dictionary):
 			load_and_spawn_map()
 		_:
 			assert(false, "Game created with unknown role")
-	
-	
+
+
 	var characters_root = Node.new()
 	characters_root.name = "Characters"
 	add_child(characters_root)
