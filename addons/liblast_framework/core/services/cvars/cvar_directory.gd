@@ -3,29 +3,13 @@
 class_name CVarDirectory extends Resource
 var directory_name : StringName
 var parent_directory : CVarDirectory
+var parent_path : String
 var description : String
 var permissions: Core.LFPermissionFlags
 var contents : Dictionary
 var uuid : UUID#:
-	#set(value):
-		#if not is_instance_valid(uuid):
-			#uuid = value
-		#else:
-			#push_warning("Cannot alter CVarDirectory's UUID")
-			#return
-var owner_uuid : UUID#:
-	#set(value):
-		#if not is_instance_valid(uuid):
-			#uuid = value
-		#else:
-			#push_warning("Cannot alter CVarDirectory owner's UUID")
-			#return
+var owner_uuid : UUID
 var owner_name : String
-
-#func _init(cvar_name: StringName = &"", default_value: Variant = "", description: String = "",\
-		#owner_uuid := UUID.new(), owner_name: String = "", derive_type: bool = true,\
-		#custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
-
 
 func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
 		uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
@@ -47,21 +31,24 @@ func add(what):
 		if item is CVar:
 			contents[item.cvar_name] = item
 			item.parent_directory = self
+			item.parent_path = get_current_path()
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
 			item.parent_directory = self
+			item.parent_path = get_current_path()
 		else:
 			printerr("Can't attach %s to CVarDirectory %s" % [str(item), self.directory_name])
 
 
-func get_path() -> String:
-	var path : String
-	if parent_directory:
-		path = parent_directory.get_path() + '.' + directory_name
+func get_current_path() -> String:
+	var path : String# = "/"
+	if parent_directory is CVarDirectory:
+		path = parent_directory.get_current_path() + '.' + str(directory_name)
+	elif parent_directory is CVarTree:
+		path = str(directory_name)
 	else:
-		path = directory_name
-	print("get_path says: ", path)
-	return path
+		path = ""
+	return path.lstrip('.')
 
 
 func to_dict() -> Dictionary:
@@ -74,7 +61,7 @@ func to_dict() -> Dictionary:
 	if is_instance_valid(parent_directory):
 		dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
 	if is_instance_valid(parent_directory):
-		dict["parent_path"] = parent_directory.get_path()
+		dict["parent_path"] = parent_directory.get_current_path()
 	if is_instance_valid(owner_uuid):
 		dict["owner_uuid"] = owner_uuid.uuid.hex_encode()
 	if owner_name:

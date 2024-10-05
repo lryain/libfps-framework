@@ -16,14 +16,16 @@ var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
 static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 
+
 static func hash_path(cvar_path:String) -> PackedByteArray:
 	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
 	return sanitized_path.sha1_buffer()
 
 
-func _dig_path(path_split: PackedStringArray, dir: CVarDirectory):
-	if path_split.is_empty():
-		return null
+#func _dig_path(path_split: PackedStringArray, dir: CVarDirectory):
+	#if path_split.is_empty():
+		#return null
+#
 
 
 func get_from_path(path:String):

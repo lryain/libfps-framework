@@ -5,16 +5,10 @@ class_name CVar extends Resource
 signal value_changed(value:Variant)
 
 @export var cvar_name: StringName
-@export var uuid : UUID#:
-	#set(value):
-		#if not is_instance_valid(uuid):
-			#uuid = value
-		#else:
-			#push_warning("Cannot alter CVar's UUID")
-			#return
+var cvar_path : String
+@export var uuid : UUID
 @export var parent_directory : CVarDirectory
 @export var parent_path : String
-#@export var cvar_parent_dir_uuid : UUID
 @export var value : String:
 	get = get_value, set = set_value
 @export var value_default : float
@@ -40,21 +34,8 @@ var permissions : Core.LFPermissionFlags:
 			permissions_inherited = true
 
 var permissions_inherited : bool  = true# if true, permissions of the parent CVarDir uis used instead
-var creation_time : int#:
-	#set(value):
-		#if creation_time == 0:
-			#creation_time = value
-		#else:
-			#push_warning("Cannot alter CVar's creation time")
-			#return
-var modification_time : int#:
-	#set(value):
-		#if value > modification_time:
-			#modification_time = value
-		#else:
-			#push_warning("Cannot push back CVar's modification time")
-
-
+var creation_time : int
+var modification_time : int
 func _init(cvar_name: StringName = &"", value_default: Variant = "", description: String = "",\
 		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "", derive_type: bool = true,\
 		custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
@@ -92,11 +73,16 @@ func get_value() -> Variant:
 	return str_to_var(value)
 
 
+func get_current_path() -> String:
+	return parent_directory.get_current_path() + '.' + str(cvar_name)
+
+
 func to_dict() -> Dictionary:
 	var dict := {}
 	dict["type"] = CVars.CVAR_OBJECT_TYPE.TYPE_CVAR
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
 	dict["cvar_name"] = cvar_name
+	dict["cvar_path"] = get_current_path()
 	dict["uuid"] = uuid.uuid.hex_encode()
 	dict["parent_path"] = parent_directory.get_path()
 	dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
@@ -136,6 +122,8 @@ static func _deserialize_version_0(dict: Dictionary) -> CVar:
 	if CVars.uuid_map.keys().has(dict.parent_dir_uuid):
 		var parent_dir = CVars.uuid_map[dict.parent_dir_uuid]
 		cvar.parent_directory = parent_dir
+
+	cvar.cvar_path = dict.cvar_path
 	cvar.value_type = dict.value_type
 	cvar.value_min = dict.value_min
 	cvar.value_max = dict.value_max
