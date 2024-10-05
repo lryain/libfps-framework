@@ -1,0 +1,121 @@
+[gd_scene load_steps=8 format=3 uid="uid://gy2wcqd14qma"]
+
+[ext_resource type="PackedScene" uid="uid://dymqtpon8cetn" path="res://addons/liblast_framework/data/models/character/bot_2/bot_2.gltf" id="1_yqkln"]
+[ext_resource type="PackedScene" uid="uid://tor1r4faou17" path="res://addons/liblast_framework/lore/worldbuilding/stock_ticker.tscn" id="2_mm1j4"]
+
+[sub_resource type="Environment" id="Environment_5o8iv"]
+background_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0d5i"]
+albedo_color = Color(0.450338, 0.295762, 0.125865, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_darf4"]
+material = SubResource("StandardMaterial3D_g0d5i")
+size = Vector3(5, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elc1a"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 85
+border_width_right = 65
+border_color = Color(0.537255, 0, 0, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dsw2j"]
+width = 64
+height = 64
+
+[node name="News" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.989193, 0.146618, 0, -0.146618, 0.989193, 0, 1.67742, 2.10573)
+fov = 39.4
+
+[node name="bot_2" parent="." instance=ExtResource("1_yqkln")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5o8iv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.447494, 0.894287, 0, -0.894287, 0.447494, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.634074, 0.72471)
+mesh = SubResource("BoxMesh_darf4")
+
+[node name="Elements" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="Elements"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Split" type="VBoxContainer" parent="Elements/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="View" type="Control" parent="Elements/Control/Split"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Elements/Control/Split"]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="Panel" type="Panel" parent="Elements/Control/Split/MarginContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_elc1a")
+
+[node name="NewsHeadline" type="HBoxContainer" parent="Elements/Control/Split/MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Icon" type="TextureRect" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline/MarginContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("NoiseTexture2D_dsw2j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Headline" type="Label" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "BREAKING NEWS"
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.537255, 0, 0, 1)
+text = "what is love? baby don't hurt me, don't hurt me.. no more..."
+
+[node name="StockTicker" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline/VBoxContainer" instance=ExtResource("2_mm1j4")]
+layout_mode = 2

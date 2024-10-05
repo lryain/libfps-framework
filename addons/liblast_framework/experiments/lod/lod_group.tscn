@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://mlmpdfngm3xc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2cqx3"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+albedo_color = Color(0.558607, 1, 0.517645, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0yif0"]
+material = SubResource("StandardMaterial3D_2cqx3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mu61j"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+albedo_color = Color(0.418716, 0.479304, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_q0ese"]
+material = SubResource("StandardMaterial3D_mu61j")
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s25ft"]
+albedo_color = Color(1, 0.420967, 0.406044, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_vfaep"]
+material = SubResource("StandardMaterial3D_s25ft")
+radial_segments = 10
+rings = 5
+
+[node name="Node3D" type="Node3D"]
+
+[node name="LOD0" type="MeshInstance3D" parent="."]
+visibility_range_end = 4.0
+visibility_range_end_margin = 1.0
+visibility_range_fade_mode = 1
+mesh = SubResource("SphereMesh_0yif0")
+
+[node name="LOD1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.981515, 0, 0, 0, 0.981515, 0, 0, 0, 0.981515, 0, 0, 0)
+visibility_range_begin = 3.0
+visibility_range_end = 10.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+mesh = SubResource("SphereMesh_q0ese")
+
+[node name="LOD2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.965244, 0, 0, 0, 0.965244, 0, 0, 0, 0.965244, 0, 0, 0)
+visibility_range_begin = 8.0
+visibility_range_end = 32.0
+visibility_range_fade_mode = 1
+mesh = SubResource("SphereMesh_vfaep")

@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://b1lrm1bbeayy8"]
+[gd_scene load_steps=7 format=3 uid="uid://b1lrm1bbeayy8"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/gui.gd" id="1_8b7p3"]
 [ext_resource type="PackedScene" uid="uid://c06v6cimfhuha" path="res://addons/liblast_framework/gui/crosshair/crosshair.tscn" id="5_hox2b"]
+[ext_resource type="PackedScene" uid="uid://cgo71ewj2oocj" path="res://addons/liblast_framework/gui/game/game_menu.tscn" id="6_axti0"]
 [ext_resource type="PackedScene" uid="uid://bmeqba14dy7ye" path="res://addons/liblast_framework/gui/character_setup/character_setup_menu.tscn" id="6_dvkll"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/window/window.gd" id="6_lph21"]
 [ext_resource type="PackedScene" uid="uid://ccndey0ym416n" path="res://addons/liblast_framework/gui/crosshair_setup/crosshair_setup_menu.tscn" id="8_43uco"]
@@ -40,10 +41,12 @@ layout_mode = 2
 
 [node name="play" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
 unique_name_in_owner = true
-item_count = 2
+item_count = 3
 item_0/text = "play"
-item_1/text = "quit"
-item_1/id = 1
+item_1/text = "setup game"
+item_1/id = 2
+item_2/text = "quit"
+item_2/id = 1
 
 [node name="network" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
 auto_translate_mode = 1
@@ -63,7 +66,7 @@ item_1/id = 1
 
 [node name="Crosshair" parent="Crosshair" instance=ExtResource("5_hox2b")]
 
-[node name="CharacterSetup" type="Window" parent="."]
+[node name="CharacterConfig" type="Window" parent="."]
 unique_name_in_owner = true
 title = "Character"
 initial_position = 1
@@ -71,9 +74,9 @@ size = Vector2i(500, 500)
 visible = false
 script = ExtResource("6_lph21")
 
-[node name="CharacterSetupMenu" parent="CharacterSetup" instance=ExtResource("6_dvkll")]
+[node name="CharacterSetupMenu" parent="CharacterConfig" instance=ExtResource("6_dvkll")]
 
-[node name="CrosshairSetup" type="Window" parent="."]
+[node name="CrosshairConfig" type="Window" parent="."]
 unique_name_in_owner = true
 auto_translate_mode = 1
 title = "Crosshair"
@@ -82,7 +85,27 @@ size = Vector2i(500, 500)
 visible = false
 script = ExtResource("6_lph21")
 
-[node name="CrosshairSetupMenu" parent="CrosshairSetup" instance=ExtResource("8_43uco")]
+[node name="CrosshairSetupMenu" parent="CrosshairConfig" instance=ExtResource("8_43uco")]
+
+[node name="Game" type="Window" parent="."]
+unique_name_in_owner = true
+auto_translate_mode = 1
+title = "Game"
+initial_position = 1
+size = Vector2i(500, 500)
+visible = false
+script = ExtResource("6_lph21")
+
+[node name="GameMenu" parent="Game" instance=ExtResource("6_axti0")]
+
+[node name="Settings" type="Window" parent="."]
+unique_name_in_owner = true
+auto_translate_mode = 1
+title = "Settings"
+initial_position = 1
+size = Vector2i(500, 500)
+visible = false
+script = ExtResource("6_lph21")
 
 [connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/play" to="." method="_on_play_index_pressed"]
 [connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/user" to="." method="_on_user_index_pressed"]

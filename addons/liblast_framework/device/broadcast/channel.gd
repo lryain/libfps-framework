@@ -9,5 +9,13 @@ class_name RadioChannel
 
 @export var channel_name = ""
 @export var channel_id = 0
+@export var welcome_message = ""
 
-var broadcast_log : Array[String]
+## TODO make custom resource for saving.
+var broadcast_log : Array[String] : set = recieve_data
+var connected_radios : Array[RID]
+
+func recieve_data(content):
+	broadcast_log.append(content)
+	print(content)
+	

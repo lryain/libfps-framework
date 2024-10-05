@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Faction" load_steps=2 format=3 uid="uid://bgy4vdohcqvc5"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/lore/worldbuilding/faction.gd" id="1_uvdux"]
+
+[resource]
+script = ExtResource("1_uvdux")
+name = "Satcom"
+type = "Corp."
+shortcode = "STCM"
+established_since = 2152
+biography = "Omnipotent chipset designer and manufacturing."
+industry = "Technology"
+founders = Array[String](["Uno Fao", "York Scales", "Nicolas Schmied"])
+primary_color = Color(0.545098, 0, 0, 1)
+secondary_color = Color(0, 0.509804, 0, 1)
+tertiary_color = Color(0, 0, 0.521569, 1)

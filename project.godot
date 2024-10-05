@@ -22,17 +22,15 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg")
+enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/gltf_extension_library/plugin.cfg", "res://addons/liblast_framework/plugin.cfg", "res://addons/utilities/camera_preview/plugin.cfg")
 
 [file_customization]
 
 folder_colors={
-"res://addons/gltf_extension_library/": "green",
-"res://addons/gltf_extension_library/extensions/": "yellow",
-"res://addons/gltf_extension_library/gltfx/": "orange",
 "res://addons/gltf_extensions/bless/": "orange",
 "res://addons/liblast_framework/": "red",
 "res://addons/liblast_framework/audio/generator/": "teal",
+"res://addons/liblast_framework/components/weapon/weapon_profile/profiles/": "yellow",
 "res://addons/liblast_framework/data/": "green",
 "res://addons/liblast_framework/data/audio/": "green",
 "res://addons/liblast_framework/device/": "pink",
@@ -42,9 +40,12 @@ folder_colors={
 "res://addons/liblast_framework/experiments/": "purple",
 "res://addons/liblast_framework/gui/": "orange",
 "res://addons/liblast_framework/gui/replays/": "yellow",
+"res://addons/liblast_framework/lore/worldbuilding/corporations/": "yellow",
 "res://addons/liblast_framework/networking/": "blue",
 "res://addons/utilities/": "gray",
-"res://addons/utilities/internet_radio/": "gray"
+"res://addons/utilities/gltf_extension_library/": "green",
+"res://addons/utilities/gltf_extension_library/extensions/": "yellow",
+"res://addons/utilities/gltf_extension_library/gltfx/": "orange"
 }
 
 [filesystem]
