@@ -12,6 +12,7 @@ var items : Array
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# need to wait for services to get populated from outside
 	while services.is_empty():
 		await get_tree().process_frame
 

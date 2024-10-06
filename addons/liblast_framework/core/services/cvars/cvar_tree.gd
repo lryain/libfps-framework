@@ -10,6 +10,7 @@ static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 
 
+
 ### overloading CVarDirectory's constructor
 #func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
 		#uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
