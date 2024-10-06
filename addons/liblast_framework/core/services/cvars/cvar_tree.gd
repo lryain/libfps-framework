@@ -10,14 +10,14 @@ static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 
 
-## overloading CVarDirectory's constructor
-func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
-		uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
-	# passing through all parameters
-	super(directory_name, permissions, description, uuid, owner_uuid, owner_name)
-
-	# this makes all items added under the tree to bear it as a parent
-	self.parent_tree = self
+### overloading CVarDirectory's constructor
+#func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
+		#uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
+	## passing through all parameters
+	#super(directory_name, permissions, description, uuid, owner_uuid, owner_name)
+#
+	## this makes all items added under the tree to bear it as a parent
+	#self.parent_tree = self
 
 
 func get_from_path(path:String):

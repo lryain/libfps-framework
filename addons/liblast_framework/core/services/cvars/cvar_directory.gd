@@ -21,6 +21,10 @@ func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, desc
 	self.owner_uuid = owner_uuid
 	self.owner_name = owner_name
 
+	# this makes all items added under the tree to bear it as a parent
+	if self is CVarTree:
+		self.parent_tree = self
+
 
 func add(what):
 	var items : Array
