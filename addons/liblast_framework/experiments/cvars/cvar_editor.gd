@@ -22,7 +22,7 @@ func _ready() -> void:
 	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
 	root.set_text(0, "root")
 
-	walk_tree(root, services.CVars.tree)
+	walk_cvar_dir(root, services.CVars.tree.root_dir)
 
 	#var dir1 : TreeItem = %Tree.create_item(root)
 	#dir1.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
@@ -45,12 +45,12 @@ func _ready() -> void:
 	#sdir3.set_text(0, "dir_03")
 
 
-func walk_tree(root : TreeItem, dir: CVarDirectory):
+func walk_cvar_dir(root : TreeItem, dir: CVarDirectory):
 	for i in dir.contents.keys():
 		var item : TreeItem = %Tree.create_item(root)
 		item.set_text(0, i)
 		if dir.contents[i] is CVarDirectory:
-			walk_tree(item, dir.contents[i])
+			walk_cvar_dir(item, dir.contents[i])
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

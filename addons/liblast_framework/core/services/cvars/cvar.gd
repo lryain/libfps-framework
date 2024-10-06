@@ -9,6 +9,7 @@ signal value_changed(value:Variant)
 @export var uuid : UUID
 @export var parent_directory : CVarDirectory
 @export var parent_path : String
+var parent_tree : CVarTree
 @export var value : String:
 	get = get_value, set = set_value
 @export var value_default : float
@@ -103,24 +104,26 @@ func to_dict() -> Dictionary:
 	return dict
 
 
-static func from_dict(dict: Dictionary) -> CVar:
+static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 	assert(dict["type"] == CVars.CVAR_OBJECT_TYPE.TYPE_CVAR, "CVar was given invalid data to deserialize: %s" % dict)
 	match dict["version"]:
 		0:
-			return _deserialize_version_0(dict)
+			return _deserialize_version_0(parent_tree, dict)
 		_:
 			printerr("Unsupported CVar format version: %s" % str(dict["version"]))
 			return null
 
 
-static func _deserialize_version_0(dict: Dictionary) -> CVar:
+static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 	var cvar = CVar.new(dict.cvar_name, dict.value_default, dict.description)
 	#cvar.cvar_name = dict["cvar_name"]
 	cvar.uuid = UUID.new(dict.uuid.hex_decode())
 	cvar.parent_path = dict.parent_path
+	cvar.parent_tree = parent_tree
+
 	# this needs to find a directory by UUID instead
-	if CVars.uuid_map.keys().has(dict.parent_dir_uuid):
-		var parent_dir = CVars.uuid_map[dict.parent_dir_uuid]
+	if parent_tree.uuid_map.keys().has(dict.parent_dir_uuid):
+		var parent_dir = parent_tree.uuid_map[dict.parent_dir_uuid]
 		cvar.parent_directory = parent_dir
 
 	cvar.cvar_path = dict.cvar_path

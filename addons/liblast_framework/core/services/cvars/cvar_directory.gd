@@ -13,7 +13,7 @@ var owner_uuid : UUID
 var owner_name : String
 
 
-func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
+func _init(parent_tree: CVarTree, directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
 		uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
 	self.directory_name = directory_name
 	self.permissions = permissions
@@ -21,10 +21,7 @@ func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, desc
 	self.uuid = uuid
 	self.owner_uuid = owner_uuid
 	self.owner_name = owner_name
-
-	# this makes all items added under the tree to bear it as a parent
-	if self is CVarTree:
-		self.parent_tree = self
+	self.parent_tree = parent_tree
 
 
 func add(what):
@@ -34,27 +31,28 @@ func add(what):
 	else:
 		items = [what]
 	for item in items:
+		item.parent_directory = self
+		item.parent_path = get_current_path()
+		item.parent_tree = parent_tree
 		if item is CVar:
 			contents[item.cvar_name] = item
-			item.parent_directory = self
-			item.parent_path = get_current_path()
+			parent_tree.uuid_map[item.uuid] = item
+			parent_tree.hash_map[CVarTree.hash_path(item.cvar_path)] = item
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
-			item.parent_directory = self
-			item.parent_path = get_current_path()
 		else:
 			printerr("Can't attach %s to CVarDirectory %s" % [str(item), self.directory_name])
+			return
 
 
 func get_current_path() -> String:
 	var path : String# = "/"
-	if parent_directory is CVarDirectory:
+	if parent_directory:
 		path = parent_directory.get_current_path() + '.' + str(directory_name)
-	elif parent_directory is CVarTree:
-		path = str(directory_name)
 	else:
-		path = ""
-	return path.lstrip('.')
+		path = str(directory_name)
+
+	return path
 
 
 func to_dict() -> Dictionary:
@@ -85,22 +83,23 @@ func to_dict() -> Dictionary:
 	return dict
 
 
-static func from_dict(dict: Dictionary) -> CVarDirectory:
+static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVarDirectory:
 	assert(dict.keys().has("type"), "Deserializing a CVarDirectory from an invalid dict")
 	assert(dict.type == CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR, "Deserializing a CVarDirectory from an invalid dict")
 
 	match dict.version:
 		0:
-			return _deserialize_version_0(dict)
+			return _deserialize_version_0(parent_tree, dict)
 		_:
 			push_error("Attempting to deserialize a CVarDirectory from an unsuppported format %s" % dict.version)
 			return null
 
 ## Reconstrudctis a CVarDirecotry (and it's contents) from a serialized form
-static func _deserialize_version_0(dict) -> CVarDirectory:
+static func _deserialize_version_0(parent_tree: CVarTree, dict) -> CVarDirectory:
 
 	# instantiate the class we're reconstructing here and pass some basic parameters
 	var dir := CVarDirectory.new(\
+			parent_tree,
 			dict.name,
 			dict.permissions as Core.LFPermissionFlags,
 			dict.description)
@@ -120,11 +119,11 @@ static func _deserialize_version_0(dict) -> CVarDirectory:
 	for i in dict.contents.keys():
 		match dict.contents[i].type: # treat CVars and CVarDirectiories differently
 			CVars.CVAR_OBJECT_TYPE.TYPE_CVAR:
-				var cvar = CVar.from_dict(dict.contents[i]) #CVars don't recurse here
+				var cvar = CVar.from_dict(parent_tree, dict.contents[i]) #CVars don't recurse here
 				cvar.parent_directory = dir
 				dir.contents[i] = cvar
 			CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR:
-				var cvar_dir = CVarDirectory.from_dict(dict.contents[i]) # RECURSION
+				var cvar_dir = CVarDirectory.from_dict(parent_tree, dict.contents[i]) # RECURSION
 				cvar_dir.parent_directory = dir
 				dir.contents[i] = cvar_dir
 

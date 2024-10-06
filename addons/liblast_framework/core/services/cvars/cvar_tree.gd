@@ -1,34 +1,52 @@
 @tool
 # This class contains a heirarchy of CVars that can be attached to or overlaid on top of another
-class_name CVarTree extends CVarDirectory
+class_name CVarTree
+
+## Root directory of the tree. Analogous to a root directory in a Unix-like fielsystem
+var root_dir : CVarDirectory
+
+## Where is the tree mounted in the CVar "filesystem"?
+## The base tree is always mounted at root "" path, but overlay trees can be mounted at other directories like in "server.balance" possibly in "mods.your_mod"
+var tree_root_path : String = ""
 
 var file_path = "user://config.cvt"
 
-#var file : FileAccess
+## Stores hashed cvar paths mapped to Cvars directly for fast access
+var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
+var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 
-static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
-static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
+
+static func hash_path(cvar_path:String) -> PackedByteArray:
+	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
+	return sanitized_path.sha1_buffer()
 
 
-### overloading CVarDirectory's constructor
-#func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
-		#uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
-	## passing through all parameters
-	#super(directory_name, permissions, description, uuid, owner_uuid, owner_name)
-#
-	## this makes all items added under the tree to bear it as a parent
-	#self.parent_tree = self
+## High level method to create a cvar and insert it into the CVar tree
+func create_cvar(path: String, permissions: Core.LFPermissionFlags):
+	pass
+
+
+## High level method to insert a new directory into the CVar tree
+func create_cvar_directory(path: String, permissions: Core.LFPermissionFlags, description: String):
+	pass
+
+
+## High level method to move or rename a CVar or CVarDirectory
+func move(source_path: String, destination_path: String):
+	pass
+
+
+## High level method to delete a CVar or CVar Directory
+func delete(path: String, uuid := PackedByteArray()):
+	pass
 
 
 func get_from_path(path:String):
-	var path_hash: PackedByteArray = CVars.hash_path(path)
+	var path_hash: PackedByteArray = CVarTree.hash_path(path)
 
 	# try the fast way first
 	if hash_map.keys().has(path_hash):
 		return hash_map[path_hash]
-
-	# now the slow way
-	path = path.split(".", false, 2)[0]
 
 
 func get_from_uuid(uuid: PackedByteArray):
@@ -58,3 +76,18 @@ static func load_from_file(file_path: String) -> CVarTree:
 	file.close()
 
 	return CVarTree.from_dict(dict)
+
+
+static func from_dict(dict: Dictionary) -> CVarTree:
+	var tree = CVarTree.new()
+	tree.tree_root_path = dict.tree_root_path
+	tree.root_dir = CVarDirectory.from_dict(tree, dict.root_dir)
+	return tree
+
+
+func to_dict() -> Dictionary:
+	var dict : Dictionary
+
+	dict["tree_root_path"] = tree_root_path
+	dict["root_dir"] = root_dir.to_dict()
+	return dict
