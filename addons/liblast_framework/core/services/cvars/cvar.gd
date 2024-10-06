@@ -5,7 +5,7 @@ class_name CVar extends Resource
 signal value_changed(value:Variant)
 
 @export var cvar_name: StringName
-var cvar_path : String
+@export var cvar_path : String
 @export var uuid : UUID
 @export var parent_directory : CVarDirectory
 @export var parent_path : String

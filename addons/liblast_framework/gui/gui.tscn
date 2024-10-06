@@ -1,10 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://b1lrm1bbeayy8"]
+[gd_scene load_steps=9 format=3 uid="uid://b1lrm1bbeayy8"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/gui.gd" id="1_8b7p3"]
 [ext_resource type="PackedScene" uid="uid://c06v6cimfhuha" path="res://addons/liblast_framework/gui/crosshair/crosshair.tscn" id="5_hox2b"]
 [ext_resource type="PackedScene" uid="uid://cgo71ewj2oocj" path="res://addons/liblast_framework/gui/game/game_menu.tscn" id="6_axti0"]
 [ext_resource type="PackedScene" uid="uid://bmeqba14dy7ye" path="res://addons/liblast_framework/gui/character_setup/character_setup_menu.tscn" id="6_dvkll"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/window/window.gd" id="6_lph21"]
+[ext_resource type="PackedScene" uid="uid://b5mfqgy7kyii0" path="res://addons/liblast_framework/experiments/cvars/cvar_editor.tscn" id="7_ijq4i"]
+[ext_resource type="PackedScene" uid="uid://ci48gsgaoaikq" path="res://addons/liblast_framework/gui/console/console.tscn" id="7_m1ioh"]
 [ext_resource type="PackedScene" uid="uid://ccndey0ym416n" path="res://addons/liblast_framework/gui/crosshair_setup/crosshair_setup_menu.tscn" id="8_43uco"]
 
 [node name="GUI" type="CanvasLayer"]
@@ -62,6 +64,13 @@ item_0/text = "character"
 item_1/text = "crosshair"
 item_1/id = 1
 
+[node name="tools" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
+auto_translate_mode = 1
+item_count = 2
+item_0/text = "console"
+item_1/text = "CVar editor"
+item_1/id = 1
+
 [node name="Crosshair" type="CanvasLayer" parent="."]
 
 [node name="Crosshair" parent="Crosshair" instance=ExtResource("5_hox2b")]
@@ -107,5 +116,28 @@ size = Vector2i(500, 500)
 visible = false
 script = ExtResource("6_lph21")
 
+[node name="Console" type="Window" parent="."]
+unique_name_in_owner = true
+auto_translate_mode = 1
+title = "Console"
+initial_position = 1
+size = Vector2i(800, 500)
+visible = false
+script = ExtResource("6_lph21")
+
+[node name="Console" parent="Console" instance=ExtResource("7_m1ioh")]
+
+[node name="CVarEditor" type="Window" parent="."]
+unique_name_in_owner = true
+auto_translate_mode = 1
+title = "CVar Editor"
+initial_position = 1
+size = Vector2i(800, 500)
+visible = false
+script = ExtResource("6_lph21")
+
+[node name="CVarEditor" parent="CVarEditor" instance=ExtResource("7_ijq4i")]
+
 [connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/play" to="." method="_on_play_index_pressed"]
 [connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/user" to="." method="_on_user_index_pressed"]
+[connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/tools" to="." method="_on_tools_index_pressed"]
