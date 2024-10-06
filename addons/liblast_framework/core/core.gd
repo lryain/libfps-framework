@@ -137,24 +137,34 @@ func spawn_main_menu():
 	main_menu.name = "MainMenu"
 	main_menu.services = services
 	main_menu._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
+	main_menu._console_lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
+	main_menu._cvar_editor_lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
 	add_child(main_menu)
 
 
-func spawn_console():
-	var console = load("res://addons/liblast_framework/gui/console/console.tscn").instantiate()
-	console.name = "Console"
-	console.services = services
-	console._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
-	add_child(console)
+#func spawn_console():
+	#var console = load("res://addons/liblast_framework/gui/console/console.tscn").instantiate()
+	#console.name = "Console"
+	#console.services = services
+	#console._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
+	#add_child(console)
+#
+
+#func spawn_cvar_editor():
+	#var cvar_editor = load("res://addons/liblast_framework/experiments/cvars/cvar_editor.tscn").instantiate()
+	#cvar_editor.name = "CVarTree"
+	#cvar_editor.services = services
+	#cvar_editor._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
+	#add_child(cvar_editor)
 
 
-func spawn_cvar_editor():
-	var cvar_editor = load("res://addons/liblast_framework/experiments/cvars/cvar_editor.tscn").instantiate()
-	cvar_editor.name = "CVarTree"
-	cvar_editor.services = services
-	cvar_editor._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
-	add_child(cvar_editor)
-
+#static func register_tool(tool):
+	#if tool is Console:
+		#print("Console!")
+	#elif tool is CVarEditor:
+		#print("CVarEditor")
+	#else:
+		#push_error("Invalid tool!")
 
 
 func _init() -> void:
@@ -205,7 +215,7 @@ func _init() -> void:
 		services[i].services = services
 
 	spawn_main_menu()
-	spawn_console()
+	#spawn_console()
 	#spawn_cvar_editor()
 
 	 #pass the core services to all direct children of the core

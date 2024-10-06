@@ -7,9 +7,10 @@ var parent_path : String
 var description : String
 var permissions: Core.LFPermissionFlags
 var contents : Dictionary
-var uuid : UUID#:
+var uuid : UUID
 var owner_uuid : UUID
 var owner_name : String
+
 
 func _init(directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
 		uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:

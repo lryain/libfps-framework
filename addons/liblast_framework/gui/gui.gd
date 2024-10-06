@@ -1,8 +1,12 @@
 extends CoreService
 class_name GUI
 
+var _console_lfa_token : PackedByteArray
+var _cvar_editor_lfa_token : PackedByteArray
+
 var game : Game : set = game_changed
 var mouse_captured = false
+
 
 func _input(event):
 	# Check if the "ui_cancel" action is pressed to toggle mouse capture.
@@ -13,6 +17,7 @@ func _input(event):
 		else:
 			mouse_captured = true
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 
 func game_changed(new_game: Game):
 	if new_game:
@@ -27,6 +32,7 @@ func game_changed(new_game: Game):
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+
 func leave_game(selection):
 	if selection == 0:
 		game.queue_free()
@@ -37,6 +43,13 @@ func leave_game(selection):
 
 
 func _ready() -> void:
+	%Console.get_child(0).services = services
+	%CVarEditor.get_child(0).services = services
+	%Console.get_child(0)._lfa_token = _console_lfa_token
+	%CVarEditor.get_child(0)._lfa_token = _cvar_editor_lfa_token
+	%Console.get_child(0).request_ready()
+	%CVarEditor.get_child(0).request_ready()
+
 	if services.size() <= 1:
 		print("No core services available")
 		return
@@ -48,11 +61,17 @@ func _on_play_index_pressed(selection):
 		services.Commands.callv_command(_lfa_token, &"play", ["res://addons/liblast_framework/data/maps/test_map.tscn"])
 	if selection == 1:
 		%Game.show()
-		
-		
-		
+
+
 func _on_user_index_pressed(selection):
 	if selection == 0:
 		%CharacterConfig.show()
 	if selection == 1:
 		%CrosshairConfig.show()
+
+
+func _on_tools_index_pressed(selection) -> void:
+	if selection == 0:
+		%Console.show()
+	if selection == 1:
+		%CVarEditor.show()

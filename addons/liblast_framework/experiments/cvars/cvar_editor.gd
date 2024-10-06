@@ -1,4 +1,4 @@
-extends Control
+class_name CVarEditor extends Control
 
 var services = {}
 var _lfa_token : PackedByteArray
@@ -7,10 +7,11 @@ var _lfa_token : PackedByteArray
 @export var cvar_directory : CVarDirectory
 @export var cvar_ref : CVarRef
 
+var items : Array
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
 	var root : TreeItem = %Tree.create_item()
 	%Tree.hide_root = true
 	root.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
@@ -35,6 +36,11 @@ func _ready() -> void:
 	var sdir3 : TreeItem = %Tree.create_item(dir3)
 	sdir3.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
 	sdir3.set_text(0, "dir_4")
+
+
+func walk_tree(dir: CVarDirectory):
+	for i in dir.contents.keys():
+		pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

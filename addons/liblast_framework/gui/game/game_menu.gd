@@ -2,8 +2,10 @@ extends Control
 
 var map_path = ""
 
+
 func _ready():
 	map_path = %MapPath.text
+
 
 func _on_load_map_pressed():
 	var scene = ResourceLoader.load(map_path)

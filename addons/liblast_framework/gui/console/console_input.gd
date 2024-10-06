@@ -11,5 +11,5 @@ func _on_text_submitted(new_text):
 			## send a radio message!!
 			## TODO!
 			pass
-			
+
 	text = ""

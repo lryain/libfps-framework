@@ -10,6 +10,7 @@ var _lfa_token : PackedByteArray
 
 var list = []
 
+
 func _init():
 	await ready
 	console_input.services = services
@@ -21,6 +22,8 @@ func _ready():
 			Core.LFPermissionFlags.LFP_USER_READ +\
 			Core.LFPermissionFlags.LFP_USER_WRITE
 
+	if services.is_empty():
+		return
 	services.Commands.add_command(_lfa_token, "clear", lf_perms_user_only, clear)
 
 
