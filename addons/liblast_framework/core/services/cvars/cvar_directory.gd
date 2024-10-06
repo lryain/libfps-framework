@@ -2,6 +2,7 @@
 @tool
 class_name CVarDirectory extends Resource
 var directory_name : StringName
+var parent_tree : CVarTree
 var parent_directory : CVarDirectory
 var parent_path : String
 var description : String
