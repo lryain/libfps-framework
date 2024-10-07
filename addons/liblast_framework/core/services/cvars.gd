@@ -3,21 +3,25 @@
 class_name CVars
 extends CoreService
 
+
 const SERIALIZED_FORMAT_VERSION = 0
 enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
 # Emitted every time a Cvar is changed
 #signal cvar_changed(cvar_uuid:PackedByteArray, value:Variant)
 
+var tree_file_path : String = "res://config.cvt"
+
 ## CVar directory tree structure starting with root
 var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
 
 
 func _init():
-	if FileAccess.file_exists("user://tree.txt"):
-		tree = CVarTree.load_from_file("user://tree.txt")
+	if FileAccess.file_exists(tree_file_path):
+		tree = CVarTree.load_from_file(tree_file_path)
 	else:
 		tree = CVarTree.new()
+		tree.file_path = tree_file_path
 		tree.tree_root_path = ""
 		tree.root_dir = CVarDirectory.new(tree, "", Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ, "Root of the CVar tree")
 
@@ -57,7 +61,6 @@ func _init():
 
 		#print("PATH:" , ar_bd.parent_directory.get_path())
 
-		tree.file_path = "user://tree.txt"
 		tree.save_to_file()
 
 		print("CVarTree")

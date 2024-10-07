@@ -12,6 +12,11 @@ var items : Array
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	%CVarProperties.hide()
+	%CVarDirectoryProperties.hide()
+	%CVarProperties.hide()
+	%CVarTreeLayerList.hide()
+
 	# need to wait for services to get populated from outside
 	while services.is_empty():
 		await get_tree().process_frame
@@ -60,5 +65,41 @@ func _on_tree_cell_selected() -> void:
 
 	%CVarPath.text = cvar_item.get_current_path()
 
-func read_item_properties(item):
-	pass
+
+func _on_c_var_name_text_submitted(new_text: String) -> void:
+	## Renaming a CVar
+	var item : TreeItem = %Tree.get_selected()
+	var cvar_item = item.get_metadata(0)
+
+	cvar_item.cvar_name = new_text
+
+
+func _on_c_var_value_text_submitted(new_text: String) -> void:
+	var value : Variant = str_to_var(new_text)
+
+	if value == null:
+		%CVarValue.select_all()
+		return
+
+	## Changing CVar value
+	var item : TreeItem = %Tree.get_selected()
+	var cvar_item = item.get_metadata(0)
+
+	cvar_item.value = value
+
+	%CVarValue.deselect()
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			services.CVars.tree.save_to_file()
+
+
+func _on_save_tree_pressed() -> void:
+	print("Saving CVarTree...")
+	services.CVars.tree.save_to_file()
+
+
+func _on_delete_saved_tree_pressed() -> void:
+	DirAccess.remove_absolute(services.CVars.tree.file_path)

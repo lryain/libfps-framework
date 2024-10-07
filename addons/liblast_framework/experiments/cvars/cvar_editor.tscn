@@ -30,6 +30,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Save Tree"
 
+[node name="DeleteSavedTree" type="Button" parent="HSplitContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Delete Saved Tree"
+
 [node name="NewCVarButton" type="Button" parent="HSplitContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 text = "New CVar"
@@ -117,7 +121,7 @@ text = "Name"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-placeholder_text = "CVar name"
+placeholder_text = "CVarDirectory name"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarDirectoryProperties"]
 visible = false
@@ -133,7 +137,8 @@ custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 placeholder_text = "value"
 
-[node name="ItemList" type="ItemList" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer"]
+[node name="CVarTreeLayerList" type="ItemList" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 auto_height = true
 item_count = 3
@@ -142,4 +147,8 @@ item_0/text = "Layer 1"
 item_1/text = "Layer 2"
 item_2/text = "Layer 3"
 
+[connection signal="pressed" from="HSplitContainer/VBoxContainer/HBoxContainer/SaveTree" to="." method="_on_save_tree_pressed"]
+[connection signal="pressed" from="HSplitContainer/VBoxContainer/HBoxContainer/DeleteSavedTree" to="." method="_on_delete_saved_tree_pressed"]
 [connection signal="cell_selected" from="HSplitContainer/VBoxContainer/Tree" to="." method="_on_tree_cell_selected"]
+[connection signal="text_submitted" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer/CVarName" to="." method="_on_c_var_name_text_submitted"]
+[connection signal="text_submitted" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer2/CVarValue" to="." method="_on_c_var_value_text_submitted"]

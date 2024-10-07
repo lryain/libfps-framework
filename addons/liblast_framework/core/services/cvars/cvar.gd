@@ -2,6 +2,8 @@
 @tool
 class_name CVar extends Resource
 
+#enum CVarType {TYPE_NULL, TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_STRING, TYPE_PACKED_BYTE_ARRAY}
+
 signal value_changed(value:Variant)
 
 @export var cvar_name: StringName
@@ -9,10 +11,11 @@ signal value_changed(value:Variant)
 @export var uuid : UUID
 @export var parent_directory : CVarDirectory
 @export var parent_path : String
-var parent_tree : CVarTree
-@export var value : String:
+var parent_tree : CVarTree:
+	set = set_tree
+@export_storage var value : Variant:
 	get = get_value, set = set_value
-@export var value_default : String
+@export_storage  var value_default : Variant
 @export var value_type: Variant.Type#:
 	#set(value):
 		#if value_type == Variant.Type.TYPE_NIL:
@@ -23,10 +26,10 @@ var parent_tree : CVarTree
 @export var value_min : float
 @export var value_max : float
 @export var value_step : float
-var description : String
-var owner_uuid : UUID ## Unique identifier of the owner of this CVar
-var owner_name : String ## Name
-var permissions : Core.LFPermissionFlags:
+@export var description : String
+@export var owner_uuid : UUID ## Unique identifier of the owner of this CVar
+@export var owner_name : String ## Name
+@export var permissions : Core.LFPermissionFlags:
 	set(value):
 		if value:
 			permissions = value
@@ -34,16 +37,17 @@ var permissions : Core.LFPermissionFlags:
 		else:
 			permissions_inherited = true
 
-var permissions_inherited : bool  = true# if true, permissions of the parent CVarDir uis used instead
-var creation_time : int
-var modification_time : int
-func _init(cvar_name: StringName = &"", value_default: Variant = "", description: String = "",\
+@export var permissions_inherited : bool  = true# if true, permissions of the parent CVarDir uis used instead
+@export var creation_time : int
+@export var modification_time : int
+
+func _init(cvar_name: StringName = &"", value_default: Variant = null, description: String = "",\
 		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "", derive_type: bool = true,\
 		custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
 	self.cvar_name = cvar_name
 	self.uuid = uuid
-	self.value = var_to_str(value_default)
-	self.value_default = var_to_str(value_default)
+	self.value = null
+	self.value_default = value_default
 	if derive_type:
 		self.value_type = typeof(value_default)
 	elif custom_type != Variant.Type.TYPE_NIL:
@@ -59,22 +63,30 @@ func set_value(_value):
 	if typeof(_value) != value_type:
 		var value_converted = type_convert(_value, value_type)
 		if value_converted == null:
+			push_error("Failed to set CVar %s (path: %s) value to %s " % [cvar_name, cvar_path, var_to_str(_value)])
 			return false # failure to accept new value
 		else:
 			value = value_converted
-			modification_time = Time.get_unix_time_from_system() as int
-			return true
 	else:
 		value = _value
-		modification_time = Time.get_unix_time_from_system() as int
-		return true
+
+	modification_time = Time.get_unix_time_from_system() as int
+	value_changed.emit(value)
+	return true
 
 
 func get_value() -> Variant:
-	if value:
-		return str_to_var(value)
+	if value != null:
+		return type_convert(value, value_type)
 	else:
-		return str_to_var(value_default)
+		return type_convert(value_default, value_type)
+
+## Whenever a CVar is attached to a CVarTree, it should register with it
+func set_tree(new_tree: CVarTree):
+	parent_tree = new_tree
+	parent_tree.uuid_map[self.uuid] = self
+	parent_tree.hash_map[CVarTree.hash_path(self.cvar_path)] = self
+	self.value_changed.connect(parent_tree.cvar_value_changed.bind(self))
 
 
 func get_current_path() -> String:
@@ -90,7 +102,8 @@ func to_dict() -> Dictionary:
 	dict["uuid"] = uuid.uuid.hex_encode()
 	dict["parent_path"] = parent_directory.get_path()
 	dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
-	dict["value_default"] = value_default
+	dict["value"] = type_convert(value, value_type)
+	dict["value_default"] = type_convert(value_default, value_type)
 	dict["value_type"] = value_type
 	dict["value_min"] = value_min
 	dict["value_max"] = value_max
@@ -130,7 +143,9 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 		cvar.parent_directory = parent_dir
 
 	cvar.cvar_path = dict.cvar_path
-	cvar.value_type = dict.value_type
+	cvar.value_type = dict.value_type as int
+	cvar.value = type_convert(dict.value, cvar.value_type)
+	cvar.value_default = type_convert(dict.value_default, cvar.value_type)
 	cvar.value_min = dict.value_min
 	cvar.value_max = dict.value_max
 	cvar.value_step = dict.value_step

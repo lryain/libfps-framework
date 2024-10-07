@@ -34,10 +34,9 @@ func add(what):
 		item.parent_directory = self
 		item.parent_path = get_current_path()
 		item.parent_tree = parent_tree
+		print("parent_tree: ", parent_tree)
 		if item is CVar:
 			contents[item.cvar_name] = item
-			parent_tree.uuid_map[item.uuid] = item
-			parent_tree.hash_map[CVarTree.hash_path(item.cvar_path)] = item
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
 		else:

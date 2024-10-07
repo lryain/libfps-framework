@@ -9,7 +9,7 @@ var root_dir : CVarDirectory
 ## The base tree is always mounted at root "" path, but overlay trees can be mounted at other directories like in "server.balance" possibly in "mods.your_mod"
 var tree_root_path : String = ""
 
-var file_path = "user://config.cvt"
+var file_path = "res://config.cvt"
 
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
 var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
@@ -19,6 +19,10 @@ var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 static func hash_path(cvar_path:String) -> PackedByteArray:
 	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
 	return sanitized_path.sha1_buffer()
+
+
+func cvar_value_changed(value: Variant, cvar: CVar):
+	print("Tree got info that Cvar value changed: ", cvar.cvar_path, " = ", cvar.value)
 
 
 ## High level method to create a cvar and insert it into the CVar tree
