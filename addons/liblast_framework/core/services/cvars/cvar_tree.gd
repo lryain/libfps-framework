@@ -2,7 +2,7 @@
 # This class contains a heirarchy of CVars that can be attached to or overlaid on top of another
 class_name CVarTree
 
-## Root directory of the tree. Analogous to a root directory in a Unix-like fielsystem
+## Root directory of the tree. Analogous to a root directory in a Unix-like filesystem
 var root_dir : CVarDirectory
 
 ## Where is the tree mounted in the CVar "filesystem"?
@@ -14,6 +14,7 @@ var file_path = "res://config.cvt"
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
 var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
+var path_map: Dictionary # maps cvar_paths to CVars
 
 
 static func hash_path(cvar_path:String) -> PackedByteArray:

@@ -41,6 +41,7 @@ var parent_tree : CVarTree:
 @export var creation_time : int
 @export var modification_time : int
 
+
 func _init(cvar_name: StringName = &"", value_default: Variant = null, description: String = "",\
 		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "", derive_type: bool = true,\
 		custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
@@ -85,6 +86,7 @@ func get_value() -> Variant:
 func set_tree(new_tree: CVarTree):
 	parent_tree = new_tree
 	parent_tree.uuid_map[self.uuid] = self
+	parent_tree.path_map[self.cvar_path] = self
 	parent_tree.hash_map[CVarTree.hash_path(self.cvar_path)] = self
 	self.value_changed.connect(parent_tree.cvar_value_changed.bind(self))
 
