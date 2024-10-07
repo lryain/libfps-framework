@@ -52,7 +52,7 @@ func get_current_path() -> String:
 	else:
 		path = str(directory_name)
 
-	return path
+	return path.lstrip('.')
 
 
 func to_dict() -> Dictionary:

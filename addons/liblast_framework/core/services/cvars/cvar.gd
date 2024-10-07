@@ -12,7 +12,7 @@ signal value_changed(value:Variant)
 var parent_tree : CVarTree
 @export var value : String:
 	get = get_value, set = set_value
-@export var value_default : float
+@export var value_default : String
 @export var value_type: Variant.Type#:
 	#set(value):
 		#if value_type == Variant.Type.TYPE_NIL:
@@ -43,7 +43,7 @@ func _init(cvar_name: StringName = &"", value_default: Variant = "", description
 	self.cvar_name = cvar_name
 	self.uuid = uuid
 	self.value = var_to_str(value_default)
-	self.value_default = value_default
+	self.value_default = var_to_str(value_default)
 	if derive_type:
 		self.value_type = typeof(value_default)
 	elif custom_type != Variant.Type.TYPE_NIL:
@@ -71,11 +71,14 @@ func set_value(_value):
 
 
 func get_value() -> Variant:
-	return str_to_var(value)
+	if value:
+		return str_to_var(value)
+	else:
+		return str_to_var(value_default)
 
 
 func get_current_path() -> String:
-	return parent_directory.get_current_path() + '.' + str(cvar_name)
+	return (parent_directory.get_current_path() + '.' + str(cvar_name)).lstrip('.')
 
 
 func to_dict() -> Dictionary:

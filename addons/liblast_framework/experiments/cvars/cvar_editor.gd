@@ -24,35 +24,41 @@ func _ready() -> void:
 
 	walk_cvar_dir(root, services.CVars.tree.root_dir)
 
-	#var dir1 : TreeItem = %Tree.create_item(root)
-	#dir1.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
-	#dir1.set_text(0, "dir_1")
-	#var dir2 : TreeItem = %Tree.create_item(root)
-	#dir2.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
-	#dir2.set_text(0,"dir_2")
-	#var dir3 : TreeItem = %Tree.create_item(root)
-	#dir3.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
-	#dir3.set_text(0, "dir_4")
-#
-	#var sdir1 : TreeItem = %Tree.create_item(dir2)
-	#sdir1.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
-	#sdir1.set_text(0, "dir_01")
-	#var sdir2 : TreeItem = %Tree.create_item(dir2)
-	#sdir2.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
-	#sdir2.set_text(0,"dir_02")
-	#var sdir3 : TreeItem = %Tree.create_item(dir3)
-	#sdir3.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
-	#sdir3.set_text(0, "dir_03")
-
 
 func walk_cvar_dir(root : TreeItem, dir: CVarDirectory):
 	for i in dir.contents.keys():
 		var item : TreeItem = %Tree.create_item(root)
 		item.set_text(0, i)
+		item.set_metadata(0, dir.contents[i]) # save reference to the CVar object to custom metadata
 		if dir.contents[i] is CVarDirectory:
+			item.set_custom_color(0, Color.DARK_GRAY)
 			walk_cvar_dir(item, dir.contents[i])
+		else:
+			item.set_custom_color(0, Color.WHITE)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	pass
+
+
+func _on_tree_cell_selected() -> void:
+	var item : TreeItem = %Tree.get_selected()
+	var cvar_item = item.get_metadata(0)
+
+	# show appropriate property list
+	%CVarProperties.visible = cvar_item is CVar
+	%CVarDirectoryProperties.visible = cvar_item is CVarDirectory
+
+	if cvar_item is CVar:
+		#%CVarPath.text = cvar_item.cvar_path
+		%CVarName.text = cvar_item.cvar_name
+		%CVarValue.text = str(cvar_item.value)
+
+	if cvar_item is CVarDirectory:
+		%CvarDirectoryName.text = cvar_item.directory_name
+
+	%CVarPath.text = cvar_item.get_current_path()
+
+func read_item_properties(item):
 	pass

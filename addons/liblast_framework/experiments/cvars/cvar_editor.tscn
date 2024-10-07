@@ -19,11 +19,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Tree" type="Tree" parent="HSplitContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="SaveTree" type="Button" parent="HSplitContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Save Tree"
+
+[node name="NewCVarButton" type="Button" parent="HSplitContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "New CVar"
+
+[node name="NewCVarDirButton" type="Button" parent="HSplitContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "New Directory"
+
+[node name="DeleteButton" type="Button" parent="HSplitContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Delete"
+
+[node name="CVarPath" type="LineEdit" parent="HSplitContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "path"
+
+[node name="Tree" type="Tree" parent="HSplitContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-column_titles_visible = true
+size_flags_vertical = 3
 scroll_horizontal_enabled = false
 
 [node name="PanelContainer" type="PanelContainer" parent="HSplitContainer"]
@@ -36,29 +64,82 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer"]
+[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/PanelContainer/MarginContainer"]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="CVarProperties" type="VBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties"]
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer"]
 layout_mode = 2
 text = "Name"
 
-[node name="LineEdit" type="LineEdit" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="CVarName" type="LineEdit" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 placeholder_text = "CVar name"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties"]
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="Label" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer2"]
 layout_mode = 2
 text = "Value"
 
-[node name="LineEdit" type="LineEdit" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="CVarValue" type="LineEdit" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 placeholder_text = "value"
+
+[node name="CVarDirectoryProperties" type="VBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarDirectoryProperties"]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarDirectoryProperties/HBoxContainer"]
+layout_mode = 2
+text = "Name"
+
+[node name="CvarDirectoryName" type="LineEdit" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarDirectoryProperties/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+placeholder_text = "CVar name"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarDirectoryProperties"]
+visible = false
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarDirectoryProperties/HBoxContainer2"]
+layout_mode = 2
+text = "Value"
+
+[node name="LineEdit" type="LineEdit" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarDirectoryProperties/HBoxContainer2"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+placeholder_text = "value"
+
+[node name="ItemList" type="ItemList" parent="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer"]
+layout_mode = 2
+auto_height = true
+item_count = 3
+max_columns = 0
+item_0/text = "Layer 1"
+item_1/text = "Layer 2"
+item_2/text = "Layer 3"
+
+[connection signal="cell_selected" from="HSplitContainer/VBoxContainer/Tree" to="." method="_on_tree_cell_selected"]
