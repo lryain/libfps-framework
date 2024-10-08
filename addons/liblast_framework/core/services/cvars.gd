@@ -3,7 +3,6 @@
 class_name CVars
 extends CoreService
 
-
 const SERIALIZED_FORMAT_VERSION = 0
 enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
@@ -12,8 +11,20 @@ enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
 var tree_file_path : String = "res://config.cvt"
 
+static var is_tree_ready : bool = false
+
 ## CVar directory tree structure starting with root
-var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
+static var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
+
+
+static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
+	assert(is_tree_ready, "Attempted to resove a CVarRef but the tree is not ready")
+
+	var cvar = tree.get_from_uuid(cvar_ref.uuid.uuid)
+	if cvar is CVar:
+		return cvar
+	else:
+		return null
 
 
 func _init():
@@ -63,9 +74,10 @@ func _init():
 
 		tree.save_to_file()
 
-		print("CVarTree")
-		print(tree.hash_map)
-		print(tree.uuid_map)
+	is_tree_ready = true
+	print("CVarTree is READY")
+	print(tree.hash_map)
+	print(tree.uuid_map)
 
 
 func _ready() -> void:

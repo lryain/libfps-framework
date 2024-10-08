@@ -40,8 +40,21 @@ func add(what):
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
 		else:
-			printerr("Can't attach %s to CVarDirectory %s" % [str(item), self.directory_name])
+			printerr("Can't add %s to CVarDirectory %s" % [str(item), self.directory_name])
 			return
+
+
+func delete(what):
+	if what is CVar:
+		if contents.has(what.cvar_name):
+			if contents[what.cvar_name] == what:
+				contents.erase(what.cvar_name)
+	elif what is CVarDirectory:
+		if contents.has(what.directory_name):
+			if contents[what.directory_name] == what:
+				contents.erase(what.directory_name)
+	else:
+		push_error("Can't delete %s from CVarDirectory %s but it's unidentified" % [str(what), self.directory_name])
 
 
 func get_current_path() -> String:

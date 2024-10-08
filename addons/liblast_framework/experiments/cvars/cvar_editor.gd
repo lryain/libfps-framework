@@ -7,8 +7,26 @@ var _lfa_token : PackedByteArray
 @export var cvar_directory : CVarDirectory
 @export var cvar_ref : CVarRef
 
-var adding_cvar : bool = false
+var is_adding_cvar : bool = false
 var added_cvar_parent : TreeItem
+var currently_selected_cvar : CVar:
+	set(value):
+		if value == currently_selected_cvar:
+			return
+		if value == null:
+			currently_selected_cvar = null
+			return
+		if is_instance_valid(currently_selected_cvar):
+			currently_selected_cvar.value_changed.disconnect(on_cvar_value_changed)
+		currently_selected_cvar = value
+		currently_selected_cvar.value_changed.connect(on_cvar_value_changed)
+
+		%CVarName.text = currently_selected_cvar.cvar_name
+		if not %CVarValue.has_focus(): # avoid changing the text while the user is typing
+			%CVarValue.text = str(currently_selected_cvar.value)
+		%CVarType.select(currently_selected_cvar.value_type)
+		if not %CVarDescription.has_focus():
+			%CVarDescription.text = currently_selected_cvar.description
 
 var items : Array
 
@@ -53,9 +71,9 @@ func _on_tree_cell_selected() -> void:
 	var item : TreeItem = %Tree.get_selected()
 	var cvar_item = item.get_metadata(0)
 
-	%AddCVarButton.visible = adding_cvar
+	%AddCVarButton.visible = is_adding_cvar
 
-	if adding_cvar:
+	if is_adding_cvar:
 		if cvar_item is CVarDirectory:
 			added_cvar_parent = item
 			%CVarPath.text = cvar_item.get_current_path()
@@ -71,43 +89,31 @@ func _on_tree_cell_selected() -> void:
 	%CVarProperties.visible = cvar_item is CVar
 	%CVarDirectoryProperties.visible = cvar_item is CVarDirectory
 
+	%CopyReferenceButton.disabled = not cvar_item is CVar
+	%DeleteButton.disabled = not cvar_item is CVar
+
 	# Only when a Directory is selected can the user create a new Cvar or CVarDirectory
 	%NewCVarButton.disabled = not cvar_item is CVarDirectory
 	%NewCVarDirButton.disabled = not cvar_item is CVarDirectory
 
 	if cvar_item is CVar:
-		#%CVarPath.text = cvar_item.cvar_path
-		%CVarName.text = cvar_item.cvar_name
-		%CVarValue.text = str(cvar_item.value)
+		currently_selected_cvar = cvar_item
 
 	if cvar_item is CVarDirectory:
+		currently_selected_cvar = null
 		%CvarDirectoryName.text = cvar_item.directory_name
-
-
+		%CVarType.select(-1)
+		%CVarDirectoryDescription.text = cvar_item.description
 
 
 func _on_c_var_name_text_submitted(new_text: String) -> void:
+	if is_adding_cvar:
+		return
 	## Renaming a CVar
 	var item : TreeItem = %Tree.get_selected()
 	var cvar_item = item.get_metadata(0)
 
 	cvar_item.cvar_name = new_text
-
-
-func _on_c_var_value_text_submitted(new_text: String) -> void:
-	var value : Variant = str_to_var(new_text)
-
-	if value == null:
-		%CVarValue.select_all()
-		return
-
-	## Changing CVar value
-	var item : TreeItem = %Tree.get_selected()
-	var cvar_item = item.get_metadata(0)
-
-	cvar_item.value = value
-
-	%CVarValue.deselect()
 
 
 func _notification(what: int) -> void:
@@ -126,8 +132,8 @@ func _on_delete_saved_tree_pressed() -> void:
 
 
 func _on_new_c_var_button_pressed() -> void:
-	## Creating a new CVar
-	adding_cvar = true
+	## Creating anew CVar
+	is_adding_cvar = true
 
 	%CVarProperties.show()
 	%CVarDirectoryProperties.hide()
@@ -141,6 +147,7 @@ func _on_new_c_var_button_pressed() -> void:
 	%CVarName.clear()
 	%CVarValue.clear()
 	%CVarDescription.clear()
+	%CVarType.select(-1)
 
 func _on_add_c_var_button_pressed() -> void:
 	var new_cvar = CVar.new(%CVarName.text as StringName, str_to_var(%CVarValue.text),\
@@ -156,5 +163,67 @@ func _on_add_c_var_button_pressed() -> void:
 	new_item.set_metadata(0, new_cvar) # save reference to the CVar object to custom metadata
 
 	%AddCVarButton.hide()
-	adding_cvar = false
+	is_adding_cvar = false
 	%Tree.set_selected(new_item, 0)
+
+
+func on_cvar_value_changed(value):
+	if %CVarValue.has_focus():
+		return
+	%CVarValue.text = str(value)
+
+
+func _on_c_var_type_item_selected(index: int) -> void:
+	if is_adding_cvar:
+		return
+
+	print("CVar Type is changed to ", type_string(index as Variant.Type))
+
+	currently_selected_cvar.value_type = index # update cvar type
+	#currently_selected_cvar.value = cvar_item.value # update the cvar value
+
+
+func _on_c_var_description_text_changed() -> void:
+	if is_adding_cvar:
+		return
+
+	currently_selected_cvar.description = %CVarDescription.text
+	#cvar_item.got_dirty.emit() # let the CVarTree know it needs to save
+
+
+func _on_c_var_value_focus_exited() -> void:
+	if is_adding_cvar:
+		return
+	var value : Variant = type_convert(str_to_var(%CVarValue.text), currently_selected_cvar.value_type)
+	if value == null:
+		return
+	currently_selected_cvar.value = value
+
+
+func _on_delete_button_pressed() -> void:
+	if not is_instance_valid(currently_selected_cvar):
+		return
+	assert(%Tree.get_selected().get_metadata(0) == currently_selected_cvar,\
+			"Currectly selected cvar is %s but the Tree's selection is %s" %\
+			[str(currently_selected_cvar, %Tree.get_selected().get_metadata(0))])
+	currently_selected_cvar.delete()
+	%Tree.get_selected().free()
+	currently_selected_cvar = null
+
+
+func _on_copy_reference_button_pressed() -> void:
+	var ref_string =\
+			"# original path: %s\nvar %s := CVarRef.new(\"%s\")" %[\
+			currently_selected_cvar.cvar_path,
+			currently_selected_cvar.cvar_name,
+			currently_selected_cvar.uuid.to_string(),
+			]
+
+	DisplayServer.clipboard_set(ref_string)
+	%CVarRefCopyPopup.popup_centered()
+	%CVarRefCopyPopup/VBoxContainer/CodeEdit.text = ref_string
+
+
+func _on_popup_window_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		%CVarRefCopyPopup.hide()

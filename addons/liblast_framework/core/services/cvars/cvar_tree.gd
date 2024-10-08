@@ -11,6 +11,12 @@ var tree_root_path : String = ""
 
 var file_path = "res://config.cvt"
 
+var is_loading : bool = false ## True while the CVarTree is being actively deserialized
+var is_dirty : bool = false
+var save_interval := 5 #seconds
+var last_saved_at : int # runtime seconds elapsed
+var save_timer : SceneTreeTimer
+
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
 var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
@@ -22,28 +28,13 @@ static func hash_path(cvar_path:String) -> PackedByteArray:
 	return sanitized_path.sha1_buffer()
 
 
-func cvar_value_changed(value: Variant, cvar: CVar):
-	print("Tree got info that Cvar value changed: ", cvar.cvar_path, " = ", cvar.value)
-
-
-## High level method to create a cvar and insert it into the CVar tree
-func create_cvar(path: String, permissions: Core.LFPermissionFlags):
-	pass
-
-
-## High level method to insert a new directory into the CVar tree
-func create_cvar_directory(path: String, permissions: Core.LFPermissionFlags, description: String):
-	pass
-
-
-## High level method to move or rename a CVar or CVarDirectory
-func move(source_path: String, destination_path: String):
-	pass
-
-
-## High level method to delete a CVar or CVar Directory
-func delete(path: String, uuid := PackedByteArray()):
-	pass
+func on_cvar_got_dirty(cvar: CVar):
+	print("Tree got info that Cvar got dirty ", cvar.cvar_path, " = ", cvar.value, "(", type_string(cvar.value_type as Variant.Type), ")")
+	#print_stack()
+	#print("---")
+	is_dirty = true
+	if not is_loading:
+		save_to_file()
 
 
 func get_from_path(path:String):
@@ -61,13 +52,59 @@ func get_from_uuid(uuid: PackedByteArray):
 
 
 func save_to_file(file_path : String = file_path):
+	if is_loading:
+		push_error("A tree canno be saved to file, while it is still being loaded!")
+		return
+
+	## To prevent a series of quick consecutive CVar value changes from hammering the storage medium
+	## This method uses a SceneTreeTimer to enforce a minimum amount of time passing between saves
+	if save_timer is SceneTreeTimer:
+		if save_timer.time_left > 0:
+			#print("Tree save interval didn't pass yet")
+			return
+		else:
+			#print("Interval passed!")
+			save_timer = null
+			pass
+	else:
+		# Because the core services aren't exactly Nodes they don't have direct access to the sceene tree
+		save_timer = Engine.get_main_loop().create_timer(save_interval)
+		save_timer.timeout.connect(save_to_file)
+
 	var file : FileAccess
 	file = FileAccess.open(file_path, FileAccess.WRITE)
 
 	var dict = self.to_dict()
 	file.store_string(var_to_str(dict))
 	var err = file.get_error()
+
+	print("Tree saved")
+	is_dirty = false
 	return err
+
+
+## Adds a CVar to the tree
+func register_cvar(cvar: CVar):
+	uuid_map[cvar.uuid] = cvar
+	path_map[cvar.cvar_path] = cvar
+	hash_map[hash_path(cvar.cvar_path)] = cvar
+	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
+	#cvar.value_changed.connect(on_cvar_value_changed.bind(cvar))
+	is_dirty = true
+	if not is_loading:
+		save_to_file()
+
+
+## Deltes a CVar from the tree (but it can be moved to a different tree)
+func unregister_cvar(cvar: CVar):
+	uuid_map.erase(cvar.uuid)
+	path_map.erase(cvar.cvar_path)
+	hash_map.erase(hash_path(cvar.cvar_path))
+	cvar.got_dirty.disconnect(on_cvar_got_dirty.bind(cvar))
+	cvar.parent_directory.delete(cvar)
+	is_dirty = true
+	if not is_loading:
+		save_to_file()
 
 
 static func load_from_file(file_path: String) -> CVarTree:
@@ -75,16 +112,24 @@ static func load_from_file(file_path: String) -> CVarTree:
 	file = FileAccess.open(file_path, FileAccess.READ)
 
 	var dict = str_to_var(file.get_as_text())
+
+	if dict is not Dictionary:
+		push_error("Failed to deserialize a dictionary from the file")
+		return null
+
 	var err = file.get_error()
 	if err != OK:
 		return err
 	file.close()
+	var tree := CVarTree.from_dict(dict)
 
-	return CVarTree.from_dict(dict)
+	tree.is_loading = false
+	return tree
 
 
 static func from_dict(dict: Dictionary) -> CVarTree:
 	var tree = CVarTree.new()
+	tree.is_loading = true
 	tree.tree_root_path = dict.tree_root_path
 	tree.root_dir = CVarDirectory.from_dict(tree, dict.root_dir)
 	return tree

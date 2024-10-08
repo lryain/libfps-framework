@@ -50,3 +50,22 @@ func _to_string() -> String:
 		uuid[12], uuid[13], uuid[14], uuid[15],
 		uuid[16], uuid[17],
 	]
+
+
+static func from_string(uuid_string: String) -> UUID:
+	var segments = uuid_string.split('-', false, 5)
+	var uuid : PackedByteArray
+	uuid.resize(UUID_SIZE_BYTES)
+
+	uuid.encode_u32(0, segments[0].hex_decode().decode_u32(0))
+	uuid.encode_u32(4, segments[1].hex_decode().decode_u32(0))
+	uuid.encode_u32(8, segments[2].hex_decode().decode_u32(0))
+	uuid.encode_u32(12, segments[3].hex_decode().decode_u32(0))
+	uuid.encode_u16(16, segments[4].hex_decode().decode_u16(0))
+
+	var uuid_inst = UUID.new(uuid)
+
+	assert(uuid_string == uuid_inst.to_string(), "UUID generated from string does not match the original!")
+	print("Successfully created UUID from string")
+
+	return uuid_inst
