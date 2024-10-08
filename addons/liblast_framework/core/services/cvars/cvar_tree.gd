@@ -43,12 +43,16 @@ func get_from_path(path:String):
 	# try the fast way first
 	if hash_map.keys().has(path_hash):
 		return hash_map[path_hash]
+	else:
+		return null
 
 
-func get_from_uuid(uuid: PackedByteArray):
+func get_from_uuid(uuid: UUID):
 	# try the fast way first
-	if uuid_map.keys().has(uuid):
-		return uuid_map[uuid]
+	if uuid_map.keys().has(uuid.to_string()):
+		return uuid_map[uuid.to_string()]
+	else:
+		return null
 
 
 func save_to_file(file_path : String = file_path):
@@ -85,7 +89,7 @@ func save_to_file(file_path : String = file_path):
 
 ## Adds a CVar to the tree
 func register_cvar(cvar: CVar):
-	uuid_map[cvar.uuid] = cvar
+	uuid_map[cvar.uuid.to_string()] = cvar
 	path_map[cvar.cvar_path] = cvar
 	hash_map[hash_path(cvar.cvar_path)] = cvar
 	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))

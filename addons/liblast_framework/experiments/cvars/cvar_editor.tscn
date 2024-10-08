@@ -105,6 +105,19 @@ line_folding = true
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "path"
+editable = false
+select_all_on_focus = true
+
+[node name="UUID" type="LineEdit" parent="HSplitContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "uuid"
+editable = false
+virtual_keyboard_enabled = false
+middle_mouse_paste_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="Tree" type="Tree" parent="HSplitContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -257,5 +270,6 @@ item_2/text = "Layer 3"
 [connection signal="pressed" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/AddCVarButton" to="." method="_on_add_c_var_button_pressed"]
 [connection signal="text_submitted" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer/CVarName" to="." method="_on_c_var_name_text_submitted"]
 [connection signal="focus_exited" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer2/CVarValue" to="." method="_on_c_var_value_focus_exited"]
+[connection signal="text_changed" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/HBoxContainer2/CVarValue" to="." method="_on_c_var_value_text_changed"]
 [connection signal="item_selected" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/CVarType" to="." method="_on_c_var_type_item_selected"]
 [connection signal="text_changed" from="HSplitContainer/PanelContainer/MarginContainer/VSplitContainer/CVarProperties/CVarDescription" to="." method="_on_c_var_description_text_changed"]

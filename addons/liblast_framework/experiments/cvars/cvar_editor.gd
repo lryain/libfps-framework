@@ -105,6 +105,7 @@ func _on_tree_cell_selected() -> void:
 		%CVarType.select(-1)
 		%CVarDirectoryDescription.text = cvar_item.description
 
+	%UUID.text = str(cvar_item.uuid)
 
 func _on_c_var_name_text_submitted(new_text: String) -> void:
 	if is_adding_cvar:
@@ -213,9 +214,9 @@ func _on_delete_button_pressed() -> void:
 
 func _on_copy_reference_button_pressed() -> void:
 	var ref_string =\
-			"# original path: %s\nvar %s := CVarRef.new(\"%s\")" %[\
-			currently_selected_cvar.cvar_path,
+			"@export var %s := CVarRef.new(\"%s\", \"%s\")" %[\
 			currently_selected_cvar.cvar_name,
+			currently_selected_cvar.cvar_path,
 			currently_selected_cvar.uuid.to_string(),
 			]
 
@@ -227,3 +228,12 @@ func _on_copy_reference_button_pressed() -> void:
 func _on_popup_window_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		%CVarRefCopyPopup.hide()
+
+
+func _on_c_var_value_text_changed(new_text: String) -> void:
+	if is_adding_cvar:
+		return
+	var value : Variant = type_convert(str_to_var(%CVarValue.text), currently_selected_cvar.value_type)
+	if value == null:
+		return
+	currently_selected_cvar.value = value

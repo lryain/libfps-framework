@@ -18,13 +18,17 @@ static var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
 
 
 static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
+	print("Resolving a CVar Ref")
 	assert(is_tree_ready, "Attempted to resove a CVarRef but the tree is not ready")
 
-	var cvar = tree.get_from_uuid(cvar_ref.uuid.uuid)
-	if cvar is CVar:
-		return cvar
-	else:
+	var cvar
+	cvar = tree.get_from_uuid(cvar_ref.uuid)
+	if not is_instance_valid(cvar):
+		cvar = tree.get_from_path(cvar_ref.cvar_path)
+	if not is_instance_valid(cvar):
+		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		return null
+	return cvar
 
 
 func _init():
