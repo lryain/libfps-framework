@@ -18,12 +18,7 @@ var cvar : CVar:
 		is_ready = true
 		ready.emit()
 
-var uuid : UUID#:
-	#set(value):
-		#uuid = value
-		#if is_instance_valid(cvar):
-			#
-		#cvar = CVars.resolve_cvar_ref(self)
+var uuid : UUID
 
 @export_storage var cvar_path : String
 @export_storage var uuid_string : String:
@@ -83,13 +78,3 @@ func _init(cvar_path: String, uuid = null):
 	self.uuid_string = self.uuid.to_string()
 
 	cvar = CVars.resolve_cvar_ref(self)
-	#_cached_value = cvar.value
-
-
-#func _set(property: StringName, value: Variant) -> bool:
-	#self.value = value
-	#return true
-#
-#
-#func _get(property: StringName) -> Variant:
-	#return self.value

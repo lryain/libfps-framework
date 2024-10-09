@@ -1,34 +1,38 @@
 class_name CVarEditor extends Control
+## This is the LiblastFramework CVarEditor GUI
 
 var services = {}
-var _lfa_token : PackedByteArray
+## CVarEditor needs a Core access token for development
+var _lfa_token : PackedByteArray # TODO security is not implemented yet
 
-@export var cvar : CVar
-@export var cvar_directory : CVarDirectory
-@export var cvar_ref : CVarRef
+@export var cvar_test_field : CVar ## For testing future inspector widgets
+@export var cvar_ref_test_field : CVarRef ## For testing future inspector widgets
+@export var cvar_directory_test_field : CVarDirectory ## For testing future inspector widgets
+@export var cvar_tree_test_field : CVarTree ## For testing future inspector widgets
 
-var is_adding_cvar : bool = false
-var added_cvar_parent : TreeItem
-var currently_selected_cvar : CVar:
+var is_adding_cvar : bool = false ## Some features work differently when the user has a new CVar on the table
+var added_cvar_parent : TreeItem ## The usere can change the parent of the created CVar, it's kept here
+var currently_selected_cvar : CVar: ## Reference to the currently selected CVar resource. A value of `null` signifies that something else is selected (a CVarDirectory for example)
 	set(value):
-		if value == currently_selected_cvar:
+		if value == currently_selected_cvar: # Ignore repeated clicks
 			return
-		if value == null:
+		if value == null: # User selected not a CVar (a CVarDirectory)
 			currently_selected_cvar = null
+		if is_instance_valid(currently_selected_cvar): # If a valid CVar was previously selected
+			currently_selected_cvar.value_changed.disconnect(on_cvar_value_changed) # Stop listening for changes
+		if not is_instance_valid(value): # If the new selection is NULL, end here
 			return
-		if is_instance_valid(currently_selected_cvar):
-			currently_selected_cvar.value_changed.disconnect(on_cvar_value_changed)
+		# for a valid CVar keep going
 		currently_selected_cvar = value
-		currently_selected_cvar.value_changed.connect(on_cvar_value_changed)
-
+		currently_selected_cvar.value_changed.connect(on_cvar_value_changed) # Listen to changes
+		# Update the UI
 		%CVarName.text = currently_selected_cvar.cvar_name
 		if not %CVarValue.has_focus(): # avoid changing the text while the user is typing
 			%CVarValue.text = str(currently_selected_cvar.value)
-		%CVarType.select(currently_selected_cvar.value_type)
-		if not %CVarDescription.has_focus():
+		%CVarType.select(currently_selected_cvar.value_type) # set proper data type
+		if not %CVarDescription.has_focus(): # try not to
 			%CVarDescription.text = currently_selected_cvar.description
 
-var items : Array
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,9 +51,10 @@ func _ready() -> void:
 	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
 	root.set_text(0, "root")
 
-	walk_cvar_dir(root, services.CVars.tree.root_dir)
+	walk_cvar_dir(root, services.CVars.tree.root_dir) # start at the CVarTree root directory
 
 
+## Recursively explore a CVarDirectory and build TreeItems that represent it
 func walk_cvar_dir(root : TreeItem, dir: CVarDirectory):
 	for i in dir.contents.keys():
 		var item : TreeItem = %Tree.create_item(root)
@@ -106,6 +111,7 @@ func _on_tree_cell_selected() -> void:
 		%CVarDirectoryDescription.text = cvar_item.description
 
 	%UUID.text = str(cvar_item.uuid)
+
 
 func _on_c_var_name_text_submitted(new_text: String) -> void:
 	if is_adding_cvar:
@@ -187,18 +193,15 @@ func _on_c_var_type_item_selected(index: int) -> void:
 func _on_c_var_description_text_changed() -> void:
 	if is_adding_cvar:
 		return
-
 	currently_selected_cvar.description = %CVarDescription.text
-	#cvar_item.got_dirty.emit() # let the CVarTree know it needs to save
 
 
 func _on_c_var_value_focus_exited() -> void:
 	if is_adding_cvar:
 		return
-	var value : Variant = type_convert(str_to_var(%CVarValue.text), currently_selected_cvar.value_type)
-	if value == null:
-		return
-	currently_selected_cvar.value = value
+
+	if is_instance_valid(currently_selected_cvar):
+		currently_selected_cvar.value = %CVarValue.text
 
 
 func _on_delete_button_pressed() -> void:
@@ -233,7 +236,6 @@ func _on_popup_window_input(event: InputEvent) -> void:
 func _on_c_var_value_text_changed(new_text: String) -> void:
 	if is_adding_cvar:
 		return
-	var value : Variant = type_convert(str_to_var(%CVarValue.text), currently_selected_cvar.value_type)
-	if value == null:
-		return
-	currently_selected_cvar.value = value
+
+	if is_instance_valid(currently_selected_cvar):
+		currently_selected_cvar.value = new_text

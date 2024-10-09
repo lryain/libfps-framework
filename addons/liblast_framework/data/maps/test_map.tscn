@@ -43,10 +43,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_rwum3"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_ks5nr"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5pwqn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5xvu"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_qrwv7")
@@ -62,11 +62,11 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_rwum3")
+shader_parameter/texture_emission = SubResource("ViewportTexture_ks5nr")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_5pwqn")
+material = SubResource("ShaderMaterial_b5xvu")
 size = Vector2(3, 1.655)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]

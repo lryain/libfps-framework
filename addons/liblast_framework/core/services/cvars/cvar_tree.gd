@@ -1,6 +1,6 @@
 @tool
 # This class contains a heirarchy of CVars that can be attached to or overlaid on top of another
-class_name CVarTree
+class_name CVarTree extends Resource
 
 ## Root directory of the tree. Analogous to a root directory in a Unix-like filesystem
 var root_dir : CVarDirectory
