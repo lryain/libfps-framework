@@ -31,59 +31,8 @@ enum LFAccessLevel {
 	LFA_CLIENT, ## client-side game logic and code run from maps, mods, mutators etc
 	}
 
-
 const MAX_LFA_TOKENS = 32
 var lfa_tokens_issued_count : int = 0
-
-static var _lfa_level_by_token: Dictionary = {
-	# PackedByteArray : LFAccessLevel
-}
-
-## Gives back information if a holder of a given LFA Token has read or write access to a resource protected with given permissions
-static func lfa_check_access(lfa_token: PackedByteArray, permissions: LFPermissionFlags, write_access: bool = false) -> bool:
-	if not _lfa_level_by_token.keys().has(lfa_token):
-		push_error("Unknown LFA Token used: ", lfa_token.hex_encode())
-		return false
-
-	var privilage = get_lfa_level(lfa_token)
-
-	match privilage:
-		LFAccessLevel.LFA_CORE:
-			if write_access:
-				return permissions & LFPermissionFlags.LFP_CORE_WRITE
-			else:
-				return permissions & LFPermissionFlags.LFP_CORE_READ
-		LFAccessLevel.LFA_USER:
-			if write_access:
-				return permissions & LFPermissionFlags.LFP_USER_WRITE
-			else:
-				return permissions & LFPermissionFlags.LFP_USER_READ
-		LFAccessLevel.LFA_SERVER:
-			if write_access:
-				return permissions & LFPermissionFlags.LFP_SERVER_WRITE
-			else:
-				return permissions & LFPermissionFlags.LFP_SERVER_READ
-		LFAccessLevel.LFA_CLIENT:
-			if write_access:
-				return permissions & LFPermissionFlags.LFP_CLIENT_WRITE
-			else:
-				return permissions & LFPermissionFlags.LFP_CLIENT_READ
-	return true
-
-
-static func get_lfa_level(lfa_token: PackedByteArray) -> LFAccessLevel:
-	return _lfa_level_by_token[lfa_token]
-
-
-func _generate_lfa_token(lf_access_level: LFAccessLevel):
-	lfa_tokens_issued_count += 1
-	assert(lfa_tokens_issued_count <= MAX_LFA_TOKENS, "LFA Token count limit exceded")
-
-	var c = Crypto.new()
-	var token = c.generate_random_bytes(64)
-	_lfa_level_by_token[token] = lf_access_level
-	#print("Issued token nr. ", lfa_tokens_issued_count)
-	return token
 
 
 @export var services_path = "res://addons/liblast_framework/core/services/"
@@ -106,65 +55,9 @@ const LF_LOG_ERROR_STACK_PREFIX: String = "[color=444444]"
 var services : Dictionary
 
 
-func _get_property_list() -> Array[Dictionary]:
-	return [{}]
-
-
-func _get(property: StringName) -> Variant:
-	return null
-
-
-func _set(property: StringName, value: Variant) -> bool:
-	return false
-
-
-## TODO decouple log to Logger?
-static func lf_log(message):
-	print_rich(LF_LOG_PREFIX, message)
-
-
-static func lf_log_error(message):
-	var stack = get_stack()
-	stack.remove_at(0) # remove this level
-	var stack_str : String = ""
-	for i in stack:
-		stack_str += "\n%d: %s:%d @ %s" % [stack.find(i), i.source, i.line, i.function]
-	print_rich(LF_LOG_ERROR_PREFIX, message, LF_LOG_ERROR_STACK_PREFIX, stack_str)
-
-
-func spawn_main_menu():
-	var main_menu = load("res://addons/liblast_framework/gui/gui.tscn").instantiate()
-	main_menu.name = "MainMenu"
-	main_menu.services = services
-	main_menu._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
-	main_menu._console_lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
-	main_menu._cvar_editor_lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
-	add_child(main_menu)
-
-
-#func spawn_console():
-	#var console = load("res://addons/liblast_framework/gui/console/console.tscn").instantiate()
-	#console.name = "Console"
-	#console.services = services
-	#console._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
-	#add_child(console)
-#
-
-#func spawn_cvar_editor():
-	#var cvar_editor = load("res://addons/liblast_framework/experiments/cvars/cvar_editor.tscn").instantiate()
-	#cvar_editor.name = "CVarTree"
-	#cvar_editor.services = services
-	#cvar_editor._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
-	#add_child(cvar_editor)
-
-
-#static func register_tool(tool):
-	#if tool is Console:
-		#print("Console!")
-	#elif tool is CVarEditor:
-		#print("CVarEditor")
-	#else:
-		#push_error("Invalid tool!")
+static var _lfa_level_by_token: Dictionary = {
+	# PackedByteArray : LFAccessLevel
+}
 
 
 func _init() -> void:
@@ -279,3 +172,112 @@ func _self_test():
 	#lfa_check_access("DEADBEEF".hex_decode(), Core.LFPermissionFlags.LFP_USER_WRITE, true) # Testing if invalid tokens will be detected
 
 	print("core self-test passed.")
+
+
+## Gives back information if a holder of a given LFA Token has read or write access to a resource protected with given permissions
+static func lfa_check_access(lfa_token: PackedByteArray, permissions: LFPermissionFlags, write_access: bool = false) -> bool:
+	if not _lfa_level_by_token.keys().has(lfa_token):
+		push_error("Unknown LFA Token used: ", lfa_token.hex_encode())
+		return false
+
+	var privilage = get_lfa_level(lfa_token)
+
+	match privilage:
+		LFAccessLevel.LFA_CORE:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_CORE_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_CORE_READ
+		LFAccessLevel.LFA_USER:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_USER_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_USER_READ
+		LFAccessLevel.LFA_SERVER:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_SERVER_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_SERVER_READ
+		LFAccessLevel.LFA_CLIENT:
+			if write_access:
+				return permissions & LFPermissionFlags.LFP_CLIENT_WRITE
+			else:
+				return permissions & LFPermissionFlags.LFP_CLIENT_READ
+	return true
+
+
+static func get_lfa_level(lfa_token: PackedByteArray) -> LFAccessLevel:
+	return _lfa_level_by_token[lfa_token]
+
+
+func _generate_lfa_token(lf_access_level: LFAccessLevel):
+	lfa_tokens_issued_count += 1
+	assert(lfa_tokens_issued_count <= MAX_LFA_TOKENS, "LFA Token count limit exceded")
+
+	var c = Crypto.new()
+	var token = c.generate_random_bytes(64)
+	_lfa_level_by_token[token] = lf_access_level
+	#print("Issued token nr. ", lfa_tokens_issued_count)
+	return token
+
+
+## TODO decouple log to Logger?
+static func lf_log(message):
+	print_rich(LF_LOG_PREFIX, message)
+
+
+static func lf_log_error(message):
+	var stack = get_stack()
+	stack.remove_at(0) # remove this level
+	var stack_str : String = ""
+	for i in stack:
+		stack_str += "\n%d: %s:%d @ %s" % [stack.find(i), i.source, i.line, i.function]
+	print_rich(LF_LOG_ERROR_PREFIX, message, LF_LOG_ERROR_STACK_PREFIX, stack_str)
+
+
+func spawn_main_menu():
+	var main_menu = load("res://addons/liblast_framework/gui/gui.tscn").instantiate()
+	main_menu.name = "MainMenu"
+	main_menu.services = services
+	main_menu._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
+	main_menu._console_lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
+	main_menu._cvar_editor_lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
+	add_child(main_menu)
+
+
+#func spawn_console():
+	#var console = load("res://addons/liblast_framework/gui/console/console.tscn").instantiate()
+	#console.name = "Console"
+	#console.services = services
+	#console._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_USER)
+	#add_child(console)
+#
+
+#func spawn_cvar_editor():
+	#var cvar_editor = load("res://addons/liblast_framework/experiments/cvars/cvar_editor.tscn").instantiate()
+	#cvar_editor.name = "CVarTree"
+	#cvar_editor.services = services
+	#cvar_editor._lfa_token = _generate_lfa_token(LFAccessLevel.LFA_CORE)
+	#add_child(cvar_editor)
+
+
+#static func register_tool(tool):
+	#if tool is Console:
+		#print("Console!")
+	#elif tool is CVarEditor:
+		#print("CVarEditor")
+	#else:
+		#push_error("Invalid tool!")
+
+
+## Locking access
+func _get_property_list() -> Array[Dictionary]:
+	return [{}]
+
+## Locking access
+func _get(property: StringName) -> Variant:
+	return null
+
+## Locking access
+func _set(property: StringName, value: Variant) -> bool:
+	return false
