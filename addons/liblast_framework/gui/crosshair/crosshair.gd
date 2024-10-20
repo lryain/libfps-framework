@@ -12,7 +12,8 @@ extends CenterContainer
 @export var circle_color : Color = Color.WHITE : set = redraw
 
 func _ready():
-	resized.connect(redraw.bind(null))
+	#resized.connect(redraw.bind(null))
+	get_tree().get_root().size_changed.connect(redraw.bind(null))
 	
 	# the main window maximising breaks the draw
 	#draw_node.connect("size_changed", redraw)
@@ -22,6 +23,11 @@ func mod(new_alpha):
 
 func redraw(_value): 
 	queue_redraw()
+
+
+#func _notification(what):
+	#if what == NOTIFICATION_WM_SIZE_CHANGED:
+		#queue_redraw()
 
 func _draw():
 	#print(Engine.get_frames_drawn())

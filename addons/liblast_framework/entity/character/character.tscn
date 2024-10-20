@@ -1,12 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=8 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
-[ext_resource type="Resource" uid="uid://cgnitqychwyxe" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/springmore.tres" id="5_bke8n"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
-[ext_resource type="Resource" uid="uid://cg1qcymkm0b5i" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/rk48.tres" id="7_enikp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
@@ -50,7 +48,6 @@ script = ExtResource("2_ixyd0")
 character = NodePath("../..")
 head = NodePath("..")
 hitscan = NodePath("Hitscan")
-current_weapon = ExtResource("5_bke8n")
 
 [node name="Hitscan" type="RayCast3D" parent="Head/WeaponRight"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.327, 0.647)
@@ -65,7 +62,6 @@ script = ExtResource("2_ixyd0")
 character = NodePath("../..")
 head = NodePath("..")
 hitscan = NodePath("Hitscan")
-current_weapon = ExtResource("7_enikp")
 hand = 1
 
 [node name="Hitscan" type="RayCast3D" parent="Head/WeaponLeft"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgl2lo1e6d0op"
-path="res://.godot/imported/test_card_520p.svg-7eb587c1e86e1fecc340785916e0d198.ctex"
+uid="uid://cgnfqc8yxj3vd"
+path="res://.godot/imported/test1.png-1f4b39fde6f348eec80d6993858cf00f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/liblast_framework/data/textures/test_card_520p.svg"
-dest_files=["res://.godot/imported/test_card_520p.svg-7eb587c1e86e1fecc340785916e0d198.ctex"]
+source_file="res://addons/liblast_framework/data/textures/basic/test1.png"
+dest_files=["res://.godot/imported/test1.png-1f4b39fde6f348eec80d6993858cf00f.ctex"]
 
 [params]
 
@@ -32,6 +32,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
