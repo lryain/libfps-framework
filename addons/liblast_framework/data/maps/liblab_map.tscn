@@ -1,6 +1,7 @@
-[gd_scene load_steps=24 format=3 uid="uid://7fenro8tq6qk"]
+[gd_scene load_steps=25 format=3 uid="uid://7fenro8tq6qk"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_o63pp"]
+[ext_resource type="LightmapGIData" uid="uid://bg42lwi0mkbji" path="res://addons/liblast_framework/data/maps/liblab/liblab_map.lmbake" id="2_8u811"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_xf4on"]
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_n1j2v"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="5_srma4"]
@@ -40,10 +41,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_eapw4"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_7byrx"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7o8q"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15778"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("9_5jtsm")
@@ -59,11 +60,11 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_eapw4")
+shader_parameter/texture_emission = SubResource("ViewportTexture_7byrx")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_c7o8q")
+material = SubResource("ShaderMaterial_15778")
 size = Vector2(3, 1.655)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]
@@ -71,6 +72,9 @@ size = Vector2(3, 1.655)
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
 script = ExtResource("1_o63pp")
 preview_camera = NodePath("PreviewCamera")
+
+[node name="LightmapGI" type="LightmapGI" parent="."]
+light_data = ExtResource("2_8u811")
 
 [node name="PreviewCamera" type="Camera3D" parent="."]
 transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
@@ -86,6 +90,8 @@ environment = SubResource("Environment_f5t72")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 shadow_enabled = true
+directional_shadow_split_3 = 0.351
+directional_shadow_max_distance = 350.0
 
 [node name="WelcomeMessage" type="Label3D" parent="Environment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.83602, -15.1591)
