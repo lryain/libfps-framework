@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://clnemqne1b3dn"]
+
+[ext_resource type="Shader" uid="uid://baiu15763ev41" path="res://data/development/prototypes/enviro_ubershader/shaders/uber_enviro_shader.tres" id="1_42jda"]
+[ext_resource type="Texture2D" uid="uid://cvt82l67lknwt" path="res://data/development/prototypes/enviro_ubershader/textures/overlay_algae_01_albedo.png" id="5_01wjk"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dsa3x"]
+seed = 17
+frequency = 0.0015
+fractal_octaves = 7
+fractal_lacunarity = 2.82
+fractal_gain = 1.34
+fractal_weighted_strength = 0.1
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_iy8so"]
+width = 128
+height = 128
+depth = 128
+seamless = true
+noise = SubResource("FastNoiseLite_dsa3x")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_42jda")
+shader_parameter/Layer_2_BaseColor = ExtResource("5_01wjk")
+shader_parameter/World_Noise = SubResource("NoiseTexture3D_iy8so")

@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cnw0fyee3g573"]
+
+[ext_resource type="Shader" uid="uid://c0die4rs86o7c" path="res://data/development/prototypes/enviro_ubershader/shaders/uber_enviro_shader2.tres" id="1_pjn51"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pjn51")
