@@ -11,9 +11,14 @@ extends Resource
 @export var scenes : Array[PackedScene] # or Script
 
 @export_category("Resource Directories")
+@export_group("Audio")
 @export_dir var audio_music: Array[String]
 @export_dir var audio_sfx: Array[String]
+@export var audio_types : Array[String] = ["mp3", "wav", "ogg"]
+@export_group("Textures")
 @export_dir var textures: Array[String]
+@export var texture_types : Array[String] = ["png", "jpg", "jpeg", "bmp", "tga", "webp"]
+@export_group("Materials")
 @export_dir var materials: Array[String]
-# hmmm
-#@onready var game_path = OS.get_executable_path().get_base_dir()
+@export var material_types : Array[String] = ["tres"]
+
