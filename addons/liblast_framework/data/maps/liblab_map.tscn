@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dhpw38odnc71k"]
+[gd_scene load_steps=26 format=3 uid="uid://dhpw38odnc71k"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_o63pp"]
 [ext_resource type="LightmapGIData" uid="uid://c2ewbll0utft4" path="res://addons/liblast_framework/data/maps/liblab/liblab_map.lmbake" id="2_8u811"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/components/item/pickup/item_pickup.gd" id="10_637dy"]
 [ext_resource type="PackedScene" uid="uid://2p40nbgorvs2" path="res://addons/liblast_framework/data/models/weapon/springmore.gltf" id="11_mfhxy"]
 [ext_resource type="PackedScene" uid="uid://bl4ssj23eua5w" path="res://addons/liblast_framework/data/maps/liblab/gltf/bless_test.gltf" id="12_ulf1b"]
+[ext_resource type="Script" path="res://addons/utilities/bless/profile_manager.gd" id="13_aqqvv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -153,5 +154,8 @@ visible = false
 
 [node name="Scene Collection" parent="Level/bless_test" index="0"]
 visible = false
+
+[node name="BlessProfileManager" type="Node" parent="."]
+script = ExtResource("13_aqqvv")
 
 [editable path="Level/bless_test"]
