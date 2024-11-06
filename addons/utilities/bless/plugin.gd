@@ -1,11 +1,15 @@
 @tool
 extends EditorPlugin
-class_name BlessPlugin
 
-func _enter_tree():
-	pass
+var dock: Control
 
-func _exit_tree():
-	# Clean-up of the plugin goes here.
-	## we dont clean up the path hash/ UUID... try and keep hold of it!
-	pass
+func _enter_tree() -> void:
+	# Create the dock
+	dock = preload("res://addons/utilities/bless/dock/bless_dock.tscn").instantiate()
+	# Add the dock to the editor
+	add_control_to_dock(DOCK_SLOT_RIGHT_UL, dock)
+
+func _exit_tree() -> void:
+	# Clean-up of the plugin goes here
+	remove_control_from_docks(dock)
+	dock.free()
