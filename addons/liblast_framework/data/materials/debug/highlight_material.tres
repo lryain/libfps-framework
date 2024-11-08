@@ -3,3 +3,4 @@
 [resource]
 transparency = 1
 albedo_color = Color(0, 0.972549, 0, 0.45098)
+roughness = 0.0
