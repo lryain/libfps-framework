@@ -21,4 +21,3 @@ extends Resource
 @export_group("Materials")
 @export_dir var materials: Array[String]
 @export var material_types : Array[String] = ["tres"]
-
