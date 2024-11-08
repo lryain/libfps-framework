@@ -7,10 +7,10 @@ var library = []
 ## if this list gets very long, we can one day procedurally import these classes.
 func _init():
 	var load_order = [
+					GLTFDocumentExtensionKHR_XMP.new(),
 					GLTFDocumentExtensionGODOTNodeLock.new(),
 					GLTFDocumentExtensionKHRNodeVisibility.new(),
-					GLTFDocumentExtensionKHR_XMP.new(),
-					GLTFDocumentExtensionOMIPhysicsFilter.new(),
+					GLTFDocumentExtensionOMIPhysicsBody.new(),
 					GLTFDocumentExtensionOMIPhysicsJoint.new(),
 					GLTFDocumentExtensionOMISpawnPoint.new(),
 					GLTFDocumentExtensionKHRAudioEmitter.new(),
