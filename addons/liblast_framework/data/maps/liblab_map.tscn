@@ -1,30 +1,280 @@
-[gd_scene load_steps=13 format=3 uid="uid://dhpw38odnc71k"]
+[gd_scene load_steps=51 format=4 uid="uid://dhpw38odnc71k"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_o63pp"]
 [ext_resource type="LightmapGIData" uid="uid://c2ewbll0utft4" path="res://addons/liblast_framework/data/maps/liblab/liblab_map.lmbake" id="2_8u811"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_xf4on"]
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_n1j2v"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="5_srma4"]
-[ext_resource type="Script" path="res://addons/liblast_framework/components/item/pickup/item_pickup.gd" id="10_637dy"]
-[ext_resource type="PackedScene" uid="uid://2p40nbgorvs2" path="res://addons/liblast_framework/data/models/weapon/springmore.gltf" id="11_mfhxy"]
+[ext_resource type="Texture2D" path="res://addons/liblast_framework/data/textures/lroc_color_poles_8k.webp" id="6_aag4f"]
+[ext_resource type="Texture2D" uid="uid://d3l45s67mghdc" path="res://addons/liblast_framework/data/maps/liblab/gltf/Image_0.png" id="7_luxb6"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
-sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
-ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_wwjn5"]
+turbidity = 0.0
+sun_disk_scale = 56.37
+energy_multiplier = 2.0
 
-[sub_resource type="Sky" id="Sky_y031y"]
-sky_material = SubResource("ProceduralSkyMaterial_bp88h")
+[sub_resource type="Sky" id="Sky_eriw5"]
+sky_material = SubResource("PhysicalSkyMaterial_wwjn5")
 
 [sub_resource type="Environment" id="Environment_f5t72"]
 background_mode = 2
-sky = SubResource("Sky_y031y")
+background_color = Color(1, 0.687109, 0.928574, 1)
+sky = SubResource("Sky_eriw5")
 tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gjnum"]
 points = PackedVector3Array(-1000, -0.05, -1000, -1000, 0.05, -1000, 1000, -0.05, -1000, -1000, -0.05, 1000, -1000, 0.05, 1000, 1000, 0.05, -1000, 1000, -0.05, 1000, 1000, 0.05, 1000)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1swoi"]
+data = PackedVector3Array(1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xsvsv"]
+load_path = "res://.godot/imported/Image_0.png-317121935b347fe60244950cb9f61e6e.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_utltt"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1hi3h"]
+load_path = "res://.godot/imported/Image_2.png-6705b1bd751e79dc5f64cb8dc6ac7dcc.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g8pqr"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qgtw3"]
+load_path = "res://.godot/imported/Image_2.png-6705b1bd751e79dc5f64cb8dc6ac7dcc.s3tc.ctex"
+
+[sub_resource type="Gradient" id="Gradient_c7pph"]
+colors = PackedColorArray(1, 0, 0, 1, 0.585396, 0.585397, 0.585397, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_adgcj"]
+frequency = 0.0065
+offset = Vector3(-626.37, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nunro"]
+width = 128
+height = 128
+in_3d_space = true
+color_ramp = SubResource("Gradient_c7pph")
+noise = SubResource("FastNoiseLite_adgcj")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mjn6r"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsjxt"]
+resource_name = "Glass"
+transparency = 1
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = SubResource("CompressedTexture2D_xsvsv")
+metallic = 1.0
+metallic_specular = 1.0
+metallic_texture = SubResource("CompressedTexture2D_g8pqr")
+metallic_texture_channel = 2
+roughness = 0.2
+roughness_texture = SubResource("CompressedTexture2D_mjn6r")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = SubResource("CompressedTexture2D_qgtw3")
+ao_light_affect = 1.0
+ao_texture = SubResource("CompressedTexture2D_utltt")
+heightmap_scale = 16.0
+heightmap_texture = SubResource("CompressedTexture2D_1hi3h")
+refraction_scale = 0.13
+refraction_texture = SubResource("NoiseTexture2D_nunro")
+grow_amount = -16.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vsy80"]
+resource_name = "glass_Cube"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("/5//f/+f/3//n/9//1//f/9f/3//X/9//5//P/+f/z//n/8//1//P/9f/z//X/8//5//v//f/3//n/+//1//v/8f/3//X/+//58AAP/f/z//n////18AAP8f/z//X///"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AQATAA0AAQAHABMACQASAAYACQAVABIAFwAOABQAFwARAA4AEAAKAAQAEAAWAAoABQAIAAIABQALAAgADwAAAAwADwADAAAA"),
+"material": SubResource("StandardMaterial3D_bsjxt"),
+"name": "Glass",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA////////AAD///////8AAFTV//8AAAAA/////wAAAAD/v///AAAAAFTV/////////7///////////////////1TV//8AAP///7///wAA////v///AAD//1TVAAD//wAA//8AAP//AAD//wAA//8AAFTVAAAAAAAA//8AAAAAAAD/vwAAAAAAAFTVAAD//////78AAP///////wAA/////1TVAAAAAP///78AAAAA////vwAAAAD//1TV/7//v/9//7+qKqoq/7//vwAA/3+qKqoq//////9//7+qKqoq/////wAA/3+qKqoq/7//v/9//79U1VTV/7//vwAA/39U1VTV//////9//79U1VTV/////wAA/39U1VTV")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kj8m0"]
+load_path = "res://.godot/imported/Image_0.png-317121935b347fe60244950cb9f61e6e.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8usgp"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3d32k"]
+load_path = "res://.godot/imported/Image_2.png-6705b1bd751e79dc5f64cb8dc6ac7dcc.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_msl5i"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_68mjx"]
+load_path = "res://.godot/imported/Image_2.png-6705b1bd751e79dc5f64cb8dc6ac7dcc.s3tc.ctex"
+
+[sub_resource type="Gradient" id="Gradient_ndrba"]
+colors = PackedColorArray(1, 0, 0, 1, 0.585396, 0.585397, 0.585397, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a56uh"]
+frequency = 0.0065
+offset = Vector3(-626.37, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bdlcx"]
+width = 128
+height = 128
+in_3d_space = true
+color_ramp = SubResource("Gradient_ndrba")
+noise = SubResource("FastNoiseLite_a56uh")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a0h1f"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_55sn5"]
+resource_name = "Glass"
+transparency = 4
+cull_mode = 2
+depth_draw_mode = 2
+no_depth_test = true
+diffuse_mode = 3
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = SubResource("CompressedTexture2D_kj8m0")
+metallic = 1.0
+metallic_specular = 1.0
+metallic_texture = SubResource("CompressedTexture2D_msl5i")
+metallic_texture_channel = 2
+roughness = 0.2
+roughness_texture = SubResource("CompressedTexture2D_a0h1f")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = SubResource("CompressedTexture2D_68mjx")
+ao_light_affect = 1.0
+ao_texture = SubResource("CompressedTexture2D_8usgp")
+heightmap_scale = 16.0
+heightmap_texture = SubResource("CompressedTexture2D_3d32k")
+refraction_enabled = true
+refraction_scale = 0.13
+refraction_texture = SubResource("NoiseTexture2D_bdlcx")
+grow_amount = -16.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_g25rt"]
+material = SubResource("StandardMaterial3D_55sn5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2i3e"]
+albedo_texture = ExtResource("6_aag4f")
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6gff"]
+size = Vector3(50, 0.1, 50)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0caon"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2k15l"]
+load_path = "res://.godot/imported/Image_2.png-6705b1bd751e79dc5f64cb8dc6ac7dcc.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vgpsu"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f48fh"]
+load_path = "res://.godot/imported/Image_2.png-6705b1bd751e79dc5f64cb8dc6ac7dcc.s3tc.ctex"
+
+[sub_resource type="Gradient" id="Gradient_pm1a8"]
+colors = PackedColorArray(1, 0, 0, 1, 0.585396, 0.585397, 0.585397, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3qdo4"]
+frequency = 0.0065
+offset = Vector3(-626.37, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_crtc5"]
+width = 128
+height = 128
+in_3d_space = true
+color_ramp = SubResource("Gradient_pm1a8")
+noise = SubResource("FastNoiseLite_3qdo4")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s5ars"]
+load_path = "res://.godot/imported/Image_1.png-aeae7d8d9767eea8e525e586a39c172b.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fg5kr"]
+resource_name = "Glass"
+transparency = 1
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("7_luxb6")
+metallic = 1.0
+metallic_specular = 1.0
+metallic_texture = SubResource("CompressedTexture2D_vgpsu")
+metallic_texture_channel = 2
+roughness = 0.2
+roughness_texture = SubResource("CompressedTexture2D_s5ars")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = SubResource("CompressedTexture2D_f48fh")
+ao_light_affect = 1.0
+ao_texture = SubResource("CompressedTexture2D_0caon")
+heightmap_scale = 16.0
+heightmap_texture = SubResource("CompressedTexture2D_2k15l")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_crtc5")
+grow_amount = -16.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_oclg7"]
+material = SubResource("StandardMaterial3D_fg5kr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leqou"]
+resource_name = "Glass"
+transparency = 1
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = SubResource("CompressedTexture2D_xsvsv")
+metallic = 1.0
+metallic_specular = 1.0
+metallic_texture = SubResource("CompressedTexture2D_g8pqr")
+metallic_texture_channel = 2
+roughness = 0.2
+roughness_texture = SubResource("CompressedTexture2D_mjn6r")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = SubResource("CompressedTexture2D_qgtw3")
+ao_light_affect = 1.0
+ao_texture = SubResource("CompressedTexture2D_utltt")
+heightmap_scale = 16.0
+heightmap_texture = SubResource("CompressedTexture2D_1hi3h")
+refraction_scale = 0.13
+refraction_texture = SubResource("NoiseTexture2D_nunro")
+grow_amount = -16.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_7v1pm"]
+material = SubResource("StandardMaterial3D_leqou")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_48alq"]
+resource_name = "Glass"
+transparency = 1
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = SubResource("CompressedTexture2D_xsvsv")
+metallic = 1.0
+metallic_specular = 1.0
+metallic_texture = SubResource("CompressedTexture2D_g8pqr")
+metallic_texture_channel = 2
+roughness = 0.2
+roughness_texture = SubResource("CompressedTexture2D_mjn6r")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = SubResource("CompressedTexture2D_qgtw3")
+ao_light_affect = 1.0
+ao_texture = SubResource("CompressedTexture2D_utltt")
+heightmap_scale = 16.0
+heightmap_texture = SubResource("CompressedTexture2D_1hi3h")
+refraction_scale = 0.13
+refraction_texture = SubResource("NoiseTexture2D_nunro")
+grow_amount = -16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_wua5j"]
+material = SubResource("StandardMaterial3D_48alq")
 
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
 script = ExtResource("1_o63pp")
@@ -66,13 +316,53 @@ shape = SubResource("ConvexPolygonShape3D_gjnum")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09027, 0)
 visible = false
 
-[node name="ItemPickup" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.12137)
-script = ExtResource("10_637dy")
-scene = ExtResource("11_mfhxy")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemPickup"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("SphereShape3D_6pulc")
-
 [node name="Level" type="Node3D" parent="."]
+
+[node name="glass" type="Node3D" parent="Level"]
+transform = Transform3D(-0.999969, 0, 0.00792372, 0, 1, 0, -0.00792372, 0, -0.999969, 0, 0, 0)
+
+[node name="CubeBody" type="StaticBody3D" parent="Level/glass"]
+transform = Transform3D(0.16634, -0.0225985, 0.0154231, -0.000181839, 0.999737, 0.00035903, 0.986068, 0.00399653, -0.00260167, 0.0020826, 3.20093, 0.262823)
+
+[node name="CubeBodyShape" type="CollisionShape3D" parent="Level/glass/CubeBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 1.45519e-11, -1.90735e-06, 0, 1, -1.51866, 0.0159791, -45.264)
+shape = SubResource("ConcavePolygonShape3D_1swoi")
+
+[node name="Cube" type="MeshInstance3D" parent="Level/glass/CubeBody"]
+transform = Transform3D(1, 0, 0, 0, 1, -5.09317e-11, -9.53674e-07, 2.57045e-07, 1, -1.4613, -1.08838, -49.38)
+mesh = SubResource("ArrayMesh_vsy80")
+
+[node name="CubeBody2" type="StaticBody3D" parent="Level/glass"]
+transform = Transform3D(1, 0.000181843, 3.26399e-08, -0.000181842, 0.999737, 0.00035903, -2.08803e-06, 0.0229485, -0.015641, 0.00475423, 3.20093, 0.599981)
+
+[node name="CubeBodyShape" type="CollisionShape3D" parent="Level/glass/CubeBody2"]
+shape = SubResource("ConcavePolygonShape3D_1swoi")
+
+[node name="Cube" type="MeshInstance3D" parent="Level/glass/CubeBody2"]
+transform = Transform3D(-0.965926, -0.00045053, 0.258819, -0.000264634, 1, 0.000753088, -0.258819, 0.00065887, -0.965926, 0.877028, -0.00175524, 0.444199)
+mesh = SubResource("QuadMesh_g25rt")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.813275, 1.15395, -2.03948)
+light_color = Color(0.792157, 1, 1, 1)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775961, 1.61717, -1.22691)
+light_color = Color(0.995721, 0.839175, 0.765552, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+material_override = SubResource("StandardMaterial3D_a2i3e")
+mesh = SubResource("BoxMesh_e6gff")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0.846639, 0.268373, 0.459541, 0, 0.863528, -0.504302, -0.532167, 0.426962, 0.731096, 0.56655, 2.67979, -2.06391)
+mesh = SubResource("BoxMesh_oclg7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0677982, 3.02034, 0)
+mesh = SubResource("BoxMesh_7v1pm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0677982, 1.40797, 0)
+mesh = SubResource("SphereMesh_wua5j")

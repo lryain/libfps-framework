@@ -1,4 +1,4 @@
-class_name GLTFPhysicsFilter
+class_name PhysicsFilter
 extends Resource
 
 
@@ -163,15 +163,15 @@ func to_dictionary() -> Dictionary:
 	return dict
 
 
-static func from_collision_object(collision_object: CollisionObject3D) -> GLTFPhysicsFilter:
-	var ret := GLTFPhysicsFilter.new()
+static func from_collision_object(collision_object: CollisionObject3D) -> PhysicsFilter:
+	var ret := PhysicsFilter.new()
 	ret.collision_layer = collision_object.collision_layer
 	ret.collision_mask = collision_object.collision_mask
 	return ret
 
 
-static func from_dictionary(dict: Dictionary) -> GLTFPhysicsFilter:
-	var ret := GLTFPhysicsFilter.new()
+static func from_dictionary(dict: Dictionary) -> PhysicsFilter:
+	var ret := PhysicsFilter.new()
 	if dict.has("collisionSystems"):
 		ret.collision_systems = dict["collisionSystems"]
 	if dict.has("collideWithSystems"):

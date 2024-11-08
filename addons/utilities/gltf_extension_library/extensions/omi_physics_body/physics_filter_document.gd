@@ -1,8 +1,8 @@
-class_name OMIPhysicsBodyCollisionFilterGLTFDocumentExtension
+class_name GLTFDocumentExtensionOMIPhysicsBody
 extends GLTFDocumentExtension
 
 
-@export var collision_filter_type: GLTFPhysicsFilter.FilterType = GLTFPhysicsFilter.FilterType.AUTOMATIC
+@export var collision_filter_type: PhysicsFilter.FilterType = PhysicsFilter.FilterType.AUTOMATIC
 
 
 func _import_preflight(gltf_state: GLTFState, extensions: PackedStringArray) -> Error:
@@ -17,9 +17,9 @@ func _import_preflight(gltf_state: GLTFState, extensions: PackedStringArray) -> 
 	if not omi_physics_body_doc_ext.has("collisionFilters"):
 		return ERR_SKIP
 	var collision_filters_json: Array = omi_physics_body_doc_ext["collisionFilters"]
-	var physics_filters: Array[GLTFPhysicsFilter] = []
+	var physics_filters: Array[PhysicsFilter] = []
 	for collision_filter in collision_filters_json:
-		var filter := GLTFPhysicsFilter.from_dictionary(collision_filter)
+		var filter := PhysicsFilter.from_dictionary(collision_filter)
 		physics_filters.append(filter)
 	gltf_state.set_additional_data("GLTFPhysicsCollisionFilters", physics_filters)
 	return OK
@@ -77,7 +77,7 @@ func _convert_scene_node(gltf_state: GLTFState, gltf_node: GLTFNode, scene_node:
 	var collision_object: CollisionObject3D = _get_collision_object(scene_node)
 	if collision_object == null:
 		return
-	var physics_filter := GLTFPhysicsFilter.from_collision_object(collision_object)
+	var physics_filter := PhysicsFilter.from_collision_object(collision_object)
 	physics_filter.calculate_systems_from_layer_mask(collision_filter_type)
 	gltf_node.set_additional_data("GLTFPhysicsCollisionFilter", physics_filter)
 
@@ -90,7 +90,7 @@ func _get_or_create_state_filters_in_state(gltf_state: GLTFState) -> Array:
 	return collision_filters
 
 
-func _insert_filter_in_state(gltf_state: GLTFState, physics_filter: GLTFPhysicsFilter) -> int:
+func _insert_filter_in_state(gltf_state: GLTFState, physics_filter: PhysicsFilter) -> int:
 	var filter_dict: Dictionary = physics_filter.to_dictionary()
 	if filter_dict.is_empty():
 		return -1
