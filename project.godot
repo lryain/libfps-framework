@@ -22,7 +22,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dimensions/plugin.cfg", "res://addons/liblast_framework/plugin.cfg", "res://addons/utilities/bless/plugin.cfg", "res://addons/utilities/camera_preview/plugin.cfg", "res://addons/utilities/class_factory/plugin.cfg", "res://addons/utilities/dimensions/plugin.cfg", "res://addons/utilities/gltf_extension_library/plugin.cfg")
+enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg", "res://addons/utilities/bless/plugin.cfg", "res://addons/utilities/camera_preview/plugin.cfg", "res://addons/utilities/class_factory/plugin.cfg", "res://addons/utilities/gltf_extension_library/plugin.cfg")
 
 [file_customization]
 
@@ -166,6 +166,12 @@ look_down={
 "events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":3,"axis_value":1.0,"script":null)
 ]
 }
+
+[layer_names]
+
+3d_physics/layer_1="Layer 1"
+3d_physics/layer_2="Layer 2"
+3d_physics/layer_3="Layer 3"
 
 [shader_globals]
 

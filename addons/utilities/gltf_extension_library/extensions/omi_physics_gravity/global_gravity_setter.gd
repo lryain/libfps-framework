@@ -1,4 +1,6 @@
 class_name GlobalGravitySetter
+
+##TODO could be RefCounted.
 extends Node
 
 
