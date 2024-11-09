@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr11x5imv6k72"
-path="res://.godot/imported/PilotSeat3D.svg-6e7f2d0ef44ec2ae68d3d52c5a63434e.ctex"
+uid="uid://duyicn5d75dej"
+path="res://.godot/imported/PilotedVehicleBody3D.svg-ead4225e465c2eb4f6919618d76bd2eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/utilities/gltf_extension_library/extensions/omi_vehicle/nodes/icons/PilotSeat3D.svg"
-dest_files=["res://.godot/imported/PilotSeat3D.svg-6e7f2d0ef44ec2ae68d3d52c5a63434e.ctex"]
+source_file="res://addons/utilities/bless/gltf_extension_library/extensions/omi_vehicle/nodes/icons/PilotedVehicleBody3D.svg"
+dest_files=["res://.godot/imported/PilotedVehicleBody3D.svg-ead4225e465c2eb4f6919618d76bd2eb.ctex"]
 
 [params]
 

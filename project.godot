@@ -43,9 +43,9 @@ folder_colors={
 "res://addons/liblast_framework/lore/worldbuilding/corporations/": "yellow",
 "res://addons/liblast_framework/networking/": "blue",
 "res://addons/utilities/": "gray",
-"res://addons/utilities/gltf_extension_library/": "green",
-"res://addons/utilities/gltf_extension_library/extensions/": "yellow",
-"res://addons/utilities/gltf_extension_library/gltfx/": "orange"
+"res://addons/utilities/bless/gltf_extension_library/": "green",
+"res://addons/utilities/bless/gltf_extension_library/extensions/": "yellow",
+"res://addons/utilities/bless/gltf_extension_library/gltfx/": "orange"
 }
 
 [filesystem]
