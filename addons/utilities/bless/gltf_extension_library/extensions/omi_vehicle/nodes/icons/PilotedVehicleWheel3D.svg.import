@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duyicn5d75dej"
-path="res://.godot/imported/PilotedVehicleBody3D.svg-3c9b53b71e7e7003a8da763697b797d6.ctex"
+uid="uid://bfco3nxeqjpxw"
+path="res://.godot/imported/PilotedVehicleWheel3D.svg-59c0dc52b9a0c8fbe7b671741165fd42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/utilities/gltf_extension_library/extensions/omi_vehicle/nodes/icons/PilotedVehicleBody3D.svg"
-dest_files=["res://.godot/imported/PilotedVehicleBody3D.svg-3c9b53b71e7e7003a8da763697b797d6.ctex"]
+source_file="res://addons/utilities/bless/gltf_extension_library/extensions/omi_vehicle/nodes/icons/PilotedVehicleWheel3D.svg"
+dest_files=["res://.godot/imported/PilotedVehicleWheel3D.svg-59c0dc52b9a0c8fbe7b671741165fd42.ctex"]
 
 [params]
 

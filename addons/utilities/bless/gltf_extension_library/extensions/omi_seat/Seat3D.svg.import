@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjfhtqycsavp0"
-path="res://.godot/imported/Seat3D.svg-bff871c317fd33d14ec79203d540c442.ctex"
+path="res://.godot/imported/Seat3D.svg-e1cc3261c82a523541ca027618965dfb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/utilities/gltf_extension_library/extensions/omi_seat/Seat3D.svg"
-dest_files=["res://.godot/imported/Seat3D.svg-bff871c317fd33d14ec79203d540c442.ctex"]
+source_file="res://addons/utilities/bless/gltf_extension_library/extensions/omi_seat/Seat3D.svg"
+dest_files=["res://.godot/imported/Seat3D.svg-e1cc3261c82a523541ca027618965dfb.ctex"]
 
 [params]
 

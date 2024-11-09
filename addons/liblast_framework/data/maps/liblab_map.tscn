@@ -68,6 +68,5 @@ visible = false
 [node name="Level" type="Node3D" parent="."]
 
 [node name="liblab" parent="Level" instance=ExtResource("12_ud6dt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0769, 0, 0)
 
 [editable path="Level/liblab"]
