@@ -1,0 +1,21 @@
+{
+	"game": "Liblast",
+	"game_engine": "Godot Engine",
+	"classes": [],
+	"scenes": [],
+	"audio_music": [],
+	"audio_sfx": [],
+	"textures": [
+		"C:/liblast-framework/addons/liblast_framework/data/textures/basic/test1.png",
+		"C:/liblast-framework/addons/liblast_framework/data/textures/basic/warning.png",
+		"C:/liblast-framework/addons/liblast_framework/data/textures/basic/__TB_empty.png",
+		"C:/liblast-framework/addons/liblast_framework/data/textures/test_card/test_card_1080p.svg",
+		"C:/liblast-framework/addons/liblast_framework/data/textures/test_card/test_card_520p.svg",
+		"C:/liblast-framework/addons/liblast_framework/data/textures/test_card/test_card_720p.png",
+		"C:/liblast-framework/addons/liblast_framework/data/textures/test_card/test_card_720p.svg"
+	],
+	"materials": [
+		"C:/liblast-framework/addons/liblast_framework/data/materials/debug/basic_material.tres",
+		"C:/liblast-framework/addons/liblast_framework/data/materials/debug/highlight_material.tres"
+	]
+}
