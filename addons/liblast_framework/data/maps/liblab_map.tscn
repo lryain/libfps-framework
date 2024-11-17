@@ -1,97 +1,137 @@
-[gd_scene load_steps=25 format=3 uid="uid://7fenro8tq6qk"]
+[gd_scene load_steps=21 format=3 uid="uid://7fenro8tq6qk"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_o63pp"]
-[ext_resource type="LightmapGIData" uid="uid://c2ewbll0utft4" path="res://addons/liblast_framework/data/maps/liblab/liblab_map.lmbake" id="2_8u811"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_xf4on"]
+[ext_resource type="Script" path="res://addons/utilities/free_look_camera.gd" id="3_53jxs"]
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_n1j2v"]
+[ext_resource type="Texture2D" uid="uid://bvfdbdr1emaew" path="res://addons/liblast_framework/experiments/enviro_ubershader/materials2/export/terrain_regolith_01_rgbh.png" id="5_cx8hv"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="5_srma4"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="6_uas17"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/led/led.gd" id="7_26jle"]
-[ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="8_bgw7d"]
-[ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="9_5jtsm"]
-[ext_resource type="PackedScene" uid="uid://vonbrpmy616d" path="res://addons/liblast_framework/data/maps/liblab/gltf/liblab.tscn" id="9_oe7ha"]
-[ext_resource type="Script" path="res://addons/liblast_framework/components/item/pickup/item_pickup.gd" id="10_637dy"]
-[ext_resource type="PackedScene" uid="uid://2p40nbgorvs2" path="res://addons/liblast_framework/data/models/weapon/springmore.gltf" id="11_mfhxy"]
+[ext_resource type="Texture2D" uid="uid://s2x3qfyq1lpf" path="res://addons/liblast_framework/experiments/enviro_ubershader/materials2/export/terrain_regolith_01_xyzr.png" id="6_8bbdn"]
+[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/liblab/terrain_3d.gd" id="7_e128a"]
+[ext_resource type="PackedScene" uid="uid://fttqpbw2bh02" path="res://addons/liblast_framework/data/maps/liblab/gltf/garage.gltf" id="8_2r41i"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
-sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
-ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gpckv"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.15807, 0.160394, 0.164062, 1)
+sky_curve = 0.0477959
+ground_bottom_color = Color(0.516286, 0.522847, 0.53125, 1)
+ground_horizon_color = Color(0.3, 0.3, 0.3, 1)
+ground_curve = 0.970058
+ground_energy_multiplier = 0.2
+sun_angle_max = 8.88
+sun_curve = 0.0487108
+energy_multiplier = 4.0
 
-[sub_resource type="Sky" id="Sky_y031y"]
-sky_material = SubResource("ProceduralSkyMaterial_bp88h")
+[sub_resource type="Sky" id="Sky_d5cmi"]
+sky_material = SubResource("ProceduralSkyMaterial_gpckv")
 
-[sub_resource type="Environment" id="Environment_f5t72"]
+[sub_resource type="Environment" id="Environment_o6mi5"]
 background_mode = 2
-sky = SubResource("Sky_y031y")
-tonemap_mode = 2
+sky = SubResource("Sky_d5cmi")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 2.0
+tonemap_white = 4.0
+ssao_enabled = true
+ssil_radius = 1000.0
+ssil_intensity = 16.0
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 1.0
+sdfgi_cascades = 3
+sdfgi_min_cell_size = 16.0
+sdfgi_cascade0_distance = 1024.0
+sdfgi_max_distance = 8192.0
 glow_enabled = true
+glow_intensity = 0.35
+glow_blend_mode = 0
+glow_hdr_threshold = 2.0
+fog_mode = 1
+fog_density = 0.0
+fog_depth_begin = 50.0
+fog_depth_end = 1000.0
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gjnum"]
-points = PackedVector3Array(-1000, -0.05, -1000, -1000, 0.05, -1000, 1000, -0.05, -1000, -1000, -0.05, 1000, -1000, 0.05, 1000, 1000, 0.05, -1000, 1000, -0.05, 1000, 1000, 0.05, 1000)
+[sub_resource type="Gradient" id="Gradient_6drug"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_g4vjc"]
-size = Vector3(0.5, 1, 1)
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_htb4y"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jas34"]
-data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.25, 0.5, 0.5, 0.25, -0.5, 0.5, -0.25, -0.5, 0.5, 0.25, 0.5, -0.5, -0.25, 0.5, -0.5, 0.25, -0.5, -0.5, -0.25, 0.5, -0.5, -0.25, -0.5, -0.5, 0.25, -0.5, -0.5, 0.25, 0.5, 0.5, 0.25, 0.5, -0.5, 0.25, -0.5, 0.5, 0.25, 0.5, -0.5, 0.25, -0.5, -0.5, 0.25, -0.5, 0.5, -0.25, 0.5, -0.5, -0.25, 0.5, 0.5, -0.25, -0.5, -0.5, -0.25, 0.5, 0.5, -0.25, -0.5, 0.5, -0.25, -0.5, -0.5, 0.25, 0.5, 0.5, -0.25, 0.5, 0.5, 0.25, 0.5, -0.5, -0.25, 0.5, 0.5, -0.25, 0.5, -0.5, 0.25, 0.5, -0.5, -0.25, -0.5, 0.5, 0.25, -0.5, 0.5, -0.25, -0.5, -0.5, 0.25, -0.5, 0.5, 0.25, -0.5, -0.5, -0.25, -0.5, -0.5)
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i5w20"]
+seamless = true
+color_ramp = SubResource("Gradient_6drug")
+noise = SubResource("FastNoiseLite_htb4y")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_873hd"]
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_30hoa"]
+_shader_parameters = {
+"blend_sharpness": 0.87,
+"height_blending": true,
+"macro_variation1": Color(1, 1, 1, 1),
+"macro_variation2": Color(1, 1, 1, 1),
+"noise1_angle": 0.0,
+"noise1_offset": Vector2(0.5, 0.5),
+"noise1_scale": 0.04,
+"noise2_scale": 0.076,
+"noise3_scale": 0.225,
+"noise_texture": SubResource("NoiseTexture2D_i5w20"),
+"vertex_normals_distance": 128.0
+}
 
-[sub_resource type="BoxMesh" id="BoxMesh_x0bqh"]
-material = SubResource("StandardMaterial3D_873hd")
-size = Vector3(0.05, 0.05, 0.05)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrjek"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 960.0
+distance_fade_max_distance = 480.0
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_g2lp0"]
-viewport_path = NodePath("SubViewport")
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_losee"]
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_lrjek")
+generated_type = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_f8rip"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("9_5jtsm")
-shader_parameter/albedo = Color(0.113281, 0.113281, 0.113281, 1)
-shader_parameter/point_size = 1.0
-shader_parameter/roughness = 0.365
-shader_parameter/metallic_texture_channel = null
-shader_parameter/specular = 0.5
-shader_parameter/metallic = 0.0
-shader_parameter/emission = Color(1, 1, 1, 1)
-shader_parameter/emission_energy = 1.0
-shader_parameter/uv1_scale = Vector3(1, 1, 1)
-shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(1, 1, 1)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_g2lp0")
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_0qlbf"]
+name = "terrain_regolith_01_rgbh"
+albedo_texture = ExtResource("5_cx8hv")
+normal_texture = ExtResource("6_8bbdn")
+uv_scale = 1.0
 
-[sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
-resource_local_to_scene = true
-material = SubResource("ShaderMaterial_f8rip")
-size = Vector2(3, 1.655)
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_p8ja7"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_losee")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_0qlbf")])
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]
-
-[node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
+[node name="Liblab" type="Node3D" node_paths=PackedStringArray("preview_camera")]
 script = ExtResource("1_o63pp")
-preview_camera = NodePath("PreviewCamera")
+preview_camera = NodePath("Cameras/PreviewCamera")
 
-[node name="LightmapGI" type="LightmapGI" parent="."]
-light_data = ExtResource("2_8u811")
+[node name="Cameras" type="Node3D" parent="."]
 
-[node name="PreviewCamera" type="Camera3D" parent="."]
+[node name="PreviewCamera" type="Camera3D" parent="Cameras"]
 transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
 top_level = true
 current = true
 script = ExtResource("2_xf4on")
 
+[node name="FreeLookCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
+top_level = true
+current = true
+script = ExtResource("3_53jxs")
+
 [node name="Environment" type="Node3D" parent="."]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
-environment = SubResource("Environment_f5t72")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
-transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
-shadow_enabled = true
-directional_shadow_split_3 = 0.351
-directional_shadow_max_distance = 350.0
 
 [node name="WelcomeMessage" type="Label3D" parent="Environment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.83602, -15.1591)
@@ -100,48 +140,41 @@ font_size = 300
 outline_size = 32
 script = ExtResource("3_n1j2v")
 
-[node name="Floor" type="StaticBody3D" parent="Environment"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor"]
-shape = SubResource("ConvexPolygonShape3D_gjnum")
-
-[node name="Character" parent="." instance=ExtResource("5_srma4")]
-
-[node name="Computer" type="StaticBody3D" parent="."]
+[node name="Terrain" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.4525)
-collision_layer = 7
-collision_mask = 7
-script = ExtResource("6_uas17")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Computer"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_g4vjc")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Terrain"]
+environment = SubResource("Environment_o6mi5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Computer"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("ConcavePolygonShape3D_jas34")
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Terrain"]
+transform = Transform3D(-0.999848, 0.00901474, -0.0149439, 0, 0.856267, 0.516533, 0.0174524, 0.516455, -0.856137, 0, 158.803, 0)
+light_volumetric_fog_energy = 1.388
+shadow_enabled = true
+shadow_blur = 0.783
+directional_shadow_mode = 0
+directional_shadow_split_1 = 0.01
+directional_shadow_split_2 = 0.102
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.281
+directional_shadow_max_distance = 1167.4
+directional_shadow_pancake_size = 18.1
 
-[node name="LED" type="MeshInstance3D" parent="Computer"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.189853, 1.05109, 0.435171)
-mesh = SubResource("BoxMesh_x0bqh")
-script = ExtResource("7_26jle")
+[node name="Terrain3D" type="Terrain3D" parent="Terrain"]
+data_directory = "res://addons/liblast_framework/data/maps/liblab/terrain_data"
+material = SubResource("Terrain3DMaterial_30hoa")
+assets = SubResource("Terrain3DAssets_p8ja7")
+save_16_bit = true
+mesh_size = 24
+vertex_spacing = 4.0
+gi_mode = 2
+top_level = true
+script = ExtResource("7_e128a")
+metadata/_edit_lock_ = true
 
-[node name="LED" type="Node" parent="Computer/LED"]
-script = ExtResource("7_26jle")
+[node name="Character" parent="Terrain" instance=ExtResource("5_srma4")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -933.269, 29.2441, 2370.21)
 
-[node name="Display" parent="Computer" node_paths=PackedStringArray("connection") instance=ExtResource("8_bgw7d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000811994, 2.54654, 0.140901)
-mesh = SubResource("QuadMesh_tlak1")
-skeleton = NodePath("../..")
-connection = NodePath("..")
+[node name="Structures" type="Node3D" parent="."]
 
-[node name="Liblab" parent="." instance=ExtResource("9_oe7ha")]
-
-[node name="ItemPickup" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.12137)
-script = ExtResource("10_637dy")
-scene = ExtResource("11_mfhxy")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemPickup"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("SphereShape3D_6pulc")
+[node name="Liblab" parent="Structures" instance=ExtResource("8_2r41i")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -933.08, -1.85059, 319.615)

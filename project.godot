@@ -173,6 +173,10 @@ look_down={
 3d_physics/layer_2="Layer 2"
 3d_physics/layer_3="Layer 3"
 
+[rendering]
+
+lights_and_shadows/positional_shadow/atlas_size=16384
+
 [shader_globals]
 
 world_noise={
