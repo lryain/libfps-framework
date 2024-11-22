@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bexmeimo61pl4"]
+
+[ext_resource type="Shader" uid="uid://duh6mwrvphurl" path="res://system/import/missing_material_shader.tres" id="1_ow6hl"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ow6hl")

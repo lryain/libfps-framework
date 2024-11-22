@@ -89,13 +89,13 @@ expression = "uvw = VERTEX;"
 input_name = "inv_view_matrix"
 
 [sub_resource type="VisualShaderNodeRotationByAxis" id="VisualShaderNodeRotationByAxis_ce46s"]
-default_input_values = [1, 25.0, 2, Vector3(0, 1, 0)]
+default_input_values = [0, Vector3(0, 0, 0), 1, 25.0, 2, Vector3(0, 1, 0)]
 
 [sub_resource type="VisualShaderNodeRotationByAxis" id="VisualShaderNodeRotationByAxis_atgga"]
-default_input_values = [1, -16.0, 2, Vector3(1, 0, 0)]
+default_input_values = [0, Vector3(0, 0, 0), 1, -16.0, 2, Vector3(1, 0, 0)]
 
 [sub_resource type="VisualShaderNodeRotationByAxis" id="VisualShaderNodeRotationByAxis_vkvhb"]
-default_input_values = [1, 33.0, 2, Vector3(0, 0, 1)]
+default_input_values = [0, Vector3(0, 0, 0), 1, 33.0, 2, Vector3(0, 0, 1)]
 
 [sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_2hikg"]
 size = Vector2(250, 150)
@@ -240,7 +240,6 @@ void fragment() {
 			vec3( __axis.z*__axis.x*(1.0-cos(__angle))-__axis.y*sin(__angle), __axis.z*__axis.y*(1.0-cos(__angle))+__axis.x*sin(__angle), cos(__angle)+__axis.z*__axis.z*(1.0-cos(__angle)) )
 		);
 		n_out36p0 = n_out34p0 * __rot_matrix;
-		n_out36p1 = mat4(__rot_matrix);
 	}
 
 
@@ -258,7 +257,6 @@ void fragment() {
 			vec3( __axis.z*__axis.x*(1.0-cos(__angle))-__axis.y*sin(__angle), __axis.z*__axis.y*(1.0-cos(__angle))+__axis.x*sin(__angle), cos(__angle)+__axis.z*__axis.z*(1.0-cos(__angle)) )
 		);
 		n_out37p0 = n_out36p0 * __rot_matrix;
-		n_out37p1 = mat4(__rot_matrix);
 	}
 
 
@@ -276,7 +274,6 @@ void fragment() {
 			vec3( __axis.z*__axis.x*(1.0-cos(__angle))-__axis.y*sin(__angle), __axis.z*__axis.y*(1.0-cos(__angle))+__axis.x*sin(__angle), cos(__angle)+__axis.z*__axis.z*(1.0-cos(__angle)) )
 		);
 		n_out38p0 = n_out37p0 * __rot_matrix;
-		n_out38p1 = mat4(__rot_matrix);
 	}
 
 
