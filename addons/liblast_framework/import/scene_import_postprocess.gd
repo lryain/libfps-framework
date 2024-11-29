@@ -7,7 +7,7 @@ extends EditorScenePostImport
 const MATERIAL_LIB_CACHE_TTL = 3
 
 ## material to assign to slots that failed to find a match in material library
-const MISSING_MATERIAL : String = "res://addons/liblast_framework/import/missing_material.tres"
+const MISSING_MATERIAL : String = "res://addons/liblast_framework/import/missing_material.material"
 
 ## search path for materials in the library
 var material_lib_path = "res://addons/liblast_framework/data/materials/"
@@ -71,9 +71,11 @@ func find_materials_in_path(path: String):
 	var files = dir.get_files()
 
 	for i in (files as Array[String]):
-		#print(i)
+		# only consider files that use the .material extension
+		if not i.ends_with(".material"):
+			continue
 		var file_path = path.path_join(i)
-		var mat_name = i.trim_suffix(".tres")
+		var mat_name = i.trim_suffix(".material")
 		#print("Found material %s from file %s" % [mat_name, file_path])
 		material_lib[mat_name] = file_path
 

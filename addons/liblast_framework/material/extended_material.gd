@@ -1,4 +1,4 @@
-class_name LFMaterial3D
+class_name ExtendedMaterial
 extends ShaderMaterial
 
 enum LFPysicalMaterialType {DEFAULT, CONCRETE, METAL, GLASS, ELECTRIC, ROCK, WATER, WOOD, DISPLAY}
