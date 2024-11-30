@@ -1,12 +1,138 @@
-[gd_scene load_steps=11 format=4 uid="uid://ceybes8aviicv"]
+[gd_scene load_steps=14 format=4 uid="uid://ceybes8aviicv"]
 
 [ext_resource type="PackedScene" uid="uid://tcx1nkjmxde2" path="res://addons/liblast_framework/data/models/props/paint_layers_prototype.glb" id="1_inulk"]
-[ext_resource type="Shader" path="res://addons/liblast_framework/experiments/enviro_ubershader/shaders/ubershader_enviro.gdshader" id="2_e81ff"]
+[ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="2_e81ff"]
+[ext_resource type="Material" uid="uid://coh34r7frvxxy" path="res://addons/liblast_framework/data/materials/environment/lunar_pavement_01/lunar_pavement_01.tres" id="2_mgmod"]
 [ext_resource type="Texture2D" uid="uid://dkffuk81wd4p7" path="res://addons/liblast_framework/data/textures/environment/paint_overlay_atlas_01.png" id="3_vaj81"]
 [ext_resource type="Texture2D" uid="uid://d3ee6f3ggrjgk" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01_cxhy.png" id="4_kjpo0"]
 [ext_resource type="Texture2D" uid="uid://0kmk17u0qj3o" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01_ormd.png" id="5_b73w5"]
 [ext_resource type="Texture2D" uid="uid://bk7e7wt34c7mw" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01_rgba.png" id="6_vkou6"]
-[ext_resource type="Material" uid="uid://c5fuu15csu8q0" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01.material" id="7_gxstd"]
+[ext_resource type="Material" uid="uid://fktt8aqtyi0j" path="res://addons/liblast_framework/data/materials/environment/lunacrete_atlas_01/lunacrete_atlas_01.tres" id="8_kbc3h"]
+[ext_resource type="PackedScene" uid="uid://sxlllrw8kdgx" path="res://addons/liblast_framework/data/models/props/smokestack.glb" id="10_tsign"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h42ix"]
+render_priority = 0
+shader = ExtResource("2_e81ff")
+shader_parameter/texture_base_uv_channel = 0
+shader_parameter/texture_base_uv_scale = 1.0
+shader_parameter/texture_base_uv_offset = Vector2(0, 0)
+shader_parameter/texture_base_rgba = ExtResource("6_vkou6")
+shader_parameter/texture_base_ormd = ExtResource("5_b73w5")
+shader_parameter/texture_base_cxhy = ExtResource("4_kjpo0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/alpha_blend = false
+shader_parameter/alpha_hash = false
+shader_parameter/alpha_clip = false
+shader_parameter/alpha_clip_threshold = 0.5
+shader_parameter/roughness_min = 0.0
+shader_parameter/roughness_max = 1.0
+shader_parameter/metallic_min = 0.0
+shader_parameter/metallic_max = 1.0
+shader_parameter/occlusion_min = 0.0
+shader_parameter/occlusion_max = 1.0
+shader_parameter/emission_energy_max = 0.0
+shader_parameter/emission_energy_min = 0.0
+shader_parameter/height_scale = 1.0
+shader_parameter/height_offset = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/edge_effects = false
+shader_parameter/edge_effects_height_scale = 1.0
+shader_parameter/texture_edge_effects_uv_channel = 2
+shader_parameter/texture_effect_masks_uv_channel = 0
+shader_parameter/texture_effect_masks_uv_scale = 1.0
+shader_parameter/texture_effect_masks_uv_offset = Vector2(0, 0)
+shader_parameter/world_noise_enabled = true
+shader_parameter/edge_wear_mask_power = 1.0
+shader_parameter/edge_wear_mask_bias = 0.0
+shader_parameter/edge_wear_mask_mesh_curvature_power = 2.0
+shader_parameter/edge_wear_mask_mesh_occlusion_power = 1.5
+shader_parameter/edge_wear_mask_edge_effects_power = 1.0
+shader_parameter/edge_wear_mask_scratches_amount = 0.75
+shader_parameter/edge_wear_mask_world_noise_amount = 0.75
+shader_parameter/edge_wear_roughness_amount = 0.5
+shader_parameter/edge_wear_metallic_amount = 0.0
+shader_parameter/udim_variants = false
+shader_parameter/udim_variants_active = 2
+shader_parameter/udim_variants_uv_channel = 0
+shader_parameter/udim_variants_direction = Vector2i(1, 0)
+shader_parameter/udim_variant_1_base_color_override = Color(1, 0.472925, 0, 1)
+shader_parameter/udim_variant_1_roughness_power = 1.0
+shader_parameter/udim_variant_1_metallic_override = 1.0
+shader_parameter/udim_variant_1_normal_map_strength_override = 1.0
+shader_parameter/udim_variant_2_base_color_override = Color(0, 0.451921, 1, 1)
+shader_parameter/udim_variant_2_roughness_power = 1.0
+shader_parameter/udim_variant_2_metallic_override = 1.0
+shader_parameter/udim_variant_2_normal_map_strength_override = 1.0
+shader_parameter/udim_variant_3_base_color_override = Color(0.535895, 1, 0.583066, 1)
+shader_parameter/udim_variant_3_roughness_power = 1.0
+shader_parameter/udim_variant_3_metallic_override = 1.0
+shader_parameter/udim_variant_3_normal_map_strength_override = 1.0
+shader_parameter/udim_variant_4_base_color_override = Color(1, 0.812526, 0.657584, 1)
+shader_parameter/udim_variant_4_roughness_power = 1.0
+shader_parameter/udim_variant_4_metallic_override = 1.0
+shader_parameter/udim_variant_4_normal_map_strength_override = 1.0
+shader_parameter/overlay_layers = true
+shader_parameter/overlay_layers_active = 2
+shader_parameter/overlay_layer_1_uv_channel = 1
+shader_parameter/overlay_layer_1_alpha_range = 0.09
+shader_parameter/overlay_layer_1_alpha_bias = 0.47
+shader_parameter/overlay_layer_1_tint = Color(1, 1, 1, 1)
+shader_parameter/overlay_layer_1_roughness_power = 1.0
+shader_parameter/overlay_layer_1_metallic_override = 1.0
+shader_parameter/overlay_layer_1_normal_map_strength_override = 1.0
+shader_parameter/overlay_layer_1_vertex_color_mask = false
+shader_parameter/overlay_layer_1_vertex_color_mask_channel = 0
+shader_parameter/overlay_layer_1_vertex_color_mask_amount = 1.0
+shader_parameter/overlay_layer_1_rgba = ExtResource("3_vaj81")
+shader_parameter/overlay_layer_2_uv_channel = 2
+shader_parameter/overlay_layer_2_alpha_range = 0.31
+shader_parameter/overlay_layer_2_alpha_bias = 0.5
+shader_parameter/overlay_layer_2_tint = Color(0.792969, 0.0915841, 0.133021, 1)
+shader_parameter/overlay_layer_2_roughness_power = 1.0
+shader_parameter/overlay_layer_2_metallic_override = 1.0
+shader_parameter/overlay_layer_2_is_eraser = false
+shader_parameter/overlay_layer_2_vertex_color_mask = false
+shader_parameter/overlay_layer_2_vertex_color_mask_channel = 0
+shader_parameter/overlay_layer_2_vertex_color_mask_amount = 1.0
+shader_parameter/overlay_layer_2_rgba = ExtResource("3_vaj81")
+shader_parameter/overlay_layer_3_uv_channel = 3
+shader_parameter/overlay_layer_3_alpha_range = 0.38
+shader_parameter/overlay_layer_3_alpha_bias = 0.69
+shader_parameter/overlay_layer_3_tint = Color(0.117188, 0.117188, 0.117188, 1)
+shader_parameter/overlay_layer_3_roughness_power = 1.0
+shader_parameter/overlay_layer_3_metallic_override = 1.0
+shader_parameter/overlay_layer_3_is_eraser = false
+shader_parameter/overlay_layer_3_vertex_color_mask = false
+shader_parameter/overlay_layer_3_vertex_color_mask_channel = 0
+shader_parameter/overlay_layer_3_vertex_color_mask_amount = 1.0
+shader_parameter/overlay_layer_3_rgba = ExtResource("3_vaj81")
+shader_parameter/overlay_layer_4_uv_channel = 5
+shader_parameter/overlay_layer_4_alpha_range = 1.0
+shader_parameter/overlay_layer_4_alpha_bias = 0.0
+shader_parameter/overlay_layer_4_tint = Color(1, 1, 1, 1)
+shader_parameter/overlay_layer_4_roughness_power = 1.0
+shader_parameter/overlay_layer_4_metallic_override = 1.0
+shader_parameter/overlay_layer_4_is_eraser = false
+shader_parameter/overlay_layer_4_vertex_color_mask = false
+shader_parameter/overlay_layer_4_vertex_color_mask_channel = 0
+shader_parameter/overlay_layer_4_vertex_color_mask_amount = 1.0
+shader_parameter/overlay_layer_4_rgba = ExtResource("3_vaj81")
+shader_parameter/height_mapping = true
+shader_parameter/deep_parallax = false
+shader_parameter/heightmap_min_layers = 8
+shader_parameter/heightmap_max_layers = 32
+shader_parameter/heightmap_flip = Vector2i(1, 1)
+shader_parameter/debug_enabled = false
+shader_parameter/debug_vertex_colors = false
+shader_parameter/debug_vertex_color_channel = -1
+shader_parameter/debug_uv = false
+shader_parameter/debug_uv_channel = 0
+shader_parameter/debug_world_noise = false
+shader_parameter/debug_world_noise_channel = -1
+shader_parameter/debug_edge_mask = false
+shader_parameter/debug_wear_mask = false
+shader_parameter/debug_dirt_mask = false
+shader_parameter/debug_dust_mask = false
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_1h7rh"]
 _surfaces = [{
@@ -32,7 +158,7 @@ _surfaces = [{
 "index_count": 1194,
 "index_data": PackedByteArray("9wFGAmkB8QENAm4AWgGQAVkA3wEFAmYAAgAEAJ0ACgAQAA4AFAAaAJUAHAAmACIAKgChACwAMAA6ADYAPACZAEIARgBMAEoARwDLAc4BOABHAUwBmQKrAg8AQwBaAFwApAK2Ah0ANwCnArIClwBXAV0BlgDaAdwBJABmAWwBogDtAfABmwB2AXwBCwA3ARIAegGHAVQAiQGhAYMAagArAC0AYwAbABUAWwCKAHYAUAAFAAMAvwAGArsAjwGYAYgADgIWApIAFQIaA/QClgEQA+0CvgAfAQkBiQDwAvgCnwELA+oCgQBrAG0AfQBiAGQAcgBRAFcAVQEyAtkBxgDlAKsAXAIRAa0ArwASARQBuQAXARsBugAYARwBqQHBAfgA2gD9AOsAsQG5AfwAHgImAgIB0QACA/ICTgIGAeYA7ALVAN8A3wK3AgUBJQLcArQCtwHSAq0C/gCwAp4CvwHKAqkC9gDSANwAzgDjAAQB4ADWAPoAGQH2AsQAFgHDAPcCEwG1AMIAHQO0ABABHgHFAKwAMwG9ArsCMQE1ASoBPgHCAr4C6QCbAsEC4gDqAEABPAFBATYB8wClAsYCugHFAskC7wChAs4CsgHNAtECzADwALUBrAG0AbgB0AD0AL0BpAG8AcABmADmASkCWQEqAjACfgABAwcDmgEEAwgDegD9Ag8DYAB5AJUBigGUAZcBaQB/AJ0BhQGcAaABKABoAIIBfgGDAYYBcwGfACkAdwFyAYEBYwFEAEkAZwFiAXABUwGTABkAVgFSAWEBQwEIAA0ARgFCAVABGABhAI0BXgGMAZEBPQLJAUUARQI+AmUBRQFIAToCPwI3AjsCOQDEATkCOALDAcgBLQJ0AXkBKAIrAjMCoAB1AS4C5QHqASwC7gCgAtgCDwIVAyIDygDtACIC7AHnAWwCNgJ4AZwAMQI1AtQBdwD6AhcDygHFAV4CXwB4ABICCwLuAXECmgA+APQB7wHpAW4C1gGeAAYA2wHXAeABOwAyANIB8gEHAnkCBwBTAAEC4wEAAgICPwBeAAkCJAIcAo4CCQBEAUIC+gFAAkQCKQFNAlECuQLdAksC+AEnAB4AsgAjAU8CsAC3AAQCpgAgA1sCcQAMAVgCdABWAv8BHgOnADsB/QEgASsBcACEAAsBiwAHAXwAHAMwASQB/gFVArEA4QA6AagAEwMMA6oBkwLkAugCjAKUApgCgwIkAygDfAKEAogCcAJtAncCYgJfAmkCeAJ7An8C0QFoAl0CGwIYAyUDHwLWAuECzQHHAWACCAIQAoIC0AHZAuUCFAIMAn4CGAIgApIC8wF2AmsC2gIjApUC1QLMAWMC4wJmAmoCIQFKAt4CnwJPAM8BzwJqAW4BogIgAGsBxwJKAU8BpgI0AEsBnAITADgBwwI5AS4BvwItASIBzAJOAQwArwJLAE0A1AJvAUgA2wLTATMASQIfALgCqAL1AP8A8QADAbUC5wD5AKwCGQMTAoUCIwOLAo8CmQGSAQ0D/gJ7AAgBowANAYUA+wLJABkCFAMXAokC/ALLAKsBBQOiAaYBAAPPAKMB/wKqAOQAAwOAAI8ACgOnAdMA7wLZAMcAEQOvAdcAGwMdAt0A9wFpASUA8QFuAC8AWgFZAEAA3wFmABcARwDOAU4AOABMATUAmQIPABEAQwBcAD0ApAIdACMANwCyAjEAlwBdAUEAlgDcARYAJABsASEAogDwAS4AmwB8AQEALAE3AfwB/AE3AQsAegFUAAAAiQGDAFUAagAtAGwAYwAVAGUAWwB2AF0AUAADAFYAuwAGArgABgK/AGcAZwC/AI4AjwGIAFgADgKSAG8AFQL0ApEAlgHtAocAvgAJAY0AiQD4AnUAnwHqAoIAgQBtAJAAfQBkAIwAcgBXAIYAVQHZAZQA5QDGAFACUAL1AsAAUALGAPUCVwKuAFQCrwAUAbYAuQAbAbwAugAcAb0AqQH4ANQA2gDrAMgAsQH8ANgAHgICAd4A0QDyAtsATgLmAFIC7ALfAKQA3wIFAUwCJQK0AgEBtwGtAvsA/gCeAuwAvwGpAvcA9gDcAAABzgAEAfIA4AD6AOgAGQHEAB0BFgH3AhoBEwHCABUBHwMPAVoCHgGsAAoBMwG7AigBMQEqASYBPgG+AjQB6QDBAj8B4gBAAT0BPAE2ATIB8wDGArsBugHJAr4B7wDOArMBsgHRArYBzAC1Aa0BrAG4AbAB0AC9AaUBpAHAAagBmAApAlgBWQEwAlQBfgAHA5sBmgEIA54BegAPA5MBYACVAYsBigGXAY4BaQCdAYQBhQGgAYgBKACCAX8BfgGGAXsBcwEpAIABdwGBAX0BYwFJAHEBZwFwAW0BUwEZAGABVgFhAVwBQwENAFEBRgFQAU0BGACNAV8BXgGRAVsBPQJFAGQBRQJlAWgBRQE6AkECPwI7AkMCOQA5AkkBOALIATwCLQJ5ATQCKAIzAi8CoAAuAusB5QEsAicC7gDYAiECDwIiA4ECygAiAhoC7AFsAm8CNgKcANUBMQLUAdgBdwAXAxECygFeAmECXwASAgoCCwJxAn0CmgD0AegB7wFuAnIC1gEGAOEB2wHgAd0BOwDSAcYB8gF5AnUCBwABAuIB4wECAt4BPwAJAvUBJAKOApYCCQBCAvsB+gFEAvYBKQFRAiUBuQJLAicB+AEeAEgCsgBPAsEApQBZAg4BcQBYAlMCcwD/AVIAHgM7AS8BRwIgAfkB+QEgAf0BHAMkAbMA/gGxAAMCEwOqAa4BkwLoApcCjAKYApACgwIoA4cCfAKIAoACcAJ3AnMCYgJpAmUCeAJ/AnQC0QFdAsIBGwIlA40CHwLhApECzQFgAmQCCAKCAnoC0AHlAmcCFAJ+AoYCGAKSAooC8wFrAuQB2gKVAuYC1QJjAuIC4wJqAucCIQHeAroCnwLPAdcCzwJuAdMCogJrAdACxwJPAcsCpgJLAcgCnAI4AcQCwwIuAcACvwIiAbwCzAIMAKoCrwJNAJ0C1AJIAK4C2wIzALMCSQK4AuACqAL/ALEC8QC1AqMC5wCsApoCGQOFAiYDIwOPAicDmQENAxID/gIIAakAowCFAOsC+wIZAhYDFAOJAiED/AKrAQ4DBQOmAQkDAAOjAQYD/wLkAM0AAwOPAPECCgPTAOkC7wLHAPkCEQPXAO4CGwPdAPMC"),
 "lods": [0.0955207, PackedByteArray("8QENAjgD8QE4Ay4DagAuAzgDagArAC4DWgGMAVkAWgFZAEAAXgGMAVoBKgOMAV4BKgM2A4wBNgMqAxUANgMVAGUA3wEFAmYA3wFmABcAAQAEAJsAmwB8AQEAmwB2AXwBdgEpAHwBdgGfACkACgAQAA4AFAAZAJUAUgGTABkAUgEZAGABVgFSAWABVgFgAVwBlwBXAVwBlwBcAUEAPACZAEEAHAAmACIAKgChACwAMAA6ADYARgBMAEoARwDLAc4BRwDOAU4AmQKrAg8AmQIPABEA5wCrApkC5wD5AKsCQwBaAFwAQwBcAD0AKwO1Ah0ARgO1AisDRgMDAbUCKwMyA0YDRgMyA60CRgOtAvsAJAAyAywDJABmATIDZgFEAEgANwCnAi8DpwJJAy8DpwL1AEkDJQIvA0kDJQLbAi8D2wJMAy8DOwAwA0wDOwBMA8YBlgDaAdwBlgDcARYA2gHgAdwB2gEGAOAB2gGeAAYAogDtAfABogDwAS4AKQM3ARIALQMeADcBLQM3ASkDKQNoAS0DKQPIAWgByAFFAGgBKQPDAcgBMQPDASkDMQNQATUAMQMIAFABCAANAFABegGGAVQAegFUAAAAKACGAXoBKABoAIYBiAGcAYMAiAGDAFUAaQCcAYgBaQB/AJwBNQOIAHYANQN2AF0AigGIADUDYACIAIoBYAB5AIgAUAAFAAMAUAADAFYAvwAGArsAuwAGArgABgK/ADcDfQA3A78AfQBiADcDDgIWAj0DDgI9AzkDgQA5Az0DgQBrADkDFQIaAzwDGgNDAzwDGgMdAkMD0QA8A0MD0QACAzwDAgOAADwDOwNBAz4DOwP8AkEDQQP8Aj8D/ALkAD8DegD8AjsDOwM+AzoDOgM+AxYDPgMZAhYDOgMWAxECcgBRAFcAcgBXAIYArQBZAhgBVwKtAFQCrQAYAbYAWQLAABgBWQJPAsAApQBPAlkCpQBZAg4BTwKlAC8B4QAvAaUAGAHAAOUAUALlAMAAGAHlAL0AugAYAb0AvQDlAP4C/gJ7AL0AqAHAAfgAqAH4ANQA0ADAAagB0AD0AMABQgNIA+sAQgPrAMgAQgNHA0gDQANHA0IDQAMEAUcDQAPjAAQBHgImAkoDHgJKA0QD9gBEA0oD9gDSAEQDTQIGAeYATQLmAFECTQJRAjEB4gBNAjEB4gDqAE0C6wLVAN8A6wLfAKMAowCFAOsCowANAYUA4ADWAPoA4AD6AOgASwLpALcCtwIFAUsC6QA4AbcCOAEfALcCmwI4AekAmwITADgBvgHzAKkCvgGpAvcA8wBOAakCqQJOAQwApQJOAfMApQI0AE4BWAGYANgBWAHYAVQBVAHYAZQAmAB4AdgBeAGcANgB5QF4AZgA5QHqAXgBoAB4AeoBmgF+AOkCmgHpAoIAfgCmAekC6QKmAdMAAAOmAX4AAAPPAKYBRQNQA9gC/gBQA0UDRQPYAiECDwIUAyEDDwIhA4ECFAOJAiEDFAMXAokCygDtACICygAiAhoC7AHnAWwC7AFsAm8CygHFAV4CygFeAmECXwB4ABICXwASAgoCCwLuAXECCwJxAn0CmgA+APQBmgD0AegB7wHpAW4C7wFuAnIC8gEHAnkC8gF5AnUCBwBTAAACBwAAAuIB4gEAAgIC4gECAt4BPwBeAAkCPwAJAvUBJAIcAo4CJAKOApYCsAC3AAMC/gGwAAMC/gFVArAAcwBVAv4BcwD+AVIAkwJNA+cCkwLnApcCTQNOA+cCYgJfAk4DYgJpAk0DjAKUApgCjAKYApACgwIjAycDgwInA4cCIwOPAicDIwOLAo8CfAKEAogCfAKIAoACcAJtAncCcAJ3AnMCeAJ7An8CeAJ/AnQC0QFoAl0C0QFdAsIBGwIYAyUDGwIlA40CGAOFAiUDGAMTAoUCHwLVAmMCHwJjApEC1QJLA2MCSwNgAmMCSwPHAWACCAIQAoICCAKCAnoC0AHZAuUC0AHlAmcC2QKVAuUC2QIjApUCFAIMAn4CFAJ+AoYCGAIgApICGAKSAooC8wF2AmsC8wFrAuQBTwM0A88BTwMzAzQDTwPPAdcCuQAbAbwA")],
-"material": ExtResource("7_gxstd"),
+"material": SubResource("ShaderMaterial_h42ix"),
 "name": "lunacrete_rough_01",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -62,8 +188,8 @@ shader_parameter/metallic_min = 0.0
 shader_parameter/metallic_max = 1.0
 shader_parameter/occlusion_min = 0.0
 shader_parameter/occlusion_max = 1.0
-shader_parameter/emission_energy_min = 0.0
 shader_parameter/emission_energy_max = 0.0
+shader_parameter/emission_energy_min = 0.0
 shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_scale = 1.0
@@ -153,12 +279,12 @@ shader_parameter/height_mapping = true
 shader_parameter/deep_parallax = false
 shader_parameter/heightmap_min_layers = 8
 shader_parameter/heightmap_max_layers = 32
-shader_parameter/heightmap_flip = Vector2(1, 1)
+shader_parameter/heightmap_flip = Vector2i(1, 1)
 shader_parameter/debug_enabled = false
 shader_parameter/debug_vertex_colors = false
-shader_parameter/debug_vertex_color_channel = 0
+shader_parameter/debug_vertex_color_channel = -1
 shader_parameter/debug_uv = false
-shader_parameter/debug_uv_channel = 0
+shader_parameter/debug_uv_channel = 3
 shader_parameter/debug_world_noise = false
 shader_parameter/debug_world_noise_channel = -1
 shader_parameter/debug_edge_mask = true
@@ -170,22 +296,25 @@ shader_parameter/debug_dust_mask = false
 
 [node name="Cube4" type="MeshInstance3D" parent="." index="0"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -6.65729)
+material_override = ExtResource("2_mgmod")
 mesh = SubResource("ArrayMesh_m3aka")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
 
 [node name="Cube2" type="MeshInstance3D" parent="." index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25729)
+material_override = ExtResource("8_kbc3h")
 mesh = SubResource("ArrayMesh_m3aka")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
 
 [node name="Cube3" type="MeshInstance3D" parent="." index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.55729)
+material_override = ExtResource("2_mgmod")
 mesh = SubResource("ArrayMesh_m3aka")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
 
 [node name="Cube" parent="CubeBody" index="1"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -0.0572925)
 surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
+
+[node name="smokestack" parent="." index="4" instance=ExtResource("10_tsign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75875, 0, 6.74299)

@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_olhde"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
-[ext_resource type="Material" uid="uid://bqobw4jmt0g3b" path="res://addons/liblast_framework/experiments/enviro_ubershader/dev_materials/lf_dev_material.tres" id="4_rjk4v"]
+[ext_resource type="Material" uid="uid://bqobw4jmt0g3b" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="4_rjk4v"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
