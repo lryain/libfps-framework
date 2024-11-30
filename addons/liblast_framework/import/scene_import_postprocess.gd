@@ -5,9 +5,9 @@ extends EditorScenePostImport
 
 ## seconds; don't save the library cache to disk more freqently than this
 const MATERIAL_LIB_CACHE_TTL = 3
-
+const MATERIAL_FILE_EXTENSION = ".tres"
 ## material to assign to slots that failed to find a match in material library
-const MISSING_MATERIAL : String = "res://addons/liblast_framework/import/missing_material.material"
+const MISSING_MATERIAL : String = "res://addons/liblast_framework/data/shaders/missing_material_shader.tres"
 
 ## search path for materials in the library
 var material_lib_path = "res://addons/liblast_framework/data/materials/"
@@ -72,10 +72,10 @@ func find_materials_in_path(path: String):
 
 	for i in (files as Array[String]):
 		# only consider files that use the .material extension
-		if not i.ends_with(".material"):
+		if not i.ends_with(MATERIAL_FILE_EXTENSION):
 			continue
 		var file_path = path.path_join(i)
-		var mat_name = i.trim_suffix(".material")
+		var mat_name = i.trim_suffix(MATERIAL_FILE_EXTENSION)
 		#print("Found material %s from file %s" % [mat_name, file_path])
 		material_lib[mat_name] = file_path
 
@@ -110,10 +110,6 @@ func iterate(node):
 
 				mat.take_over_path(MISSING_MATERIAL)
 				mesh_instance.mesh.surface_set_material(i, mat)
-
-	else:
-		#print("Node %s is not a MeshInstance" % [node.name])
-		pass
 
 	for child in node.get_children():
 		iterate(child)

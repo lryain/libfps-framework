@@ -1,8 +1,8 @@
 [gd_resource type="ORMMaterial3D" load_steps=4 format=3 uid="uid://bt4oktwiu1qij"]
 
-[ext_resource type="Texture2D" uid="uid://c3rr2qukm76it" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01_albedo.png" id="1"]
-[ext_resource type="Texture2D" uid="uid://db7vkj8pipjui" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01_normal.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://0qdfp0150xo1" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01_heightmap.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://c3rr2qukm76it" path="res://addons/liblast_framework/experiments/enviro_ubershader/textures/base_concrete_01_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://db7vkj8pipjui" path="res://addons/liblast_framework/experiments/enviro_ubershader/textures/base_concrete_01_normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://0qdfp0150xo1" path="res://addons/liblast_framework/experiments/enviro_ubershader/textures/base_concrete_01_heightmap.png" id="4"]
 
 [resource]
 albedo_texture = ExtResource("1")
