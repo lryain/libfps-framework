@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3 uid="uid://xwo5rnujc3ry"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/slant_container.gd" id="1_erjrr"]
+[ext_resource type="Script" path="res://fancy_button.gd" id="2_aucrx"]
+
+[sub_resource type="Theme" id="Theme_ebq0h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5hu4"]
+content_margin_top = 209.0
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(0.3, 0)
+border_width_left = 65
+corner_radius_top_left = 20
+corner_detail = 7
+anti_aliasing = false
+anti_aliasing_size = 4.029
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rx3vp"]
+bg_color = Color(0.200187, 0.200187, 0.200186, 1)
+skew = Vector2(0.33, 0)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ebq0h")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HBoxContainer" node_paths=PackedStringArray("container_node")]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_w5hu4")
+script = ExtResource("1_erjrr")
+start_from = 1
+slant = 30
+container_node = NodePath("SlantedContainer")
+
+[node name="SlantedContainer" type="VBoxContainer" parent="HBoxContainer/Panel"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 40
+
+[node name="Button" type="Button" parent="HBoxContainer/Panel/SlantedContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "PLAY"
+script = ExtResource("2_aucrx")
+
+[node name="Button2" type="Button" parent="HBoxContainer/Panel/SlantedContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "PLAY"
+
+[node name="Button3" type="Button" parent="HBoxContainer/Panel/SlantedContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "PLAY"
+
+[node name="Button4" type="Button" parent="HBoxContainer/Panel/SlantedContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "PLAY"
+
+[node name="Button5" type="Button" parent="HBoxContainer/Panel/SlantedContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "PLAY"

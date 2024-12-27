@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://7fenro8tq6qk"]
+[gd_scene load_steps=22 format=3 uid="uid://7fenro8tq6qk"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_o63pp"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_xf4on"]
@@ -7,8 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://bvfdbdr1emaew" path="res://addons/liblast_framework/experiments/enviro_ubershader/materials2/export/terrain_regolith_01_rgbh.png" id="5_cx8hv"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="5_srma4"]
 [ext_resource type="Texture2D" uid="uid://s2x3qfyq1lpf" path="res://addons/liblast_framework/experiments/enviro_ubershader/materials2/export/terrain_regolith_01_xyzr.png" id="6_8bbdn"]
-[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/liblab/terrain_3d.gd" id="7_e128a"]
-[ext_resource type="PackedScene" uid="uid://fttqpbw2bh02" path="res://addons/liblast_framework/data/maps/liblab/gltf/garage.gltf" id="8_2r41i"]
+[ext_resource type="AudioStream" uid="uid://bjnf4o6aby4dt" path="res://addons/liblast_framework/experiments/maps/temp_dialogue/732542__soundbitersfx__npc-guards-warnings-multiple-character-voices.wav" id="8_2qb5q"]
+[ext_resource type="Script" path="res://addons/spatial_audio_3d/spatial_audio_3d.gd" id="9_02qxy"]
+[ext_resource type="PackedScene" uid="uid://demp4uorulmqt" path="res://addons/liblast_framework/experiments/maps/Garages.glb" id="10_rhre6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gpckv"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -117,12 +118,23 @@ texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_
 script = ExtResource("1_o63pp")
 preview_camera = NodePath("Cameras/PreviewCamera")
 
+[node name="Character" parent="." instance=ExtResource("5_srma4")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.189345, 0.1, -13.4525)
+
+[node name="SpatialAudio3D" type="AudioStreamPlayer3D" parent="Character"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+stream = ExtResource("8_2qb5q")
+autoplay = true
+script = ExtResource("9_02qxy")
+max_raycast_distance = 1
+loop = true
+debug = true
+
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="PreviewCamera" type="Camera3D" parent="Cameras"]
 transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
 top_level = true
-current = true
 script = ExtResource("2_xf4on")
 
 [node name="FreeLookCamera" type="Camera3D" parent="Cameras"]
@@ -168,13 +180,11 @@ mesh_size = 24
 vertex_spacing = 4.0
 gi_mode = 2
 top_level = true
-script = ExtResource("7_e128a")
 metadata/_edit_lock_ = true
-
-[node name="Character" parent="Terrain" instance=ExtResource("5_srma4")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -933.269, 29.2441, 2370.21)
 
 [node name="Structures" type="Node3D" parent="."]
 
-[node name="Liblab" parent="Structures" instance=ExtResource("8_2r41i")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -933.08, -1.85059, 319.615)
+[node name="Garages" parent="." instance=ExtResource("10_rhre6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2966, 0.795887, 21.671)
+
+[editable path="Garages"]

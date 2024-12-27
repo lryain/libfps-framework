@@ -75,3 +75,116 @@ The tools used to get there are:
 As the ubershader is used to render 90% of the game's visuals this allows to provide convenient shader complexity and performance tuning.
 
 The goal is to blit all your assets in as few draw calls as possible, making it viable to build densly populated detailed environments, that are ultimately made ou of simple models that shader the majority of shaders, materials and textures, limiting required GPU memory capacity and bandwidth
+
+# Bless Documentation
+
+## Overview
+Bless is a powerful level editor addon for Blender, designed to streamline the creation of game levels and assets. It provides advanced tools for physics setup, collision management, and glTF export with game-specific extensions.
+
+## Features
+
+### 1. Physics System
+- **Collision Types**
+  - Trimesh: Static level geometry
+  - Convex: Dynamic collision shapes
+  - Custom: User-defined collision shapes
+  - None: No collision
+
+- **Physics Properties**
+  - Body Properties: Configure physics bodies
+  - Shape Properties: Define collision shapes
+  - 32 Configurable Collision Layers
+  - Collision Masks for Layer Interaction
+
+### 2. Level Editor Tools
+- **Grid System**
+  - Customizable grid settings
+  - Snapping tools
+  - Unit size configuration
+
+- **Greybox Mode**
+  - Quick prototyping tools
+  - Unified greybox workflow
+
+- **View Controls**
+  - Camera lock functionality
+  - Grid visibility toggles
+  - Custom view settings
+
+### 3. glTF Export System
+Supports various extensions for game development:
+
+#### Core Extensions
+- KHR_node_visibility: Hidden nodes
+- GODOT_node_lock: Locked nodes
+- KHR_audio_emitter: Audio support
+
+#### Physics Extensions
+- OMI_physics_body: PhysicsBody3D support
+- OMI_physics_shape: CollisionShape3D support
+- OMI_physics_filter: Physics filtering system
+
+#### Bless-specific Extensions
+- OMI_seat: Seat3D functionality
+- OMI_spawn_point: SpawnPoint3D support
+- OMI_vehicle: Vehicle3D support
+
+## Installation
+
+1. Download the latest version of Bless
+2. In Blender, go to Edit > Preferences > Add-ons
+3. Click "Install" and select the downloaded file
+4. Enable the addon by checking the box
+
+## Getting Started
+
+### Basic Setup
+1. Open the Bless panel in the 3D View sidebar (N-panel)
+2. Configure your grid settings
+3. Set up your default collision types
+
+### Creating Level Geometry
+1. Use the greybox tools for rapid prototyping
+2. Apply physics properties to objects
+3. Configure collision layers and masks
+
+### Exporting
+1. Set up your export settings
+2. Configure required extensions
+3. Export to glTF format with game-specific data
+
+## Project Structure
+
+```
+bless/
+├── addon/
+│   ├── alx_module_manager.py
+│   ├── bless_keymap_utils.py
+│   ├── addon_updater_ops.py
+│   └── bless_preferences.py
+├── tools/
+│   ├── grid.py
+│   ├── autoconvex.py
+│   ├── quick_test.py
+│   └── lock_view.py
+├── gltf/
+│   ├── gltf_export.py
+│   └── gltf_import.py
+└── physics/
+    ├── physics_body.py
+    ├── physics_shape.py
+    ├── collision_types.py
+    ├── collision_layers.py
+    └── collision_mask.py
+```
+
+## Contributing
+Contributions are welcome! The addon is developed by the gd-3d team:
+- michaeljared
+- aaronfranke
+- yankscally
+- valyarhal
+
+## Version History
+Current Version: 0.1.3
+Blender Compatibility: 4.2.0+
