@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=34 format=3 uid="uid://dxonrix6ekdjy"]
+[gd_resource type="VisualShader" load_steps=35 format=3 uid="uid://dxonrix6ekdjy"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fn3ex"]
 
@@ -27,6 +27,10 @@ expression = "if (input.y <= 1.) {
 }
 
 //out.x = UV.x;"
+
+[sub_resource type="VisualShaderNodeVaryingGetter" id="VisualShaderNodeVaryingGetter_ot4yf"]
+varying_name = "UV3"
+varying_type = 3
 
 [sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_0mg1c"]
 size = Vector2(560, 560)
@@ -261,18 +265,19 @@ varyings/UV5 = "0,3"
 varyings/UV6 = "0,3"
 varyings/UV7 = "0,3"
 varyings/UV8 = "0,3"
+nodes/vertex/0/position = Vector2(380, 100)
 nodes/vertex/2/node = SubResource("VisualShaderNodeInput_4v724")
-nodes/vertex/2/position = Vector2(-700, 120)
+nodes/vertex/2/position = Vector2(-700, 60)
 nodes/vertex/3/node = SubResource("VisualShaderNodeVaryingSetter_pb6na")
-nodes/vertex/3/position = Vector2(-60, 0)
+nodes/vertex/3/position = Vector2(60, 20)
 nodes/vertex/4/node = SubResource("VisualShaderNodeVaryingSetter_fep3k")
-nodes/vertex/4/position = Vector2(-60, 100)
+nodes/vertex/4/position = Vector2(60, 120)
 nodes/vertex/6/node = SubResource("VisualShaderNodeInput_ul2bb")
 nodes/vertex/6/position = Vector2(-700, 320)
 nodes/vertex/8/node = SubResource("VisualShaderNodeInput_2n7dd")
-nodes/vertex/8/position = Vector2(-820, 720)
+nodes/vertex/8/position = Vector2(-740, 600)
 nodes/vertex/10/node = SubResource("VisualShaderNodeVectorDecompose_aeuex")
-nodes/vertex/10/position = Vector2(-400, 40)
+nodes/vertex/10/position = Vector2(-400, 0)
 nodes/vertex/11/node = SubResource("VisualShaderNodeVectorCompose_ywmoo")
 nodes/vertex/11/position = Vector2(-200, -20)
 nodes/vertex/12/node = SubResource("VisualShaderNodeVectorCompose_pos5y")
@@ -284,21 +289,21 @@ nodes/vertex/14/position = Vector2(-200, 180)
 nodes/vertex/15/node = SubResource("VisualShaderNodeVectorCompose_rcksg")
 nodes/vertex/15/position = Vector2(-200, 280)
 nodes/vertex/16/node = SubResource("VisualShaderNodeVaryingSetter_vmcnt")
-nodes/vertex/16/position = Vector2(-60, 200)
+nodes/vertex/16/position = Vector2(60, 220)
 nodes/vertex/17/node = SubResource("VisualShaderNodeVaryingSetter_mgfnw")
-nodes/vertex/17/position = Vector2(-60, 300)
+nodes/vertex/17/position = Vector2(60, 320)
 nodes/vertex/18/node = SubResource("VisualShaderNodeInput_x666q")
 nodes/vertex/18/position = Vector2(-700, 220)
 nodes/vertex/20/node = SubResource("VisualShaderNodeInput_7rh83")
-nodes/vertex/20/position = Vector2(-820, 800)
+nodes/vertex/20/position = Vector2(-740, 680)
 nodes/vertex/21/node = SubResource("VisualShaderNodeVectorCompose_w1exp")
 nodes/vertex/21/position = Vector2(-200, 380)
 nodes/vertex/22/node = SubResource("VisualShaderNodeVectorCompose_ect8p")
 nodes/vertex/22/position = Vector2(-200, 480)
 nodes/vertex/23/node = SubResource("VisualShaderNodeVaryingSetter_hpsia")
-nodes/vertex/23/position = Vector2(-60, 400)
+nodes/vertex/23/position = Vector2(60, 420)
 nodes/vertex/24/node = SubResource("VisualShaderNodeVaryingSetter_jktyc")
-nodes/vertex/24/position = Vector2(-60, 500)
+nodes/vertex/24/position = Vector2(60, 520)
 nodes/vertex/25/node = SubResource("VisualShaderNodeVectorDecompose_2nhp6")
 nodes/vertex/25/position = Vector2(-400, 360)
 nodes/vertex/connections = PackedInt32Array(2, 0, 10, 0, 10, 0, 11, 0, 10, 1, 11, 1, 10, 2, 12, 0, 10, 3, 12, 1, 11, 0, 3, 0, 12, 0, 4, 0, 18, 0, 13, 0, 13, 0, 14, 0, 13, 1, 14, 1, 13, 2, 15, 0, 13, 3, 15, 1, 14, 0, 16, 0, 15, 0, 17, 0, 25, 0, 21, 0, 25, 1, 21, 1, 25, 2, 22, 0, 25, 3, 22, 1, 21, 0, 23, 0, 22, 0, 24, 0, 6, 0, 25, 0)
@@ -322,19 +327,19 @@ nodes/fragment/2/expression = "if (input.x <= 1.) {
 
 //out.x = UV.x;"
 nodes/fragment/3/node = SubResource("VisualShaderNodeInput_ojufq")
-nodes/fragment/3/position = Vector2(-1140, -260)
+nodes/fragment/3/position = Vector2(-1260, -220)
 nodes/fragment/4/node = SubResource("VisualShaderNodeIf_fnec7")
-nodes/fragment/4/position = Vector2(-80, -680)
+nodes/fragment/4/position = Vector2(-40, -760)
 nodes/fragment/5/node = SubResource("VisualShaderNodeVectorDecompose_lnqsb")
 nodes/fragment/5/position = Vector2(-860, -700)
 nodes/fragment/6/node = SubResource("VisualShaderNodeColorConstant_yp78c")
-nodes/fragment/6/position = Vector2(-440, -500)
+nodes/fragment/6/position = Vector2(-340, -600)
 nodes/fragment/7/node = SubResource("VisualShaderNodeColorConstant_eldka")
-nodes/fragment/7/position = Vector2(-340, -440)
+nodes/fragment/7/position = Vector2(-320, -500)
 nodes/fragment/8/node = SubResource("VisualShaderNodeColorConstant_f8vxs")
 nodes/fragment/8/position = Vector2(-340, -380)
 nodes/fragment/9/node = SubResource("VisualShaderNodeIf_f3b25")
-nodes/fragment/9/position = Vector2(-600, -520)
+nodes/fragment/9/position = Vector2(-660, -540)
 nodes/fragment/10/node = SubResource("VisualShaderNodeTexture_if7iu")
 nodes/fragment/10/position = Vector2(-440, -1180)
 nodes/fragment/11/node = SubResource("VisualShaderNodeExpression_mrji2")
@@ -344,7 +349,7 @@ nodes/fragment/11/input_ports = ""
 nodes/fragment/11/output_ports = "0,3,uv;"
 nodes/fragment/11/expression = "uv = UV8;"
 nodes/fragment/12/node = SubResource("VisualShaderNodeExpression_nkfe7")
-nodes/fragment/12/position = Vector2(-260, -280)
+nodes/fragment/12/position = Vector2(-300, -200)
 nodes/fragment/12/size = Vector2(560, 560)
 nodes/fragment/12/input_ports = "0,3,input;"
 nodes/fragment/12/output_ports = "0,4,output;"
@@ -361,4 +366,6 @@ nodes/fragment/12/expression = "if (input.y <= 1.) {
 }
 
 //out.x = UV.x;"
+nodes/fragment/13/node = SubResource("VisualShaderNodeVaryingGetter_ot4yf")
+nodes/fragment/13/position = Vector2(-1200, 0)
 nodes/fragment/connections = PackedInt32Array(3, 0, 5, 0, 6, 0, 4, 3, 7, 0, 4, 4, 8, 0, 4, 5, 5, 1, 9, 0, 11, 0, 10, 0, 5, 1, 4, 0, 3, 0, 2, 0, 3, 0, 12, 0, 4, 0, 0, 0, 10, 0, 0, 0)
