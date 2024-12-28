@@ -154,10 +154,19 @@ func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
 
 
 func play(what: String) -> Game:
+	var map_path = Map.find_map(what)
+
+	if map_path is not String:
+		Core.lf_log_error("Play: can't find map: %s" % error_string(map_path))
+		return
+
+	if map_path.is_empty():
+		Core.lf_log_error("Cannot find a map to play %s" % what)
 
 	var game = Game.new(Game.Role.SINGLE, {
-		"map" : what
+		"map" : map_path
 		})
+
 	game.name = "SinglePlayerGame"
 	get_tree().root.add_child(game)
 	return game
@@ -168,6 +177,7 @@ func host(server_name: String = "my_game_server", port: int = Game.DEFAULT_PORT)
 		"server_name": server_name,
 		"port": port,
 		})
+
 	game.name = "LocalGame"
 	get_tree().root.add_child(game)
 	return game
