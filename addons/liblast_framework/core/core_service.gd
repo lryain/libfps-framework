@@ -19,4 +19,4 @@ var _lfa_token : PackedByteArray
 func _ready() -> void:
 	# TODO Untie this from Core
 	#Core.lf_log("%s got lf_services dict with %d entries" % [name, services.size()])
-	Core.lf_log("[color=44ff88]READY\t%s" % [self.get_script().get_global_name()])
+	Core.lf_log("[color=44ff88]READY\t%s[/color]" % [self.get_script().get_global_name()])

@@ -66,6 +66,6 @@ static func from_string(uuid_string: String) -> UUID:
 	var uuid_inst = UUID.new(uuid)
 
 	assert(uuid_string == uuid_inst.to_string(), "UUID generated from string does not match the original!")
-	print("Successfully created UUID from string")
+	#print("Successfully created UUID from string")
 
 	return uuid_inst

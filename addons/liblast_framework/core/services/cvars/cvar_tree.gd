@@ -29,7 +29,7 @@ static func hash_path(cvar_path:String) -> PackedByteArray:
 
 
 func on_cvar_got_dirty(cvar: CVar):
-	print("Tree got info that Cvar got dirty ", cvar.cvar_path, " = ", cvar.value, "(", type_string(cvar.value_type as Variant.Type), ")")
+	#print("Tree got info that Cvar got dirty ", cvar.cvar_path, " = ", cvar.value, "(", type_string(cvar.value_type as Variant.Type), ")")
 	#print_stack()
 	#print("---")
 	is_dirty = true
@@ -57,7 +57,7 @@ func get_from_uuid(uuid: UUID):
 
 func save_to_file(file_path : String = file_path):
 	if is_loading:
-		push_error("A tree canno be saved to file, while it is still being loaded!")
+		Core.lf_log_error("A tree cannot be saved to file, while it is hs not finished loadeding!")
 		return
 
 	## To prevent a series of quick consecutive CVar value changes from hammering the storage medium
@@ -82,7 +82,7 @@ func save_to_file(file_path : String = file_path):
 	file.store_string(var_to_str(dict))
 	var err = file.get_error()
 
-	print("Tree saved")
+	#print("Tree saved")
 	is_dirty = false
 	return err
 
@@ -118,7 +118,7 @@ static func load_from_file(file_path: String) -> CVarTree:
 	var dict = str_to_var(file.get_as_text())
 
 	if dict is not Dictionary:
-		push_error("Failed to deserialize a dictionary from the file")
+		Core.lf_log_error("Failed to deserialize a dictionary from the file")
 		return null
 
 	var err = file.get_error()

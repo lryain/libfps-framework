@@ -56,7 +56,7 @@ func _init() -> void:
 	while services.is_empty() or frames >= MAX_INIT_WAIT_FRAMES:
 		frames += 1
 		await get_tree().process_frame
-	Core.lf_log("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
+	#Core.lf_log("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
 
 	assert(not services.is_empty(), "GUI has no core services available")
 

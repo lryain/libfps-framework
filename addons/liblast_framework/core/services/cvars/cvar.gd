@@ -87,7 +87,7 @@ func set_value(_value):
 		value = _value
 
 	modification_time = Time.get_unix_time_from_system() as int
-	print("CVAr sends singla that value changed")
+	#print("CVAr sends signal that value changed")
 	value_changed.emit(value)
 
 	got_dirty.emit()
