@@ -74,6 +74,10 @@ func _init(cvar_path: String, uuid = null):
 		self.uuid = UUID.new(uuid)
 	elif uuid is UUID:
 		self.uuid = uuid
+	elif uuid == null:
+		self.uuid = UUID.new()
+	else:
+		Core.lf_log_error("Cvar Ref init UUID unknown error")
 
 	self.uuid_string = self.uuid.to_string()
 
