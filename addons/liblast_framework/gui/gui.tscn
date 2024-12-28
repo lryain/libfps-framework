@@ -43,6 +43,7 @@ layout_mode = 2
 
 [node name="play" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
 unique_name_in_owner = true
+size = Vector2i(111, 100)
 item_count = 3
 item_0/text = "play"
 item_1/text = "setup game"
@@ -52,9 +53,10 @@ item_2/id = 1
 
 [node name="network" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
 auto_translate_mode = 1
+size = Vector2i(107, 100)
 item_count = 2
-item_0/text = "join server"
-item_1/text = "host server"
+item_0/text = "join game"
+item_1/text = "host game"
 item_1/id = 1
 
 [node name="user" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
@@ -139,5 +141,6 @@ script = ExtResource("6_lph21")
 [node name="CVarEditor" parent="CVarEditor" instance=ExtResource("7_ijq4i")]
 
 [connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/play" to="." method="_on_play_index_pressed"]
+[connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/network" to="." method="_on_network_index_pressed"]
 [connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/user" to="." method="_on_user_index_pressed"]
 [connection signal="index_pressed" from="Menu/MainMenu/panel/elements/menu/tools" to="." method="_on_tools_index_pressed"]

@@ -21,7 +21,15 @@ var characters_root : Node
 
 
 func load_and_spawn_map():
-	map = load(map_path).instantiate()
+	if map_path.is_empty():
+		Core.lf_log_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
+
+	var map_scene = load(map_path)
+
+	if not is_instance_valid(map_scene):
+		Core.lf_log_error("Map failed to load from file %s" % map_path)
+
+	map = map_scene.instantiate()
 	map.name = "Map"
 	add_child(map)
 

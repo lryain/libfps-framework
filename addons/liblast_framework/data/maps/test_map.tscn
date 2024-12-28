@@ -1,11 +1,11 @@
 [gd_scene load_steps=25 format=3 uid="uid://c82mumtesepdj"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
-[ext_resource type="Material" uid="uid://bgadv3gyvkpps" path="res://addons/liblast_framework/data/materials/debug/basic_material.tres" id="1_knqvq"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="3_f5p3q"]
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_olhde"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
+[ext_resource type="Material" uid="uid://bqobw4jmt0g3b" path="res://addons/liblast_framework/experiments/enviro_ubershader/dev_materials/lf_dev_material.tres" id="4_rjk4v"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
@@ -43,10 +43,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ks5nr"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_rec8f"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5xvu"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnxt8"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_qrwv7")
@@ -62,11 +62,11 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_ks5nr")
+shader_parameter/texture_emission = SubResource("ViewportTexture_rec8f")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_b5xvu")
+material = SubResource("ShaderMaterial_nnxt8")
 size = Vector2(3, 1.655)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]
@@ -100,7 +100,7 @@ script = ExtResource("3_olhde")
 [node name="Floor" type="StaticBody3D" parent="Environment"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Floor"]
-material_override = ExtResource("1_knqvq")
+material_override = ExtResource("4_rjk4v")
 mesh = SubResource("BoxMesh_su0qv")
 skeleton = NodePath("../../..")
 

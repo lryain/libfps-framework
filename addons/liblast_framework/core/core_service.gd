@@ -2,8 +2,10 @@
 class_name CoreService
 extends Node
 
+## References to all core services
 var services : Dictionary
 
+## Liblast Framework Access Token - used for internal authentication required to perform certain actions
 var _lfa_token : PackedByteArray
 
 #@onready var uuid := UUID.new()

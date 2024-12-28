@@ -1,5 +1,11 @@
-extends CoreService
+extends Node
 class_name GUI
+
+## Maximum number of idle frames to pass waiting for stuff to be considered ready
+const MAX_INIT_WAIT_FRAMES = 10
+
+var _lfa_token : PackedByteArray
+var services : Dictionary
 
 var _console_lfa_token : PackedByteArray
 var _cvar_editor_lfa_token : PackedByteArray
@@ -36,23 +42,38 @@ func game_changed(new_game: Game):
 func leave_game(selection):
 	if selection == 0:
 		game.queue_free()
-#
-#func _init() -> void:
-	#await ready
-	#%Console.services = services
 
 
-func _ready() -> void:
+func _init() -> void:
+	#_lfa_token = lfa_token
+	#services = core_services
+
+	# wait for services
+	if not is_node_ready():
+		await ready
+
+	var frames = 0
+	while services.is_empty() or frames >= MAX_INIT_WAIT_FRAMES:
+		frames += 1
+		await get_tree().process_frame
+	Core.lf_log("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
+
+	assert(not services.is_empty(), "GUI has no core services available")
+
+
 	%Console.get_child(0).services = services
 	%CVarEditor.get_child(0).services = services
+
 	%Console.get_child(0)._lfa_token = _console_lfa_token
 	%CVarEditor.get_child(0)._lfa_token = _cvar_editor_lfa_token
+
 	%Console.get_child(0).request_ready()
 	%CVarEditor.get_child(0).request_ready()
 
-	if services.size() <= 1:
-		print("No core services available")
-		return
+
+#func _ready() -> void:
+
+
 
 	#services.Commands.callv_command(_lfa_token, &"_test_core_perms", ["ghghg"])
 
@@ -75,3 +96,11 @@ func _on_tools_index_pressed(selection) -> void:
 		%Console.show()
 	if selection == 1:
 		%CVarEditor.show()
+
+
+func _on_network_index_pressed(index: int) -> void:
+	match index:
+		0: # join server
+			services.Commands
+		1: # hoxst server
+			pass

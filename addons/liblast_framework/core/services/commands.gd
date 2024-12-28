@@ -21,6 +21,7 @@ class Command:
 static var lf_perms_command_setup : int
 
 
+## Executes a command
 func callv_command(lfa_token: PackedByteArray, command_name: StringName, args: Array) -> Variant:
 	var command : Command
 
@@ -36,6 +37,7 @@ func callv_command(lfa_token: PackedByteArray, command_name: StringName, args: A
 	return callv(command_name, args)
 
 
+## Parses a string and executes command based on it
 static func run_command(lfa_token: PackedByteArray, input : String):
 	# Split the input string into command and arguments
 	var input_parts : Array = input.strip_edges().split(" ")
@@ -45,22 +47,27 @@ static func run_command(lfa_token: PackedByteArray, input : String):
 	# Check if the command exists in the commands dictionary
 	if not command_name in commands:
 		Core.lf_log_error("Error: Command '%s' not recognized." % command_name)
-		return
+		return ERR_DOES_NOT_EXIST
 
 	var command: Command = commands[command_name]
 
 	if Core.lfa_check_access(lfa_token, command.lf_permissions, true) == false:
-		Core.lf_log_error("Error: access denied")
-		return
+		Core.lf_log_error("Access denied")
+		return ERR_UNAUTHORIZED
 
-		# Check if the required number of arguments is met
+
+	# Return a help string for specific arghments
+	if args in [ [" "], ["?"], ["help"], ["-h"], ["--help"] ]:
+		return command.description
+
+	# Check if the required number of arguments is met
 	if args.size() < command.required:
 		# Handle the case where not enough arguments were provided
 		Core.lf_log_error("Error: The command requires at least %d arguments." % command.required)
-		return
+		return ERR_INVALID_PARAMETER
 
-	# Execute the function with the arguments
-	command.function.callv(args)
+	# Execute the function with the arguments and pass over it's return value
+	return command.function.callv(args)
 
 
 func add_base_commands():
@@ -73,7 +80,7 @@ func add_base_commands():
 
 	add_command(_lfa_token, "quit", lf_perms_user_only, quit, 0)
 	add_command(_lfa_token, "exit", lf_perms_user_only, quit, 0)
-	add_command(_lfa_token, "clear", lf_perms_user_only, clear, 0)
+	#add_command(_lfa_token, "clear", lf_perms_user_only, clear, 0)
 	add_command(_lfa_token, "play", lf_perms_user_only, play, 1, 1, "Start a local single-player server and join a map")
 	add_command(_lfa_token, "join", lf_perms_user_only, join, 2, 1, "Start a client and join a remote game under a given IP address (and port)")
 	add_command(_lfa_token, "host", lf_perms_user_only, host, 2, 1, "Start a server on a specified map")
@@ -132,8 +139,8 @@ static func remove_command(lfa_token: PackedByteArray, command_name : StringName
 func quit():
 	get_tree().quit()
 
-func clear():
-	pass
+#func clear():
+	#pass
 
 
 func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
