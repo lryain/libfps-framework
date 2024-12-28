@@ -48,12 +48,13 @@ var lfa_tokens_issued_count : int = 0
 	"user.gd",
 ]
 
-const LF_LOG_PREFIX: String = "[color=ffdd44]"
-const LF_LOG_ERROR_PREFIX: String = "[color=ff4444]"
-const LF_LOG_ERROR_STACK_PREFIX: String = "[color=808080]"
 
-var services : Dictionary
+static var lf_log_style: String = "[color=ffdd44]"
+static var lf_log_error_style: String = "[color=ff4444]"
+static var lf_log_error_stack_style: String = "[color=808080]"
+static var lf_log_native_default_style: String = "[color=808080]"
 
+static var services : Dictionary
 
 static var _lfa_level_by_token: Dictionary = {
 	# PackedByteArray : LFAccessLevel
@@ -107,6 +108,28 @@ func _init() -> void:
 	# pass service references to other services
 	for i in services.keys():
 		services[i].services = services
+
+	# LOG STYLES
+
+	#static var lf_log_style: String = "[color=ffdd44]"
+	#static var lf_log_error_style: String = "[color=ff4444]"
+	#static var lf_log_error_stack_style: String = "[color=808080]"
+	#static var lf_log_default_style: String = "[color=808080]"
+
+
+	var log_style_default := CVarRef.new("core.logs.styles.default", "17af7786-e6aa91a9-14594e0b-a2a5c062-6628")
+	log_style_default.link_property(self, "lf_log_style")
+
+	var log_style_error := CVarRef.new("core.logs.styles.error", "32f622db-23ab91a9-14594e0b-a4a5c062-6628")
+	log_style_error.link_property(self, "lf_log_error_style")
+
+	var log_style_error_stack := CVarRef.new("core.logs.styles.error_stack", "485a6e1c-48ab91a9-14594e0b-a5a5c062-6628")
+	log_style_error_stack.link_property(self, "lf_log_error_stack_style")
+
+	var log_style_native_default := CVarRef.new("core.logs.styles.native_default", "9e8e795c-a1aa91a9-14594e0b-a0a5c062-6628")
+	log_style_native_default.link_property(self, "lf_log_native_default_style")
+
+
 
 	#var gui = await spawn_gui()
 	await spawn_gui()
@@ -232,7 +255,7 @@ func _generate_lfa_token(lf_access_level: LFAccessLevel):
 
 ## TODO decouple log to Logger?
 static func lf_log(message):
-	print_rich(LF_LOG_PREFIX, message)
+	print_rich(lf_log_style, message)
 
 
 static func lf_log_error(message):
@@ -240,8 +263,8 @@ static func lf_log_error(message):
 	stack.remove_at(0) # remove this level
 	var stack_str : String = ""
 	for i in stack:
-		stack_str += "\n%d: %s:%d @ %s" % [stack.find(i), i.source, i.line, i.function]
-	print_rich(LF_LOG_ERROR_PREFIX, message, LF_LOG_ERROR_STACK_PREFIX, stack_str)
+		stack_str += "\n%s%d: %s:%d @ %s" % [lf_log_error_stack_style, stack.find(i), i.source, i.line, i.function]
+	print_rich(lf_log_error_style, message, stack_str)
 
 
 func spawn_gui():
