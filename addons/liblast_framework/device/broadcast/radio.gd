@@ -14,29 +14,33 @@
 class_name Radio
 extends Device
 
+@export var radio_log_style := CVarRef.new("core.logs.styles.radio", "ebd2ca53-6dab91a9-14594e0b-a6a5c062-6628")
+var radio_log_prefix = "RADIO "
+
 @export var id = randi()
 @export var connected_channels : Array[RadioChannel]
 
 
 func _ready():
-	print("RADIO online.")
-	print("RADIO ID:", id,  " owner ", str(owner.name))
-	print("RADIO connecting....")
-	print("RADIO trying map :", str(owner.owner.name))
+	radio_log_style.link_property(self, "radio_log_prefix")
+
+
+	Core.lf_log(radio_log_prefix + "radio online.")
+	Core.lf_log(radio_log_prefix + "radio id:" + str(id) + " owner " + str(owner.name))
+	Core.lf_log(radio_log_prefix + "radio connecting....")
+	Core.lf_log(radio_log_prefix + "radio trying map: " + str(owner.owner.name))
 
 	if owner.owner is Map:
 		var map = owner.owner
 		connected_channels.append(map.global_radio)
 		var global = map.global_radio as RadioChannel
 
-
 		global.broadcast_log
 
-
 	if connected_channels.size() == 0:
-		print("RADIO no channels connected..")
+		Core.lf_log(radio_log_prefix + "no radio channels connected..")
 	else:
 		for channel in connected_channels:
-			print("RADIO connected to ", channel.channel_name)
+			Core.lf_log(radio_log_prefix + "radio connected to " + channel.channel_name)
 			#print("connected users :", channel.connected_users)
-			print(channel.welcome_message)
+			Core.lf_log(radio_log_prefix + channel.welcome_message)
