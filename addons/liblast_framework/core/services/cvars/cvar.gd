@@ -119,12 +119,22 @@ func set_tree(new_tree: CVarTree):
 	#parent_tree.hash_map[CVarTree.hash_path(self.cvar_path)] = self
 	#self.got_dirty.connect(parent_tree.on_cvar_got_dirty.bind(self))
 
+func update_path_map():
+	if not parent_directory:
+		print("Skipping path map entry for CVar %s, as parent dir is %s" % [cvar_name, str(parent_directory)])
+		return
+
+	var path = get_current_path()
+	parent_tree.path_map[path] = self
+	parent_tree.hash_map[CVarTree.hash_path(path)] = self
+
 
 func get_current_path() -> String:
-	if is_instance_valid(parent_directory):
+	if parent_directory:
 		return (parent_directory.get_current_path() + '.' + str(cvar_name)).lstrip('.')
 	else:
 		return (str(cvar_name))
+
 
 func delete():
 	if is_instance_valid(parent_tree):
@@ -176,13 +186,15 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 	var cvar = CVar.new(dict.cvar_name, dict.value_default, dict.description)
 	#cvar.cvar_name = dict["cvar_name"]
 	cvar.uuid = UUID.new(dict.uuid.hex_decode())
-	cvar.parent_path = dict.parent_path
+	#cvar.parent_dir = parent_dir
+	#cvar.parent_path = parent_dir.get_current_path()
 	cvar.parent_tree = parent_tree
 
 	# this needs to find a directory by UUID instead
 	if parent_tree.uuid_map.keys().has(dict.parent_dir_uuid):
 		var parent_dir = parent_tree.uuid_map[dict.parent_dir_uuid]
 		cvar.parent_directory = parent_dir
+		cvar.parent_path = parent_dir.get_current_path()
 
 	cvar.cvar_path = dict.cvar_path
 	cvar.value_type = dict.value_type as int

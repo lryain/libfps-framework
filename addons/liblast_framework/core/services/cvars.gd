@@ -26,6 +26,11 @@ func _init():
 		tree.save_to_file()
 		Core.lf_log("Cvars: %s is missing, recreated a default Cvar Tree" % tree_file_path)
 
+	#tree.update_path_map() # build path map based on loaded contents
+#
+	tree.update_path_map()
+	print(tree.path_map)
+
 	is_tree_ready = true
 	#print("CVarTree is READY")
 	#print(tree.hash_map)
@@ -96,22 +101,37 @@ func _initialize_default_cvar_tree():
 
 	#print("PATH:" , ar_bd.parent_directory.get_path())
 
+static func find_cvar(search_term: String):
+	var matches : Array
+
+	var best_match_path : String
+	var best_match_score : float = -1
+	for match_path in tree.path_map.keys():
+		var score = search_term.similarity(match_path)
+		matches.append({score : match_path})
+		if score > best_match_score:
+			best_match_score = score
+			best_match_path = match_path
+
+
 
 static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 	#print("Resolving a CVar Ref")
 	assert(is_tree_ready, "Attempted to resove a CVarRef but the tree is not ready")
 
 	var cvar
+
 	cvar = tree.get_from_uuid(cvar_ref.uuid)
-	if not is_instance_valid(cvar):
+	if not cvar:
 		cvar = tree.get_from_path(cvar_ref.cvar_path)
+
 	if not is_instance_valid(cvar):
 		Core.lf_log_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		return null
 	return cvar
 
 
-func reset_cvar_tree():
+func _reset_cvar_tree():
 	_initialize_default_cvar_tree()
 	tree.save_to_file()
 
@@ -119,5 +139,5 @@ func reset_cvar_tree():
 func _ready() -> void:
 	super()
 	var perm_core_rw := Core.LFPermissionFlags.LFP_CORE_READ & Core.LFPermissionFlags.LFP_USER_READ
-	services.Commands.add_command(_lfa_token, &"config_reset", perm_core_rw, reset_cvar_tree,\
+	services.Commands.add_command(_lfa_token, &"config_reset", perm_core_rw, _reset_cvar_tree,\
 			[], 0, "Resets the configuration to defaults (creates a new CVarTree)")

@@ -22,6 +22,8 @@ var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
 var path_map: Dictionary # maps cvar_paths to CVars
 
+var cvar_directories : Array
+var cvars : Array
 
 static func hash_path(cvar_path:String) -> PackedByteArray:
 	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
@@ -43,11 +45,15 @@ func get_from_path(path:String):
 	# try the fast way first
 	if hash_map.keys().has(path_hash):
 		return hash_map[path_hash]
+	elif path_map.keys().has(path):
+		return path_map[path]
 	else:
-		return null
+		Core.lf_log_error("Cannot find cvar by path: %s" % path)
 
 
 func get_from_uuid(uuid: UUID):
+	if uuid== null:
+		return null
 	# try the fast way first
 	if uuid_map.keys().has(uuid.to_string()):
 		return uuid_map[uuid.to_string()]
@@ -90,13 +96,35 @@ func save_to_file(file_path : String = file_path):
 ## Adds a CVar to the tree
 func register_cvar(cvar: CVar):
 	uuid_map[cvar.uuid.to_string()] = cvar
-	path_map[cvar.cvar_path] = cvar
-	hash_map[hash_path(cvar.cvar_path)] = cvar
+	cvars.append(cvar)
 	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
+
+	#if cvar.parent_directory:
+		#cvar.update_path_map()
+		#hash_map.erase(hash_path(cvar.cvar_path))
+
 	#cvar.value_changed.connect(on_cvar_value_changed.bind(cvar))
 	is_dirty = true
 	if not is_loading:
 		save_to_file()
+
+
+func update_path_map():
+	## recursive option
+	#root_dir.update_path_map(true)
+
+	## flat option
+	for dir in cvar_directories:
+		var path = (dir.parent_path + '.' + dir.directory_name).lstrip('.')
+		path_map[path] = dir
+		hash_map[hash_path(path)] = dir
+
+	for cvar in cvars:
+		var path = cvar.cvar_path
+		if not path:
+			path = (cvar.parent_path + '.' + cvar.cvar_name).lstrip('.')
+		path_map[path] = cvar
+		hash_map[hash_path(path)] = cvar
 
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
@@ -106,6 +134,7 @@ func unregister_cvar(cvar: CVar):
 	hash_map.erase(hash_path(cvar.cvar_path))
 	cvar.got_dirty.disconnect(on_cvar_got_dirty.bind(cvar))
 	cvar.parent_directory.delete(cvar)
+	cvars.erase(cvar)
 	is_dirty = true
 	if not is_loading:
 		save_to_file()

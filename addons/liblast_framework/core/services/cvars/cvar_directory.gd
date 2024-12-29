@@ -23,7 +23,6 @@ func _init(parent_tree: CVarTree, directory_name: StringName, permissions: Core.
 	self.owner_name = owner_name
 	self.parent_tree = parent_tree
 
-
 func add(what):
 	var items : Array
 	if what is Array:
@@ -37,11 +36,32 @@ func add(what):
 		print("parent_tree: ", parent_tree)
 		if item is CVar:
 			contents[item.cvar_name] = item
+			var path = (item.parent_path + '.' + item.cvar_name).lstrip('.')
+			parent_tree.path_map[path] = item
+			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
+			var path = (item.parent_path + '.' + item.cvar_name).lstrip('.')
+			parent_tree.path_map[path] = item
+			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		else:
 			printerr("Can't add %s to CVarDirectory %s" % [str(item), self.directory_name])
 			return
+
+
+func update_path_map(is_tree_root:bool = false):
+	if not parent_directory and not is_tree_root:
+		print("Skipping path map update for CVarDir %s, as parent dir is %s" % [str(self), str(parent_directory)])
+		return
+
+	var path = get_current_path()
+	parent_tree.path_map[path] = self
+	parent_tree.hash_map[CVarTree.hash_path(path)] = self
+
+	if contents.is_empty():
+		return
+	for i in contents:
+		update_path_map()
 
 
 func delete(what):
@@ -58,13 +78,10 @@ func delete(what):
 
 
 func get_current_path() -> String:
-	var path : String# = "/"
 	if parent_directory:
-		path = parent_directory.get_current_path() + '.' + str(directory_name)
-	else:
-		path = str(directory_name)
+		parent_path = parent_directory.get_current_path()
 
-	return path.lstrip('.')
+	return (parent_path + '.' + directory_name).lstrip('.')
 
 
 func to_dict() -> Dictionary:
@@ -106,7 +123,7 @@ static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVarDirectory:
 			push_error("Attempting to deserialize a CVarDirectory from an unsuppported format %s" % dict.version)
 			return null
 
-## Reconstrudctis a CVarDirecotry (and it's contents) from a serialized form
+## Reconstructs a CVarDirectory (and it's contents) from a serialized form
 static func _deserialize_version_0(parent_tree: CVarTree, dict) -> CVarDirectory:
 
 	# instantiate the class we're reconstructing here and pass some basic parameters
@@ -123,6 +140,7 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict) -> CVarDirectory
 
 	# prepare to deserielizing the dir contents
 	dir.contents = {}
+
 
 	if dict.contents.is_empty():
 		return dir # skip empty contents
