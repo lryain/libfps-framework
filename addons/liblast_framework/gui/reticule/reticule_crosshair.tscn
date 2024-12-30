@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://sdd3d35i03sn"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_reticule.gd" id="1_f1oy6"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_element.gd" id="2_hfxvt"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_circle.gd" id="4_q0xan"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_profile.gd" id="5_xbnmd"]
+
+[sub_resource type="Resource" id="Resource_nhd84"]
+script = ExtResource("4_q0xan")
+radius = 8.0
+title = "circle"
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 0)
+stroke = Color(1, 1, 1, 1)
+stroke_width = 0.5
+stroke_dasharray = ""
+stroke_dashoffset = 1.0
+
+[sub_resource type="Resource" id="Resource_heyrj"]
+script = ExtResource("4_q0xan")
+radius = 1.0
+title = "dot"
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 1)
+stroke = Color(0, 0, 0, 1)
+stroke_width = 1.0
+stroke_dasharray = ""
+stroke_dashoffset = 1.0
+
+[sub_resource type="Resource" id="Resource_ernq3"]
+script = ExtResource("5_xbnmd")
+elements = Array[ExtResource("2_hfxvt")]([SubResource("Resource_nhd84"), SubResource("Resource_heyrj")])
+
+[node name="AnimatedReticule" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_f1oy6")
+profile = SubResource("Resource_ernq3")
+sharp_mode = null
+reticule_size = 64
+reticule_scale = 3.0
+
+[node name="Center" type="Control" parent="."]
+layout_mode = 2

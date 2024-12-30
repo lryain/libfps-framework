@@ -1,3 +1,6 @@
+##TODO MARKED FOR REVIEW
+## DO WE NEED THIS? SEEMS USELESS.
+
 extends Control
 
 var map_path = ""

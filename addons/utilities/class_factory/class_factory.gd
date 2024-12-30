@@ -1,6 +1,9 @@
+#issue1234 <<< TODO: annotate the issue that prevents this.
 # by CptChuckles
 
 ## converts string into class object
+
+
 class_name ClassFactory extends RefCounted
 
 static var _factories := {}

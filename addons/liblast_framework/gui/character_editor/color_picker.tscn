@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dh4fkcyuoobog"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/character_setup/color_picker.gd" id="1_pjrvi"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/character_editor/color_picker.gd" id="1_pjrvi"]
 
 [node name="Color" type="HBoxContainer"]
 script = ExtResource("1_pjrvi")

@@ -1,0 +1,141 @@
+[gd_scene load_steps=12 format=3 uid="uid://xwo5rnujc3ry"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/slant_container.gd" id="1_erjrr"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/widgets/widget_button.gd" id="2_aucrx"]
+[ext_resource type="FontFile" uid="uid://cwfppwj7uutya" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Extended.woff2" id="2_ukdtr"]
+
+[sub_resource type="Theme" id="Theme_ebq0h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5hu4"]
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(0.41, 0)
+border_width_left = 65
+corner_radius_top_left = 85
+corner_detail = 1
+expand_margin_top = 60.0
+expand_margin_bottom = 40.0
+anti_aliasing = false
+anti_aliasing_size = 4.029
+
+[sub_resource type="FontVariation" id="FontVariation_pabgo"]
+resource_local_to_scene = true
+base_font = ExtResource("2_ukdtr")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t0csm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg0xi"]
+bg_color = Color(0.338017, 0.338017, 0.338016, 1)
+skew = Vector2(0.33, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cvbns"]
+bg_color = Color(0.652056, 0.572256, 0.391797, 1)
+skew = Vector2(0.33, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rx3vp"]
+bg_color = Color(0.200187, 0.200187, 0.200186, 1)
+skew = Vector2(0.33, 0)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_oevxa"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 16.0
+offset_right = 10.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ebq0h")
+
+[node name="Panel" type="PanelContainer" parent="." node_paths=PackedStringArray("container_node")]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -150.0
+offset_right = 216.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_w5hu4")
+script = ExtResource("1_erjrr")
+start_from = 1
+slant = 41
+container_node = NodePath("SlantedContainer")
+
+[node name="SlantedContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Button" type="Button" parent="Panel/SlantedContainer"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pabgo")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "PLAY"
+icon = SubResource("PlaceholderTexture2D_oevxa")
+script = ExtResource("2_aucrx")
+offset = Vector2(25, 0)
+start_duration = 0.2
+end_duration = 0.1
+
+[node name="Button2" type="Button" parent="Panel/SlantedContainer"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pabgo")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "OPTIONS"
+icon = SubResource("PlaceholderTexture2D_oevxa")
+script = ExtResource("2_aucrx")
+offset = Vector2(25, 0)
+start_duration = 0.2
+end_duration = 0.1
+
+[node name="Button3" type="Button" parent="Panel/SlantedContainer"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pabgo")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = " MULTIPLAYER "
+icon = SubResource("PlaceholderTexture2D_oevxa")
+script = ExtResource("2_aucrx")
+offset = Vector2(25, 0)
+start_duration = 0.2
+end_duration = 0.1
+
+[node name="Button4" type="Button" parent="Panel/SlantedContainer"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pabgo")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
+text = "QUIT"
+icon = SubResource("PlaceholderTexture2D_oevxa")
+script = ExtResource("2_aucrx")
+offset = Vector2(25, 0)
+start_duration = 0.2
+end_duration = 0.1

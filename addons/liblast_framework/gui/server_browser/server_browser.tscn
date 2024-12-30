@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3 uid="uid://qjm6opekajyt"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/server_browser/server_browser.gd" id="1_pvh7i"]
+[ext_resource type="Script" path="res://addons/godot_tree_table/table.gd" id="2_k3k3q"]
+
+[sub_resource type="Theme" id="Theme_5u71r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0dat8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cr12"]
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ServerBrowser" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_5u71r")
+script = ExtResource("1_pvh7i")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 20
+
+[node name="TabBar" type="TabContainer" parent="MarginContainer"]
+layout_mode = 2
+current_tab = 0
+
+[node name="Internet" type="VBoxContainer" parent="MarginContainer/TabBar"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TabBar/Internet"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Table" type="PanelContainer" parent="MarginContainer/TabBar/Internet/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0dat8")
+script = ExtResource("2_k3k3q")
+header_row = Array[String](["Host", "Server", "Mode", "Map", "Latency", "Players"])
+header_width = Array[int]([0, 0, 0, 0, 0, 0])
+background_stylebox = SubResource("StyleBoxFlat_5cr12")
+header_font_size = 18
+
+[node name="History" type="VBoxContainer" parent="MarginContainer/TabBar"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Friends" type="VBoxContainer" parent="MarginContainer/TabBar"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2

@@ -13,6 +13,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("1_gp210")
 
-[node name="CrosshairDraw" type="Control" parent="."]
+[node name="Control" type="Control" parent="."]
 layout_mode = 2
-mouse_filter = 2
+
+[node name="Canvas" type="Sprite2D" parent="Control"]

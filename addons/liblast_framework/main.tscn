@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://bsto06uwu3wy3"]
+[gd_scene load_steps=3 format=3 uid="uid://bsto06uwu3wy3"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/core/core.gd" id="1_dxdj3"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/extended_window/extended_window.gd" id="2_o5lpk"]
 
 [node name="Core" type="Node"]
 script = ExtResource("1_dxdj3")
+
+[node name="ExtendedWindow" type="Window" parent="."]
+script = ExtResource("2_o5lpk")

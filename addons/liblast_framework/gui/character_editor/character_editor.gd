@@ -12,7 +12,7 @@ func _process(delta):
 @onready var anim = $HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/AnimationPlayer
 @onready var body_mesh = $HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/bot_01/Skeleton3D/Body
 
-@onready var color_picker_scene = preload("res://addons/liblast_framework/gui/character_setup/color_picker.tscn")
+@onready var color_picker_scene = preload("res://addons/liblast_framework/gui/character_editor/color_picker.tscn")
 
 
 func _ready():
