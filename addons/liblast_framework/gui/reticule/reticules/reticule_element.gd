@@ -18,7 +18,8 @@ extends Resource
 
 @export var stroke_dasharray : String = ""
 @export var stroke_dashoffset : float = 1.0
-
+@export var rotation : float = 1.0
+	
 #############################
 func to_svg():
 	return null  # Placeholder to be overridden by derived classes

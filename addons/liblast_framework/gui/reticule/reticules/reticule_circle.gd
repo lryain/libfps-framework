@@ -12,6 +12,8 @@ func to_svg():
 	circle.fill = fill
 	circle.stroke = stroke
 	circle.stroke_width = stroke_width
+	circle.stroke_dasharray = stroke_dasharray
+	circle.stroke_dashoffset = stroke_dashoffset
 	return circle
 
 func get_bounds() -> Rect2:

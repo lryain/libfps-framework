@@ -1,8 +1,6 @@
 class_name SVG
 extends Resource
 
-
-
 ## Example usage:
 	#var icon = SVG.new()
 	#icon.root.width = 24
@@ -19,8 +17,6 @@ extends Resource
 	#var svg = SVG.create_tag(icon.root)
 	#button.icon = SVG.get_texture(svg)
 
-
-
 const start_tag = '<'
 const end_tag = '>'
 const limiter = '/'
@@ -35,20 +31,23 @@ static func get_texture(xml : String, scale=1.0):
 	var texture = ImageTexture.new()
 	image.load_svg_from_string(xml, scale)
 	return ImageTexture.create_from_image(image)
-	
+
 static func add_to_parent(element : Parent, tag : Tag):
 	element.children.append(tag)
 
 static func create_tag(element : Tag):
 	var tag_str : String = start_tag + element.name
-	
+
 	if element is Root:
 		tag_str += ' width="%d" height="%d" %s viewBox="%.2f %.2f %d %d"' % [
 			element.width, element.height, hyperlink,
 			element.viewbox_min_x, element.viewbox_min_y,
 			element.viewbox_width, element.viewbox_height
 		]
-	
+		
+		# TODO: more elegant transform API. for now the entire document can be rotated.
+		if element.rotation != 0:
+			tag_str += ' transform="rotate(%.2f)"'
 	
 	elif element is Group:
 		tag_str += ' id="%s"' % element.id
@@ -56,47 +55,32 @@ static func create_tag(element : Tag):
 		tag_str += ' href="#%s" x="%.2f" y="%.2f"' % [element.href, element.x, element.y]
 	elif element is Shape:
 		# Handle fill
-		if element.use_context_fill:
-			tag_str += ' fill="context-fill"'
-		elif element.fill.a == 0:
-			tag_str += ' fill="none"'
-		else:
-			tag_str += ' fill="%s"' % ["#" + element.fill.to_html(false)]
+
+		tag_str += ' fill="%s"' % ["#" + element.fill.to_html(false)]
 		
 		# Handle fill opacity
-		if element.use_context_fill_opacity:
-			tag_str += ' fill-opacity="context-fill-opacity"'
-		elif element.fill_opacity != 1.0:
-			tag_str += ' fill-opacity="%.2f"' % element.fill_opacity
+		if element.fill.a != 1.0:
+			tag_str += ' fill-opacity="%.2f"' % element.fill.a
 		
 		# Handle stroke
-		if element.use_context_stroke:
-			tag_str += ' stroke="context-stroke"'
-		else:
-			tag_str += ' stroke="%s"' % ["#" + element.stroke.to_html(false)]
+		tag_str += ' stroke="%s"' % ["#" + element.stroke.to_html(false)]
 		
 		# Handle stroke opacity
-		if element.use_context_stroke_opacity:
-			tag_str += ' stroke-opacity="context-stroke-opacity"'
-		else:
-			tag_str += ' stroke-opacity="%.2f"' % element.stroke_opacity
+		if element.stroke.a != 1.0:
+			tag_str += ' stroke-opacity="%.2f"' % element.stroke.a
 		
 		# Handle stroke width
-		if element.use_context_stroke_width:
-			tag_str += ' stroke-width="context-value"'
-		else:
-			tag_str += ' stroke-width="%.2f"' % element.stroke_width
+		tag_str += ' stroke-width="%.2f"' % element.stroke_width
 		
-		# Handle stroke dash array
-		if element.use_context_stroke_dasharray:
-			tag_str += ' stroke-dasharray="context-value"'
-		elif element.stroke_dasharray != "":
+		
+		if element.stroke_dasharray.is_empty():
+			print("its empty!")
+			pass
+		else:
 			tag_str += ' stroke-dasharray="%s"' % element.stroke_dasharray
 		
 		# Handle stroke dash offset
-		if element.use_context_stroke_dashoffset:
-			tag_str += ' stroke-dashoffset="context-value"'
-		elif element.stroke_dashoffset != 0.0:
+		if element.stroke_dashoffset != 0.0:
 			tag_str += ' stroke-dashoffset="%.2f"' % element.stroke_dashoffset
 		
 		# Add shape-specific attributes
@@ -110,7 +94,7 @@ static func create_tag(element : Tag):
 			tag_str += ' x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f"' % [
 				element.x1, element.y1, element.x2, element.y2
 			]
-	
+
 	if element is Parent:
 		tag_str += end_tag + new_line
 		for child in element.children:
@@ -133,9 +117,11 @@ class Root extends Parent:
 	
 	var viewbox_width : int
 	var viewbox_height : int
-	## HACK ???
 	var viewbox_min_x : float
 	var viewbox_min_y : float
+	
+	var rotation : float
+	
 	
 class Define extends Parent:
 	const name = 'def'
@@ -154,20 +140,10 @@ class Shape extends Tag:
 	var fill : Color
 	var fill_opacity : float = 1.0 
 	var stroke : Color
-	var stroke_opacity : float = 1.0  # Changed from int to float for better opacity control
-	var stroke_width : float = 1.0    # Changed from int to float for more precise control
-	var stroke_dasharray : String = "" # Format: "5,5" or "5 5" for dash pattern
+	var stroke_opacity : float = 1.0
+	var stroke_width : float = 1.0
+	var stroke_dasharray : float = 0.0 # Format: "5,5" or "5 5" for dash pattern
 	var stroke_dashoffset : float = 0.0
-	
-	# Context properties
-	var use_context_fill : bool = false
-	var use_context_fill_opacity : bool = false
-	var use_context_stroke : bool = false
-	var use_context_stroke_opacity : bool = false
-	var use_context_stroke_width : bool = false
-	var use_context_stroke_dasharray : bool = false
-	var use_context_stroke_dashoffset : bool = false
-
 
 class Rect extends Shape:
 	const name = 'rect'
@@ -177,7 +153,7 @@ class Rect extends Shape:
 	var height : float
 	var rx : float
 	var ry : float
-	
+
 class Circle extends Shape:
 	const name = 'circle'
 	var cx : float

@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=3 uid="uid://sdd3d35i03sn"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_reticule.gd" id="1_f1oy6"]
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_element.gd" id="2_hfxvt"]
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_circle.gd" id="4_q0xan"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/animated_reticule.gd" id="1_f1oy6"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticules/reticule_element.gd" id="2_hfxvt"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticules/reticule_circle.gd" id="4_q0xan"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_profile.gd" id="5_xbnmd"]
 
 [sub_resource type="Resource" id="Resource_nhd84"]

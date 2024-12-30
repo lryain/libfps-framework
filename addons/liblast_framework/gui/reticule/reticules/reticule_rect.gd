@@ -18,6 +18,8 @@ func to_svg():
 	rect.fill = fill
 	rect.stroke = stroke
 	rect.stroke_width = stroke_width
+	rect.stroke_dasharray = stroke_dasharray
+	rect.stroke_dashoffset = stroke_dashoffset
 	return rect
 
 func get_bounds() -> Rect2:

@@ -20,12 +20,14 @@ var center = Control.new()
 var sprites : Array[Sprite2D]
 
 @export var sharp_mode : bool = true
+@export var antialias : bool = true
 @export var reticule_size : float = 128.0
 @export var reticule_scale : float = 1.0
 
 
 @export var generate = false : set = draw_reticule_elements
 func draw_reticule_elements(activate):
+	activate = false
 	
 	if get_node_or_null("Center"):
 		for child in get_node("Center").get_children(): child.queue_free()
@@ -38,7 +40,7 @@ func draw_reticule_elements(activate):
 		
 	for element in profile.elements:
 		var sprite = Sprite2D.new()
-		#sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		#
 		var svg = SVG.new()
 		
 		if element.title.is_empty():
@@ -56,9 +58,8 @@ func draw_reticule_elements(activate):
 		
 		
 		svg.root.viewbox_min_x = float(-reticule_size/2) - (0.5 if sharp_mode else 0)
-		
-		
 		svg.root.viewbox_min_y = float(-reticule_size/2) - (0.5 if sharp_mode else 0)
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if antialias else CanvasItem.TEXTURE_FILTER_NEAREST
 		
 		svg.root.children.append(element.to_svg())
 		
@@ -68,5 +69,4 @@ func draw_reticule_elements(activate):
 		sprite.texture = SVG.get_texture(SVG.create_tag(svg.root), reticule_scale)
 
 		print(SVG.create_tag(svg.root))
-	activate = false
 	
