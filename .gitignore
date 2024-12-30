@@ -5,3 +5,5 @@
 *.tmp
 /addons/liblast_framework/data/audio/sfx/Archive
 /addons/utilities/todo_manager
+/addons/bless-godot
+/addons/gltf-extension-library
