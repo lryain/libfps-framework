@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ReticuleProfile" load_steps=7 format=3 uid="uid://n3a1lun60fpa"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticules/reticule_element.gd" id="1_5n01f"]
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticules/reticule_circle.gd" id="2_2ixo0"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_element.gd" id="1_5n01f"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_circle.gd" id="2_2ixo0"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_profile.gd" id="3_3fsis"]
 
 [sub_resource type="Resource" id="Resource_y8sub"]
@@ -12,8 +12,9 @@ position = Vector2(0, 0)
 fill = Color(1, 1, 1, 0)
 stroke = Color(1, 1, 1, 1)
 stroke_width = 1.0
-stroke_dasharray = 0.0
+stroke_dasharray = ""
 stroke_dashoffset = 1.0
+rotation = 0.0
 
 [sub_resource type="Resource" id="Resource_fvl45"]
 script = ExtResource("2_2ixo0")
@@ -23,8 +24,9 @@ position = Vector2(0, 0)
 fill = Color(1, 1, 1, 0)
 stroke = Color(1, 1, 1, 1)
 stroke_width = 1.0
-stroke_dasharray = 1.0
+stroke_dasharray = ""
 stroke_dashoffset = 5.0
+rotation = 0.0
 
 [sub_resource type="Resource" id="Resource_6mwn5"]
 script = ExtResource("2_2ixo0")
@@ -34,8 +36,9 @@ position = Vector2(0, 0)
 fill = Color(1, 1, 1, 0.227451)
 stroke = Color(1, 1, 1, 0)
 stroke_width = 1.0
-stroke_dasharray = 0.0
+stroke_dasharray = ""
 stroke_dashoffset = 1.0
+rotation = 0.0
 
 [resource]
 script = ExtResource("3_3fsis")

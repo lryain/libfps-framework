@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="ReticuleProfile" load_steps=13 format=3 uid="uid://dpguvdcfts2xv"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_element.gd" id="1_2r7iy"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_polygon.gd" id="2_cpkck"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_triangle.gd" id="3_c6ou8"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_rangefinder.gd" id="4_p0jgd"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_circle.gd" id="5_1t4rc"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_profile.gd" id="6_gmvxf"]
+
+[sub_resource type="Resource" id="Resource_cayia"]
+script = ExtResource("2_cpkck")
+sides = 5
+radius = 35.0
+polygon_rotation = -90.0
+title = ""
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 0)
+stroke = Color(1, 1, 1, 0.411765)
+stroke_width = 0.5
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = -45.0
+
+[sub_resource type="Resource" id="Resource_wi0mx"]
+script = ExtResource("3_c6ou8")
+triangle_height = 20.0
+triangle_width = 20.0
+triangle_rotation = 0.0
+title = ""
+position = Vector2(0, 20)
+fill = Color(1, 1, 1, 0)
+stroke = Color(1, 1, 1, 0.501961)
+stroke_width = 0.5
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = 0.0
+
+[sub_resource type="Resource" id="Resource_7vpca"]
+script = ExtResource("4_p0jgd")
+show_top = false
+show_bottom = true
+num_ticks = 8
+tick_spacing = 8.0
+tick_length = 20.0
+tick_length_stagger = 2.0
+title = ""
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 0)
+stroke = Color(1, 1, 1, 0.388235)
+stroke_width = 1.0
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = 0.0
+
+[sub_resource type="Resource" id="Resource_ev4pi"]
+script = ExtResource("2_cpkck")
+sides = 7
+radius = 15.0
+polygon_rotation = -90.0
+title = ""
+position = Vector2(0, -10)
+fill = Color(1, 1, 1, 0)
+stroke = Color(1, 1, 1, 0.121569)
+stroke_width = 5.0
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = -45.0
+
+[sub_resource type="Resource" id="Resource_5nkky"]
+script = ExtResource("2_cpkck")
+sides = 7
+radius = 15.0
+polygon_rotation = -90.0
+title = ""
+position = Vector2(0, -10)
+fill = Color(1, 1, 1, 0)
+stroke = Color(0.215686, 1, 0.227451, 0.486275)
+stroke_width = 1.0
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = -45.0
+
+[sub_resource type="Resource" id="Resource_eapxw"]
+script = ExtResource("5_1t4rc")
+radius = 1.0
+title = ""
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 0)
+stroke = Color(0.196078, 1, 0, 0.556863)
+stroke_width = 2.0
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = 0.0
+
+[resource]
+script = ExtResource("6_gmvxf")
+elements = Array[ExtResource("1_2r7iy")]([SubResource("Resource_cayia"), SubResource("Resource_wi0mx"), SubResource("Resource_7vpca"), SubResource("Resource_ev4pi"), SubResource("Resource_5nkky"), SubResource("Resource_eapxw")])

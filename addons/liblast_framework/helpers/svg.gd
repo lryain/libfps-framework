@@ -45,9 +45,8 @@ static func create_tag(element : Tag):
 			element.viewbox_width, element.viewbox_height
 		]
 		
-		# TODO: more elegant transform API. for now the entire document can be rotated.
 		if element.rotation != 0:
-			tag_str += ' transform="rotate(%.2f)"'
+			tag_str += ' transform="rotate(%.2f %.2f %.2f)"' % [element.rotation, element.rotation_origin_x, element.rotation_origin_y]
 	
 	elif element is Group:
 		tag_str += ' id="%s"' % element.id
@@ -74,7 +73,6 @@ static func create_tag(element : Tag):
 		
 		
 		if element.stroke_dasharray.is_empty():
-			print("its empty!")
 			pass
 		else:
 			tag_str += ' stroke-dasharray="%s"' % element.stroke_dasharray
@@ -94,7 +92,16 @@ static func create_tag(element : Tag):
 			tag_str += ' x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f"' % [
 				element.x1, element.y1, element.x2, element.y2
 			]
+	
+	if element is Polygon:
+		tag_str += ' points="'
+		for point in element.points:
+			tag_str += "%.2f,%.2f " % [point.x, point.y]
+		
+		tag_str += '"'
 
+			
+			
 	if element is Parent:
 		tag_str += end_tag + new_line
 		for child in element.children:
@@ -121,7 +128,8 @@ class Root extends Parent:
 	var viewbox_min_y : float
 	
 	var rotation : float
-	
+	var rotation_origin_x : float
+	var rotation_origin_y : float
 	
 class Define extends Parent:
 	const name = 'def'
@@ -142,8 +150,12 @@ class Shape extends Tag:
 	var stroke : Color
 	var stroke_opacity : float = 1.0
 	var stroke_width : float = 1.0
-	var stroke_dasharray : float = 0.0 # Format: "5,5" or "5 5" for dash pattern
+	var stroke_dasharray : String = "" # Format: "5,5" or "5 5" for dash pattern
 	var stroke_dashoffset : float = 0.0
+
+class Polygon extends Shape:
+	const name = 'polygon'
+	var points : Array[Vector2]
 
 class Rect extends Shape:
 	const name = 'rect'

@@ -17,8 +17,10 @@ extends Resource
 @export var stroke_width: float = 1.0           
 
 @export var stroke_dasharray : String = ""
-@export var stroke_dashoffset : float = 1.0
-@export var rotation : float = 1.0
+@export var stroke_dashoffset : float = 0.0
+@export var rotation : float = 0.0
+var rotation_origin_x : float = 0.0
+var rotation_origin_y : float = 0.0
 	
 #############################
 func to_svg():

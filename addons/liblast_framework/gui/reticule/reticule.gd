@@ -56,6 +56,11 @@ func draw_reticule_elements(activate):
 		svg.root.viewbox_height = reticule_size
 		svg.root.viewbox_width = reticule_size
 		
+		for child in svg.root.children:
+			print(child)
+			child.rotation = element.rotation
+			child.rotation_origin_x = reticule_size/2
+			child.rotation_origin_y = reticule_size/2
 		
 		svg.root.viewbox_min_x = float(-reticule_size/2) - (0.5 if sharp_mode else 0)
 		svg.root.viewbox_min_y = float(-reticule_size/2) - (0.5 if sharp_mode else 0)
