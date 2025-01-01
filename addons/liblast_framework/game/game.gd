@@ -22,16 +22,16 @@ var characters_root : Node
 
 func load_and_spawn_map():
 
-	Core.lf_log("Loading a map from file %s" % map_path)
+	print("Loading a map from file %s" % map_path)
 
 	if map_path.is_empty():
-		Core.lf_log_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
+		push_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
 
 	var map_scene = load(map_path)
 
 
 	if map_scene is not PackedScene:
-		Core.lf_log_error("Map failed to load from file %s" % map_path)
+		push_error("Map failed to load from file %s" % map_path)
 		return ERR_FILE_NOT_FOUND
 
 	map = map_scene.instantiate()

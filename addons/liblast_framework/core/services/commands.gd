@@ -31,7 +31,7 @@ func callv_command(lfa_token: PackedByteArray, command_name: StringName, args: A
 		return null
 
 	if Core.lfa_check_access(lfa_token, command.lf_permissions, true) == false:
-		Core.lf_log_error("Error: access denied")
+		push_error("Error: access denied")
 		return null
 
 	return callv(command_name, args)
@@ -46,13 +46,13 @@ static func run_command(lfa_token: PackedByteArray, input : String):
 
 	# Check if the command exists in the commands dictionary
 	if not command_name in commands:
-		Core.lf_log_error("Error: Command '%s' not recognized." % command_name)
+		push_error("Error: Command '%s' not recognized." % command_name)
 		return ERR_DOES_NOT_EXIST
 
 	var command: Command = commands[command_name]
 
 	if Core.lfa_check_access(lfa_token, command.lf_permissions, true) == false:
-		Core.lf_log_error("Access denied")
+		push_error("Access denied")
 		return ERR_UNAUTHORIZED
 
 
@@ -63,7 +63,7 @@ static func run_command(lfa_token: PackedByteArray, input : String):
 	# Check if the required number of arguments is met
 	if args.size() < command.required:
 		# Handle the case where not enough arguments were provided
-		Core.lf_log_error("Error: The command requires at least %d arguments." % command.required)
+		push_error("Error: The command requires at least %d arguments." % command.required)
 		return ERR_INVALID_PARAMETER
 
 	# Execute the function with the arguments and pass over it's return value
@@ -157,11 +157,11 @@ func play(what: String) -> Game:
 	var map_path = Map.find_map(what)
 
 	if map_path is not String:
-		Core.lf_log_error("Play: can't find map: %s" % error_string(map_path))
+		push_error("Play: can't find map: %s" % error_string(map_path))
 		return
 
 	if map_path.is_empty():
-		Core.lf_log_error("Cannot find a map to play %s" % what)
+		push_error("Cannot find a map to play %s" % what)
 
 	var game = Game.new(Game.Role.SINGLE, {
 		"map" : map_path

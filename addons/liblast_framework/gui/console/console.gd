@@ -24,7 +24,7 @@ func _ready():
 		frames += 1
 		await get_tree().process_frame
 
-	#Core.lf_log("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
+	#print("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
 	assert(not services.is_empty(), "Console has no access to services")
 
 	console_input.services = services

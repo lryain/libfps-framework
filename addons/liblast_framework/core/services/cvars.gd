@@ -24,7 +24,7 @@ func _init():
 	else: # IF IT'S NOT THERE - CREATE DEFAULTS
 		_initialize_default_cvar_tree()
 		tree.save_to_file()
-		Core.lf_log("Cvars: %s is missing, recreated a default Cvar Tree" % tree_file_path)
+		print("CVarTree file %s is missing, recreated a default Cvar Tree" % tree_file_path)
 
 	#tree.update_path_map() # build path map based on loaded contents
 #
@@ -126,7 +126,7 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 		cvar = tree.get_from_path(cvar_ref.cvar_path)
 
 	if not is_instance_valid(cvar):
-		Core.lf_log_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
+		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		return null
 	return cvar
 

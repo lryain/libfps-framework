@@ -25,6 +25,7 @@ var path_map: Dictionary # maps cvar_paths to CVars
 var cvar_directories : Array
 var cvars : Array
 
+
 static func hash_path(cvar_path:String) -> PackedByteArray:
 	var sanitized_path : String = cvar_path.strip_edges().strip_escapes().rstrip('.').lstrip('.').to_lower()
 	return sanitized_path.sha1_buffer()
@@ -47,8 +48,8 @@ func get_from_path(path:String):
 		return hash_map[path_hash]
 	elif path_map.keys().has(path):
 		return path_map[path]
-	else:
-		Core.lf_log_error("Cannot find cvar by path: %s" % path)
+	#else:
+		#push_error("Cannot find cvar by path: %s" % path)
 
 
 func get_from_uuid(uuid: UUID):
@@ -63,7 +64,7 @@ func get_from_uuid(uuid: UUID):
 
 func save_to_file(file_path : String = file_path):
 	if is_loading:
-		Core.lf_log_error("A tree cannot be saved to file, while it is hs not finished loadeding!")
+		push_error("A tree cannot be saved to file, while it is hs not finished loadeding!")
 		return
 
 	## To prevent a series of quick consecutive CVar value changes from hammering the storage medium
@@ -147,7 +148,7 @@ static func load_from_file(file_path: String) -> CVarTree:
 	var dict = str_to_var(file.get_as_text())
 
 	if dict is not Dictionary:
-		Core.lf_log_error("Failed to deserialize a dictionary from the file")
+		push_error("Failed to deserialize a dictionary from the file")
 		return null
 
 	var err = file.get_error()
