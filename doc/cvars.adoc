@@ -1,0 +1,110 @@
+= Cvar System
+Configuration variables - how they are supposed to work? | by unfa
+
+The word "Cvar" is usually defined as a "configuration variable", "console variable" or "client variable".
+As there is no consensus I decided I'm allowed to choose my favourite, so let me proclaim that in Liblast a *Cvar* is a **Configuration Variable**.
+
+Cvar Tree is a hierarchical database of named and typed variables. These variables are read by the framework and game components to adjust their behaviour. The goal is to provide an easy way to edit, store, restore, test all game variables.
+
+Branches of the tree might have different permission levels. Some might be hidden, encrypted and accessible only by the game's core (encryption keys?), some could only be writable by the user (`user`, `telemetry`), and some could be overriden with mods (`balance`). There could also be profiles that override something like `rendering`.
+
+Example set of top level variable categories::
+* rendering
+* video
+* audio
+* input
+* networking
+* balance
+* client
+* server
+* user
+* telemetry
+* mods
+
+[NOTE]
+====
+Note that the first letter of every category is unique, allowing for sweet shorthands like `r.scaling.factor` and `u.name`...
+====
+
+Example subtree of a top level category::
+....
+-video
+ |-display
+ | |-resolution
+ | `-refresh_rate
+ `-window
+   |-size
+   |-borderless
+   |-fullscreen
+   `-vsync
+....
+
+The cvars should be addressable with a string like `rendering.scaling.factor`. However for brevity (especially when using the console) shortening should be possible as long as there's no ambiguity: `r.s.f` - this however only makes sense in the context of executing console commands at runtime. Such a shorthand could become ambiguous in the future should a mod add new Cvars.
+
+The cvars need to be tightly integrated into the Godot editor using custom widgets to select and edit them in the Inspector.
+
+Weapons shall use the cvar system to take their balancing numbers from:
+`balance.weapons.rocket_laucher.damage.direct_hit`
+
+This will make balancing the game actually feasible. What more - it allows for mods or mutators to be applied to alter the balancing variables, for example making the rocket_launcher deal much more splash damage, becoming hillariously overpowered etc.
+
+Mods should be able to define new weapons as well: `balance.weapons.ultimate_plasma_chainsaw`
+[IMPORTANT]
+====
+In the gaming scene there exist so called "randomizer mods" that mix up the parameters of the game and often create hillarious results. However these mods can obviously be only as powerful as the game engine (framework) allows.
+====
+
+== Flexibility
+
+The more information is *hard-coded* in the weapon scenes and scripts, the less power such mods can have. On the other hand - storing information like what type of projectile does this weapon spawn, what kind of impact effect does the projectile spawn, what animation should the player hands play when this gun is reloaded etc... might be an overkill. There is a need to see how much modability is too much. The cvar system would also need to be crazy fast, or have some form of optimized cache, that'd make constant look-ups to a cvars addressed by strings not a bottleneck here. I suppose a hash table could do it.
+
+== Ease of use
+
+Ease of use will entirely depend on how the system is implemented. In the game files there exists an add-on called Liblast Tools that has a Cvar class defined.
+
+Editor plug-ins should allow to have a custom inspector widget for interacting with Cvars, that would allow to check their paths to ensure they are correct as well as communicate with the Cvar Tree.
+
+== Performance
+The Cvar system needs to be either blazingly fast, or it needs a smart caching system so that a submachinegun doesn't need to look up 10 values from the Cvar tree every 5 frames, and then you have 10 of these in the level and the FPS takes a nosedive...
+Cvar as an object could cache it's value locally for immediate access, but respond to signals informing it of updates to the value coming from the Cvar tree when the user moves a slider in the UI or loads a mod or uses the dev console to tweak the balance.
+
+== Pseudocode
+
+Example Cvar class files
+
+[source,Python]
+----
+class_name Cvar
+
+var name: String
+var description: String
+var origin: String
+
+func set(value) -> bool: # override per subclass
+    pass
+
+
+func get() -> void: # override per subclass
+    pass
+----
+
+[source,Python]
+----
+class_name CvarInt extends Cvar
+
+var value: int
+var default_value: int
+var min_value: int
+var max_value: int
+
+func set(value: int) -> bool: # override per subclass
+    if min_value <= value <= max_value:
+        self.value = value
+        return true
+    else:
+        return false
+
+
+func get() -> int: # override per subclass
+    return value
+----
