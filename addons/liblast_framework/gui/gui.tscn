@@ -14,8 +14,10 @@
 script = ExtResource("1_8b7p3")
 
 [node name="Menu" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="MainMenu" type="Control" parent="Menu"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -75,9 +77,9 @@ item_1/text = "CVar editor"
 item_1/id = 1
 
 [node name="Crosshair" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Crosshair" parent="Crosshair" instance=ExtResource("5_hox2b")]
-sharp_mode = null
 
 [node name="CharacterConfig" type="Window" parent="."]
 unique_name_in_owner = true

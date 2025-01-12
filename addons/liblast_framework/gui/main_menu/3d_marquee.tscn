@@ -1,0 +1,114 @@
+[gd_scene load_steps=13 format=3 uid="uid://w4px73kh1tkq"]
+
+[ext_resource type="FontFile" uid="uid://dm4n0pfyuc8lj" path="res://addons/liblast_framework/data/fonts/ScienceGothic[YOPQ,slnt,wdth,wght].ttf" id="1_oxms6"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/3d_marquee.gd" id="2_ojlow"]
+
+[sub_resource type="FontVariation" id="FontVariation_0owlw"]
+base_font = ExtResource("1_oxms6")
+spacing_glyph = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rp12q"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tutkx"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_i3k07"]
+sky_material = SubResource("ProceduralSkyMaterial_tutkx")
+
+[sub_resource type="Environment" id="Environment_c72ap"]
+background_mode = 2
+sky = SubResource("Sky_i3k07")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ygwxp"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f62pt"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+shading_mode = 2
+diffuse_mode = 1
+specular_mode = 1
+albedo_texture = SubResource("ViewportTexture_ygwxp")
+detail_enabled = true
+detail_albedo = SubResource("ViewportTexture_ygwxp")
+uv1_scale = Vector3(1, 2, 1)
+uv1_offset = Vector3(0, 1, 0)
+uv2_triplanar_sharpness = 13.4543
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7bow3"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_f62pt")
+top_radius = 3.0
+bottom_radius = 3.0
+height = 0.765
+radial_segments = 32
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjpo2"]
+transparency = 1
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 1, 1, 0.254902)
+emission_enabled = true
+emission = Color(0.321643, 0.431389, 1, 1)
+emission_energy_multiplier = 1.11
+grow = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_gefof"]
+material = SubResource("StandardMaterial3D_jjpo2")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(1160, 50)
+
+[node name="Marquee" type="Label" parent="SubViewport"]
+custom_minimum_size = Vector2(0, 50)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_0owlw")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rp12q")
+text = "Welcome to Liblast - 2099 - Welcome to Liblast - 2099 -"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_c72ap")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_7bow3")
+script = ExtResource("2_ojlow")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(-0.881204, 0.450814, -0.142288, 0.472735, 0.840341, -0.265233, 7.70373e-08, -0.300989, -0.953628, 0, 0, 0)
+mesh = SubResource("BoxMesh_gefof")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+cast_shadow = 0
+script = ExtResource("2_ojlow")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2"]
+transform = Transform3D(-0.881204, 0.450814, -0.142288, 0.472735, 0.840341, -0.265233, 7.70373e-08, -0.300989, -0.953628, 0, 0, 0)
+mesh = SubResource("BoxMesh_gefof")
+skeleton = NodePath("../..")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.976601, 0.215059, 0, -0.215059, 0.976601, 0, 0.49442, 3.92214)

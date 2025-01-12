@@ -1,4 +1,4 @@
-@tool
+#@tool
 class_name SlantContainer
 extends Container
 
@@ -37,7 +37,7 @@ func draw_container():
 
 	var stylebox = get("theme_override_styles/panel") as StyleBoxFlat
 	if stylebox:
-		stylebox.skew.x = slant / 100.0
+		stylebox.skew.x = slant / 50.0
 
 	if start_from == 0:
 		var count = 0

@@ -1,0 +1,120 @@
+[gd_scene load_steps=14 format=3 uid="uid://ptaxu7ts6mcb"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/marquee.gd" id="2_ek5jr"]
+[ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="2_tapv5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_02s63"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_rv67d"]
+sky_material = SubResource("ProceduralSkyMaterial_02s63")
+
+[sub_resource type="Environment" id="Environment_g4nx1"]
+background_mode = 2
+sky = SubResource("Sky_rv67d")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8se1u"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g8utj"]
+material = SubResource("StandardMaterial3D_8se1u")
+size = Vector3(4, 4, 4)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tg6hw"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l72a5"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_tapv5")
+shader_parameter/albedo = Color(0.113281, 0.113281, 0.113281, 1)
+shader_parameter/point_size = 4.0
+shader_parameter/roughness = 0.365
+shader_parameter/metallic_texture_channel = null
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/texture_emission = SubResource("ViewportTexture_tg6hw")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fejc8"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_l72a5")
+top_radius = 3.0
+bottom_radius = 3.0
+height = 0.765
+radial_segments = 32
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_lq4ye"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1y4a"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_lq4ye")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w84qj"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_b1y4a")
+top_radius = 3.0
+bottom_radius = 3.0
+height = 0.765
+radial_segments = 32
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[node name="Node3D" type="Node3D"]
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(600, 50)
+
+[node name="Marquee" type="Panel" parent="SubViewport"]
+custom_minimum_size = Vector2(0, 50)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ek5jr")
+texts = Array[String](["liblast", "oh yeah", "lets go!", "wooop", "123456"])
+separator = ":::"
+scroll_speed = 20.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_g4nx1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Cube" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("BoxMesh_g8utj")
+skeleton = NodePath("../..")
+
+[node name="Displays" type="Node3D" parent="Structure"]
+
+[node name="SpinningRibbon2" type="MeshInstance3D" parent="Structure/Displays"]
+transform = Transform3D(1, 0, -5.96046e-08, 0, 1, 0, 5.96046e-08, 0, 1, 0, 0.961109, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_fejc8")
+
+[node name="SpinningRibbon" type="MeshInstance3D" parent="Structure/Displays"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_w84qj")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.880419, 0.122587, -0.458077, 9.94606e-09, 0.966007, 0.258516, 0.474196, -0.227602, 0.850491, -2.23004, 0.891391, 3.72801)

@@ -1,141 +1,380 @@
-[gd_scene load_steps=12 format=3 uid="uid://xwo5rnujc3ry"]
+[gd_scene load_steps=28 format=3 uid="uid://xwo5rnujc3ry"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/slant_container.gd" id="1_erjrr"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/main_menu.gd" id="1_tg8mk"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/widgets/widget_button.gd" id="2_aucrx"]
-[ext_resource type="FontFile" uid="uid://cwfppwj7uutya" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Extended.woff2" id="2_ukdtr"]
+[ext_resource type="FontFile" uid="uid://dm4n0pfyuc8lj" path="res://addons/liblast_framework/data/fonts/ScienceGothic[YOPQ,slnt,wdth,wght].ttf" id="3_1eq2f"]
+[ext_resource type="PackedScene" uid="uid://w4px73kh1tkq" path="res://addons/liblast_framework/gui/main_menu/3d_marquee.tscn" id="3_4imy1"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/marquee.gd" id="5_0qhle"]
+[ext_resource type="AudioStream" uid="uid://b43kwdlekrb2t" path="res://addons/liblast_framework/data/audio/sfx/Archive/UI_Hover.wav" id="7_mq0bh"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/ticker.gd" id="7_xtmr7"]
+[ext_resource type="AudioStream" uid="uid://bv4jpqs7lgfob" path="res://addons/liblast_framework/data/audio/sfx/Archive/UI_Click.wav" id="8_805wa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_arakt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vqocs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1xb8m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7fcy"]
+bg_color = Color(0.638088, 0.638088, 0.638088, 1)
+border_width_left = 40
+border_width_top = 15
+border_width_right = 10
+border_width_bottom = 15
+border_color = Color(0.20866, 0.20866, 0.20866, 1)
+corner_radius_top_left = 55
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2imsv"]
 
 [sub_resource type="Theme" id="Theme_ebq0h"]
+PopupMenu/icons/radio_checked = null
+PopupMenu/icons/radio_checked_disabled = null
+PopupMenu/styles/hover = SubResource("StyleBoxEmpty_arakt")
+PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxEmpty_vqocs")
+PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxEmpty_1xb8m")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_c7fcy")
+PopupMenu/styles/separator = SubResource("StyleBoxEmpty_2imsv")
+
+[sub_resource type="FontVariation" id="FontVariation_nnc8f"]
+base_font = ExtResource("3_1eq2f")
+variation_embolden = -0.67
+
+[sub_resource type="Gradient" id="Gradient_taae0"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.214047, 0.301003, 0.61204, 0.876254)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 0.430667, 1, 0.39, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h7sbd"]
+gradient = SubResource("Gradient_taae0")
+width = 32
+height = 32
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5hu4"]
-bg_color = Color(1, 1, 1, 1)
-skew = Vector2(0.41, 0)
-border_width_left = 65
-corner_radius_top_left = 85
+skew = Vector2(0.36, 0)
+border_width_left = 40
+border_width_top = 15
+border_width_right = 10
+border_width_bottom = 15
+border_color = Color(0.20866, 0.20866, 0.20866, 1)
+corner_radius_top_left = 55
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 corner_detail = 1
-expand_margin_top = 60.0
-expand_margin_bottom = 40.0
-anti_aliasing = false
-anti_aliasing_size = 4.029
+
+[sub_resource type="Theme" id="Theme_xt6vv"]
 
 [sub_resource type="FontVariation" id="FontVariation_pabgo"]
 resource_local_to_scene = true
-base_font = ExtResource("2_ukdtr")
+base_font = ExtResource("3_1eq2f")
+spacing_glyph = 6
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xmqlf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t0csm"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg0xi"]
-bg_color = Color(0.338017, 0.338017, 0.338016, 1)
-skew = Vector2(0.33, 0)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pbw7k"]
+bg_color = Color(0.355677, 0.355677, 0.355675, 1)
+skew = Vector2(0.395, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.463885, 0.463886, 0.463885, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 20
+corner_detail = 1
+shadow_size = 3
+shadow_offset = Vector2(0, 1)
+anti_aliasing_size = 1.5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cvbns"]
-bg_color = Color(0.652056, 0.572256, 0.391797, 1)
-skew = Vector2(0.33, 0)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg6tk"]
+bg_color = Color(0.620992, 0.537734, 0.258071, 1)
+skew = Vector2(0.395, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.463885, 0.463886, 0.463885, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 20
+corner_detail = 1
+shadow_size = 3
+shadow_offset = Vector2(0, 1)
+anti_aliasing_size = 1.5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rx3vp"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3ngs"]
 bg_color = Color(0.200187, 0.200187, 0.200186, 1)
-skew = Vector2(0.33, 0)
+skew = Vector2(0.395, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.463885, 0.463886, 0.463885, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 20
+corner_detail = 1
+shadow_size = 3
+shadow_offset = Vector2(0, 1)
+anti_aliasing_size = 1.5
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_oevxa"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_73tnl"]
 
-[node name="Control" type="Control"]
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("slant_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 16.0
-offset_right = 10.0
-offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = SubResource("Theme_ebq0h")
+script = ExtResource("1_tg8mk")
+slant_container = NodePath("SlantContainer")
 
-[node name="Panel" type="PanelContainer" parent="." node_paths=PackedStringArray("container_node")]
-custom_minimum_size = Vector2(250, 0)
+[node name="Control" type="Control" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -216.0
-offset_top = -150.0
-offset_right = 216.0
-offset_bottom = 150.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marquee" type="Panel" parent="Control/VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+script = ExtResource("5_0qhle")
+texts = Array[String](["liblast", "version zero!", "dev test", "lorem ipsum!", "robots with guns!", "yahoo!", "noice!", "lets go!!", "making games!!!", "AAAAAAAAAA", "despacito", "its blastin time", "Libcraft", "marquees! old skool!", "boomer shooter!", "func lets_go(okay : lets_go)", ""])
+separator = "//"
+scroll_speed = 45.0
+uppercase = true
+font = SubResource("FontVariation_nnc8f")
+font_size = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 100
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer/Margin"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c7fcy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/Margin/Panel"]
+layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Control/HBoxContainer/Margin/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/Margin/Panel/VBoxContainer/Margin"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Ticker" type="TextureProgressBar" parent="Control/HBoxContainer/Margin/Panel/VBoxContainer/Margin/VBoxContainer"]
+z_index = 7
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+step = 0.01
+fill_mode = 4
+texture_progress = SubResource("GradientTexture2D_h7sbd")
+script = ExtResource("7_xtmr7")
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/Margin/Panel/VBoxContainer/Margin/VBoxContainer"]
+layout_mode = 2
+text = "loading news...."
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/HBoxContainer/Margin/Panel/VBoxContainer/Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_1eq2f")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "Welcome to Liblast!
+check out this [b]bold[/b] text! 
+or [i]italic?[/i]
+
+- version updates
+
+"
+shortcut_keys_enabled = false
+
+[node name="SlantContainer" type="PanelContainer" parent="." node_paths=PackedStringArray("container_node")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 43.0
+offset_top = -444.0
+offset_right = 369.0
+offset_bottom = -36.0
+grow_vertical = 0
 size_flags_horizontal = 2
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w5hu4")
 script = ExtResource("1_erjrr")
 start_from = 1
-slant = 41
-container_node = NodePath("SlantedContainer")
+slant = 18
+container_node = NodePath("VBox")
 
-[node name="SlantedContainer" type="VBoxContainer" parent="Panel"]
+[node name="VBox" type="VBoxContainer" parent="SlantContainer"]
 layout_mode = 2
-theme_override_constants/separation = 40
+size_flags_vertical = 4
+theme_override_constants/separation = 22
 
-[node name="Button" type="Button" parent="Panel/SlantedContainer"]
+[node name="Button" type="OptionButton" parent="SlantContainer/VBox"]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+theme = SubResource("Theme_xt6vv")
 theme_override_fonts/font = SubResource("FontVariation_pabgo")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 16
+theme_override_icons/icon = SubResource("PlaceholderTexture2D_xmqlf")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
-theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
-text = "PLAY"
-icon = SubResource("PlaceholderTexture2D_oevxa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pbw7k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eg6tk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f3ngs")
+theme_override_icons/arrow = SubResource("PlaceholderTexture2D_73tnl")
+alignment = 1
+selected = 0
+item_count = 2
+popup/item_0/text = "option 1"
+popup/item_1/text = "option 2"
+popup/item_1/id = 1
 script = ExtResource("2_aucrx")
-offset = Vector2(25, 0)
+hover_sound = ExtResource("7_mq0bh")
+press_sound = ExtResource("8_805wa")
+offset = Vector2(15, 0)
 start_duration = 0.2
 end_duration = 0.1
 
-[node name="Button2" type="Button" parent="Panel/SlantedContainer"]
+[node name="Button2" type="Button" parent="SlantContainer/VBox"]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+theme = SubResource("Theme_xt6vv")
 theme_override_fonts/font = SubResource("FontVariation_pabgo")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 16
+theme_override_icons/icon = SubResource("PlaceholderTexture2D_xmqlf")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
-theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
-text = "OPTIONS"
-icon = SubResource("PlaceholderTexture2D_oevxa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pbw7k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eg6tk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f3ngs")
+text = "start"
 script = ExtResource("2_aucrx")
-offset = Vector2(25, 0)
+hover_sound = ExtResource("7_mq0bh")
+press_sound = ExtResource("8_805wa")
+offset = Vector2(15, 0)
 start_duration = 0.2
 end_duration = 0.1
 
-[node name="Button3" type="Button" parent="Panel/SlantedContainer"]
+[node name="Button3" type="Button" parent="SlantContainer/VBox"]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+theme = SubResource("Theme_xt6vv")
 theme_override_fonts/font = SubResource("FontVariation_pabgo")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 16
+theme_override_icons/icon = SubResource("PlaceholderTexture2D_xmqlf")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
-theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
-text = " MULTIPLAYER "
-icon = SubResource("PlaceholderTexture2D_oevxa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pbw7k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eg6tk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f3ngs")
+text = "options"
 script = ExtResource("2_aucrx")
-offset = Vector2(25, 0)
+hover_sound = ExtResource("7_mq0bh")
+press_sound = ExtResource("8_805wa")
+offset = Vector2(15, 0)
 start_duration = 0.2
 end_duration = 0.1
 
-[node name="Button4" type="Button" parent="Panel/SlantedContainer"]
+[node name="Button4" type="Button" parent="SlantContainer/VBox"]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+theme = SubResource("Theme_xt6vv")
 theme_override_fonts/font = SubResource("FontVariation_pabgo")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 16
+theme_override_icons/icon = SubResource("PlaceholderTexture2D_xmqlf")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t0csm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_eg0xi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cvbns")
-theme_override_styles/normal = SubResource("StyleBoxFlat_rx3vp")
-text = "QUIT"
-icon = SubResource("PlaceholderTexture2D_oevxa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pbw7k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eg6tk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f3ngs")
+text = "quit"
 script = ExtResource("2_aucrx")
-offset = Vector2(25, 0)
+hover_sound = ExtResource("7_mq0bh")
+press_sound = ExtResource("8_805wa")
+offset = Vector2(15, 0)
 start_duration = 0.2
 end_duration = 0.1
+
+[node name="SubViewport" type="SubViewportContainer" parent="."]
+z_index = 5
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -512.0
+offset_bottom = 232.0
+grow_horizontal = 0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewport"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(512, 232)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Node3D" parent="SubViewport/SubViewport" instance=ExtResource("3_4imy1")]

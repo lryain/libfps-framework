@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ReticuleProfile" load_steps=9 format=3 uid="uid://dm1bmm730qu30"]
+
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_element.gd" id="1_6k3ex"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_polygon.gd" id="2_3aqlh"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_rangefinder.gd" id="3_ndxdd"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/elements/reticule_circle.gd" id="4_gh2t1"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/reticule/reticule_profile.gd" id="5_phi35"]
+
+[sub_resource type="Resource" id="Resource_cayia"]
+script = ExtResource("2_3aqlh")
+sides = 7
+radius = 22.0
+polygon_rotation = -90.0
+title = ""
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 0)
+stroke = Color(1, 1, 1, 0.411765)
+stroke_width = 0.5
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = -45.0
+
+[sub_resource type="Resource" id="Resource_7vpca"]
+script = ExtResource("3_ndxdd")
+show_top = false
+show_bottom = true
+num_ticks = 8
+tick_spacing = 8.0
+tick_length = 20.0
+tick_length_stagger = 2.0
+title = ""
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 0)
+stroke = Color(1, 1, 1, 0.388235)
+stroke_width = 1.0
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = 0.0
+
+[sub_resource type="Resource" id="Resource_eapxw"]
+script = ExtResource("4_gh2t1")
+radius = 1.0
+title = ""
+position = Vector2(0, 0)
+fill = Color(1, 1, 1, 0)
+stroke = Color(0.196078, 1, 0, 0.556863)
+stroke_width = 2.0
+stroke_dasharray = ""
+stroke_dashoffset = 0.0
+rotation = 0.0
+
+[resource]
+script = ExtResource("5_phi35")
+elements = Array[ExtResource("1_6k3ex")]([SubResource("Resource_cayia"), SubResource("Resource_7vpca"), SubResource("Resource_eapxw")])
