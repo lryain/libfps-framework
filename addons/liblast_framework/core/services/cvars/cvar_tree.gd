@@ -18,8 +18,8 @@ var last_saved_at : int # runtime seconds elapsed
 var save_timer : SceneTreeTimer
 
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
-var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
+var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 var path_map: Dictionary # maps cvar_paths to CVars
 
 var cvar_directories : Array
@@ -96,7 +96,7 @@ func save_to_file(file_path : String = file_path):
 
 ## Adds a CVar to the tree
 func register_cvar(cvar: CVar):
-	uuid_map[cvar.uuid.to_string()] = cvar
+	uuid_map[cvar.uuid] = cvar
 	cvars.append(cvar)
 	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
 
@@ -106,27 +106,61 @@ func register_cvar(cvar: CVar):
 
 	#cvar.value_changed.connect(on_cvar_value_changed.bind(cvar))
 	is_dirty = true
-	if not is_loading:
-		save_to_file()
+
+	#if not is_loading:
+		#save_to_file()
 
 
-func update_path_map():
+func update_index():
 	## recursive option
 	#root_dir.update_path_map(true)
 
 	## flat option
+
+	print("indexing uuid map")
+
+	var dir_count := 0
+	var cvar_count := 0
+	var error_count := 0
+
+	for uuid in uuid_map:
+		var item = uuid_map[uuid]
+		if item is CVarDirectory:
+			if not cvar_directories.has(item):
+				cvar_directories.append(item)
+				print("indexed CvarDirectory: ", item.directory_name)
+				dir_count += 1
+		elif item is CVar:
+			if not cvars.has(item):
+				cvars.append(item)
+				print("indexed CVar: ", item.cvar_name)
+				cvar_count += 1
+		else:
+			push_error("Invalid item found in CvarTree during indexing: UUID: ", uuid, " item: ", str(item))
+			error_count += 1
+
+
+	print("Found %d new CVarDirectories and %d new CVars with %d errors" % [dir_count, cvar_count, error_count])
+
+	print("populating path_map and hash_map with CVarDirectries")
+	dir_count = 0
 	for dir in cvar_directories:
 		var path = (dir.parent_path + '.' + dir.directory_name).lstrip('.')
 		path_map[path] = dir
 		hash_map[hash_path(path)] = dir
+		dir_count += 1
 
+	cvar_count = 0
+	print("populating path_map and hash_map with CVars")
 	for cvar in cvars:
 		var path = cvar.cvar_path
 		if not path:
 			path = (cvar.parent_path + '.' + cvar.cvar_name).lstrip('.')
 		path_map[path] = cvar
 		hash_map[hash_path(path)] = cvar
+		cvar_count += 1
 
+	print("indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
 func unregister_cvar(cvar: CVar):
@@ -156,6 +190,8 @@ static func load_from_file(file_path: String) -> CVarTree:
 		return err
 	file.close()
 	var tree := CVarTree.from_dict(dict)
+
+	tree.update_index()
 
 	tree.is_loading = false
 	return tree

@@ -27,7 +27,8 @@ func _init(existing_uuid := PackedByteArray(), zero_out: bool = false):
 		return
 
 	if not existing_uuid.size() == 0:
-		#assert(!pre_generated_uuid.is_empty(), "Pre-generated UUID is empty")
+		existing_uuid.resize(UUID_SIZE_BYTES)
+		assert(not existing_uuid.is_empty(), "Pre-generated UUID is empty")
 		self.uuid = existing_uuid
 		return
 

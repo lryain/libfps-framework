@@ -2,7 +2,7 @@ extends Node
 class_name GUI
 
 ## Maximum number of idle frames to pass waiting for stuff to be considered ready
-const MAX_INIT_WAIT_FRAMES = 10
+const MAX_INIT_WAIT_FRAMES = 4
 
 var _lfa_token : PackedByteArray
 var services : Dictionary

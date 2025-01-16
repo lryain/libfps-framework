@@ -33,7 +33,7 @@ func add(what):
 		item.parent_directory = self
 		item.parent_path = get_current_path()
 		item.parent_tree = parent_tree
-		print("parent_tree: ", parent_tree)
+		#print("parent_tree: ", parent_tree)
 		if item is CVar:
 			contents[item.cvar_name] = item
 			var path = (item.parent_path + '.' + item.cvar_name).lstrip('.')
@@ -41,7 +41,7 @@ func add(what):
 			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
-			var path = (item.parent_path + '.' + item.cvar_name).lstrip('.')
+			var path = (item.parent_path + '.' + item.directory_name).lstrip('.')
 			parent_tree.path_map[path] = item
 			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		else:
@@ -89,14 +89,14 @@ func to_dict() -> Dictionary:
 	dict["type"] = CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
 	dict["name"] = directory_name
-	dict["uuid"] = uuid.uuid.hex_encode()
+	dict["uuid"] = str(uuid)
 	dict["permissions"] = permissions
 	if is_instance_valid(parent_directory):
-		dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
+		dict["parent_dir_uuid"] = str(parent_directory.uuid)
 	if is_instance_valid(parent_directory):
 		dict["parent_path"] = parent_directory.get_current_path()
 	if is_instance_valid(owner_uuid):
-		dict["owner_uuid"] = owner_uuid.uuid.hex_encode()
+		dict["owner_uuid"] = str(owner_uuid)
 	if owner_name:
 		dict["owner_name"] = owner_name
 
@@ -134,9 +134,9 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict) -> CVarDirectory
 			dict.description)
 
 	# restore the dir's UUID
-	dir.uuid = UUID.new(dict["uuid"].hex_decode())
+	dir.uuid = UUID.from_string(dict["uuid"])
 	# also UUID of the dir's owner
-	dir.owner_uuid = UUID.new(dict["owner_uuid"].hex_decode())
+	dir.owner_uuid = UUID.from_string(dict["owner_uuid"])
 
 	# prepare to deserielizing the dir contents
 	dir.contents = {}

@@ -6,6 +6,7 @@ const MAX_INIT_WAIT_FRAMES : int = 4
 @export var console_input: LineEdit
 @export var console_output: RichTextLabel
 
+
 var services : Dictionary:
 	set(value):
 		services = value
@@ -35,9 +36,20 @@ func _ready():
 			Core.LFPermissionFlags.LFP_USER_WRITE
 
 	# register a console-specific command with Commands core service
-	services.Commands.add_command(_lfa_token, "clear", lf_perms_user_only, clear)
+	#services.Commands.add_command(_lfa_token, "clear", lf_perms_user_only, command_clear, "Clears the console history")
+	#services.Commands.add_command(_lfa_token, "clear", lf_perms_user_only, command_help)
 
 
+func command_clear():
+	print(console_output.get_visible_line_count())
+	for i in range(0, console_output.get_visible_line_count()):
+		console_output.newline()
 
-func clear():
-	console_output.clear()
+
+func _process(delta: float) -> void:
+	console_input.grab_focus()
+	console_input.grab_click_focus()
+
+func _on_visibility_changed() -> void:
+	console_input.grab_focus()
+	console_input.grab_click_focus()

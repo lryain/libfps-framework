@@ -7,6 +7,7 @@ var services: Dictionary
 var _lfa_token : PackedByteArray
 var command_output
 
+
 func _on_text_submitted(new_text):
 	for command in services.Commands.commands:
 		if new_text.begins_with(command):
@@ -19,5 +20,11 @@ func _on_text_submitted(new_text):
 			## send a radio message!!
 			## TODO!
 			pass
+
+	var cvar = services.CVars.find_cvar(new_text)
+	if cvar is CVar:
+		console_output.newline()
+		console_output.append_text(cvar.cvar_name + " = " + str(cvar.value))
+
 
 	text = "" # clear the console input

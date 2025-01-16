@@ -15,6 +15,7 @@ var cvar_path : String:
 		return get_current_path()
 @export var uuid : UUID
 @export var parent_directory : CVarDirectory
+var parent_directory_uuid : UUID
 @export var parent_path : String
 var parent_tree : CVarTree:
 	set = set_tree
@@ -151,9 +152,9 @@ func to_dict() -> Dictionary:
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
 	dict["cvar_name"] = cvar_name
 	dict["cvar_path"] = get_current_path()
-	dict["uuid"] = uuid.uuid.hex_encode()
-	dict["parent_path"] = parent_directory.get_path()
-	dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
+	dict["uuid"] = str(uuid)
+	dict["parent_path"] = parent_directory.get_current_path()
+	dict["parent_dir_uuid"] = str(parent_directory.uuid)
 	dict["value"] = type_convert(value, value_type)
 	dict["value_default"] = type_convert(value_default, value_type)
 	dict["value_type"] = value_type
@@ -162,7 +163,7 @@ func to_dict() -> Dictionary:
 	dict["value_step"] = value_step
 	dict["description"] = description
 	if is_instance_valid(owner_uuid):
-		dict["owner_uuid"] = owner_uuid.uuid.hex_encode()
+		dict["owner_uuid"] = str(owner_uuid)
 	if owner_name:
 		dict["owner_name"] = owner_name
 	dict["permissions"] = permissions
@@ -185,12 +186,13 @@ static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 	var cvar = CVar.new(dict.cvar_name, dict.value_default, dict.description)
 	#cvar.cvar_name = dict["cvar_name"]
-	cvar.uuid = UUID.new(dict.uuid.hex_decode())
+	cvar.uuid = UUID.from_string(dict.uuid)
 	#cvar.parent_dir = parent_dir
 	#cvar.parent_path = parent_dir.get_current_path()
 	cvar.parent_tree = parent_tree
 
 	# this needs to find a directory by UUID instead
+	cvar.parent_directory_uuid = UUID.from_string(dict.parent_dir_uuid)
 	if parent_tree.uuid_map.keys().has(dict.parent_dir_uuid):
 		var parent_dir = parent_tree.uuid_map[dict.parent_dir_uuid]
 		cvar.parent_directory = parent_dir
@@ -203,7 +205,7 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 	cvar.value_min = dict.value_min
 	cvar.value_max = dict.value_max
 	cvar.value_step = dict.value_step
-	cvar.owner_uuid = UUID.new(dict.owner_uuid.hex_decode())
+	cvar.owner_uuid = UUID.from_string(dict.owner_uuid)
 	if dict.keys().has("owner_name"):
 		cvar.owner_name = dict.owner_name
 	cvar.permissions = dict.permissions

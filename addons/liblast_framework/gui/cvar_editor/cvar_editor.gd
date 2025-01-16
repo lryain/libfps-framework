@@ -45,6 +45,10 @@ func _ready() -> void:
 	while services.is_empty():
 		await get_tree().process_frame
 
+	populate_ui()
+
+
+func populate_ui():
 	var root : TreeItem = %Tree.create_item()
 	%Tree.hide_root = true
 	root.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
@@ -52,6 +56,7 @@ func _ready() -> void:
 	root.set_text(0, "root")
 
 	walk_cvar_dir(root, services.CVars.tree.root_dir) # start at the CVarTree root directory
+
 
 
 ## Recursively explore a CVarDirectory and build TreeItems that represent it
@@ -239,3 +244,8 @@ func _on_c_var_value_text_changed(new_text: String) -> void:
 
 	if is_instance_valid(currently_selected_cvar):
 		currently_selected_cvar.value = new_text
+
+
+func _on_visibility_changed() -> void:
+	%Tree.clear()
+	populate_ui()
