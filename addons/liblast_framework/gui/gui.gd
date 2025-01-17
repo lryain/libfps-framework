@@ -1,14 +1,8 @@
 extends Node
 class_name GUI
 
-## Maximum number of idle frames to pass waiting for stuff to be considered ready
-const MAX_INIT_WAIT_FRAMES = 4
 
-var _lfa_token : PackedByteArray
 var services : Dictionary
-
-var _console_lfa_token : PackedByteArray
-var _cvar_editor_lfa_token : PackedByteArray
 
 var game : Game : set = game_changed
 var mouse_captured = false
@@ -45,27 +39,15 @@ func leave_game(selection):
 
 
 func _init() -> void:
-	#_lfa_token = lfa_token
-	#services = core_services
-
 	# wait for services
 	if not is_node_ready():
 		await ready
-
-	var frames = 0
-	while services.is_empty() or frames >= MAX_INIT_WAIT_FRAMES:
-		frames += 1
-		await get_tree().process_frame
-	#print("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
 
 	assert(not services.is_empty(), "GUI has no core services available")
 
 
 	%Console.get_child(0).services = services
 	%CVarEditor.get_child(0).services = services
-
-	%Console.get_child(0)._lfa_token = _console_lfa_token
-	%CVarEditor.get_child(0)._lfa_token = _cvar_editor_lfa_token
 
 	%Console.get_child(0).request_ready()
 	%CVarEditor.get_child(0).request_ready()
@@ -79,7 +61,7 @@ func _init() -> void:
 
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		services.Commands.callv_command(_lfa_token, &"play", ["res://addons/liblast_framework/data/maps/test_map.tscn"])
+		services.Commands.run_command(&"play", ["res://addons/liblast_framework/data/maps/test_map.tscn"])
 	if selection == 1:
 		%Game.show()
 

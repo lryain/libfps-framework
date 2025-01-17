@@ -45,15 +45,6 @@ var parent_tree : CVarTree:
 
 @export var owner_uuid : UUID ## Unique identifier of the owner of this CVar
 @export var owner_name : String ## Name
-@export var permissions : Core.LFPermissionFlags:
-	set(value):
-		if value:
-			permissions = value
-			permissions_inherited = false
-		else:
-			permissions_inherited = true
-
-@export var permissions_inherited : bool  = true# if true, permissions of the parent CVarDir uis used instead
 @export var creation_time : int
 @export var modification_time : int # tracks the value only
 
@@ -166,8 +157,6 @@ func to_dict() -> Dictionary:
 		dict["owner_uuid"] = str(owner_uuid)
 	if owner_name:
 		dict["owner_name"] = owner_name
-	dict["permissions"] = permissions
-	dict["permissions_inherited"] = permissions_inherited
 	dict["creation_time"] = creation_time
 	dict["modification_time"] = modification_time
 	return dict

@@ -12,11 +12,6 @@ var services : Dictionary:
 		services = value
 		console_input.services
 
-var _lfa_token : PackedByteArray:
-	set(value):
-		_lfa_token = value
-		console_input._lfa_token = _lfa_token
-
 
 func _ready():
 	# wait for services to arrive
@@ -29,15 +24,6 @@ func _ready():
 	assert(not services.is_empty(), "Console has no access to services")
 
 	console_input.services = services
-	console_input._lfa_token = _lfa_token
-
-	var lf_perms_user_only : int =\
-			Core.LFPermissionFlags.LFP_USER_READ +\
-			Core.LFPermissionFlags.LFP_USER_WRITE
-
-	# register a console-specific command with Commands core service
-	#services.Commands.add_command(_lfa_token, "clear", lf_perms_user_only, command_clear, "Clears the console history")
-	#services.Commands.add_command(_lfa_token, "clear", lf_perms_user_only, command_help)
 
 
 func command_clear():
@@ -49,6 +35,7 @@ func command_clear():
 func _process(delta: float) -> void:
 	console_input.grab_focus()
 	console_input.grab_click_focus()
+
 
 func _on_visibility_changed() -> void:
 	console_input.grab_focus()

@@ -6,17 +6,15 @@ var parent_tree : CVarTree
 var parent_directory : CVarDirectory
 var parent_path : String
 var description : String
-var permissions: Core.LFPermissionFlags
 var contents : Dictionary
 var uuid : UUID
 var owner_uuid : UUID
 var owner_name : String
 
 
-func _init(parent_tree: CVarTree, directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
+func _init(parent_tree: CVarTree, directory_name: StringName, description: String = "",\
 		uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
 	self.directory_name = directory_name
-	self.permissions = permissions
 	self.description = description
 	self.uuid = uuid
 	self.owner_uuid = owner_uuid
@@ -90,7 +88,6 @@ func to_dict() -> Dictionary:
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
 	dict["name"] = directory_name
 	dict["uuid"] = str(uuid)
-	dict["permissions"] = permissions
 	if is_instance_valid(parent_directory):
 		dict["parent_dir_uuid"] = str(parent_directory.uuid)
 	if is_instance_valid(parent_directory):
@@ -130,7 +127,6 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict) -> CVarDirectory
 	var dir := CVarDirectory.new(\
 			parent_tree,
 			dict.name,
-			dict.permissions as Core.LFPermissionFlags,
 			dict.description)
 
 	# restore the dir's UUID
