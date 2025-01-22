@@ -42,7 +42,7 @@ behavior to conduct@libla.st.
 
 ____
 If you want to ask a question, we assume that you have read the available
-https://codeberg.org/Liblast/liblast-framework/src/branch/main/doc[Documentation].
+https://codeberg.org/Liblast/liblast-framework/src/branch/main/docs[Documentation].
 ____
 
 Before you ask a question, it is best to search for existing
@@ -83,7 +83,7 @@ steps in advance to help us fix any potential bug as fast as possible.
 * Make sure that you are using the latest version.
 * Determine if your bug is really a bug and not an error on your side e.g. using
   incompatible environment components/versions (Make sure that you have read the
-  https://codeberg.org/Liblast/liblast-framework/src/branch/main/doc[documentation]. If
+  https://codeberg.org/Liblast/liblast-framework/src/branch/main/docs[documentation]. If
   you are looking for support, you might want to check
   link:#i-have-a-question[this section]).
 * To see if other users have experienced (and potentially already solved) the
@@ -146,7 +146,7 @@ community to understand your suggestion and find related suggestions.
 
 * Make sure that you are using the latest version.
 * Read the
-  https://codeberg.org/Liblast/liblast-framework/src/branch/main/doc[documentation]
+  https://codeberg.org/Liblast/liblast-framework/src/branch/main/docs[documentation]
   carefully and find out if the functionality is already covered, maybe by an
   individual configuration.
 * Perform a https://codeberg.org/Liblast/liblast-framework/issues[search] to see
@@ -206,10 +206,10 @@ new Pull Request]
 
 All documentation is written using https://asciidoc.org/[AsciiDoc], and is
 organized in the
-https://codeberg.org/liblast/liblast-framework/src/branch/main/doc/[doc/] folder
-at the root of the project. If you would like to improve the documentation,
-please submit changes link:#your-first-code-contribution[as a code
-contribution].
+https://codeberg.org/liblast/liblast-framework/src/branch/main/docs/[docs/]
+folder at the root of the project. If you would like to improve the
+documentation, please submit changes link:#your-first-code-contribution[as a
+code contribution].
 
 [TODO]
 === Styleguides
