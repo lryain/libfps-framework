@@ -3,7 +3,7 @@
 First off, thanks for taking the time to contribute! ❤️
 
 All types of contributions are encouraged and valued. See the
-link:#table-of-contents[Table of Contents] for different ways to help and
+<<table-of-contents, Table of Contents>> for different ways to help and
 details about how this project handles them. Please make sure to read the
 relevant section before making your contribution. It will make it a lot easier
 for us maintainers and smooth out the experience for all involved. The community
@@ -18,27 +18,28 @@ the project at local meetups and tell your friends/colleagues -
 **https://opencollective.com/liblast[Make a donation]**.
 ____
 
-=== Table of Contents
+=== Table of Contents [[table-of-contents]]
 
-* link:#code-of-conduct[Code of Conduct]
-* link:#i-have-a-question[I Have a Question]
-** link:#i-want-to-contribute[I Want To Contribute]
-** link:#reporting-bugs[Reporting Bugs]
-** link:#suggesting-enhancements[Suggesting Enhancements]
-** link:#your-first-code-contribution[Your First Code Contribution]
-** link:#improving-the-documentation[Improving The Documentation]
-* link:#styleguides[Styleguides]
-** link:#commit-messages[Commit Messages]
-* link:#join-the-project-team[Join The Project Team]
+* <<code-of-conduct, Code of Conduct>>
+* <<i-have-a-question, I Have a Question>>
+** <<i-want-to-contribute, I Want To Contribute>>
+** <<reporting-bugs, Reporting Bugs>>
+** <<suggesting-enhancements, Suggesting Enhancements>>
+** <<your-first-code-contribution, Your First Code Contribution>>
+** <<improving-the-documentation, Improving The Documentation>>
+* <<styleguides, Styleguides>>
+** <<commit-messages, Commit Messages>>
+* <<join-the-project-team, Join The Project Team>>
 
-=== Code of Conduct
+
+=== Code of Conduct [[code-of-conduct]]
 
 This project and everyone participating in it is governed by the
 https://https://libla.st/CODE_OF_CONDUCT.html[Liblast Code of Conduct]. By
 participating, you are expected to uphold this code. Please report unacceptable
 behavior to conduct@libla.st.
 
-=== I Have a Question
+=== I Have a Question [[i-have-a-question]]
 
 ____
 If you want to ask a question, we assume that you have read the available
@@ -62,7 +63,7 @@ recommend the following:
 
 We will then take care of the issue as soon as possible.
 
-=== I Want To Contribute
+=== I Want To Contribute [[i-want-to-contribute]]
 
 ____
 ==== Legal Notice 
@@ -72,9 +73,9 @@ the content, that you have the necessary rights to the content and that the
 content you contribute may be provided under the project licence.
 ____
 
-==== Reporting Bugs
+==== Reporting Bugs [[reporting-bugs]]
 
-===== Before Submitting a Bug Report
+===== Before Submitting a Bug Report [[before-submitting-a-bug-report]]
 
 A good bug report shouldn’t leave others needing to chase you up for more
 information. Therefore, we ask you to investigate carefully, collect information
@@ -86,7 +87,7 @@ steps in advance to help us fix any potential bug as fast as possible.
   incompatible environment components/versions (Make sure that you have read the
   https://codeberg.org/Liblast/liblast-framework/src/branch/main/docs[documentation]. If
   you are looking for support, you might want to check
-  link:#i-have-a-question[this section]).
+  <<i-have-a-question, this section>>).
 * To see if other users have experienced (and potentially already solved) the
   same issue you are having, check if there is not already a bug report existing
   for your bug or error in the
@@ -103,7 +104,7 @@ steps in advance to help us fix any potential bug as fast as possible.
 ** Can you reliably reproduce the issue? And can you also reproduce it with
    older versions?
 
-===== How Do I Submit a Good Bug Report?
+===== How Do I Submit a Good Bug Report? [[how-do-i-submit-a-good-bug-report]]
 
 ____
 You must never report security related issues, vulnerabilities or bugs including
@@ -134,16 +135,16 @@ Once it’s filed:
   with the `+needs-repro+` tag will not be addressed until they are reproduced.
 * If the team is able to reproduce the issue, it will be marked `+needs-fix+`,
   as well as possibly other tags (such as `+critical+`), and the issue will be
-  left to be link:#your-first-code-contribution[implemented by someone].
+  left to be <<your-first-code-contribution, implemented by someone>>.
 
-==== Suggesting Enhancements
+==== Suggesting Enhancements [[suggesting-enhancements]]
 
 This section guides you through submitting an enhancement suggestion for Liblast
 Framework, *including completely new features and minor improvements to existing
 functionality*. Following these guidelines will help maintainers and the
 community to understand your suggestion and find related suggestions.
 
-===== Before Submitting an Enhancement
+===== Before Submitting an Enhancement [[before-submitting-an-enhancement]]
 
 * Make sure that you are using the latest version.
 * Read the
@@ -159,7 +160,7 @@ community to understand your suggestion and find related suggestions.
   to the majority of our users and not just a small subset. If you’re just
   targeting a minority of users, consider writing an add-on/plugin library.
 
-===== How Do I Submit a Good Enhancement Suggestion?
+===== How Do I Submit a Good Enhancement Suggestion? [[how-do-i-submit-a-good-enhancement-suggestion]]
 
 Enhancement suggestions are tracked as
 https://codeberg.org/Liblast/liblast-framework/issues[Codeberg issues].
@@ -181,9 +182,9 @@ https://codeberg.org/Liblast/liblast-framework/issues[Codeberg issues].
    users. You may also want to point out the other projects that solved it
    better and which could serve as inspiration.
 
-==== Your First Code Contribution
+==== Your First Code Contribution [[your-first-code-contribution]]
 
-===== Before you start working
+===== Before you start working [[before-you-start-working]]
 
 1. Read the
 https://codeberg.org/liblast/liblast-framework/src/branch/main/README.md[README],
@@ -194,7 +195,7 @@ documents.
 3. Create a well-named branch that describes the feature or bugfix you are
 working on.
 
-===== Submit a Pull Request
+===== Submit a Pull Request [[submit-a-pull-request]]
 
 All changes must be submitted via Pull Request.
 
@@ -203,31 +204,31 @@ new Pull Request]
 2. Write a complete description of your changes.
 3. Respond to reviewer's questions and request for feedback.
 
-==== Improving The Documentation
+==== Improving The Documentation [[improving-the-documentation]]
 
 All documentation is written using https://asciidoc.org/[AsciiDoc], and is
 organized in the
 https://codeberg.org/liblast/liblast-framework/src/branch/main/docs/[docs/]
 folder at the root of the project. If you would like to improve the
-documentation, please submit changes link:#your-first-code-contribution[as a
-code contribution].
+documentation, please submit changes <<your-first-code-contribution, as a code
+contribution>>.
 
 [TODO]
-=== Styleguides
+=== Styleguides [[styleguides]]
 
-==== Commit Messages
+==== Commit Messages [[commit-messages]]
 
 Please read
 https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html[A Note
 About Git Commit Messages (Tim Pope)] and be thoughtful in writing your commit
 messages.
 
-=== Join The Project Team
+=== Join The Project Team [[join-the-project-team]]
 
 If you are interested in becoming a long-time contributor to the Liblast
 Framework project, please reach out to us on
 https://liblast.zulipchat.com[Zulip].
 
-=== Attribution
+=== Attribution [[attribution]]
 
 This guide is based on the https://contributing.md/generator[contributing.md]!
