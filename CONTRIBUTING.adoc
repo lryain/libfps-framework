@@ -34,9 +34,9 @@ ____
 === Code of Conduct
 
 This project and everyone participating in it is governed by the
-https://codeberg.org/Liblast/liblast-framework/src/branch/main/CODE_OF_CONDUCT.md[Liblast
-Framework Code of Conduct]. By participating, you are expected to uphold this
-code. Please report unacceptable behavior to conduct@libla.st.
+https://https://libla.st/CODE_OF_CONDUCT.html[Liblast Code of Conduct]. By
+participating, you are expected to uphold this code. Please report unacceptable
+behavior to conduct@libla.st.
 
 === I Have a Question
 
@@ -186,8 +186,7 @@ https://codeberg.org/Liblast/liblast-framework/issues[Codeberg issues].
 
 1. Read the
 https://codeberg.org/liblast/liblast-framework/src/branch/main/README.md[README],
-https://codeberg.org/liblast/liblast-framework/src/branch/main/CODE_OF_CONDUCT.adoc[CODE
-OF CONDUCT] and
+https://libla.st/CODE_OF_CONDUCT.html[CODE OF CONDUCT] and
 https://codeberg.org/liblast/liblast-framework/src/branch/main/CONTRIBUTING.adoc[CONTRIBUTING]
 documents.
 2. Clone the repository
