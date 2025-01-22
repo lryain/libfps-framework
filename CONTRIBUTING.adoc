@@ -56,7 +56,8 @@ recommend the following:
 
 * Open an https://codeberg.org/Liblast/liblast-framework/issues/new[Issue].
 * Provide as much context as you can about what you’re running into.
-* Provide project and platform versions (nodejs, npm, etc), depending on what
+* Provide project and platform information (Operating System, Kernel Version,
+  Godot Engine Version, Liblast Version, GPU make/model), depending on what
   seems relevant.
 
 We will then take care of the issue as soon as possible.
