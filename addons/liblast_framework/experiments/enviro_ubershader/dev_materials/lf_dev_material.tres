@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/experiments/enviro_ubershader/dev_materials/lf_dev_material_orm.png" id="2"]
 
 [resource]
+albedo_color = Color(0.679688, 0.679688, 0.679688, 1)
 albedo_texture = ExtResource("1")
 orm_texture = ExtResource("2")
 uv1_scale = Vector3(0.25, 0.25, 0.25)
