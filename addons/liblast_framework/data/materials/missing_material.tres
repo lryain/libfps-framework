@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://batirdgxw72x3"]
+
+[ext_resource type="Shader" uid="uid://duh6mwrvphurl" path="res://addons/liblast_framework/data/shaders/missing_material_shader.tres" id="1_bhu2t"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bhu2t")

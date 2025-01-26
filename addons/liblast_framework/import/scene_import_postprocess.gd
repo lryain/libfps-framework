@@ -3,11 +3,11 @@
 
 extends EditorScenePostImport
 
-## seconds; don't save the library cache to disk more freqently than this
+## tile to live in seconds; don't save the library cache to disk more freqently than this
 const MATERIAL_LIB_CACHE_TTL = 3
 const MATERIAL_FILE_EXTENSION = ".tres"
 ## material to assign to slots that failed to find a match in material library
-const MISSING_MATERIAL : String = "res://addons/liblast_framework/data/shaders/missing_material_shader.tres"
+const MISSING_MATERIAL : ShaderMaterial = preload("res://addons/liblast_framework/data/materials/missing_material.tres")
 
 ## search path for materials in the library
 var material_lib_path = "res://addons/liblast_framework/data/materials/"
@@ -108,7 +108,7 @@ func iterate(node):
 				var error = "Error while importing MeshInstance %s in scene %s - \"%s\" material was not found in the library!" % [node.name.strip_edges(), get_source_file(), res_name]
 				push_error(error)
 
-				mat.take_over_path(MISSING_MATERIAL)
+				mat = MISSING_MATERIAL
 				mesh_instance.mesh.surface_set_material(i, mat)
 
 	for child in node.get_children():

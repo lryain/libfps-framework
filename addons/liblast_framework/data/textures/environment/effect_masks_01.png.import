@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmrqutpiquuid"
-path.bptc="res://.godot/imported/effect_masks_01.png-eb070ac265162321e7d56672e4628d03.bptc.ctex"
+path.bptc="res://.godot/imported/effect_masks_01.png-a60608331c7d373444fa711905750a76.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://addons/liblast_framework/experiments/enviro_ubershader/textures/effect_masks_01.png"
-dest_files=["res://.godot/imported/effect_masks_01.png-eb070ac265162321e7d56672e4628d03.bptc.ctex"]
+source_file="res://addons/liblast_framework/data/textures/environment/effect_masks_01.png"
+dest_files=["res://.godot/imported/effect_masks_01.png-a60608331c7d373444fa711905750a76.bptc.ctex"]
 
 [params]
 

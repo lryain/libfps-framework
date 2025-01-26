@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn51tgamwxthf"
-path.bptc="res://.godot/imported/base_metal_01_rgba.png-f2970b94fbf330c8121e7cd7d6291e21.bptc.ctex"
+uid="uid://bvhg8a5nt2vv7"
+path.s3tc="res://.godot/imported/base_metal_01_ormd.png-52d007a6c46851f54f5a0c9f7cdd193a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,20 +11,20 @@ metadata={
 
 [deps]
 
-source_file="res://addons/liblast_framework/experiments/enviro_ubershader/textures/base_metal_01_rgba.png"
-dest_files=["res://.godot/imported/base_metal_01_rgba.png-f2970b94fbf330c8121e7cd7d6291e21.bptc.ctex"]
+source_file="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01_ormd.png"
+dest_files=["res://.godot/imported/base_metal_01_ormd.png-52d007a6c46851f54f5a0c9f7cdd193a.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
-compress/normal_map=2
-compress/channel_pack=1
+compress/normal_map=0
+compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
+roughness/mode=0
 roughness/src_normal=""
 process/fix_alpha_border=true
 process/premult_alpha=false

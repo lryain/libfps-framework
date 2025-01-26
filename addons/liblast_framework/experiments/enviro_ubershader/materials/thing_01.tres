@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://hyfqtdchw75c"]
 
 [ext_resource type="Shader" path="res://data/development/prototypes/enviro_ubershader/shaders/ubershader_enviro.gdshader" id="1_30ves"]
-[ext_resource type="Texture2D" uid="uid://bwyggh88xc1nj" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_cxhy.png" id="2_pwu7x"]
-[ext_resource type="Texture2D" uid="uid://bvhg8a5nt2vv7" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_ormd.png" id="3_ndntr"]
-[ext_resource type="Texture2D" uid="uid://cn51tgamwxthf" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_rgba.png" id="4_7mji0"]
-[ext_resource type="Texture2D" uid="uid://btkuya0kahjok" path="res://data/development/prototypes/enviro_ubershader/textures/edge_effects_01_cxhy.png" id="5_hq2am"]
-[ext_resource type="Texture2D" uid="uid://dmrqutpiquuid" path="res://data/development/prototypes/enviro_ubershader/textures/effect_masks_01.png" id="6_j56c1"]
+[ext_resource type="Texture2D" uid="uid://bwyggh88xc1nj" path="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01_cxhy.png" id="2_pwu7x"]
+[ext_resource type="Texture2D" uid="uid://bvhg8a5nt2vv7" path="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01_ormd.png" id="3_ndntr"]
+[ext_resource type="Texture2D" uid="uid://cn51tgamwxthf" path="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01_rgba.png" id="4_7mji0"]
+[ext_resource type="Texture2D" uid="uid://btkuya0kahjok" path="res://addons/liblast_framework/data/textures/environment/edge_effects_01_cxhy.png" id="5_hq2am"]
+[ext_resource type="Texture2D" uid="uid://dmrqutpiquuid" path="res://addons/liblast_framework/data/textures/environment/effect_masks_01.png" id="6_j56c1"]
 
 [resource]
 render_priority = 0

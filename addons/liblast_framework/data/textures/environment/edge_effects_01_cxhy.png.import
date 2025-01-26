@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwyggh88xc1nj"
-path.bptc="res://.godot/imported/base_metal_01_cxhy.png-f23a128f4f64fb720de5bd1064e7cd21.bptc.ctex"
+uid="uid://btkuya0kahjok"
+path.bptc="res://.godot/imported/edge_effects_01_cxhy.png-ad43d8790eaa72f3e467f480554db756.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://addons/liblast_framework/experiments/enviro_ubershader/textures/base_metal_01_cxhy.png"
-dest_files=["res://.godot/imported/base_metal_01_cxhy.png-f23a128f4f64fb720de5bd1064e7cd21.bptc.ctex"]
+source_file="res://addons/liblast_framework/data/textures/environment/edge_effects_01_cxhy.png"
+dest_files=["res://.godot/imported/edge_effects_01_cxhy.png-ad43d8790eaa72f3e467f480554db756.bptc.ctex"]
 
 [params]
 
@@ -26,7 +26,7 @@ mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=false
+process/fix_alpha_border=true
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
