@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://b4lv4plq8e5tf"]
+
+[ext_resource type="Shader" uid="uid://bjru5w31wegxa" path="res://data/development/prototypes/enviro_ubershader/shaders/uber_enviro_shader_packed.tres" id="1_btgjw"]
+[ext_resource type="Texture2D" uid="uid://8udbbxge0egf" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_rgba.png" id="2_vj003"]
+[ext_resource type="Texture2D" uid="uid://pff1hplex0er" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_normal.png" id="3_wb6wb"]
+[ext_resource type="Texture2D" uid="uid://blal6wcaen2xm" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_ormd.png" id="4_0d5i7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_btgjw")
+shader_parameter/Layer_1_BaseColor = ExtResource("2_vj003")
+shader_parameter/Layer_1_ORM = ExtResource("4_0d5i7")
+shader_parameter/Layer_1_Normal = ExtResource("3_wb6wb")

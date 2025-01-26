@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://btvwpaj5teetu"]
+
+[ext_resource type="Shader" path="res://addons/liblast_framework/experiments/enviro_ubershader/shaders/ubershader_enviro.gdshader" id="1_cxh3c"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cxh3c")

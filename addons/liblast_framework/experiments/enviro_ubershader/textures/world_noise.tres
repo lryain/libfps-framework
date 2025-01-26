@@ -1,0 +1,13 @@
+[gd_resource type="NoiseTexture3D" load_steps=2 format=3 uid="uid://c0xiy8cjl3bay"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sywd5"]
+noise_type = 4
+seed = 33
+frequency = 0.2864
+domain_warp_enabled = true
+
+[resource]
+invert = true
+seamless = true
+seamless_blend_skirt = 0.2
+noise = SubResource("FastNoiseLite_sywd5")

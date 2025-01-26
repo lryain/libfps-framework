@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://iqnukir08kbq"]
+
+[ext_resource type="Shader" uid="uid://baiu15763ev41" path="res://data/development/prototypes/enviro_ubershader/shaders/uber_enviro_shader.tres" id="1_7sijk"]
+
+[sub_resource type="Gradient" id="Gradient_2ou5e"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ajkj"]
+gradient = SubResource("Gradient_2ou5e")
+width = 256
+height = 256
+fill_from = Vector2(0.987179, 0)
+repeat = 2
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7sijk")
+shader_parameter/Layer_0_BaseColor = SubResource("GradientTexture2D_1ajkj")
