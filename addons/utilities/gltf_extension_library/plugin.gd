@@ -1,20 +1,28 @@
 @tool
 extends EditorPlugin
+var library = []
 
-var extensions = GLTFExtensionLibrary.new()
+## TODO RE-ADD gizmo (from seat?)
 
-func load_extensions():
-	for extension in extensions.library:
-		GLTFDocument.register_gltf_document_extension(extension, true)
-
-
+## if this list gets very long, we can one day procedurally import these classes.
+func _init():
+	var load_order = [
+					GLTFDocumentExtensionGODOTNodeLock.new(),
+					GLTFDocumentExtensionKHRNodeVisibility.new(),
+					GLTFDocumentExtensionKHR_XMP.new(),
+					GLTFDocumentExtensionOMIPhysicsFilter.new(),
+					GLTFDocumentExtensionOMIPhysicsJoint.new(),
+					GLTFDocumentExtensionOMISpawnPoint.new(),
+					GLTFDocumentExtensionKHRAudioEmitter.new(),
+					GLTFDocumentExtensionOMIVehicle.new(),
+					GLTFDocumentExtensionOMISeat.new(),
+				]
+	library = load_order
 
 func _enter_tree() -> void:
-	load_extensions()
+	for extension in library:
+		GLTFDocument.register_gltf_document_extension(extension, true)
 
-	## TODO what do about gizmo ?
-	#add_node_3d_gizmo_plugin(seat_gizmo_plugin)
-
-
-#func _exit_tree():
-	#remove_node_3d_gizmo_plugin(seat_gizmo_plugin)
+func _exit_tree():
+	for extension in library:
+		GLTFDocument.unregister_gltf_document_extension(extension)
