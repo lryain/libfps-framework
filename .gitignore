@@ -1,9 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
-/addons/anthonyec.camera_preview
-*.tmp
-/addons/liblast_framework/data/audio/sfx/Archive
-/addons/utilities/todo_manager
-/addons/liblast_framework/data/maps/liblab
+
+# ignore external repositories
 /addons/terrain_3d
+/addons/bless-godot
+/addons/gltf-extension-library
+
+# ignore utilities ?
+#/addons/utilities/
+/addons/liblast_framework/data/audio/sfx
+addons/liblast_framework/data/materials/.material_lib
+addons/liblast_framework/data/materials/.material_lib
