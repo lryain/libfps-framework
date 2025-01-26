@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctqm641v56pgp"
-path="res://.godot/imported/VehicleThruster3D.svg-fa7748257fcf6252e2f5c95f0e12d93c.ctex"
+uid="uid://dp2ay6syfi5jj"
+path="res://.godot/imported/VehicleHoverThruster3D.svg-a87f9d5e41fdfcdec4f85caeebae46e2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/utilities/bless/gltf_extension_library/extensions/omi_vehicle/nodes/icons/VehicleThruster3D.svg"
-dest_files=["res://.godot/imported/VehicleThruster3D.svg-fa7748257fcf6252e2f5c95f0e12d93c.ctex"]
+source_file="res://addons/utilities/gltf_extension_library/extensions/omi_vehicle/nodes/icons/VehicleHoverThruster3D.svg"
+dest_files=["res://.godot/imported/VehicleHoverThruster3D.svg-a87f9d5e41fdfcdec4f85caeebae46e2.ctex"]
 
 [params]
 

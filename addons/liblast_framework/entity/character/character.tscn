@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=9 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
@@ -6,12 +6,8 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://dymqtpon8cetn" path="res://addons/liblast_framework/data/models/character/bot_2/bot_2.gltf" id="6_w6ktm"]
-[ext_resource type="Script" path="res://addons/liblast_framework/experiments/ik/ik.gd" id="7_lw2bq"]
 
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_yvtyp"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_4d67s"]
-size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
@@ -44,11 +40,9 @@ spring_length = 3.0
 
 [node name="ThirdPersonCamera" type="Camera3D" parent="Head/SpringArm3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.38419e-07, 0.00406623, 2.60996)
-current = true
 
 [node name="Interaction" type="RayCast3D" parent="Head" node_paths=PackedStringArray("character")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
-visible = false
 target_position = Vector3(0, 0, -4)
 collision_mask = 7
 script = ExtResource("2_xipcx")
@@ -77,61 +71,53 @@ hitscan = NodePath("Hitscan")
 hand = 1
 
 [node name="Hitscan" type="RayCast3D" parent="Head/WeaponLeft"]
-visible = false
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
 [node name="bot_2" parent="." instance=ExtResource("6_w6ktm")]
 
 [node name="Skeleton3D" parent="bot_2/Skeleton" index="0"]
-bones/2/rotation = Quaternion(-0.0774642, 9.92617e-22, 1.05879e-22, 0.996995)
-bones/8/position = Vector3(0.0394613, 0.188999, 0.0291805)
-bones/8/rotation = Quaternion(-0.403461, -0.0241659, -0.653308, 0.640175)
-bones/9/rotation = Quaternion(-0.242682, -0.295142, -0.341651, 0.858645)
-bones/10/rotation = Quaternion(-0.231633, 0.0554529, 0.0194602, 0.971026)
-bones/11/rotation = Quaternion(-0.0800457, -0.11976, -0.184605, 0.972199)
-bones/12/rotation = Quaternion(-0.00999715, 0.0880274, -0.098997, 0.991136)
-bones/15/position = Vector3(-0.0758637, 0.175633, 0.0194394)
-bones/15/rotation = Quaternion(-0.154417, -0.227775, 0.358266, 0.892143)
-bones/16/rotation = Quaternion(0.362688, -0.265159, 0.837176, 0.311905)
-bones/17/rotation = Quaternion(-0.0359034, 0.289772, -0.567105, 0.770153)
-bones/19/rotation = Quaternion(0.429845, -0.313249, -0.314154, 0.786394)
-bones/20/rotation = Quaternion(-0.578408, -0.0244892, -0.150916, 0.801292)
+bones/1/rotation = Quaternion(-0.0644764, 7.12024e-15, 0, 0.997919)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/rotation = Quaternion(-0.0126376, 1.192e-07, -1.50652e-09, 0.99992)
+bones/4/rotation = Quaternion(0.0541087, -2.38069e-07, 0, 0.998535)
+bones/5/rotation = Quaternion(-0.00960915, 1.19204e-07, 1.1455e-09, 0.999954)
+bones/6/rotation = Quaternion(-0.0103561, -7.14667e-15, -7.91161e-16, 0.999946)
+bones/7/rotation = Quaternion(-0.562648, -0.39189, -0.417004, 0.596621)
+bones/8/rotation = Quaternion(-0.403667, 0.637229, -0.42345, 0.50168)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/rotation = Quaternion(0.187141, 0.117194, -0.00597713, 0.975299)
+bones/9/scale = Vector3(1, 1, 1)
+bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127267, 0.999239)
+bones/11/rotation = Quaternion(-0.0429756, -0.00389133, -0.114312, 0.992507)
+bones/11/scale = Vector3(1, 1, 1)
+bones/12/rotation = Quaternion(0.28209, 0.00380144, -0.0861259, 0.955507)
+bones/13/rotation = Quaternion(-0.0753675, 7.58954e-09, -0.0158437, 0.99703)
+bones/13/scale = Vector3(1, 1, 1)
+bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
+bones/15/rotation = Quaternion(-0.403667, -0.637229, 0.42345, 0.50168)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/rotation = Quaternion(0.187141, -0.117194, 0.00597715, 0.975299)
+bones/16/scale = Vector3(1, 1, 1)
+bones/17/rotation = Quaternion(-0.0316019, 0.0228432, -0.00127267, 0.999239)
+bones/18/rotation = Quaternion(-0.0429757, 0.00389133, 0.114312, 0.992507)
+bones/19/rotation = Quaternion(0.28209, -0.00380141, 0.0861259, 0.955507)
+bones/19/scale = Vector3(1, 1, 1)
+bones/20/rotation = Quaternion(-0.0753675, -2.06669e-08, 0.0158437, 0.99703)
+bones/21/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
+bones/22/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
+bones/23/rotation = Quaternion(-0.152455, -0.793331, -0.285504, 0.515627)
+bones/23/scale = Vector3(1, 1, 1)
+bones/24/rotation = Quaternion(-0.152455, 0.793331, 0.285504, 0.515627)
+bones/24/scale = Vector3(1, 1, 1)
 bones/25/rotation = Quaternion(0.98801, 0.0148764, -0.00231485, 0.153657)
+bones/25/scale = Vector3(1, 1, 1)
 bones/26/rotation = Quaternion(0.0987718, 0.00189558, 0.0106818, 0.995051)
-bones/27/rotation = Quaternion(-0.469276, -0.00200937, 0.00382337, 0.883041)
+bones/28/scale = Vector3(1, 1, 1)
 bones/30/rotation = Quaternion(0.98801, -0.0148764, 0.00231485, 0.153657)
-bones/31/rotation = Quaternion(0.0987718, -0.00189558, -0.0106818, 0.995051)
-bones/32/rotation = Quaternion(-0.469276, 0.00200937, -0.00382337, 0.883041)
-bones/33/rotation = Quaternion(-5.54756e-08, 0.940742, -0.339123, -2.95314e-07)
-
-[node name="Marker3D" type="Marker3D" parent="bot_2/Skeleton/Skeleton3D" index="1"]
-transform = Transform3D(-1, 0, -3.89414e-07, 0, 1, 0, 3.89414e-07, 0, -1, -0.00285125, 1.72337, 1.83353)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="bot_2/Skeleton/Skeleton3D/Marker3D"]
-mesh = SubResource("BoxMesh_4d67s")
-
-[node name="IK" type="SkeletonModifier3D" parent="bot_2/Skeleton/Skeleton3D" index="2" node_paths=PackedStringArray("target")]
-_import_path = NodePath("")
-unique_name_in_owner = false
-process_mode = 0
-process_priority = 0
-process_physics_priority = 0
-process_thread_group = 0
-physics_interpolation_mode = 0
-auto_translate_mode = 0
-editor_description = ""
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-rotation_edit_mode = 0
-rotation_order = 2
-top_level = false
-visible = true
-visibility_parent = NodePath("")
-active = true
-influence = 1.0
-script = ExtResource("7_lw2bq")
-target = NodePath("../Marker3D")
-bone = "spine.004"
+bones/30/scale = Vector3(1, 1, 1)
+bones/33/rotation = Quaternion(-5.54757e-08, 0.940742, -0.339123, -2.95314e-07)
+bones/33/scale = Vector3(1, 1, 1)
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

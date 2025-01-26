@@ -1,53 +1,81 @@
+
 [gd_scene load_steps=11 format=3 uid="uid://dhpw38odnc71k"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_o63pp"]
-[ext_resource type="LightmapGIData" uid="uid://c2ewbll0utft4" path="res://addons/liblast_framework/data/maps/liblab/liblab_map.lmbake" id="2_8u811"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_xf4on"]
+[ext_resource type="Script" path="res://addons/utilities/free_look_camera.gd" id="3_53jxs"]
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_n1j2v"]
+[ext_resource type="Texture2D" uid="uid://bvfdbdr1emaew" path="res://addons/liblast_framework/experiments/enviro_ubershader/materials2/export/terrain_regolith_01_rgbh.png" id="5_cx8hv"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="5_srma4"]
-[ext_resource type="PackedScene" uid="uid://0bcp4p6h4pmv" path="res://addons/liblast_framework/data/maps/liblab/gltf/liblab.gltf" id="12_ud6dt"]
+[ext_resource type="Texture2D" uid="uid://s2x3qfyq1lpf" path="res://addons/liblast_framework/experiments/enviro_ubershader/materials2/export/terrain_regolith_01_xyzr.png" id="6_8bbdn"]
+[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/liblab/terrain_3d.gd" id="7_e128a"]
+[ext_resource type="PackedScene" uid="uid://fttqpbw2bh02" path="res://addons/liblast_framework/data/maps/liblab/gltf/garage.gltf" id="8_2r41i"]
 
-[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_wwjn5"]
-turbidity = 0.0
-sun_disk_scale = 56.37
-energy_multiplier = 2.0
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gpckv"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.15807, 0.160394, 0.164062, 1)
+sky_curve = 0.0477959
+ground_bottom_color = Color(0.516286, 0.522847, 0.53125, 1)
+ground_horizon_color = Color(0.3, 0.3, 0.3, 1)
+ground_curve = 0.970058
+ground_energy_multiplier = 0.2
+sun_angle_max = 8.88
+sun_curve = 0.0487108
+energy_multiplier = 4.0
 
-[sub_resource type="Sky" id="Sky_eriw5"]
-sky_material = SubResource("PhysicalSkyMaterial_wwjn5")
+[sub_resource type="Sky" id="Sky_d5cmi"]
+sky_material = SubResource("ProceduralSkyMaterial_gpckv")
 
-[sub_resource type="Environment" id="Environment_f5t72"]
+[sub_resource type="Environment" id="Environment_o6mi5"]
 background_mode = 2
-background_color = Color(1, 0.687109, 0.928574, 1)
-sky = SubResource("Sky_eriw5")
-tonemap_mode = 2
+sky = SubResource("Sky_d5cmi")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 2.0
+tonemap_white = 4.0
+ssao_enabled = true
+ssil_radius = 1000.0
+ssil_intensity = 16.0
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 1.0
+sdfgi_cascades = 3
+sdfgi_min_cell_size = 16.0
+sdfgi_cascade0_distance = 1024.0
+sdfgi_max_distance = 8192.0
 glow_enabled = true
+glow_intensity = 0.35
+glow_blend_mode = 0
+glow_hdr_threshold = 2.0
+fog_mode = 1
+fog_density = 0.0
+fog_depth_begin = 50.0
+fog_depth_end = 1000.0
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gjnum"]
-points = PackedVector3Array(-1000, -0.05, -1000, -1000, 0.05, -1000, 1000, -0.05, -1000, -1000, -0.05, 1000, -1000, 0.05, 1000, 1000, 0.05, -1000, 1000, -0.05, 1000, 1000, 0.05, 1000)
+[sub_resource type="Gradient" id="Gradient_6drug"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
+
 script = ExtResource("1_o63pp")
-preview_camera = NodePath("PreviewCamera")
+preview_camera = NodePath("Cameras/PreviewCamera")
 
-[node name="LightmapGI" type="LightmapGI" parent="."]
-light_data = ExtResource("2_8u811")
+[node name="Cameras" type="Node3D" parent="."]
 
-[node name="PreviewCamera" type="Camera3D" parent="."]
+[node name="PreviewCamera" type="Camera3D" parent="Cameras"]
 transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
 top_level = true
 current = true
 script = ExtResource("2_xf4on")
 
+[node name="FreeLookCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
+top_level = true
+current = true
+script = ExtResource("3_53jxs")
+
 [node name="Environment" type="Node3D" parent="."]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
-environment = SubResource("Environment_f5t72")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
-transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
-shadow_enabled = true
-directional_shadow_split_3 = 0.351
-directional_shadow_max_distance = 350.0
 
 [node name="WelcomeMessage" type="Label3D" parent="Environment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.83602, -53.1656)
@@ -55,6 +83,7 @@ text = "WELCOME MESSAGE"
 font_size = 300
 outline_size = 32
 script = ExtResource("3_n1j2v")
+
 
 [node name="Floor" type="StaticBody3D" parent="Environment"]
 

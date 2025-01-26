@@ -13,11 +13,12 @@ func _init():
 						GLTFDocumentExtensionGODOTNodeLock.new(),
 						GLTFDocumentExtensionKHRNodeVisibility.new(),
 						GLTFDocumentExtensionOMIPhysicsJoint.new(),
-						GLTFDocumentExtensionOMISpawnPoint.new(),
 						GLTFDocumentExtensionKHRAudioEmitter.new(),
+				
+						GLTFDocumentExtensionOMISpawnPoint.new(),
 						GLTFDocumentExtensionOMIVehicle.new(),
 						GLTFDocumentExtensionOMISeat.new(),
-				]
+					]
 	print("Extensions loaded")
 	library = load_order
 

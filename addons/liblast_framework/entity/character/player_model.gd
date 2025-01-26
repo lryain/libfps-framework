@@ -1,2 +1,0 @@
-extends AnimationTree
-class_name PlayerModel
