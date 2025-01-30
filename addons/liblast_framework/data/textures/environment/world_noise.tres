@@ -1,4 +1,4 @@
-[gd_resource type="NoiseTexture3D" load_steps=2 format=3 uid="uid://c0xiy8cjl3bay"]
+[gd_resource type="NoiseTexture3D" load_steps=2 format=3 uid="uid://8qijs4nfok0e"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_sywd5"]
 noise_type = 4

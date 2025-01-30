@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" load_steps=7 format=3 uid="uid://fktt8aqtyi0j"]
+[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" load_steps=7 format=3 uid="uid://xdy6t4execq6"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/material/extended_material.gd" id="1_p225e"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="2_tp3ef"]
@@ -41,6 +41,7 @@ shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 1.0
 shader_parameter/texture_effect_masks_uv_offset = Vector2(0, 0)
 shader_parameter/world_noise_enabled = true
+shader_parameter/texture_world_noise_uvw_scale = 1.0
 shader_parameter/edge_wear_mask_power = 1.0
 shader_parameter/edge_wear_mask_bias = 0.0
 shader_parameter/edge_wear_mask_mesh_curvature_power = 2.0
@@ -48,6 +49,7 @@ shader_parameter/edge_wear_mask_mesh_occlusion_power = 1.5
 shader_parameter/edge_wear_mask_edge_effects_power = 1.0
 shader_parameter/edge_wear_mask_scratches_amount = 0.75
 shader_parameter/edge_wear_mask_world_noise_amount = 0.75
+shader_parameter/edge_wear_mask_world_noise_channel = 0
 shader_parameter/edge_wear_roughness_amount = -0.144
 shader_parameter/edge_wear_metallic_amount = 0.0
 shader_parameter/udim_variants = false

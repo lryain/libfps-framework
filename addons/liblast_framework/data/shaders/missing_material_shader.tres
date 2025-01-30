@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=12 format=3 uid="uid://duh6mwrvphurl"]
+[gd_resource type="VisualShader" load_steps=12 format=3 uid="uid://0uw26h43vwms"]
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_m3nag"]
 default_input_values = [0, 0.0, 1, 0.1]

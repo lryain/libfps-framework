@@ -49,6 +49,7 @@ shader_parameter/edge_wear_mask_mesh_occlusion_power = 0.828
 shader_parameter/edge_wear_mask_edge_effects_power = 0.343
 shader_parameter/edge_wear_mask_scratches_amount = 2.838
 shader_parameter/edge_wear_mask_world_noise_amount = 0.6
+shader_parameter/edge_wear_mask_world_noise_channel = 0
 shader_parameter/edge_wear_roughness_amount = -0.21
 shader_parameter/edge_wear_metallic_amount = 0.0790001
 shader_parameter/udim_variants = false

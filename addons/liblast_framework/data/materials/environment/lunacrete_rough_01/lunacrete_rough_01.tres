@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://cxu5h1iyqwd2k"]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://dbgayj34shvyq"]
 
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="1_xha47"]
 [ext_resource type="Texture2D" uid="uid://dkffuk81wd4p7" path="res://addons/liblast_framework/data/textures/environment/paint_overlay_atlas_01.png" id="2_7wa8v"]
@@ -46,6 +46,7 @@ shader_parameter/edge_wear_mask_mesh_occlusion_power = 1.5
 shader_parameter/edge_wear_mask_edge_effects_power = 1.0
 shader_parameter/edge_wear_mask_scratches_amount = 0.75
 shader_parameter/edge_wear_mask_world_noise_amount = 0.75
+shader_parameter/edge_wear_mask_world_noise_channel = 0
 shader_parameter/edge_wear_roughness_amount = 0.5
 shader_parameter/edge_wear_metallic_amount = 0.0
 shader_parameter/udim_variants = false
