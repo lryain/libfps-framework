@@ -192,5 +192,6 @@ lights_and_shadows/positional_shadow/atlas_size=16384
 
 world_noise={
 "type": "sampler3D",
-"value": "res://addons/liblast_framework/data/textures/environment/world_noise.tres"
+"value": "res://addons/liblast_framework/data/textures/environment/world_noise.tres",
+
 }

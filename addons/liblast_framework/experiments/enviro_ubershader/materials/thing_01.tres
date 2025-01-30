@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://btkuya0kahjok" path="res://addons/liblast_framework/data/textures/environment/edge_effects_01_cxhy.png" id="5_hq2am"]
 [ext_resource type="Texture2D" uid="uid://dmrqutpiquuid" path="res://addons/liblast_framework/data/textures/environment/effect_masks_01.png" id="6_j56c1"]
 
+
 [resource]
 render_priority = 0
 shader = ExtResource("1_30ves")

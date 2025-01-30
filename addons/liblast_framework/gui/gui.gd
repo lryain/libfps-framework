@@ -79,7 +79,7 @@ func _init() -> void:
 
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		services.Commands.callv_command(_lfa_token, &"play", ["res://addons/liblast_framework/data/maps/test_map.tscn"])
+		services.Commands.callv_command(_lfa_token, &"play", ["res://addons/liblast_framework/data/maps/liblab_map.tscn"])
 	if selection == 1:
 		%Game.show()
 

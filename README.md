@@ -77,7 +77,10 @@ As the ubershader is used to render 90% of the game's visuals this allows to pro
 
 The goal is to blit all your assets in as few draw calls as possible, making it viable to build densly populated detailed environments, that are ultimately made out of simple models using customizable materials. Since most of the game's frames are using the same ubershader, we can have a great control over the fidelity of individual assets in the game - disabling shader features at a distance etc.
 
-At first we'll use a single ubershader, but as we progress, we might split it up into shader includes and a few simpler shaders. Possibly we'll get this for "free" by using conditional shader preprocessing that'd make Godot compile multiple versions of the ubershader, with various features disabeld. There's room for research in that area.
+At first we'll use a single ubershader, but as we progress, we might split it up into shader includes and a few simpler shaders. Possibly we'll get this for "free" by using conditional shader preprocessing that'd make Godot compile multiple versions of the ubershader, with various features disabled. There's room for research in that area.
+
+The goal is to blit all your assets in as few draw calls as possible, making it viable to build densly populated detailed environments, that are ultimately made ou of simple models that shader the majority of shaders, materials and textures, limiting required GPU memory capacity and bandwidth
+
 
 # Bless Documentation
 

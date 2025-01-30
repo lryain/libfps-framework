@@ -57,6 +57,7 @@ fog_depth_end = 1000.0
 offsets = PackedFloat32Array(0.2, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
+
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
 
 script = ExtResource("1_o63pp")
@@ -67,6 +68,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.1893
 
 [node name="SpatialAudio3D" type="AudioStreamPlayer3D" parent="Character"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+
 autoplay = true
 script = ExtResource("9_02qxy")
 max_raycast_distance = 1
@@ -90,11 +92,11 @@ script = ExtResource("3_53jxs")
 
 [node name="WelcomeMessage" type="Label3D" parent="Environment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.83602, -53.1656)
+
 text = "WELCOME MESSAGE"
 font_size = 300
 outline_size = 32
 script = ExtResource("3_n1j2v")
-
 
 [node name="Floor" type="StaticBody3D" parent="Environment"]
 
