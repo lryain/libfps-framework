@@ -1,20 +1,20 @@
-[gd_scene load_steps=41 format=4 uid="uid://dqqi0l0nbayre"]
+[gd_scene load_steps=41 format=4 uid="uid://ceybes8aviicv"]
 
 [ext_resource type="PackedScene" uid="uid://tcx1nkjmxde2" path="res://addons/liblast_framework/data/models/props/paint_layers_prototype.glb" id="1_io3p6"]
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/paint_layers_prototype.gd" id="2_87g5x"]
-[ext_resource type="Material" uid="uid://ctu5fcuqnaxje" path="res://addons/liblast_framework/data/materials/environment/lunar_pavement_01/lunar_pavement_01.tres" id="2_rw7r4"]
-[ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="3_oibqw"]
+[ext_resource type="Material" uid="uid://coh34r7frvxxy" path="res://addons/liblast_framework/data/materials/environment/lunar_pavement_01/lunar_pavement_01.tres" id="2_rw7r4"]
+[ext_resource type="Material" uid="uid://bqobw4jmt0g3b" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="3_4k82j"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="3_pg51y"]
 [ext_resource type="Texture2D" uid="uid://dkffuk81wd4p7" path="res://addons/liblast_framework/data/textures/environment/paint_overlay_atlas_01.png" id="4_ff4x5"]
 [ext_resource type="Texture2D" uid="uid://d3ee6f3ggrjgk" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01_cxhy.png" id="5_jp28s"]
 [ext_resource type="Texture2D" uid="uid://0kmk17u0qj3o" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01_ormd.png" id="6_1tutn"]
 [ext_resource type="Texture2D" uid="uid://bk7e7wt34c7mw" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01_rgba.png" id="7_q7spl"]
-[ext_resource type="Material" uid="uid://xdy6t4execq6" path="res://addons/liblast_framework/data/materials/environment/lunacrete_atlas_01/lunacrete_atlas_01.tres" id="8_ekllu"]
-[ext_resource type="Material" uid="uid://dleismllg1mwp" path="res://addons/liblast_framework/data/materials/environment/lunar_steel_atlas_01/lunar_steel_atlas_01.tres" id="8_veggw"]
+[ext_resource type="Material" uid="uid://fktt8aqtyi0j" path="res://addons/liblast_framework/data/materials/environment/lunacrete_atlas_01/lunacrete_atlas_01.tres" id="8_ekllu"]
+[ext_resource type="Material" uid="uid://csm6fmkcyeqec" path="res://addons/liblast_framework/data/materials/environment/lunar_steel_atlas_01/lunar_steel_atlas_01.tres" id="8_veggw"]
 [ext_resource type="PackedScene" uid="uid://sxlllrw8kdgx" path="res://addons/liblast_framework/data/models/props/smokestack.glb" id="9_wc0my"]
 [ext_resource type="PackedScene" uid="uid://dldkrycngv4as" path="res://addons/liblast_framework/experiments/enviro_ubershader/models/Cube_005.gltf" id="11_25tua"]
 [ext_resource type="Material" uid="uid://cvnksy6npkjiq" path="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01.tres" id="12_2re2r"]
-[ext_resource type="Material" uid="uid://dbgayj34shvyq" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01.tres" id="12_vutbq"]
+[ext_resource type="Material" uid="uid://cxu5h1iyqwd2k" path="res://addons/liblast_framework/data/materials/environment/lunacrete_rough_01/lunacrete_rough_01.tres" id="12_vutbq"]
 [ext_resource type="Texture2D" uid="uid://bwyggh88xc1nj" path="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01_cxhy.png" id="13_sc3s2"]
 [ext_resource type="Texture2D" uid="uid://bvhg8a5nt2vv7" path="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01_ormd.png" id="14_rk3xx"]
 [ext_resource type="Texture2D" uid="uid://cn51tgamwxthf" path="res://addons/liblast_framework/data/materials/environment/base_metal_01/base_metal_01_rgba.png" id="15_081kl"]
@@ -535,6 +535,9 @@ shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false
 shader_parameter/debug_dust_mask = false
 
+[node name="paint_layers_prototype" instance=ExtResource("1_io3p6")]
+script = ExtResource("2_87g5x")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0"]
 environment = SubResource("Environment_fsebf")
 camera_attributes = SubResource("CameraAttributesPractical_62trf")
@@ -544,8 +547,8 @@ transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -
 shadow_enabled = true
 
 [node name="Floor" type="CSGBox3D" parent="." index="2"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -1.53606, -6.65729)
-material_override = ExtResource("3_oibqw")
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -1.47576, -6.65729)
+material_override = ExtResource("3_4k82j")
 use_collision = true
 size = Vector3(40, 1, 53)
 
@@ -593,84 +596,6 @@ mesh = SubResource("ArrayMesh_x0ufh")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
 
-[node name="CubeBody5" type="StaticBody3D" parent="." index="8"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 4.71772, 0, -2.63535)
-
-[node name="CubeBodyShape" type="CollisionShape3D" parent="CubeBody5" index="0"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_y3nm4")
-
-[node name="Cube" type="MeshInstance3D" parent="CubeBody5" index="1"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-mesh = SubResource("ArrayMesh_x0ufh")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
-
-[node name="CubeBody6" type="StaticBody3D" parent="." index="9"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 4.71772, 0, -5.28275)
-
-[node name="CubeBodyShape" type="CollisionShape3D" parent="CubeBody6" index="0"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_y3nm4")
-
-[node name="Cube" type="MeshInstance3D" parent="CubeBody6" index="1"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-mesh = SubResource("ArrayMesh_x0ufh")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
-
-[node name="CubeBody7" type="StaticBody3D" parent="." index="10"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.48606, 0, 2.6474)
-
-[node name="CubeBodyShape" type="CollisionShape3D" parent="CubeBody7" index="0"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_y3nm4")
-
-[node name="Cube" type="MeshInstance3D" parent="CubeBody7" index="1"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-mesh = SubResource("ArrayMesh_x0ufh")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
-
-[node name="CubeBody8" type="StaticBody3D" parent="." index="11"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.48606, 0, 0)
-
-[node name="CubeBodyShape" type="CollisionShape3D" parent="CubeBody8" index="0"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_y3nm4")
-
-[node name="Cube" type="MeshInstance3D" parent="CubeBody8" index="1"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-mesh = SubResource("ArrayMesh_x0ufh")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
-
-[node name="CubeBody9" type="StaticBody3D" parent="." index="12"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.48606, 0, -2.63535)
-
-[node name="CubeBodyShape" type="CollisionShape3D" parent="CubeBody9" index="0"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_y3nm4")
-
-[node name="Cube" type="MeshInstance3D" parent="CubeBody9" index="1"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-mesh = SubResource("ArrayMesh_x0ufh")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
-
-[node name="CubeBody10" type="StaticBody3D" parent="." index="13"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.48606, 0, -5.28275)
-
-[node name="CubeBodyShape" type="CollisionShape3D" parent="CubeBody10" index="0"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_y3nm4")
-
-[node name="Cube" type="MeshInstance3D" parent="CubeBody10" index="1"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-mesh = SubResource("ArrayMesh_x0ufh")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
-
 [node name="CubeBodyShape" parent="CubeBody" index="0"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 
@@ -678,7 +603,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
 
-[node name="CubeBody2" type="StaticBody3D" parent="." index="15"]
+[node name="CubeBody2" type="StaticBody3D" parent="." index="9"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6474)
 
 [node name="CubeBodyShape" type="CollisionShape3D" parent="CubeBody2" index="0"]
@@ -691,10 +616,10 @@ mesh = SubResource("ArrayMesh_x0ufh")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_lai8i")
 
-[node name="smokestack" parent="." index="16" instance=ExtResource("9_wc0my")]
+[node name="smokestack" parent="." index="10" instance=ExtResource("9_wc0my")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.257107, 0, -8.36582)
 
-[node name="Cube_0052" parent="." index="17" instance=ExtResource("11_25tua")]
+[node name="Cube_0052" parent="." index="11" instance=ExtResource("11_25tua")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.411315, 0, 2.23516)
 
 [node name="Cube_008" type="MeshInstance3D" parent="Cube_0052" index="0"]
@@ -751,7 +676,7 @@ lod_bias = 0.001
 mesh = SubResource("ArrayMesh_3i00q")
 skeleton = NodePath("")
 
-[node name="Character" parent="." index="18" instance=ExtResource("18_eyh5d")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6.66049, -1.10058, 1.403)
+[node name="Character" parent="." index="12" instance=ExtResource("18_eyh5d")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 7.08828, -1.10058, 0.0500393)
 
 [editable path="Cube_0052"]

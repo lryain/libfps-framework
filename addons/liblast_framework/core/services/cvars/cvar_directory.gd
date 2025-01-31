@@ -41,7 +41,7 @@ func add(what):
 			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
-			var path = (item.parent_path + '.' + item.cvar_name).lstrip('.')
+			var path = (item.parent_path + '.' + item.directory_name).lstrip('.')
 			parent_tree.path_map[path] = item
 			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		else:

@@ -181,17 +181,14 @@ look_down={
 3d_physics/layer_2="Layer 2"
 3d_physics/layer_3="Layer 3"
 
-
 [rendering]
 
 anti_aliasing/quality/msaa_3d=2
-
 lights_and_shadows/positional_shadow/atlas_size=16384
 
 [shader_globals]
 
 world_noise={
 "type": "sampler3D",
-"value": "res://addons/liblast_framework/data/textures/environment/world_noise.tres",
-
+"value": "res://addons/liblast_framework/data/textures/environment/world_noise.tres"
 }
