@@ -1,5 +1,5 @@
 class_name Trigger
-extends EntityComponent
+extends Node
 
 @onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
 
