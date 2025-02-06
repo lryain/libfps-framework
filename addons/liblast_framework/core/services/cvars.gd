@@ -1,5 +1,5 @@
 ## Provides a CVar system that handles game configuration variables
-@tool
+#@tool
 class_name CVars
 extends CoreService
 
@@ -27,9 +27,21 @@ static func _static_init() -> void:
 	#if FileAccess.file_exists(tree_file_path):
 		#tree = CVarTree.load_from_file(tree_file_path)
 	#else: # IF IT'S NOT THERE - CREATE DEFAULTS
-
 	# Get the first layer of config - hardcoded framework defaults
-	tree_stack = [_get_default_cvar_tree()]
+	add_tree_to_stack(_get_default_cvar_tree())
+
+	var tree2 = CVarTree.new()
+	tree2.priority = 5
+	tree2.tree_name = "second tree"
+
+	add_tree_to_stack(tree2)
+
+	var tree3 = CVarTree.new()
+	tree3.priority = 2
+	tree3.tree_name = "third tree"
+
+	add_tree_to_stack(tree3)
+
 	#tree.save_to_file()
 	#print("CVarTree file %s is missing, recreated a default Cvar Tree" % tree_file_path)
 
@@ -40,6 +52,15 @@ static func _static_init() -> void:
 	#print("CVarTree is READY")
 	#print(tree.hash_map)
 	#print(tree.uuid_map)
+
+static func add_tree_to_stack(tree: CVarTree):
+	tree_stack.append(tree)
+	tree_stack.sort_custom(func(a,b): return true if a.priority > b.priority else false)
+
+	print("Tree Stack (in order):")
+	for t in tree_stack:
+		print(t.priority, "\t", t.tree_name)
+
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
 static func _get_default_cvar_tree() -> CVarTree:
@@ -106,15 +127,15 @@ static func _get_default_cvar_tree() -> CVarTree:
 	weapons.add(rl)
 	weapons.add(ar)
 
-	var bd = CVar.new("base_damage", "40", "rocket launcher base damage")
-	var ms = CVar.new("magazine_size", "1", "how many rockets in a mag")
-	var rt = CVar.new("reload_time_seconds", "0.6", "magazine reload time in seconds")
+	var bd = CVar.new("base_damage", 40, "rocket launcher base damage")
+	var ms = CVar.new("magazine_size", 1, "how many rockets in a mag")
+	var rt = CVar.new("reload_time_seconds", 0.6, "magazine reload time in seconds")
 	rl.add([bd, ms, rt])
 
-	var ar_bd = CVar.new("base_damage", "15", "assault rifle base damage")
-	var ar_ms = CVar.new("magazine_size", "28", "assault rifle magazine size")
-	var ar_rpm = CVar.new("rounds_per_minute", "450", "assault rifle RPM  (1/RPM = time per round)")
-	var ar_rt = CVar.new("reload_time_seconds", "1.5", "magazine reload time in seconds")
+	var ar_bd = CVar.new("base_damage", 15, "assault rifle base damage")
+	var ar_ms = CVar.new("magazine_size", 28, "assault rifle magazine size")
+	var ar_rpm = CVar.new("rounds_per_minute", 450, "assault rifle RPM  (1/RPM = time per round)")
+	var ar_rt = CVar.new("reload_time_seconds", 1.5, "magazine reload time in seconds")
 	ar.add([ar_bd, ar_ms, ar_rpm, ar_rt])
 
 	# make sure the tree is ready to answer queries

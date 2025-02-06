@@ -59,19 +59,39 @@ func populate_ui():
 		%TreeSelector.add_item(tree.tree_name, tree.priority)
 		var tree_idx = %TreeSelector.get_item_index(tree.priority)
 		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
-		walk_cvar_dir(root, tree.root_dir) # start at the CVarTree root directory
+		walk_cvar_tree(root, tree) # start at the CVarTree root directory
 
 
 
 ## Recursively explore a CVarDirectory and build TreeItems that represent it
-func walk_cvar_dir(root : TreeItem, dir: CVarDirectory):
+func walk_cvar_tree(root : TreeItem, what):
+	if not is_instance_valid(what):
+		push_error("CVar Editor: cannot parse %s" % [what])
+		return
+
+	var dir
+	if what is CVarTree:
+		dir = what.root_dir
+	elif what is CVarDirectory:
+		dir = what
+
+
+	if not is_instance_valid(dir):
+		push_error("CVar Editor: %s is not a CVarDirectry" % [what])
+		return
+
+	if dir.contents.is_empty():
+		push_warning("CVar Editor: CVarDirectory %s in tree %s is empty" % [dir.directory_name, dir.parent_tree.tree_name])
+		return
+
+
 	for i in dir.contents.keys():
 		var item : TreeItem = %Tree.create_item(root)
 		item.set_text(0, i)
 		item.set_metadata(0, dir.contents[i]) # save reference to the CVar object to custom metadata
 		if dir.contents[i] is CVarDirectory:
 			item.set_custom_color(0, Color.DARK_GRAY)
-			walk_cvar_dir(item, dir.contents[i])
+			walk_cvar_tree(item, dir.contents[i])
 		else:
 			item.set_custom_color(0, Color.WHITE)
 
