@@ -55,7 +55,11 @@ func populate_ui():
 	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
 	root.set_text(0, "root")
 
-	walk_cvar_dir(root, services.CVars.tree.root_dir) # start at the CVarTree root directory
+	for tree in services.CVars.tree_stack:
+		%TreeSelector.add_item(tree.tree_name, tree.priority)
+		var tree_idx = %TreeSelector.get_item_index(tree.priority)
+		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
+		walk_cvar_dir(root, tree.root_dir) # start at the CVarTree root directory
 
 
 
@@ -135,8 +139,8 @@ func _notification(what: int) -> void:
 
 
 func _on_save_tree_pressed() -> void:
-	print("Saving CVarTree...")
-	services.CVars.tree.save_to_file()
+	print("Saving active CVarTree...")
+	services.CVars.tree_stack
 
 
 func _on_delete_saved_tree_pressed() -> void:

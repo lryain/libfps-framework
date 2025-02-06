@@ -9,12 +9,17 @@ enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 # Emitted every time a Cvar is changed
 #signal cvar_changed(cvar_uuid:PackedByteArray, value:Variant)
 
-static var tree_file_path : String = "res://config.cvt"
+static var config_paths: Array[String] = [
+	"res://config/",
+	"user://config/",
+	]
+
 
 static var is_tree_ready : bool = false
 
-## CVar directory tree structure starting with root
-static var tree: CVarTree ## directory_name : CVarDirectory / cvar_name : CVar
+## A stack of CVarTrees holding the current configuration
+
+static var tree_stack: Array[CVarTree] ## directory_name : CVarDirectory / cvar_name : CVar
 
 
 static func _static_init() -> void:
@@ -22,7 +27,9 @@ static func _static_init() -> void:
 	#if FileAccess.file_exists(tree_file_path):
 		#tree = CVarTree.load_from_file(tree_file_path)
 	#else: # IF IT'S NOT THERE - CREATE DEFAULTS
-	tree = _get_default_cvar_tree(tree_file_path)
+
+	# Get the first layer of config - hardcoded framework defaults
+	tree_stack = [_get_default_cvar_tree()]
 	#tree.save_to_file()
 	#print("CVarTree file %s is missing, recreated a default Cvar Tree" % tree_file_path)
 
@@ -35,11 +42,14 @@ static func _static_init() -> void:
 	#print(tree.uuid_map)
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
-static func _get_default_cvar_tree(new_tree_file_path: String = "", new_tree_root_path: String = "") -> CVarTree:
+static func _get_default_cvar_tree() -> CVarTree:
 	var new_tree = CVarTree.new()
-	new_tree.file_path = new_tree_file_path
-	new_tree.tree_root_path = new_tree_root_path
-	new_tree.root_dir = CVarDirectory.new(tree, "", "Root of the CVarTree", UUID.new(PackedByteArray([0])))
+	new_tree.file_path = config_paths[0].path_join("base")
+	new_tree.tree_name = "base"
+	new_tree.priority = 0
+	new_tree.description = "built-in framework defaults"
+	new_tree.root_path = ""
+	new_tree.root_dir = CVarDirectory.new(new_tree, "", "root of the built-in default config tree", UUID.new(PackedByteArray([0])))
 	new_tree.root_dir.parent_tree = new_tree
 
 	# TOP LEVEL DIRECTORIES
@@ -107,17 +117,20 @@ static func _get_default_cvar_tree(new_tree_file_path: String = "", new_tree_roo
 	var ar_rt = CVar.new("reload_time_seconds", "1.5", "magazine reload time in seconds")
 	ar.add([ar_bd, ar_ms, ar_rpm, ar_rt])
 
+	# make sure the tree is ready to answer queries
 	new_tree.update_index()
 
 	return new_tree
 
 
+# TODO make it work with a stack of trees
 static func find_cvar(search_term: String):
 	var matches : Array
 
 	var best_match_path : String
 	var best_match_score : float = -1
-	for match_path in tree.path_map.keys():
+
+	for match_path in tree_stack[0].path_map.keys():
 		var score = search_term.similarity(match_path)
 		matches.append({score : match_path})
 		if score > best_match_score:
@@ -125,18 +138,22 @@ static func find_cvar(search_term: String):
 			best_match_path = match_path
 
 
-
+# TODO: make sure this works with the tree stack
 static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 	#print("Resolving a CVar Ref")
 	assert(is_tree_ready, "Attempted to resove a CVarRef but the tree is not ready")
 
-	var cvar
+	var cvar = null
 
-	cvar = tree.get_from_uuid(cvar_ref.uuid)
+	for tree in tree_stack:
+		cvar = tree.get_from_uuid(cvar_ref.uuid)
+		if not cvar:
+			cvar = tree.get_from_path(cvar_ref.cvar_path)
+		if is_instance_valid(cvar):
+			break # otherwise carry on with the search to the next tree in stack
+
 	if not cvar:
-		cvar = tree.get_from_path(cvar_ref.cvar_path)
-
-	if not is_instance_valid(cvar):
 		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
-		return null
 	return cvar
+
+#static func load

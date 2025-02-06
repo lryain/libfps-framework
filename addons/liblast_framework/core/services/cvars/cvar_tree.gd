@@ -2,15 +2,24 @@
 # This class contains a heirarchy of CVars that can be attached to or overlaid on top of another
 class_name CVarTree extends Resource
 
+const FILE_EXTENSION = ".cvt" ## CVarTree
+
 ## Root directory of the tree. Analogous to a root directory in a Unix-like filesystem
 var root_dir : CVarDirectory
 
 ## Where is the tree mounted in the CVar "filesystem"?
 ## The base tree is always mounted at root "" path, but overlay trees can be mounted at other directories like in "server.balance" possibly in "mods.your_mod"
-var tree_root_path : String = ""
+var is_active: bool = true ## TODO not serialized yet - by default new CVar Trees are active, but can be deactivated to make them temporarily ineffective
+var root_path : String = ""
+var tree_name = "unnamed" ## TODO not serialized yet
+var description = "unnamed cvar tree" ## TODO not serialized yet
+var priority: int = 1000: ## TODO not serialized yet - cannot be negative priority used to order the tree stack (lower values put the tree lower in the tree stack. framework defaults has lowest possible priority)
+	set(value):
+		if value < 0:
+			return false
+		priority = value
 
-var file_path = "res://config.cvt"
-
+var file_path = "res://config/unnamed" ## file path where this tree has been loaded from and should be saved to
 var is_loading : bool = false ## True while the CVarTree is being actively deserialized
 var is_dirty : bool = false
 var save_interval := 5 #seconds
@@ -83,7 +92,7 @@ func save_to_file(file_path : String = file_path):
 		save_timer.timeout.connect(save_to_file)
 
 	var file : FileAccess
-	file = FileAccess.open(file_path, FileAccess.WRITE)
+	file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
 
 	var dict = self.to_dict()
 	file.store_string(var_to_str(dict))
@@ -177,7 +186,7 @@ func unregister_cvar(cvar: CVar):
 
 static func load_from_file(file_path: String) -> CVarTree:
 	var file : FileAccess
-	file = FileAccess.open(file_path, FileAccess.READ)
+	file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.READ)
 
 	var dict = str_to_var(file.get_as_text())
 
@@ -200,7 +209,14 @@ static func load_from_file(file_path: String) -> CVarTree:
 static func from_dict(dict: Dictionary) -> CVarTree:
 	var tree = CVarTree.new()
 	tree.is_loading = true
-	tree.tree_root_path = dict.tree_root_path
+
+	tree.is_active = dict.is_active
+	tree.root_path = dict.root_path
+	tree.tree_name = dict.tree_name
+	tree.description = dict.description
+	tree.priority = dict.priority
+
+	# TODO replace recursive parsing with iterative one
 	tree.root_dir = CVarDirectory.from_dict(tree, dict.root_dir)
 	return tree
 
@@ -208,6 +224,12 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 func to_dict() -> Dictionary:
 	var dict : Dictionary
 
-	dict["tree_root_path"] = tree_root_path
+	dict["is_active"] = is_active
+	dict["root_path"] = root_path
+	dict["tree_name"] = tree_name
+	dict["description"] = description
+	dict["priority"] = priority
+
+	# TODO replace recursive serialization with iterative one
 	dict["root_dir"] = root_dir.to_dict()
 	return dict
