@@ -55,12 +55,17 @@ func populate_ui():
 	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
 	root.set_text(0, "root")
 
+	#print("CVars.tree_stack:", services.CVars.tree_stack)
+
+	%TreeSelector.clear()
 	for tree in services.CVars.tree_stack:
 		%TreeSelector.add_item(tree.tree_name, tree.priority)
 		var tree_idx = %TreeSelector.get_item_index(tree.priority)
 		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
 		walk_cvar_tree(root, tree) # start at the CVarTree root directory
 
+	%TreeSelector.select(%TreeSelector.item_count - 1) # select lowest level (base)
+	_on_tree_selector_item_selected(%TreeSelector.selected) # update styling
 
 
 ## Recursively explore a CVarDirectory and build TreeItems that represent it
@@ -273,3 +278,29 @@ func _on_c_var_value_text_changed(new_text: String) -> void:
 func _on_visibility_changed() -> void:
 	%Tree.clear()
 	populate_ui()
+
+
+func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
+	var metadata = ti.get_metadata(0)
+
+	if is_instance_valid(metadata):
+		if metadata is CVar or metadata is CVarDirectory:
+			if metadata.parent_tree == cvt:
+				ti.set_custom_color(0, Color.GREEN) # hilight cvars in the currently selected tree to green
+			else:
+				ti.clear_custom_color(0)
+		else:
+			pass
+
+	if ti.get_child_count() == 0:
+		return
+	for i in ti.get_children():
+		update_tree_item_to_new_cvt(i, cvt)
+
+
+func _on_tree_selector_item_selected(index: int) -> void:
+	# confirm that the selection worked
+	var new_tree = services.CVars.tree_stack[index]
+
+	# color all items that belong to the tree
+	update_tree_item_to_new_cvt(%Tree.get_root(), new_tree)
