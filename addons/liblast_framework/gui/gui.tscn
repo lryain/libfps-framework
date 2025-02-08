@@ -121,6 +121,7 @@ script = ExtResource("6_lph21")
 [node name="Console" type="Window" parent="."]
 unique_name_in_owner = true
 auto_translate_mode = 1
+mode = 2
 title = "Console"
 initial_position = 1
 size = Vector2i(800, 500)
@@ -133,8 +134,8 @@ script = ExtResource("6_lph21")
 unique_name_in_owner = true
 auto_translate_mode = 1
 title = "CVar Editor"
-initial_position = 1
-size = Vector2i(800, 500)
+position = Vector2i(18, 73)
+size = Vector2i(1115, 560)
 visible = false
 script = ExtResource("6_lph21")
 

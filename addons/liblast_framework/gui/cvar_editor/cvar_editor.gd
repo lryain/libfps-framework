@@ -10,6 +10,13 @@ var _lfa_token : PackedByteArray # TODO security is not implemented yet
 @export var cvar_directory_test_field : CVarDirectory ## For testing future inspector widgets
 @export var cvar_tree_test_field : CVarTree ## For testing future inspector widgets
 
+var icon_cvardir_closed =	 	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_icon.tres")
+var icon_cvardir_open = 		preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_open_icon.tres")
+var icon_cvardir_closed_empty =	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_empty_icon.tres")
+var icon_cvardir_open_empty = 	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_open_empty_icon.tres")
+var icon_cvar = 				preload("res://addons/liblast_framework/gui/cvar_editor/cvar_icon.tres")
+var icon_cvartree =				preload("res://addons/liblast_framework/gui/cvar_editor/cvartree_icon.tres")
+
 var is_adding_cvar : bool = false ## Some features work differently when the user has a new CVar on the table
 var added_cvar_parent : TreeItem ## The usere can change the parent of the created CVar, it's kept here
 var currently_selected_cvar : CVar: ## Reference to the currently selected CVar resource. A value of `null` signifies that something else is selected (a CVarDirectory for example)
@@ -62,6 +69,7 @@ func populate_ui():
 		%TreeSelector.add_item(tree.tree_name, tree.priority)
 		var tree_idx = %TreeSelector.get_item_index(tree.priority)
 		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
+		%TreeSelector.set_item_icon(tree_idx, icon_cvartree)
 		walk_cvar_tree(root, tree) # start at the CVarTree root directory
 
 	%TreeSelector.select(%TreeSelector.item_count - 1) # select lowest level (base)
@@ -95,9 +103,14 @@ func walk_cvar_tree(root : TreeItem, what):
 		item.set_text(0, i)
 		item.set_metadata(0, dir.contents[i]) # save reference to the CVar object to custom metadata
 		if dir.contents[i] is CVarDirectory:
-			item.set_custom_color(0, Color.DARK_GRAY)
+			if dir.contents[i].contents.is_empty():
+				item.set_icon(0, icon_cvardir_open_empty)
+			else:
+				item.set_icon(0, icon_cvardir_open)
+
 			walk_cvar_tree(item, dir.contents[i])
 		else:
+			item.set_icon(0, icon_cvar)
 			item.set_custom_color(0, Color.WHITE)
 
 
@@ -109,6 +122,8 @@ func _process(delta: float) -> void:
 func _on_tree_cell_selected() -> void:
 	var item : TreeItem = %Tree.get_selected()
 	var cvar_item = item.get_metadata(0)
+
+
 
 	%AddCVarButton.visible = is_adding_cvar
 
@@ -144,7 +159,10 @@ func _on_tree_cell_selected() -> void:
 		%CVarType.select(-1)
 		%CVarDirectoryDescription.text = cvar_item.description
 
+		## Updating CVarDir's tree item icon
+
 	%UUID.text = str(cvar_item.uuid)
+	%ParentTree.text = str(cvar_item.parent_tree.tree_name)
 
 
 func _on_c_var_name_text_submitted(new_text: String) -> void:
@@ -160,7 +178,8 @@ func _on_c_var_name_text_submitted(new_text: String) -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_CLOSE_REQUEST:
-			services.CVars.tree.save_to_file()
+			pass
+			#services.CVars.tree.save_to_file()
 
 
 func _on_save_tree_pressed() -> void:
@@ -201,6 +220,7 @@ func _on_add_c_var_button_pressed() -> void:
 	var new_item : TreeItem = %Tree.create_item(added_cvar_parent)
 	new_item.set_text(0, new_cvar.cvar_name as String)
 	new_item.set_custom_color(0, Color.WHITE)
+	new_item.set_icon(0, icon_cvar)
 	new_item.set_metadata(0, new_cvar) # save reference to the CVar object to custom metadata
 
 	%AddCVarButton.hide()
@@ -286,9 +306,11 @@ func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
 	if is_instance_valid(metadata):
 		if metadata is CVar or metadata is CVarDirectory:
 			if metadata.parent_tree == cvt:
-				ti.set_custom_color(0, Color.GREEN) # hilight cvars in the currently selected tree to green
+				# for all CVar items that belong to the current CVarTree, make the background green
+				ti.set_custom_bg_color(0, Color(0.2, 1, 0.2, 0.1)) # hilight cvars in the currently selected tree to green
 			else:
-				ti.clear_custom_color(0)
+				# for others - make the background neutral
+				ti.clear_custom_bg_color(0)
 		else:
 			pass
 
@@ -304,3 +326,22 @@ func _on_tree_selector_item_selected(index: int) -> void:
 
 	# color all items that belong to the tree
 	update_tree_item_to_new_cvt(%Tree.get_root(), new_tree)
+
+
+func update_tree_item_style(item: TreeItem) -> void:
+	var cvd = item.get_metadata(0) as CVarDirectory
+	if not cvd:
+		return
+
+	if item.collapsed and cvd.contents.is_empty():
+		item.set_icon(0, icon_cvardir_closed_empty)
+	elif item.collapsed and not cvd.contents.is_empty():
+		item.set_icon(0, icon_cvardir_closed)
+	elif not item.collapsed and cvd.contents.is_empty():
+		item.set_icon(0, icon_cvardir_open_empty)
+	elif not item.collapsed and not cvd.contents.is_empty():
+		item.set_icon(0, icon_cvardir_open)
+
+
+func _on_tree_item_collapsed(item: TreeItem) -> void:
+	update_tree_item_style(item)

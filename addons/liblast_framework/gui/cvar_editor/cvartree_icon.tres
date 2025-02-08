@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://b333qd4gw47fp"]
+
+[ext_resource type="Texture2D" uid="uid://0umnoni5csqa" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor_icons.svg" id="1_cdptk"]
+
+[resource]
+atlas = ExtResource("1_cdptk")
+region = Rect2(32, 0, 16, 16)
