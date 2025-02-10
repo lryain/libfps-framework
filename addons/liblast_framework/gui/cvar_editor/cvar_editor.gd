@@ -322,8 +322,9 @@ func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
 
 func _on_tree_selector_item_selected(index: int) -> void:
 	# confirm that the selection worked
-	var new_tree = services.CVars.tree_stack[index]
-
+	var new_tree = services.CVars.tree_stack[index] as CVarTree
+	%TreeEnabled.button_pressed = new_tree.is_enabled
+	%TreeEnabled.disabled = new_tree.priority == 0 # this makes the active checkbox disabled for the base tree (that as the only one can have priority 0)
 	# color all items that belong to the tree
 	update_tree_item_to_new_cvt(%Tree.get_root(), new_tree)
 

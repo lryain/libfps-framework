@@ -38,7 +38,8 @@ size_flags_horizontal = 3
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="TreeActive" type="CheckBox" parent="MarginContainer/HSplitContainer/VBoxContainer/HBoxContainer"]
+[node name="TreeEnabled" type="CheckBox" parent="MarginContainer/HSplitContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 
