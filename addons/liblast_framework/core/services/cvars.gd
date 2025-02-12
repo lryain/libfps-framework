@@ -1,9 +1,10 @@
 ## Provides a CVar system that handles game configuration variables
-#@tool
+@tool
 class_name CVars
 extends CoreService
 
-const SERIALIZED_FORMAT_VERSION = 0
+const SERIALIZED_FORMAT_VERSION := 0
+const BASE_TREE_RESERVED_UUID : String = "ffffffff-ffffffff-ffffffff-ffffffff-ffff"
 enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
 # Emitted every time a Cvar is changed
@@ -23,22 +24,33 @@ static var tree_stack: Array[CVarTree] ## directory_name : CVarDirectory / cvar_
 
 
 static func _static_init() -> void:
-	# LOAD CVAR TREE FROM FILE
-	#if FileAccess.file_exists(tree_file_path):
-		#tree = CVarTree.load_from_file(tree_file_path)
-	#else: # IF IT'S NOT THERE - CREATE DEFAULTS
 	# Get the first layer of config - hardcoded framework defaults
 	add_tree_to_stack(_get_default_cvar_tree())
 
+	# Testing TREE overlays
 	var tree2 = CVarTree.new()
-	tree2.priority = 5
+	tree2.priority = 1
+	#tree2.root_dir = CVarDirectory.new(tree2, "root")
 	tree2.tree_name = "second tree"
+	#var client = CVarDirectory.new(tree2, &"client")
 
+	tree2.add_cvar(CVar.new(&"display_name", "Player", "name used to identify player in the game"),"user")
+	tree2.add_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
+	tree2.add_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
+	#tree2.root_dir.add(client)
 	add_tree_to_stack(tree2)
 
 	var tree3 = CVarTree.new()
 	tree3.priority = 2
 	tree3.tree_name = "third tree"
+
+
+
+	#tree3.override_cvar(CVar.new(&"display_name", "Player", "name used to identify player in the game"),"user")
+	#tree3.override_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
+	#tree3.override_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
+
+
 
 	add_tree_to_stack(tree3)
 
@@ -54,6 +66,25 @@ static func _static_init() -> void:
 	#print(tree.uuid_map)
 
 static func add_tree_to_stack(tree: CVarTree):
+	# is the tree being added a reserved default base tree?
+	if tree.uuid == UUID.from_string(BASE_TREE_RESERVED_UUID):
+		# in that case, the tree_stack must be empty, because that one MUST be added first
+		if tree_stack.is_empty():
+			# if so, let's make sure it's priority is 0:
+			tree.priority = 0
+		else:
+			# otherwise report an error
+			push_error("CVar Service cannot add a base tree if the tree stack is not empty")
+			return ERR_ALREADY_EXISTS
+
+	var priorities = []
+	for i in tree_stack:
+		priorities.append(i.priority)
+
+	if priorities.has(tree.priority):
+		push_error("CVar Service cannot add tree to stack: DUPLICATE PRIORITY! Tree priority: %d, existing priorities: %s" % [tree.priority, var_to_str(priorities)])
+		return ERR_ALREADY_IN_USE
+
 	tree_stack.append(tree)
 	tree_stack.sort_custom(func(a,b): return true if a.priority > b.priority else false)
 
@@ -65,31 +96,34 @@ static func add_tree_to_stack(tree: CVarTree):
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
 static func _get_default_cvar_tree() -> CVarTree:
 	var new_tree = CVarTree.new()
-	new_tree.file_path = config_paths[0].path_join("base")
 	new_tree.tree_name = "base"
-	new_tree.priority = 0
-	new_tree.description = "built-in framework defaults"
-	new_tree.root_path = ""
-	new_tree.root_dir = CVarDirectory.new(new_tree, "", "root of the built-in default config tree", UUID.new(PackedByteArray([0])))
+	new_tree.file_path = config_paths[0].path_join("base")
+	new_tree.uuid = UUID.from_string(BASE_TREE_RESERVED_UUID) # reserved UUID
+	new_tree.priority = 0 # reserved priority
+	new_tree.description = "hard-coded framework defaults"
+	new_tree.root_path = "" ##  mount path
+	new_tree.root_dir = CVarDirectory.new(new_tree, "", "root of the built-in default config tree", UUID.new(PackedByteArray([0]))) ## override the default
 	new_tree.root_dir.parent_tree = new_tree
 
 	# TOP LEVEL DIRECTORIES
 
-	var core = CVarDirectory.new(new_tree, &"core",  "core cvars", UUID.new(PackedByteArray([1])))
-	var user = CVarDirectory.new(new_tree, &"user", "user cvars", UUID.new(PackedByteArray([2])))
-	var server = CVarDirectory.new(new_tree, &"server", "server cvars", UUID.new(PackedByteArray([3])))
-	var client = CVarDirectory.new(new_tree, &"client", "client cvars", UUID.new(PackedByteArray([4])))
+	var core = CVarDirectory.new(new_tree, &"core", "core cvars",UUID.new(PackedByteArray([1])))
+	var user = CVarDirectory.new(new_tree, &"user", "user cvars",UUID.new(PackedByteArray([2])))
+	var server = CVarDirectory.new(new_tree, &"server", "server cvars",UUID.new(PackedByteArray([3])))
+	var client = CVarDirectory.new(new_tree, &"client", "client cvars",UUID.new(PackedByteArray([4])))
 	var other = CVarDirectory.new(new_tree, &"other", "other cvars", UUID.new(PackedByteArray([5])))
+	var runtime = CVarDirectory.new(new_tree, &"runtime", "runtime cvars", UUID.new(PackedByteArray([5])))
 
 	new_tree.root_dir.add(core)
 	new_tree.root_dir.add(user)
 	new_tree.root_dir.add(server)
 	new_tree.root_dir.add(client)
 	new_tree.root_dir.add(other)
+	new_tree.root_dir.add(runtime)
 
-	var mods = CVarDirectory.new(new_tree, &"mods", "mod-specific cvars", UUID.new(PackedByteArray([5,1])))
-	var maps = CVarDirectory.new(new_tree, &"maps", "map-specific cvars", UUID.new(PackedByteArray([5,2])))
-	var mutators = CVarDirectory.new(new_tree, &"mutators", "mutator-specific cvars", UUID.new(PackedByteArray([5,3])))
+	var mods = CVarDirectory.new(new_tree, &"mods", "mod-specific cvars", UUID.new(PackedByteArray([5, 1])))
+	var maps = CVarDirectory.new(new_tree, &"maps", "map-specific cvars", UUID.new(PackedByteArray([5, 2])))
+	var mutators = CVarDirectory.new(new_tree, &"mutators", "mutator-specific cvars", UUID.new(PackedByteArray([5, 3])))
 
 	other.add(mods)
 	other.add(maps)
@@ -112,6 +146,7 @@ static func _get_default_cvar_tree() -> CVarTree:
 	styles.add(information)
 	styles.add(default)
 	styles.add(error)
+	styles.add(warning)
 	styles.add(error_stack)
 	styles.add(radio)
 

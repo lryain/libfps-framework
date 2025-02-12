@@ -3,7 +3,6 @@ class_name CVarEditor extends Control
 
 var services = {}
 ## CVarEditor needs a Core access token for development
-var _lfa_token : PackedByteArray # TODO security is not implemented yet
 
 @export var cvar_test_field : CVar ## For testing future inspector widgets
 @export var cvar_ref_test_field : CVarRef ## For testing future inspector widgets
@@ -90,11 +89,11 @@ func walk_cvar_tree(root : TreeItem, what):
 
 
 	if not is_instance_valid(dir):
-		push_error("CVar Editor: %s is not a CVarDirectry" % [what])
+		push_error("CVar Editor: item is not a CVarDirectry: %s" % [inst_to_dict(what)])
 		return
 
 	if dir.contents.is_empty():
-		push_warning("CVar Editor: CVarDirectory %s in tree %s is empty" % [dir.directory_name, dir.parent_tree.tree_name])
+		#push_warning("CVar Editor: CVarDirectory %s in tree %s is empty" % [dir.directory_name, dir.parent_tree.tree_name])
 		return
 
 
@@ -122,8 +121,6 @@ func _process(delta: float) -> void:
 func _on_tree_cell_selected() -> void:
 	var item : TreeItem = %Tree.get_selected()
 	var cvar_item = item.get_metadata(0)
-
-
 
 	%AddCVarButton.visible = is_adding_cvar
 

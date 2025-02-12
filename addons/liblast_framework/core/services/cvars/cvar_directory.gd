@@ -21,6 +21,7 @@ func _init(parent_tree: CVarTree, directory_name: StringName, description: Strin
 	self.owner_name = owner_name
 	self.parent_tree = parent_tree
 
+
 func add(what):
 	var items : Array
 	if what is Array:
@@ -100,13 +101,13 @@ func to_dict() -> Dictionary:
 	dict["description"] = description
 	dict["contents"] = {}
 
-	if contents.is_empty():
-		return dict
-
-	for i in contents.keys():
-		dict.contents[i] = contents[i].to_dict()
-
+	#if contents.is_empty():
 	return dict
+
+	#for i in contents.keys():
+		#dict.contents[i] = contents[i].to_dict()
+#
+	#return dict
 
 
 static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVarDirectory:
@@ -138,19 +139,19 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict) -> CVarDirectory
 	dir.contents = {}
 
 
-	if dict.contents.is_empty():
-		return dir # skip empty contents
+	#if dict.contents.is_empty():
+	return dir # skip empty contents
 
 	# cycle through each item
-	for i in dict.contents.keys():
-		match dict.contents[i].type: # treat CVars and CVarDirectiories differently
-			CVars.CVAR_OBJECT_TYPE.TYPE_CVAR:
-				var cvar = CVar.from_dict(parent_tree, dict.contents[i]) #CVars don't recurse here
-				cvar.parent_directory = dir
-				dir.contents[i] = cvar
-			CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR:
-				var cvar_dir = CVarDirectory.from_dict(parent_tree, dict.contents[i]) # RECURSION
-				cvar_dir.parent_directory = dir
-				dir.contents[i] = cvar_dir
-
-	return dir # returning from RECURSION
+	#for i in dict.contents.keys():
+		#match dict.contents[i].type: # treat CVars and CVarDirectiories differently
+			#CVars.CVAR_OBJECT_TYPE.TYPE_CVAR:
+				#var cvar = CVar.from_dict(parent_tree, dict.contents[i]) #CVars don't recurse here
+				#cvar.parent_directory = dir
+				#dir.contents[i] = cvar
+			#CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR:
+				#var cvar_dir = CVarDirectory.from_dict(parent_tree, dict.contents[i]) # RECURSION
+				#cvar_dir.parent_directory = dir
+				#dir.contents[i] = cvar_dir
+#
+	#return dir # returning from RECURSION

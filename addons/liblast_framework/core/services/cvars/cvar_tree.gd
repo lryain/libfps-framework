@@ -9,17 +9,23 @@ var root_dir : CVarDirectory
 
 ## Where is the tree mounted in the CVar "filesystem"?
 ## The base tree is always mounted at root "" path, but overlay trees can be mounted at other directories like in "server.balance" possibly in "mods.your_mod"
-var is_active: bool = true ## TODO not serialized yet - by default new CVar Trees are active, but can be deactivated to make them temporarily ineffective
+var is_enabled: bool = true ##- by default new CVar Trees are active, but can be deactivated to make them temporarily ineffective
 var root_path : String = ""
-var tree_name = "unnamed" ## TODO not serialized yet
-var description = "unnamed cvar tree" ## TODO not serialized yet
-var priority: int = 1000: ## TODO not serialized yet - cannot be negative priority used to order the tree stack (lower values put the tree lower in the tree stack. framework defaults has lowest possible priority)
+var tree_name = "unnamed":
+	set(value):
+		tree_name = value
+		if file_path.is_empty():
+			file_path = CVars.config_paths[0].path_join(value)
+
+var description = "unnamed cvar tree"
+var uuid : UUID
+var priority: int = 1000: ## cannot be negative priority used to order the tree stack (lower values put the tree lower in the tree stack. framework defaults has lowest possible priority)
 	set(value):
 		if value < 0:
 			return false
 		priority = value
 
-var file_path = "res://config/unnamed" ## file path where this tree has been loaded from and should be saved to
+var file_path = "" ## file path where this tree has been loaded from and should be saved to
 var is_loading : bool = false ## True while the CVarTree is being actively deserialized
 var is_dirty : bool = false
 var save_interval := 5 #seconds
@@ -40,10 +46,7 @@ static func hash_path(cvar_path:String) -> PackedByteArray:
 	return sanitized_path.sha1_buffer()
 
 
-func on_cvar_got_dirty(cvar: CVar):
-	#print("Tree got info that Cvar got dirty ", cvar.cvar_path, " = ", cvar.value, "(", type_string(cvar.value_type as Variant.Type), ")")
-	#print_stack()
-	#print("---")
+func on_cvar_got_dirty(cvar: CVar) -> void:
 	is_dirty = true
 	if not is_loading:
 		save_to_file()
@@ -51,7 +54,6 @@ func on_cvar_got_dirty(cvar: CVar):
 
 func get_from_path(path:String):
 	var path_hash: PackedByteArray = CVarTree.hash_path(path)
-
 	# try the fast way first
 	if hash_map.keys().has(path_hash):
 		return hash_map[path_hash]
@@ -73,7 +75,7 @@ func get_from_uuid(uuid: UUID):
 
 func save_to_file(file_path : String = file_path):
 	if is_loading:
-		push_error("A tree cannot be saved to file, while it is hs not finished loadeding!")
+		push_error("A CVarTree cannot be saved to file, while it has not finished loading yet!")
 		return
 
 	## To prevent a series of quick consecutive CVar value changes from hammering the storage medium
@@ -103,24 +105,25 @@ func save_to_file(file_path : String = file_path):
 	return err
 
 
+func _init():
+	self.root_dir = CVarDirectory.new(self, "", "root directory")
+
+
+
 ## Adds a CVar to the tree
-func register_cvar(cvar: CVar):
+func add_cvar(cvar: CVar, parent_path : String = "") -> void:
+	if not parent_path.is_empty():
+		cvar.parent_path = parent_path
 	uuid_map[cvar.uuid] = cvar
 	cvars.append(cvar)
 	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
-
-	#if cvar.parent_directory:
-		#cvar.update_path_map()
-		#hash_map.erase(hash_path(cvar.cvar_path))
-
 	#cvar.value_changed.connect(on_cvar_value_changed.bind(cvar))
 	is_dirty = true
-
 	#if not is_loading:
 		#save_to_file()
 
 
-func update_index():
+func update_index() -> void:
 	## recursive option
 	#root_dir.update_path_map(true)
 
@@ -172,7 +175,7 @@ func update_index():
 	print("indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
-func unregister_cvar(cvar: CVar):
+func remove_cvar(cvar: CVar) -> void:
 	uuid_map.erase(cvar.uuid)
 	path_map.erase(cvar.cvar_path)
 	hash_map.erase(hash_path(cvar.cvar_path))
@@ -182,6 +185,12 @@ func unregister_cvar(cvar: CVar):
 	is_dirty = true
 	if not is_loading:
 		save_to_file()
+
+
+## Crates an override to a selected CVar and adds it to the tree
+func override_cvar(original : CVar) -> void:
+	var override : CVar = original.get_override()
+	add_cvar(override)
 
 
 static func load_from_file(file_path: String) -> CVarTree:
@@ -210,11 +219,12 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 	var tree = CVarTree.new()
 	tree.is_loading = true
 
-	tree.is_active = dict.is_active
+	tree.is_enabled = dict.is_enabled
 	tree.root_path = dict.root_path
 	tree.tree_name = dict.tree_name
 	tree.description = dict.description
 	tree.priority = dict.priority
+	tree.uuid = UUID.from_string(dict.uuid)
 
 	# TODO replace recursive parsing with iterative one
 	tree.root_dir = CVarDirectory.from_dict(tree, dict.root_dir)
@@ -224,12 +234,26 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 func to_dict() -> Dictionary:
 	var dict : Dictionary
 
-	dict["is_active"] = is_active
+	dict["is_enabled"] = is_enabled
 	dict["root_path"] = root_path
 	dict["tree_name"] = tree_name
 	dict["description"] = description
 	dict["priority"] = priority
+	dict["uuid"] = str(uuid)
 
 	# TODO replace recursive serialization with iterative one
-	dict["root_dir"] = root_dir.to_dict()
+	#dict["root_dir"] = root_dir.to_dict()
+	#return dict
+
+	var cvd_array = []
+	for i in cvar_directories:
+		cvd_array.append(i.to_dict())
+
+	var cv_array = []
+	for i in cvars:
+		cv_array.append(i.to_dict())
+
+	#dict["cvar_directories"] = cvd_array
+	dict["cvars"] = cv_array
+
 	return dict
