@@ -70,6 +70,7 @@ Liblast Framework will propose a 3D asset workflow and pipeline that aims to ach
 Our workflow will allow artists to have relatively simple models punch way above their weight class. Lowpoly models can seem closer to midpoly ones, and midpoly ones approaching the quality of dedicated baked highpoly->lowpoly assets, while using tileable textures that can be recombined in many different ways.
 
 The tools used to get there are:
+
 * hotspot UV mapping using hybrid atlasess/trimsheets (using DreamUV add-on for Blender)
 * channel-packed baked vertex colors (baked using a custom NodeGroup)
 * multi-channel UVs and UDIMs used to select material variations per faces and layer paint on top of base materials
