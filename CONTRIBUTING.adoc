@@ -35,9 +35,9 @@ ____
 === Code of Conduct [[code-of-conduct]]
 
 This project and everyone participating in it is governed by the
-https://https://libla.st/CODE_OF_CONDUCT.html[Liblast Code of Conduct]. By
+https://libla.st/CODE_OF_CONDUCT.html[Liblast Code of Conduct]. By
 participating, you are expected to uphold this code. Please report unacceptable
-behavior to conduct@libla.st.
+behavior via the https://cryptpad.fr/form/#/2/form/view/I-kCO3HuRyelEnXJFZYLKHm8gXmI4VmpJjbhaM07y9g/[Liblast Misconduct Report Form].
 
 === I Have a Question [[i-have-a-question]]
 
@@ -110,7 +110,7 @@ steps in advance to help us fix any potential bug as fast as possible.
 ____
 You must never report security related issues, vulnerabilities or bugs including
 sensitive information to the issue tracker, or elsewhere in public. Instead
-sensitive bugs must be sent by email to <bugs@libla.st>.
+sensitive bugs must be reported via the https://cryptpad.fr/form/#/2/form/view/WP4VtAhD7iXBRazcqcvY4EzNNHBRft93M-zlJz84gQs/[Liblast Security Issue Report Form].
 ____
 
 We use Codeberg issues to track bugs and errors. If you run into an issue with
