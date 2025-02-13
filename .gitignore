@@ -9,4 +9,4 @@
 /addons/utilities/todo_manager
 
 # Project-specific ignores
-docs/api
+docs/classes
