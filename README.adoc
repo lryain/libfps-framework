@@ -84,6 +84,15 @@ At first we'll use a single ubershader, but as we progress, we might split it up
 
 == Generating API Documentation
 
+[WARNING]
+====
+The documentation build process is not complete yet, more coming.
+====
+
 To generate the API documentation for the Liblast Framework, run the following command in the repository root:
 
-`godot --headless --doctool docs/api/ --gdscript-docs res://addons/liblast_framework`
+`godot --headless --quit --doctool docs/classes/ --gdscript-docs res://addons/liblast_framework`
+
+This will generate XML files that need to be then converted into RST files, which can be then procesed using Sphinx to produce HTML files which can be navigated in your browser.
+
+Stay tuned...
