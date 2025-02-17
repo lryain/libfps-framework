@@ -22,10 +22,11 @@ var currently_selected_cvar : CVar: ## Reference to the currently selected CVar 
 	set(value):
 		if value == currently_selected_cvar: # Ignore repeated clicks
 			return
-		if value == null: # User selected not a CVar (a CVarDirectory)
-			currently_selected_cvar = null
 		if is_instance_valid(currently_selected_cvar): # If a valid CVar was previously selected
 			currently_selected_cvar.value_changed.disconnect(on_cvar_value_changed) # Stop listening for changes
+		if value == null: # User selected not a CVar (a CVarDirectory)
+			currently_selected_cvar = null
+			return
 		if not is_instance_valid(value): # If the new selection is NULL, end here
 			return
 		# for a valid CVar keep going
