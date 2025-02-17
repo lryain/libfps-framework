@@ -5,6 +5,9 @@ extends RayCast3D
 var current_target : Node3D
 
 func _ready():
+	if not is_instance_valid(character):
+		return
+
 	character.connect(&"use_pressed", start_interaction)
 	character.connect(&"use_released", finish_interaction)
 
@@ -17,11 +20,11 @@ func start_interaction():
 		#print("Colliding with: ", get_collider())
 		current_target = get_collider()
 
-				
+
 		if current_target.has_method("interact"):
 			#print("Interacting with: ", current_target)
 			current_target.interact(character)
-			
+
 			for node in current_target.get_children():
 				if node is MeshInstance3D:
 					node.mesh
