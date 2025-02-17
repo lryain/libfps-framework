@@ -1,0 +1,33 @@
+= Liblast Framework Design
+The what, where, how and the why | by unfa
+
+A game built on the Liblast Framework is comprised of three pillars:
+
+1. *System* (framework)
+1. *Data* (content)
+1. *Cvars* (configuration)
+
+[plantuml,,svg]
+--
+(System)<-(Data)
+(System)<--(Cvars)
+(Data)<--(Cvars)
+--
+
+== System (framework)
+
+A set of systems, components and bootstrap content needed to have a functional game.
+It should be possible to develop a simple deathmatch game with near zero coding using the Liblast framework.
+For other game modes - custom programming will be required.
+
+== Data (content)
+
+Assets, maps and scenes built using components provided by the framework, creating a unique experience. This can include custom scripting, though for the sake of security the scripts will need to be either audited or sanitized and by default only executed if the content is signed ("official" mods). For unsigned content, the user would need to accept the risk that the scripts might be malicious and should only be allowed to run if they come from a trusted source.
+Ideally we'd be able to review and vouch for community mods signing them as official or blacklisting them (we'll need to codify a standard for that...)
+
+== Cvars (configuration)
+
+A tree structured database storing statically typed, named variables that have read and write permissions as well as layers of overrides.
+Cvars are addressed by their path in the tree using a string like `rendering.shadows.atlas_size`.
+
+The idea is to allow various game parameters to be accessible from a single place, removing magic numbers from the code, and providing a tool that enables easy tweaking, balancing, benchmarking and modding the game.

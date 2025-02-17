@@ -1,7 +1,12 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# These ignores should be reevaluated
 /addons/anthonyec.camera_preview
 *.tmp
 /addons/liblast_framework/data/audio/sfx/Archive
 /addons/utilities/todo_manager
+
+# Project-specific ignores
+docs/classes
