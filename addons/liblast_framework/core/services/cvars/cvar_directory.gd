@@ -2,7 +2,8 @@
 @tool
 class_name CVarDirectory extends Resource
 var directory_name : StringName
-var parent_tree : CVarTree
+var parent_tree : CVarTree:
+	set = set_tree
 var parent_directory : CVarDirectory
 var parent_path : String
 var description : String
@@ -28,6 +29,7 @@ func add(what):
 		items = what
 	else:
 		items = [what]
+
 	for item in items:
 		item.parent_directory = self
 		item.parent_path = get_current_path()
@@ -81,6 +83,15 @@ func get_current_path() -> String:
 		parent_path = parent_directory.get_current_path()
 
 	return (parent_path + '.' + directory_name).lstrip('.')
+
+## Whenever a CVarDirectory is attached to a CVarTree, it should register with it
+func set_tree(new_tree: CVarTree):
+	if new_tree == parent_tree:
+		return
+
+	parent_tree = new_tree
+	# register with the new tree
+	parent_tree.add_cvar_directory(self)
 
 
 func to_dict() -> Dictionary:

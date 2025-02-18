@@ -26,44 +26,10 @@ static var tree_stack: Array[CVarTree] ## directory_name : CVarDirectory / cvar_
 static func _static_init() -> void:
 	# Get the first layer of config - hardcoded framework defaults
 	add_tree_to_stack(_get_default_cvar_tree())
-
-	# Testing TREE overlays
-	var tree2 = CVarTree.new()
-	tree2.priority = 1
-	#tree2.root_dir = CVarDirectory.new(tree2, "root")
-	tree2.tree_name = "second tree"
-	#var client = CVarDirectory.new(tree2, &"client")
-
-	tree2.add_cvar(CVar.new(&"display_name", "Player", "name used to identify player in the game"),"user")
-	tree2.add_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
-	tree2.add_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
-	#tree2.root_dir.add(client)
-	add_tree_to_stack(tree2)
-
-	var tree3 = CVarTree.new()
-	tree3.priority = 2
-	tree3.tree_name = "third tree"
-
-
-
-	#tree3.override_cvar(CVar.new(&"display_name", "Player", "name used to identify player in the game"),"user")
-	#tree3.override_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
-	#tree3.override_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
-
-
-
-	add_tree_to_stack(tree3)
-
-	#tree.save_to_file()
-	#print("CVarTree file %s is missing, recreated a default Cvar Tree" % tree_file_path)
-
-	#tree.update_path_map() # build path map based on loaded contents
-	#print(tree.path_map)
+	_test_tree_overlays()
 
 	is_tree_ready = true
-	#print("CVarTree is READY")
-	#print(tree.hash_map)
-	#print(tree.uuid_map)
+
 
 static func add_tree_to_stack(tree: CVarTree):
 	# is the tree being added a reserved default base tree?
@@ -95,44 +61,54 @@ static func add_tree_to_stack(tree: CVarTree):
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
 static func _get_default_cvar_tree() -> CVarTree:
-	var new_tree = CVarTree.new()
-	new_tree.tree_name = "base"
-	new_tree.file_path = config_paths[0].path_join("base")
-	new_tree.uuid = UUID.from_string(BASE_TREE_RESERVED_UUID) # reserved UUID
-	new_tree.priority = 0 # reserved priority
-	new_tree.description = "hard-coded framework defaults"
-	new_tree.root_path = "" ##  mount path
-	new_tree.root_dir = CVarDirectory.new(new_tree, "", "root of the built-in default config tree", UUID.new(PackedByteArray([0]))) ## override the default
-	new_tree.root_dir.parent_tree = new_tree
+	var base_tree = CVarTree.new()
+	base_tree.tree_name = "base"
+	base_tree.file_path = config_paths[0].path_join("base")
+	base_tree.uuid = UUID.from_string(BASE_TREE_RESERVED_UUID)  # reserved UUID
+	base_tree.priority = 0  # reserved priority
+	base_tree.description = "hard-coded framework defaults"
+	base_tree.root_path = ""  ##  mount path
+	base_tree.root_dir = CVarDirectory.new(
+		base_tree, "", "root of the built-in default config tree", UUID.new(PackedByteArray([0]))
+	)  ## override the default root_dir
 
 	# TOP LEVEL DIRECTORIES
 
-	var core = CVarDirectory.new(new_tree, &"core", "core cvars",UUID.new(PackedByteArray([1])))
-	var user = CVarDirectory.new(new_tree, &"user", "user cvars",UUID.new(PackedByteArray([2])))
-	var server = CVarDirectory.new(new_tree, &"server", "server cvars",UUID.new(PackedByteArray([3])))
-	var client = CVarDirectory.new(new_tree, &"client", "client cvars",UUID.new(PackedByteArray([4])))
-	var other = CVarDirectory.new(new_tree, &"other", "other cvars", UUID.new(PackedByteArray([5])))
-	var runtime = CVarDirectory.new(new_tree, &"runtime", "runtime cvars", UUID.new(PackedByteArray([5])))
+	var core = CVarDirectory.new(base_tree, &"core", "core cvars", UUID.new(PackedByteArray([1])))
+	var user = CVarDirectory.new(base_tree, &"user", "user cvars", UUID.new(PackedByteArray([2])))
+	var server = CVarDirectory.new(
+		base_tree, &"server", "server cvars", UUID.new(PackedByteArray([3]))
+	)
+	var client = CVarDirectory.new(
+		base_tree, &"client", "client cvars", UUID.new(PackedByteArray([4]))
+	)
+	var other = CVarDirectory.new(
+		base_tree, &"other", "other cvars", UUID.new(PackedByteArray([5]))
+	)
+	var runtime = CVarDirectory.new(
+		base_tree, &"runtime", "runtime cvars", UUID.new(PackedByteArray([5]))
+	)
 
-	new_tree.root_dir.add(core)
-	new_tree.root_dir.add(user)
-	new_tree.root_dir.add(server)
-	new_tree.root_dir.add(client)
-	new_tree.root_dir.add(other)
-	new_tree.root_dir.add(runtime)
+	base_tree.root_dir.add([core, user, server, client, other, runtime])
 
-	var mods = CVarDirectory.new(new_tree, &"mods", "mod-specific cvars", UUID.new(PackedByteArray([5, 1])))
-	var maps = CVarDirectory.new(new_tree, &"maps", "map-specific cvars", UUID.new(PackedByteArray([5, 2])))
-	var mutators = CVarDirectory.new(new_tree, &"mutators", "mutator-specific cvars", UUID.new(PackedByteArray([5, 3])))
+	var mods = CVarDirectory.new(
+		base_tree, &"mods", "mod-specific cvars", UUID.new(PackedByteArray([5, 1]))
+	)
+	var maps = CVarDirectory.new(
+		base_tree, &"maps", "map-specific cvars", UUID.new(PackedByteArray([5, 2]))
+	)
+	var mutators = CVarDirectory.new(
+		base_tree, &"mutators", "mutator-specific cvars", UUID.new(PackedByteArray([5, 3]))
+	)
 
-	other.add(mods)
-	other.add(maps)
-	other.add(mutators)
+	other.add([mods, maps, mutators])
 
-	### LOG STYLES
-
-	var logs = CVarDirectory.new(new_tree, &"logs", "logger configuration")
-	var styles = CVarDirectory.new(new_tree, &"styles", "rich print style BBtag strings to be used for console and stdout as prefixes")
+	var logs = CVarDirectory.new(base_tree, &"logs", "logger configuration")
+	var styles = CVarDirectory.new(
+		base_tree,
+		&"styles",
+		"rich print style BBtag strings to be used for console and stdout as prefixes"
+	)
 	core.add(logs)
 	logs.add(styles)
 
@@ -150,14 +126,13 @@ static func _get_default_cvar_tree() -> CVarTree:
 	styles.add(error_stack)
 	styles.add(radio)
 
-
-	var balance = CVarDirectory.new(new_tree, &"balance", "game balance configuration")
-	var weapons = CVarDirectory.new(new_tree, &"weapons", "weapons balancing")
+	var balance = CVarDirectory.new(base_tree, &"balance", "game balance configuration")
+	var weapons = CVarDirectory.new(base_tree, &"weapons", "weapons balancing")
 	server.add(balance)
 	balance.add(weapons)
 
-	var rl = CVarDirectory.new(new_tree, &"rocket_launcher", "rocket launcher balance")
-	var ar = CVarDirectory.new(new_tree, &"assault_rifle", "assault rifle balancing")
+	var rl = CVarDirectory.new(base_tree, &"rocket_launcher", "rocket launcher balance")
+	var ar = CVarDirectory.new(base_tree, &"assault_rifle", "assault rifle balancing")
 
 	weapons.add(rl)
 	weapons.add(ar)
@@ -174,9 +149,9 @@ static func _get_default_cvar_tree() -> CVarTree:
 	ar.add([ar_bd, ar_ms, ar_rpm, ar_rt])
 
 	# make sure the tree is ready to answer queries
-	new_tree.update_index()
+	base_tree.update_index()
 
-	return new_tree
+	return base_tree
 
 
 # TODO make it work with a stack of trees
@@ -212,4 +187,32 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
 	return cvar
 
-#static func load
+
+static func _test_tree_overlays() -> void:
+	# Testing TREE overlays
+	var tree2 = CVarTree.new()
+	tree2.priority = 1
+	tree2.tree_name = "second tree"
+
+	tree2.add_cvar(
+		CVar.new(&"display_name", "Player", "name used to identify player in the game"), "user"
+	)
+	tree2.add_cvar(
+		CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),
+		"user"
+	)
+	tree2.add_cvar(
+		CVar.new(
+			&"secondary_color", "808020", "secondary color used to identify player in the game"
+		),
+		"user"
+	)
+	add_tree_to_stack(tree2)
+
+	var tree3 = CVarTree.new()
+	tree3.priority = 2
+	tree3.tree_name = "third tree"
+
+	add_tree_to_stack(tree3)
+
+	is_tree_ready = true

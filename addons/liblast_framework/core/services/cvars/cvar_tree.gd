@@ -109,6 +109,12 @@ func _init():
 	self.root_dir = CVarDirectory.new(self, "", "root directory")
 
 
+## Adds a CVar Directory
+func add_cvar_directory(cvar_dir: CVarDirectory, parent_path: String = "") -> void:
+	if not parent_path.is_empty():
+		cvar_dir.parent_path = parent_path
+	uuid_map[cvar_dir.uuid] = cvar_dir
+	cvar_directories.append(cvar_dir)
 
 ## Adds a CVar to the tree
 func add_cvar(cvar: CVar, parent_path : String = "") -> void:
