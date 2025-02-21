@@ -208,8 +208,11 @@ func _on_new_c_var_button_pressed() -> void:
 	%CVarType.select(-1)
 
 func _on_add_c_var_button_pressed() -> void:
-	var new_cvar = CVar.new(%CVarName.text as StringName, str_to_var(%CVarValue.text),\
-			%CVarDescription.text, UUID.new(), UUID.new(PackedByteArray(), true))
+	var value = str_to_var(%CVarValue.text)
+	var value_type = typeof(value)
+	var new_cvar = CVar.new_var(
+		%CVarName.text as StringName, %CVarDescription.text, value_type, str_to_var(%CVarValue.text)
+	)
 
 	var parent_dir : CVarDirectory = added_cvar_parent.get_metadata(0)
 

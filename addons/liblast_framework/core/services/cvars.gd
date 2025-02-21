@@ -112,12 +112,16 @@ static func _get_default_cvar_tree() -> CVarTree:
 	core.add(logs)
 	logs.add(styles)
 
-	var information = CVar.new(&"information",	"[color=d0d0d0][b][INF][/b] [i]")
-	var default = CVar.new(&"default",			"[color=ffdd44]")
-	var error = CVar.new(&"error",				"[color=ff4444][b][ERR][/b] [i]")
-	var warning = CVar.new(&"warning",			"[color=ffff44][b][WRN][/b] [i]")
-	var error_stack = CVar.new(&"error_stack", 	"[color=909090]\t")
-	var radio = CVar.new(&"radio", 				"[color=b0b0ff][b][RDO][/b] [i]")
+	var information = CVar.new_var(
+		&"information", "Information", TYPE_STRING, "[color=d0d0d0][b][INF][/b] [i]"
+	)
+	var default = CVar.new_var(&"default", "Information", TYPE_STRING, "[color=ffdd44]")
+	var error = CVar.new_var(&"error", "Information", TYPE_STRING, "[color=ff4444][b][ERR][/b] [i]")
+	var warning = CVar.new_var(
+		&"warning", "Information", TYPE_STRING, "[color=ffff44][b][WRN][/b] [i]"
+	)
+	var error_stack = CVar.new_var(&"error_stack", "Information", TYPE_STRING, "[color=909090]\t")
+	var radio = CVar.new_var(&"radio", "Information", TYPE_STRING, "[color=b0b0ff][b][RDO][/b] [i]")
 
 	styles.add(information)
 	styles.add(default)
@@ -137,15 +141,19 @@ static func _get_default_cvar_tree() -> CVarTree:
 	weapons.add(rl)
 	weapons.add(ar)
 
-	var bd = CVar.new("base_damage", 40, "rocket launcher base damage")
-	var ms = CVar.new("magazine_size", 1, "how many rockets in a mag")
-	var rt = CVar.new("reload_time_seconds", 0.6, "magazine reload time in seconds")
+	var bd = CVar.new_var("base_damage", "rocket launcher base damage", TYPE_FLOAT, 40.0)
+	var ms = CVar.new_var("magazine_size", "how many rockets in a mag", TYPE_INT, 1)
+	var rt = CVar.new_var("reload_time_seconds", "magazine reload time in seconds", TYPE_FLOAT, 0.6)
 	rl.add([bd, ms, rt])
 
-	var ar_bd = CVar.new("base_damage", 15, "assault rifle base damage")
-	var ar_ms = CVar.new("magazine_size", 28, "assault rifle magazine size")
-	var ar_rpm = CVar.new("rounds_per_minute", 450, "assault rifle RPM  (1/RPM = time per round)")
-	var ar_rt = CVar.new("reload_time_seconds", 1.5, "magazine reload time in seconds")
+	var ar_bd = CVar.new_var("base_damage", "assault rifle base damage", TYPE_FLOAT, 15.0)
+	var ar_ms = CVar.new_var("magazine_size", "assault rifle magazine size", TYPE_INT, 28)
+	var ar_rpm = CVar.new_var(
+		"rounds_per_minute", "assault rifle RPM  (1/RPM = time per round)", TYPE_FLOAT, 450.0
+	)
+	var ar_rt = CVar.new_var(
+		"reload_time_seconds", "magazine reload time in seconds", TYPE_FLOAT, 1.5
+	)
 	ar.add([ar_bd, ar_ms, ar_rpm, ar_rt])
 
 	# make sure the tree is ready to answer queries
@@ -195,15 +203,28 @@ static func _test_tree_overlays() -> void:
 	tree2.tree_name = "second tree"
 
 	tree2.add_cvar(
-		CVar.new(&"display_name", "Player", "name used to identify player in the game"), "user"
-	)
-	tree2.add_cvar(
-		CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),
+		CVar.new_var(
+			&"display_name", "name used to identify player in the game", TYPE_STRING, "Player"
+		),
 		"user"
 	)
+
 	tree2.add_cvar(
-		CVar.new(
-			&"secondary_color", "808020", "secondary color used to identify player in the game"
+		CVar.new_var(
+			&"primary_color",
+			"primary color used to identify player in the game",
+			TYPE_STRING,
+			"40ff20"
+		),
+		"user"
+	)
+
+	tree2.add_cvar(
+		CVar.new_var(
+			&"secondary_color",
+			"secondary color used to identify player in the game",
+			TYPE_STRING,
+			"808020"
 		),
 		"user"
 	)
