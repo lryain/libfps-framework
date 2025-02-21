@@ -10,7 +10,7 @@ enum CVarType { DIRECTORY, VARIABLE }
 # Serialized Members
 ########################################
 
-const _serialized_members := [
+const SERIALIZED_MEMBERS := [
 	"name",
 	"type",
 	"description",
@@ -38,35 +38,15 @@ var value_step: float
 ########################################
 
 
-static func new_dir(
-	name: StringName = &"",
-	description: String = "",
-	value_type: Variant.Type = TYPE_STRING,
-	value_default: Variant = null,
-	value: Variant = null,
-	value_min: float = 0.0,
-	value_max: float = 0.0,
-	value_step: float = 1.0
-) -> CVar:
-	return CVar.new(
-		name,
-		CVarType.DIRECTORY,
-		description,
-		value_type,
-		value_default,
-		value,
-		value_min,
-		value_max,
-		value_step
-	)
+## Create a new CVar with type
+static func new_dir(name: StringName = &"", description: String = "") -> CVar:
+	return CVar.new(name, CVarType.DIRECTORY, description, TYPE_ARRAY, [])
 
 
 static func new_var(
 	name: StringName = &"",
 	description: String = "",
-	value_type: Variant.Type = TYPE_STRING,
 	value_default: Variant = null,
-	value: Variant = null,
 	value_min: float = 0.0,
 	value_max: float = 0.0,
 	value_step: float = 1.0
@@ -75,9 +55,8 @@ static func new_var(
 		name,
 		CVarType.VARIABLE,
 		description,
-		value_type,
+		TYPE_STRING if value_default == null else typeof(value_default),
 		value_default,
-		value,
 		value_min,
 		value_max,
 		value_step
@@ -87,7 +66,7 @@ static func new_var(
 static func from_dict(dict: Dictionary) -> CVar:
 	var cvar = CVar.new()
 	var has_parse_error := false
-	for member in _serialized_members:
+	for member in SERIALIZED_MEMBERS:
 		var handle_missing_value := func(msg: String):
 			has_parse_error = true
 			print("Error parsing CVar from Dictionary:\n%s" % msg)
@@ -103,9 +82,21 @@ static func from_dict(dict: Dictionary) -> CVar:
 ########################################
 
 
+func add(what: Variant) -> Error:
+	var cvars = what if what is Array else [what]
+	if self.type != CVarType.DIRECTORY:
+		push_error("Attempted to add to a CVar, %s, of type %s" % [self.name, str(self.type)])
+		return ERR_INVALID_PARAMETER
+
+	for cvar in cvars:
+		(self.value as Array).append(cvar)
+
+	return OK
+
+
 func to_dict() -> Dictionary:
 	var dict = {}
-	for member in _serialized_members:
+	for member in SERIALIZED_MEMBERS:
 		dict[member] = self.get(member)
 
 	return dict
@@ -121,7 +112,6 @@ func _init(
 	description: String = "",
 	value_type: Variant.Type = TYPE_STRING,
 	value_default: Variant = null,
-	value: Variant = null,
 	value_min: float = 0.0,
 	value_max: float = 0.0,
 	value_step: float = 1.0
@@ -131,7 +121,6 @@ func _init(
 	self.description = description
 	self.value_type = value_type
 	self.value_default = value_default
-	self.value = value
 	self.value_min = value_min
 	self.value_max = value_max
 	self.value_step = value_step
