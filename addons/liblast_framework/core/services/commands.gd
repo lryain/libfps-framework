@@ -4,6 +4,7 @@ class_name Commands
 
 static var commands: Dictionary = {}
 
+var current_game: Game = null
 
 class Command:
 	var function : Callable
@@ -48,7 +49,7 @@ static func run_command_from_string(input : String):
 
 	var command: Command = commands[command_name]
 
-	# Return a help string for specific arghments
+	# Return a help string for specific arguments
 	if args in [ [" "], ["?"], ["help"], ["-h"], ["--help"] ]:
 		return command.description
 
@@ -57,11 +58,11 @@ static func run_command_from_string(input : String):
 
 
 func add_base_commands():
-	add_command("quit", quit, 0)
-	add_command("exit", quit, 0)
+	add_command("quit", quit, 1, 0, "Terminate the program. Will refuse if there is a game in progress. Override this behaviour with --force or -f argument.")
 	add_command("play", play, 1, 1, "Start a local single-player server and join a map")
 	add_command("join", join, 2, 1, "Start a client and join a remote game under a given IP address (and port)")
 	add_command("host", host, 2, 1, "Start a server on a specified map")
+	add_command("leave", leave, 1, 0, "Leave current game, optionally specifying a reason")
 
 
 func _ready():
@@ -89,8 +90,17 @@ static func remove_command(command_name : StringName) -> void:
 	commands.erase(command_name)
 
 
-func quit():
-	get_tree().quit()
+func quit(arg):
+	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
+
+	if current_game is Game and not force:
+		print("Cannot quit while a game is in progress. Add --force / -f argument to override.")
+		return
+	elif current_game is Game and force:
+		leave("user closed application")
+		get_tree().quit()
+	elif current_game == null:
+		get_tree().quit()
 
 
 func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
@@ -102,6 +112,7 @@ func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
 	game.name = "RemoteGame"
 	game.services = services
 	get_tree().root.add_child(game)
+	current_game = game
 	return game
 
 
@@ -122,10 +133,15 @@ func play(what: String) -> Game:
 	game.name = "SinglePlayerGame"
 	game.services = services
 	get_tree().root.add_child(game)
+	current_game = game
 	return game
 
 
 func host(server_name: String = "my_game_server", port: int = Game.DEFAULT_PORT) -> Game:
+	if current_game is Game:
+		print("Cannot host a new game, another game is in progress!")
+		return null
+
 	var game = Game.new(Game.Role.SERVER, {
 		"server_name": server_name,
 		"port": port,
@@ -134,4 +150,15 @@ func host(server_name: String = "my_game_server", port: int = Game.DEFAULT_PORT)
 	game.name = "LocalGame"
 	game.services = services
 	get_tree().root.add_child(game)
+
+	current_game = game
 	return game
+
+
+func leave(reason: String = "unknown") -> void:
+	if current_game == null:
+		print("No game in progress, cannot leave!")
+		return
+
+	current_game.leave(reason)
+	current_game = null
