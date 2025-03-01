@@ -3,7 +3,7 @@ class_name CVar
 extends Resource
 ## CVar a.k.a Configuration Variable.
 ##
-## Native class for CVars at runtime. Can be serialized to, and deserialized from, JSON.
+## Native class for CVars at runtime.
 
 enum CVarType { DIRECTORY, VARIABLE }
 
@@ -34,74 +34,6 @@ var value_min: float
 var value_max: float
 var value_step: float
 
-# Static Functions
-########################################
-
-
-## Create a new CVar with type
-static func new_dir(name: StringName = &"", description: String = "") -> CVar:
-	return CVar.new(name, CVarType.DIRECTORY, description, TYPE_ARRAY, [])
-
-
-static func new_var(
-	name: StringName = &"",
-	description: String = "",
-	value_default: Variant = null,
-	value_min: float = 0.0,
-	value_max: float = 0.0,
-	value_step: float = 1.0
-) -> CVar:
-	return CVar.new(
-		name,
-		CVarType.VARIABLE,
-		description,
-		TYPE_STRING if value_default == null else typeof(value_default),
-		value_default,
-		value_min,
-		value_max,
-		value_step
-	)
-
-
-static func from_dict(dict: Dictionary) -> CVar:
-	var cvar = CVar.new()
-	var has_parse_error := false
-	for member in SERIALIZED_MEMBERS:
-		var handle_missing_value := func(msg: String):
-			has_parse_error = true
-			print("Error parsing CVar from Dictionary:\n%s" % msg)
-		if not dict.has(member):
-			handle_missing_value.call("Dictionary is missing %s" % member)
-		else:
-			cvar.set(member, dict[member])
-
-	return cvar
-
-
-# Methods
-########################################
-
-
-func add(what: Variant) -> Error:
-	var cvars = what if what is Array else [what]
-	if self.type != CVarType.DIRECTORY:
-		push_error("Attempted to add to a CVar, %s, of type %s" % [self.name, str(self.type)])
-		return ERR_INVALID_PARAMETER
-
-	for cvar in cvars:
-		(self.value as Array).append(cvar)
-
-	return OK
-
-
-func to_dict() -> Dictionary:
-	var dict = {}
-	for member in SERIALIZED_MEMBERS:
-		dict[member] = self.get(member)
-
-	return dict
-
-
 # Overrides
 ########################################
 
@@ -126,12 +58,87 @@ func _init(
 	self.value_step = value_step
 
 
+# Static Functions
+########################################
+
+
+## Create a new Directory-type CVar
+static func new_dir(name: StringName = &"", description: String = "") -> CVar:
+	return CVar.new(name, CVarType.DIRECTORY, description, TYPE_ARRAY, [])
+
+
+## Create a new Variable-type CVar
+static func new_var(
+	name: StringName = &"",
+	description: String = "",
+	value_default: Variant = null,
+	value_min: float = 0.0,
+	value_max: float = 0.0,
+	value_step: float = 1.0
+) -> CVar:
+	return CVar.new(
+		name,
+		CVarType.VARIABLE,
+		description,
+		TYPE_STRING if value_default == null else typeof(value_default),
+		value_default,
+		value_min,
+		value_max,
+		value_step
+	)
+
+
+static func from_dict(dict: Dictionary) -> CVar:
+	var cvar = CVar.new()
+	var has_parse_error := false
+	for member in SERIALIZED_MEMBERS:
+		if not dict.has(member):
+			has_parse_error = true
+			push_error("Error parsing CVar from Dictionary:\nDictionary is missing %s" % member)
+		else:
+			cvar.set(member, dict[member])
+
+	return cvar
+
+
+# Methods
+########################################
+
+
+func add(what: Variant) -> Error:
+	var cvars = what if what is Array else [what]
+	if self.type != CVarType.DIRECTORY:
+		push_error("Attempted to add to a CVar, %s, of type %s" % [self.name, str(self.type)])
+		return ERR_INVALID_PARAMETER  # TODO: Use a better ERR
+
+	for cvar in cvars:
+		(self.value as Array).append(cvar)
+
+	return OK
+
+
+func to_dict() -> Dictionary:
+	var dict = {}
+	for member in SERIALIZED_MEMBERS:
+		dict[member] = self.get(member)
+
+	return dict
+
+
 # Getters and Setters
 ########################################
 
 
 func _set_value(val: Variant) -> void:
-	value = type_convert(val, self.value_type)
+	if val == self.value:
+		return
+
+	var converted_val = type_convert(val, self.value_type)
+	if val != null and converted_val == null:
+		push_error("Could not convert val %s to %s" % [val, self.value_type])
+		return
+
+	value = converted_val
 
 
 func _set_value_type(val: Variant.Type) -> void:
