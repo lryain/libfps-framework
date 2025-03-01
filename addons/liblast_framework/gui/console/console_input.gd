@@ -12,8 +12,8 @@ func _on_text_submitted(new_text):
 		if new_text.begins_with(command):
 			console_output.append_text("\n[color=b0ffb0]> %s[/color]\n" % new_text)
 			command_output = Commands.run_command_from_string(new_text)
-			if command_output:
-				console_output.append_text("\n[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output))
+		if command_output:
+			console_output.append_text("\n[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output))
 
 		else:
 			## send a radio message!!
