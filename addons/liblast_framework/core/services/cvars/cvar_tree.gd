@@ -24,7 +24,7 @@ var is_enabled: bool = true
 var priority: int = 1000:
 	set = _set_priority
 
-# Static Functions
+# Functions
 ########################################
 
 
@@ -68,29 +68,74 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 
 
 ## Add a CVar to to this tree at the given path.
-#
-# If directories in path do not exist, they will be created.
-# TODO: Add option for new path creation.
-func add(cvar: CVar, path: String = "") -> Error:
+##
+## If directories in path do not exist, they will be created.
+func add(cvar: CVar, path: String = "", create_new_dirs: bool = false) -> Error:
 	var path_cvars := path.split("/", false)
-	if len(path_cvars) == 0:
+	if path_cvars.size() == 0:
 		self.root.add(cvar)
 		return OK
 
+	var current_path := ""
 	var cvar_dir: CVar = self.root
 	for i: int in path_cvars.size():
 		var next_name := path_cvars[i] as StringName
+		current_path = "%s/%s" % [current_path, next_name]
 		var cvars := cvar_dir.value as Array
-		var filtered := cvars.filter(func(x): return x.name == next_name)
-		if len(filtered) > 0:
-			cvar_dir = filtered[0]
-		else:
+		var matches_by_name := cvars.filter(func(x): return x.name == next_name)
+		if matches_by_name.is_empty() and create_new_dirs:
 			var new_dir := CVar.new_dir(next_name, next_name)
 			cvar_dir.add(new_dir)
 			cvar_dir = new_dir
 
+			continue
+		elif matches_by_name.is_empty():
+			push_error("Invalid path, cvar at %s does not exist." % current_path)
+			return ERR_INVALID_PARAMETER
+
+		var next_cvar := matches_by_name[0] as CVar
+		if not next_cvar.is_directory():
+			push_error("Invalid path, cvar at %s is not a directory." % current_path)
+			return ERR_INVALID_PARAMETER
+
+		cvar_dir = next_cvar
+
 	cvar_dir.add(cvar)
 	return OK
+
+
+## Get the CVar from the tree at the given path
+##
+## [param path]: A UNIX-like path; e.g., "path/to/my/cvar"
+func get_cvar(path: String) -> CVar:
+	var path_cvars := path.split("/", false)
+	if path_cvars.size() == 0:
+		push_error("Attempted to get CVar at empty path.")
+		return null
+
+	var current_path := ""
+	var cvar_dir: CVar = self.root
+	var target_cvar: CVar = null
+	for i: int in path_cvars.size():
+		var next_name := path_cvars[i] as StringName
+		current_path = "%s/%s" % [current_path, next_name]
+		var cvars := cvar_dir.value as Array
+		var matches_by_name := cvars.filter(func(x): return x.name == next_name)
+		if matches_by_name.is_empty():
+			push_error("Invalid path, cvar at %s does not exist." % current_path)
+			break
+
+		var next_cvar := matches_by_name[0] as CVar
+		var is_last_node := i + 1 == path_cvars.size()
+		if is_last_node:
+			target_cvar = next_cvar
+			break
+
+		if not next_cvar.is_directory():
+			push_error("Invalid path, cvar at %s is not a directory." % current_path)
+			break
+
+	return target_cvar
 
 
 func save_to_file(file_path: String) -> Error:
@@ -105,7 +150,11 @@ func save_to_file(file_path: String) -> Error:
 func to_dict() -> Dictionary:
 	var dict = {}
 	for member in SERIALIZED_MEMBERS:
-		dict[member] = self.get(member)
+		var obj := self.get(member)
+		if obj is CVar:
+			dict[member] = obj.to_dict()
+		else:
+			dict[member] = obj
 
 	return dict
 

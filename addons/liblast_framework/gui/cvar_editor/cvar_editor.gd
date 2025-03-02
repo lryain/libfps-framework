@@ -1,41 +1,46 @@
 class_name CVarEditor extends Control
 ## This is the LiblastFramework CVarEditor GUI
 
-var services = {}
-## CVarEditor needs a Core access token for development
+@export var cvar_test_field: CVar  ## For testing future inspector widgets
+@export var cvar_tree_test_field: CVarTree  ## For testing future inspector widgets
 
-@export var cvar_test_field : CVar ## For testing future inspector widgets
-@export var cvar_tree_test_field : CVarTree ## For testing future inspector widgets
+var icon_cvardir_closed = preload(
+	"res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_icon.tres"
+)
+var icon_cvardir_open = preload(
+	"res://addons/liblast_framework/gui/cvar_editor/cvardir_open_icon.tres"
+)
+var icon_cvardir_closed_empty = preload(
+	"res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_empty_icon.tres"
+)
+var icon_cvardir_open_empty = preload(
+	"res://addons/liblast_framework/gui/cvar_editor/cvardir_open_empty_icon.tres"
+)
+var icon_cvar = preload("res://addons/liblast_framework/gui/cvar_editor/cvar_icon.tres")
+var icon_cvartree = preload("res://addons/liblast_framework/gui/cvar_editor/cvartree_icon.tres")
 
-var icon_cvardir_closed =	 	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_icon.tres")
-var icon_cvardir_open = 		preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_open_icon.tres")
-var icon_cvardir_closed_empty =	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_empty_icon.tres")
-var icon_cvardir_open_empty = 	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_open_empty_icon.tres")
-var icon_cvar = 				preload("res://addons/liblast_framework/gui/cvar_editor/cvar_icon.tres")
-var icon_cvartree =				preload("res://addons/liblast_framework/gui/cvar_editor/cvartree_icon.tres")
-
-var is_adding_cvar : bool = false ## Some features work differently when the user has a new CVar on the table
-var added_cvar_parent : TreeItem ## The usere can change the parent of the created CVar, it's kept here
-var currently_selected_cvar : CVar: ## Reference to the currently selected CVar resource. A value of `null` signifies that something else is selected (a CVarDirectory for example)
+var is_adding_cvar: bool = false  ## Some features work differently when the user has a new CVar on the table
+var added_cvar_parent: TreeItem  ## The usere can change the parent of the created CVar, it's kept here
+var currently_selected_cvar: CVar:  ## Reference to the currently selected CVar resource. A value of `null` signifies that something else is selected (a CVarDirectory for example)
 	set(value):
-		if value == currently_selected_cvar: # Ignore repeated clicks
+		if value == currently_selected_cvar:  # Ignore repeated clicks
 			return
-		if is_instance_valid(currently_selected_cvar): # If a valid CVar was previously selected
-			currently_selected_cvar.value_changed.disconnect(on_cvar_value_changed) # Stop listening for changes
-		if value == null: # User selected not a CVar (a CVarDirectory)
+		if is_instance_valid(currently_selected_cvar):  # If a valid CVar was previously selected
+			currently_selected_cvar.value_changed.disconnect(on_cvar_value_changed)  # Stop listening for changes
+		if value == null:  # User selected not a CVar (a CVarDirectory)
 			currently_selected_cvar = null
 			return
-		if not is_instance_valid(value): # If the new selection is NULL, end here
+		if not is_instance_valid(value):  # If the new selection is NULL, end here
 			return
 		# for a valid CVar keep going
 		currently_selected_cvar = value
-		currently_selected_cvar.value_changed.connect(on_cvar_value_changed) # Listen to changes
+		currently_selected_cvar.value_changed.connect(on_cvar_value_changed)  # Listen to changes
 		# Update the UI
-		%CVarName.text = currently_selected_cvar.cvar_name
-		if not %CVarValue.has_focus(): # avoid changing the text while the user is typing
+		%CVarName.text = currently_selected_cvar.name
+		if not %CVarValue.has_focus():  # avoid changing the text while the user is typing
 			%CVarValue.text = str(currently_selected_cvar.value)
-		%CVarType.select(currently_selected_cvar.value_type) # set proper data type
-		if not %CVarDescription.has_focus(): # try not to
+		%CVarType.select(currently_selected_cvar.value_type)  # set proper data type
+		if not %CVarDescription.has_focus():  # try not to
 			%CVarDescription.text = currently_selected_cvar.description
 
 
@@ -46,36 +51,30 @@ func _ready() -> void:
 	%CVarProperties.hide()
 	%CVarTreeLayerList.hide()
 
-	# need to wait for services to get populated from outside
-	while services.is_empty():
-		await get_tree().process_frame
-
 	populate_ui()
 
 
 func populate_ui():
-	var root : TreeItem = %Tree.create_item()
+	var root: TreeItem = %Tree.create_item()
 	%Tree.hide_root = true
 	root.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
 	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
 	root.set_text(0, "root")
 
-	#print("CVars.tree_stack:", services.CVars.tree_stack)
-
 	%TreeSelector.clear()
-	for tree in services.CVars.tree_stack:
-		%TreeSelector.add_item(tree.tree_name, tree.priority)
+	for tree: CVarTree in CVars.tree_stack:
+		%TreeSelector.add_item(tree.name, tree.priority)
 		var tree_idx = %TreeSelector.get_item_index(tree.priority)
 		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
 		%TreeSelector.set_item_icon(tree_idx, icon_cvartree)
-		walk_cvar_tree(root, tree) # start at the CVarTree root directory
+		walk_cvar_tree(root, tree)  # start at the CVarTree root directory
 
-	%TreeSelector.select(%TreeSelector.item_count - 1) # select lowest level (base)
-	_on_tree_selector_item_selected(%TreeSelector.selected) # update styling
+	%TreeSelector.select(%TreeSelector.item_count - 1)  # select lowest level (base)
+	_on_tree_selector_item_selected(%TreeSelector.selected)  # update styling
 
 
 ## Recursively explore a CVarDirectory and build TreeItems that represent it
-func walk_cvar_tree(root : TreeItem, what):
+func walk_cvar_tree(root: TreeItem, what):
 	if not is_instance_valid(what):
 		push_error("CVar Editor: cannot parse %s" % [what])
 		return
@@ -91,9 +90,9 @@ func walk_cvar_tree(root : TreeItem, what):
 		return
 
 	for cvar: CVar in dir_contents:
-		var tree_item : TreeItem = %Tree.create_item(root)
+		var tree_item: TreeItem = %Tree.create_item(root)
 		tree_item.set_text(0, cvar.name)
-		tree_item.set_metadata(0, cvar) # save reference to the CVar object to custom metadata
+		tree_item.set_metadata(0, cvar)  # save reference to the CVar object to custom metadata
 		if cvar.is_directory():
 			var subdir_contents := cvar.value as Array
 			if subdir_contents.is_empty():
@@ -108,7 +107,7 @@ func walk_cvar_tree(root : TreeItem, what):
 
 
 func _on_tree_cell_selected() -> void:
-	var item : TreeItem = %Tree.get_selected()
+	var item: TreeItem = %Tree.get_selected()
 	var cvar_item := item.get_metadata(0) as CVar
 
 	%AddCVarButton.visible = is_adding_cvar
@@ -116,14 +115,14 @@ func _on_tree_cell_selected() -> void:
 	if is_adding_cvar:
 		if cvar_item.is_directory():
 			added_cvar_parent = item
-			%CVarPath.text = cvar_item.get_current_path()
+			%CVarPath.text = cvar_item.get_path()
 			return
 		else:
 			# prevent selecting a cell that is not a CVarDirectory
 			%Tree.set_selected(added_cvar_parent, 0)
 			return
 
-	%CVarPath.text = cvar_item.get_current_path()
+	%CVarPath.text = cvar_item.get_path()
 
 	# show appropriate property list
 	%CVarProperties.visible = cvar_item is CVar
@@ -141,21 +140,21 @@ func _on_tree_cell_selected() -> void:
 
 	if cvar_item.is_directory():
 		currently_selected_cvar = null
-		%CvarDirectoryName.text = cvar_item.directory_name
+		%CvarDirectoryName.text = cvar_item.name
 		%CVarType.select(-1)
 		%CVarDirectoryDescription.text = cvar_item.description
 
 		## Updating CVarDir's tree item icon
 
-	%UUID.text = str(cvar_item.uuid)
-	%ParentTree.text = str(cvar_item.parent_tree.tree_name)
+	%UUID.text = "N/A"
+	%ParentTree.text = "UNKNOWN"
 
 
 func _on_c_var_name_text_submitted(new_text: String) -> void:
 	if is_adding_cvar:
 		return
 	## Renaming a CVar
-	var item : TreeItem = %Tree.get_selected()
+	var item: TreeItem = %Tree.get_selected()
 	var cvar_item = item.get_metadata(0)
 
 	cvar_item.cvar_name = new_text
@@ -170,11 +169,11 @@ func _notification(what: int) -> void:
 
 func _on_save_tree_pressed() -> void:
 	print("Saving active CVarTree...")
-	services.CVars.tree_stack
+
 
 
 func _on_delete_saved_tree_pressed() -> void:
-	DirAccess.remove_absolute(services.CVars.tree.file_path)
+	print("Deleting saved CVarTree...")
 
 
 func _on_new_c_var_button_pressed() -> void:
@@ -195,6 +194,7 @@ func _on_new_c_var_button_pressed() -> void:
 	%CVarDescription.clear()
 	%CVarType.select(-1)
 
+
 func _on_add_c_var_button_pressed() -> void:
 	var value = str_to_var(%CVarValue.text)
 	var value_type = typeof(value)
@@ -206,11 +206,11 @@ func _on_add_c_var_button_pressed() -> void:
 
 	parent_dir.add(new_cvar)
 
-	var new_item : TreeItem = %Tree.create_item(added_cvar_parent)
+	var new_item: TreeItem = %Tree.create_item(added_cvar_parent)
 	new_item.set_text(0, new_cvar.cvar_name as String)
 	new_item.set_custom_color(0, Color.WHITE)
 	new_item.set_icon(0, icon_cvar)
-	new_item.set_metadata(0, new_cvar) # save reference to the CVar object to custom metadata
+	new_item.set_metadata(0, new_cvar)  # save reference to the CVar object to custom metadata
 
 	%AddCVarButton.hide()
 	is_adding_cvar = false
@@ -229,7 +229,7 @@ func _on_c_var_type_item_selected(index: int) -> void:
 
 	print("CVar Type is changed to ", type_string(index as Variant.Type))
 
-	currently_selected_cvar.value_type = index # update cvar type
+	currently_selected_cvar.value_type = index  # update cvar type
 	#currently_selected_cvar.value = cvar_item.value # update the cvar value
 
 
@@ -250,21 +250,27 @@ func _on_c_var_value_focus_exited() -> void:
 func _on_delete_button_pressed() -> void:
 	if not is_instance_valid(currently_selected_cvar):
 		return
-	assert(%Tree.get_selected().get_metadata(0) == currently_selected_cvar,\
-			"Currectly selected cvar is %s but the Tree's selection is %s" %\
-			[str(currently_selected_cvar, %Tree.get_selected().get_metadata(0))])
+	assert(
+		%Tree.get_selected().get_metadata(0) == currently_selected_cvar,
+		(
+			"Currectly selected cvar is %s but the Tree's selection is %s"
+			% [str(currently_selected_cvar, %Tree.get_selected().get_metadata(0))]
+		)
+	)
 	currently_selected_cvar.delete()
 	%Tree.get_selected().free()
 	currently_selected_cvar = null
 
 
 func _on_copy_reference_button_pressed() -> void:
-	var ref_string =\
-			"@export var %s := CVarRef.new(\"%s\", \"%s\")" %[\
+	var ref_string = (
+		'@export var %s := CVarRef.new("%s", "%s")'
+		% [
 			currently_selected_cvar.cvar_name,
 			currently_selected_cvar.cvar_path,
 			currently_selected_cvar.uuid.to_string(),
-			]
+		]
+	)
 
 	DisplayServer.clipboard_set(ref_string)
 	%CVarRefCopyPopup.popup_centered()
@@ -289,19 +295,8 @@ func _on_visibility_changed() -> void:
 	populate_ui()
 
 
-func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
+func update_tree_item_to_new_cvt(ti: TreeItem, cvt: CVarTree):
 	var metadata = ti.get_metadata(0)
-
-	if is_instance_valid(metadata):
-		if metadata is CVar:
-			if metadata.parent_tree == cvt:
-				# for all CVar items that belong to the current CVarTree, make the background green
-				ti.set_custom_bg_color(0, Color(0.2, 1, 0.2, 0.1)) # hilight cvars in the currently selected tree to green
-			else:
-				# for others - make the background neutral
-				ti.clear_custom_bg_color(0)
-		else:
-			pass
 
 	if ti.get_child_count() == 0:
 		return
@@ -311,9 +306,9 @@ func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
 
 func _on_tree_selector_item_selected(index: int) -> void:
 	# confirm that the selection worked
-	var new_tree = services.CVars.tree_stack[index] as CVarTree
+	var new_tree = CVars.tree_stack[index] as CVarTree
 	%TreeEnabled.button_pressed = new_tree.is_enabled
-	%TreeEnabled.disabled = new_tree.priority == 0 # this makes the active checkbox disabled for the base tree (that as the only one can have priority 0)
+	%TreeEnabled.disabled = new_tree.priority == 0  # this makes the active checkbox disabled for the base tree (that as the only one can have priority 0)
 	# color all items that belong to the tree
 	update_tree_item_to_new_cvt(%Tree.get_root(), new_tree)
 

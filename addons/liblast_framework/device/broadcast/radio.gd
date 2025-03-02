@@ -10,21 +10,17 @@
 # as part of the gameplay, like a police force and robbers
 # or as part of the environment, like a radio station
 
-
 class_name Radio
 extends Device
 
-@export var radio_log_style := CVarRef.new("core.logs.styles.radio", "ebd2ca53-6dab91a9-14594e0b-a6a5c062-6628")
+@export var radio_log_style := CVars.get_cvar("core/logs/styles/radio")
 var radio_log_prefix = "RADIO "
 
 @export var id = randi()
-@export var connected_channels : Array[RadioChannel]
+@export var connected_channels: Array[RadioChannel]
 
 
 func _ready():
-	radio_log_style.link_property(self, "radio_log_prefix")
-
-
 	print_rich(radio_log_prefix + "radio online.")
 	print_rich(radio_log_prefix + "radio id:" + str(id) + " owner " + str(owner.name))
 	print_rich(radio_log_prefix + "radio connecting....")

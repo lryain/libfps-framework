@@ -1,18 +1,16 @@
 extends RichTextLabel
 class_name LogGUI
 
+signal content_updated(bbcode: String)
 
-signal content_updated(bbcode:String)
-
-@export var log : NativeLog
+@export var log: NativeLog
 
 @onready var log_message_style_by_type := {
-	LogMessageType.LOG_DEFAULT : CVarRef.new("core.logs.styles.default", null, "[color=d0d0d0]"),
-	LogMessageType.LOG_INFO : CVarRef.new("core.logs.styles.information", null, "[color=d0d0d0]"),
-	LogMessageType.LOG_WARNING : CVarRef.new("core.logs.styles.warning", null, "[color=ffffd0]"),
-	LogMessageType.LOG_ERROR : CVarRef.new("core.logs.styles.error", null, "[color=ffd0d0]"),
+	LogMessageType.LOG_DEFAULT: CVars.get_cvar("core/logs/styles/default"),
+	LogMessageType.LOG_INFO: CVars.get_cvar("core/logs/styles/information"),
+	LogMessageType.LOG_WARNING: CVars.get_cvar("core/logs/styles/warning"),
+	LogMessageType.LOG_ERROR: CVars.get_cvar("core/logs/styles/error"),
 }
-
 
 #@onready var log_style_native_default :=
 #@onready var log_style_error := CVarRef.new("core.logs.styles.error", "9e8e795c-a1aa91a9-14594e0b-a0a5c062-6628")

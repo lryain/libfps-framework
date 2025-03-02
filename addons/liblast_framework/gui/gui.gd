@@ -49,7 +49,6 @@ func _init() -> void:
 
 
 	%Console.get_child(0).services = services
-	%CVarEditor.get_child(0).services = services
 
 	%Console.get_child(0).request_ready()
 	%CVarEditor.get_child(0).request_ready()

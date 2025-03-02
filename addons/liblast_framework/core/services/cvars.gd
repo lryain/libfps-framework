@@ -3,29 +3,22 @@ class_name CVars
 extends CoreService
 ## Provides a CVar system that handles game configuration variables
 
-const SERIALIZED_FORMAT_VERSION := 0
-
-# Emitted every time a Cvar is changed
-#signal cvar_changed(cvar_uuid:PackedByteArray, value:Variant)
-
-static var config_paths: Array[String] = [
-	"res://config/",
-	"user://config/",
-]
-
+## A stack of CVarTrees holding the current configuration
+static var tree_stack: Array[CVarTree]
 static var is_tree_ready: bool = false
 
-## A stack of CVarTrees holding the current configuration
-
-static var tree_stack: Array[CVarTree]  ## directory_name : CVarDirectory / cvar_name : CVar
+# Overrides
+########################################
 
 
 static func _static_init() -> void:
-	# Get the first layer of config - hardcoded framework defaults
 	add_tree_to_stack(_get_default_cvar_tree())
 	_test_tree_overlays()
-
 	is_tree_ready = true
+
+
+# Functions
+########################################
 
 
 static func add_tree_to_stack(tree: CVarTree):
@@ -54,6 +47,20 @@ static func add_tree_to_stack(tree: CVarTree):
 	print("Tree Stack (in order):")
 	for stack_tree: CVarTree in tree_stack:
 		print(stack_tree.priority, "\t", stack_tree.name)
+
+
+## Get cvar at path from the lowest priority tree in the stack
+##
+## TODO: Handle other trees in the stack
+static func get_cvar(path: String) -> CVar:
+	var base_priority_matches := tree_stack.filter(func(x: CVarTree): return x.priority == 0)
+	if base_priority_matches.is_empty():
+		push_error("Missing a base tree in stack with priority == 0.")
+		return null
+
+	var tree := base_priority_matches[0] as CVarTree
+
+	return tree.get_cvar(path)
 
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
@@ -127,45 +134,6 @@ static func _get_default_cvar_tree() -> CVarTree:
 	return base_tree
 
 
-# TODO make it work with a stack of trees
-static func find_cvar(search_term: String):
-	var matches: Array
-
-	var best_match_path: String
-	var best_match_score: float = -1
-
-	for match_path in tree_stack[0].path_map.keys():
-		var score = search_term.similarity(match_path)
-		matches.append({score: match_path})
-		if score > best_match_score:
-			best_match_score = score
-			best_match_path = match_path
-
-
-# TODO: make sure this works with the tree stack
-static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
-	#print("Resolving a CVar Ref")
-	assert(is_tree_ready, "Attempted to resove a CVarRef but the tree is not ready")
-
-	var cvar = null
-
-	for tree in tree_stack:
-		cvar = tree.get_from_uuid(cvar_ref.uuid)
-		if not cvar:
-			cvar = tree.get_from_path(cvar_ref.cvar_path)
-		if is_instance_valid(cvar):
-			break  # otherwise carry on with the search to the next tree in stack
-
-	if not cvar:
-		push_error(
-			(
-				'Unable to resolve CVarRef with uuid: "%s" and path "%s"'
-				% [cvar_ref.uuid, cvar_ref.cvar_path]
-			)
-		)
-	return cvar
-
-
 static func _test_tree_overlays() -> void:
 	# Testing TREE overlays
 	var tree2 := CVarTree.new()
@@ -198,5 +166,3 @@ static func _test_tree_overlays() -> void:
 	tree3.add(CVar.new_var(&"favorite_number", "favorite number", 13))
 
 	add_tree_to_stack(tree3)
-
-	is_tree_ready = true

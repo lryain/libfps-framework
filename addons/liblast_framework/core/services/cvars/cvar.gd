@@ -5,6 +5,8 @@ extends Resource
 ##
 ## Native class for CVars at runtime.
 
+signal value_changed(new_value: Variant)
+
 enum CVarType { DIRECTORY, VARIABLE }
 
 # Serialized Members
@@ -33,6 +35,12 @@ var value: Variant:
 var value_min: float
 var value_max: float
 var value_step: float
+
+# Members
+########################################
+
+## The parent cvar in the tree; this value will be [code]null[/code] only for the root cvar.
+var _parent: CVar
 
 # Overrides
 ########################################
@@ -109,6 +117,31 @@ func is_directory() -> bool:
 	return self.type == CVarType.DIRECTORY
 
 
+func is_root() -> bool:
+	return _parent == null
+
+
+func get_parent() -> CVar:
+	return _parent
+
+
+func set_parent(parent: CVar) -> void:
+	self._parent = parent
+
+
+func get_path() -> String:
+	if self.is_root():
+		return ""
+
+	var path_split := [self.name]
+	var prev_cvar: CVar = _parent
+	while prev_cvar != null:
+		path_split.append(prev_cvar.name)
+
+	path_split.reverse()
+	return "/".join(path_split)
+
+
 func add(what: Variant) -> Error:
 	var cvars = what if what is Array else [what]
 	if self.type != CVarType.DIRECTORY:
@@ -124,7 +157,14 @@ func add(what: Variant) -> Error:
 func to_dict() -> Dictionary:
 	var dict = {}
 	for member in SERIALIZED_MEMBERS:
-		dict[member] = self.get(member)
+		var obj := self.get(member)
+		if member == "value" and self.is_directory():
+			var member_value = []
+			for cvar: CVar in obj as Array:
+				member_value.append(cvar.to_dict())
+			dict[member] = member_value
+		else:
+			dict[member] = obj
 
 	return dict
 
@@ -143,6 +183,7 @@ func _set_value(val: Variant) -> void:
 		return
 
 	value = converted_val
+	self.value_changed.emit()
 
 
 func _set_value_type(val: Variant.Type) -> void:

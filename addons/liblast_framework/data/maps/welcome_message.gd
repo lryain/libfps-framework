@@ -1,7 +1,6 @@
 extends Label3D
 
-@export var display_name := CVarRef.new("user.display_name")
-
+@export var display_name := CVars.get_cvar("user/display_name")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

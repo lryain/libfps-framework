@@ -20,10 +20,10 @@ func _on_text_submitted(new_text):
 			## TODO!
 			pass
 
-	var cvar = services.CVars.find_cvar(new_text)
+	var cvar = CVars.get_cvar(new_text)
 	if cvar is CVar:
 		console_output.newline()
-		console_output.append_text(cvar.cvar_name + " = " + str(cvar.value))
+		console_output.append_text(cvar.name + " = " + str(cvar.value))
 
 
 	text = "" # clear the console input
