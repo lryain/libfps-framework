@@ -5,8 +5,6 @@ var services = {}
 ## CVarEditor needs a Core access token for development
 
 @export var cvar_test_field : CVar ## For testing future inspector widgets
-@export var cvar_ref_test_field : CVarRef ## For testing future inspector widgets
-@export var cvar_directory_test_field : CVarDirectory ## For testing future inspector widgets
 @export var cvar_tree_test_field : CVarTree ## For testing future inspector widgets
 
 var icon_cvardir_closed =	 	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_icon.tres")
@@ -82,51 +80,41 @@ func walk_cvar_tree(root : TreeItem, what):
 		push_error("CVar Editor: cannot parse %s" % [what])
 		return
 
-	var dir
+	var dir: CVar
 	if what is CVarTree:
-		dir = what.root_dir
-	elif what is CVarDirectory:
+		dir = (what as CVarTree).root
+	elif what is CVar and (what as CVar).is_directory():
 		dir = what
 
-
-	if not is_instance_valid(dir):
-		push_error("CVar Editor: item is not a CVarDirectry: %s" % [inst_to_dict(what)])
+	var dir_contents := dir.value as Array
+	if dir_contents.is_empty():
 		return
 
-	if dir.contents.is_empty():
-		#push_warning("CVar Editor: CVarDirectory %s in tree %s is empty" % [dir.directory_name, dir.parent_tree.tree_name])
-		return
-
-
-	for i in dir.contents.keys():
-		var item : TreeItem = %Tree.create_item(root)
-		item.set_text(0, i)
-		item.set_metadata(0, dir.contents[i]) # save reference to the CVar object to custom metadata
-		if dir.contents[i] is CVarDirectory:
-			if dir.contents[i].contents.is_empty():
-				item.set_icon(0, icon_cvardir_open_empty)
+	for cvar: CVar in dir_contents:
+		var tree_item : TreeItem = %Tree.create_item(root)
+		tree_item.set_text(0, cvar.name)
+		tree_item.set_metadata(0, cvar) # save reference to the CVar object to custom metadata
+		if cvar.is_directory():
+			var subdir_contents := cvar.value as Array
+			if subdir_contents.is_empty():
+				tree_item.set_icon(0, icon_cvardir_open_empty)
 			else:
-				item.set_icon(0, icon_cvardir_open)
+				tree_item.set_icon(0, icon_cvardir_open)
 
-			walk_cvar_tree(item, dir.contents[i])
+			walk_cvar_tree(tree_item, cvar)
 		else:
-			item.set_icon(0, icon_cvar)
-			item.set_custom_color(0, Color.WHITE)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+			tree_item.set_icon(0, icon_cvar)
+			tree_item.set_custom_color(0, Color.WHITE)
 
 
 func _on_tree_cell_selected() -> void:
 	var item : TreeItem = %Tree.get_selected()
-	var cvar_item = item.get_metadata(0)
+	var cvar_item := item.get_metadata(0) as CVar
 
 	%AddCVarButton.visible = is_adding_cvar
 
 	if is_adding_cvar:
-		if cvar_item is CVarDirectory:
+		if cvar_item.is_directory():
 			added_cvar_parent = item
 			%CVarPath.text = cvar_item.get_current_path()
 			return
@@ -139,19 +127,19 @@ func _on_tree_cell_selected() -> void:
 
 	# show appropriate property list
 	%CVarProperties.visible = cvar_item is CVar
-	%CVarDirectoryProperties.visible = cvar_item is CVarDirectory
+	%CVarDirectoryProperties.visible = cvar_item.is_directory()
 
 	%CopyReferenceButton.disabled = not cvar_item is CVar
 	%DeleteButton.disabled = not cvar_item is CVar
 
 	# Only when a Directory is selected can the user create a new Cvar or CVarDirectory
-	%NewCVarButton.disabled = not cvar_item is CVarDirectory
-	%NewCVarDirButton.disabled = not cvar_item is CVarDirectory
+	%NewCVarButton.disabled = not cvar_item.is_directory()
+	%NewCVarDirButton.disabled = not cvar_item.is_directory()
 
-	if cvar_item is CVar:
+	if not cvar_item.is_directory():
 		currently_selected_cvar = cvar_item
 
-	if cvar_item is CVarDirectory:
+	if cvar_item.is_directory():
 		currently_selected_cvar = null
 		%CvarDirectoryName.text = cvar_item.directory_name
 		%CVarType.select(-1)
@@ -214,7 +202,7 @@ func _on_add_c_var_button_pressed() -> void:
 		%CVarName.text as StringName, %CVarDescription.text, value_type, str_to_var(%CVarValue.text)
 	)
 
-	var parent_dir : CVarDirectory = added_cvar_parent.get_metadata(0)
+	var parent_dir := added_cvar_parent.get_metadata(0) as CVar
 
 	parent_dir.add(new_cvar)
 
@@ -305,7 +293,7 @@ func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
 	var metadata = ti.get_metadata(0)
 
 	if is_instance_valid(metadata):
-		if metadata is CVar or metadata is CVarDirectory:
+		if metadata is CVar:
 			if metadata.parent_tree == cvt:
 				# for all CVar items that belong to the current CVarTree, make the background green
 				ti.set_custom_bg_color(0, Color(0.2, 1, 0.2, 0.1)) # hilight cvars in the currently selected tree to green
@@ -331,8 +319,8 @@ func _on_tree_selector_item_selected(index: int) -> void:
 
 
 func update_tree_item_style(item: TreeItem) -> void:
-	var cvd = item.get_metadata(0) as CVarDirectory
-	if not cvd:
+	var cvd = item.get_metadata(0) as CVar
+	if not cvd or not cvd.is_directory():
 		return
 
 	if item.collapsed and cvd.contents.is_empty():

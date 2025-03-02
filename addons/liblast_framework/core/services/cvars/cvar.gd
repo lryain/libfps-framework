@@ -105,6 +105,10 @@ static func from_dict(dict: Dictionary) -> CVar:
 ########################################
 
 
+func is_directory() -> bool:
+	return self.type == CVarType.DIRECTORY
+
+
 func add(what: Variant) -> Error:
 	var cvars = what if what is Array else [what]
 	if self.type != CVarType.DIRECTORY:
