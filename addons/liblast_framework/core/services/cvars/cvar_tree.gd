@@ -72,13 +72,13 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 # If directories in path do not exist, they will be created.
 # TODO: Add option for new path creation.
 func add(cvar: CVar, path: String = "") -> Error:
-	var path_cvars := path.split("", false)
+	var path_cvars := path.split("/", false)
 	if len(path_cvars) == 0:
 		self.root.add(cvar)
 		return OK
 
 	var cvar_dir: CVar = self.root
-	for i: int in len(path_cvars):
+	for i: int in path_cvars.size():
 		var next_name := path_cvars[i] as StringName
 		var cvars := cvar_dir.value as Array
 		var filtered := cvars.filter(func(x): return x.name == next_name)
