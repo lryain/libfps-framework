@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://ptaxu7ts6mcb"]
+[gd_scene load_steps=15 format=3 uid="uid://ptaxu7ts6mcb"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/marquee.gd" id="2_ek5jr"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="2_tapv5"]
+[ext_resource type="PackedScene" uid="uid://5awxvxjh0fyq" path="res://class_test.gltf" id="3_lgcld"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_02s63"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -118,3 +119,7 @@ mesh = SubResource("CylinderMesh_w84qj")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(0.880419, 0.122587, -0.458077, 9.94606e-09, 0.966007, 0.258516, 0.474196, -0.227602, 0.850491, -2.23004, 0.891391, 3.72801)
+
+[node name="class_test" parent="." instance=ExtResource("3_lgcld")]
+
+[editable path="class_test"]

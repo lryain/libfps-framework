@@ -105,8 +105,8 @@ transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 
 cast_shadow = 0
 script = ExtResource("2_ojlow")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2"]
-transform = Transform3D(-0.881204, 0.450814, -0.142288, 0.472735, 0.840341, -0.265233, 7.70373e-08, -0.300989, -0.953628, 0, 0, 0)
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D2"]
+transform = Transform3D(-0.881204, 0.450814, -0.142288, 0.472735, 0.840341, -0.265233, 7.70373e-08, -0.300989, -0.953628, 0, 0.114978, 0)
 mesh = SubResource("BoxMesh_gefof")
 skeleton = NodePath("../..")
 

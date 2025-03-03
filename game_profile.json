@@ -1,0 +1,204 @@
+{
+	"game": "Liblast",
+	"game_engine": "Godot Engine",
+	"classes": {
+		"Mover": {
+			"name": "Mover",
+			"is_tool": false,
+			"is_base_script": false,
+			"properties": [
+				{
+					"name": "target_offset",
+					"type": "Vector3",
+					"hint": "",
+					"default": null
+				},
+				{
+					"name": "active",
+					"type": "bool",
+					"hint": "",
+					"default": null
+				},
+				{
+					"name": "move_duration_seconds",
+					"type": "float",
+					"hint": "",
+					"default": null
+				}
+			]
+		},
+		"Teleporter": {
+			"name": "Teleporter",
+			"is_tool": false,
+			"is_base_script": false,
+			"properties": [
+				{
+					"name": "type",
+					"type": "int",
+					"hint": "local,global,network",
+					"default": null
+				},
+				{
+					"name": "target_local",
+					"type": "Object",
+					"hint": "Teleporter",
+					"default": null
+				},
+				{
+					"name": "cooldown_timer",
+					"type": "Object",
+					"hint": "Timer",
+					"default": null
+				},
+				{
+					"name": "affects_characters_only",
+					"type": "bool",
+					"hint": "",
+					"default": null
+				}
+			]
+		},
+		"FinishLine": {
+			"name": "FinishLine",
+			"is_tool": false,
+			"is_base_script": true,
+			"properties": [
+				{
+					"name": "time",
+					"type": "int",
+					"hint": "",
+					"default": null
+				},
+				{
+					"name": "type",
+					"type": "int",
+					"hint": "laps,start-finish",
+					"default": null
+				},
+				{
+					"name": "last_player_went_by",
+					"type": "Object",
+					"hint": "Node3D",
+					"default": null
+				}
+			]
+		}
+	},
+	"scenes": [],
+	"audio_music": [],
+	"audio_sfx": [
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/15545__lagthenoggin__reload.mp3",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/170272__knova__gun-click.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/374779__sgossner__oldtrombone-a2-trombone_short_a2_v3_4.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/404561__superphat__assaultrifle2.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/442847__krucifix__gun-cock.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/448987__matrixxx__weapon-ready.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Explosion_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_03.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_04.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_05.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_06.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_07.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_08.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_09.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_10.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Footstep_Concrete_11.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/HUD_Confirm_Hit.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/HUD_Confirm_Kill.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Pickups_HealthPack.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Pickups_Respawn.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Death_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Death_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Despawn.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Fall_Concrete_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Impact_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Jetpack.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Jump_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Jump_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Land_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Pain_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Pain_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Pain_03.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Pain_04.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Pain_05.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Player_Spawn.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/UI_Accept.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/UI_Cancel.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/UI_Click.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/UI_Hover.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/UI_Message.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletFlyBy_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletFlyBy_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletFlyBy_03.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletFlyBy_04.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletFlyBy_05.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletFlyBy_06.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletFlyBy_07.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitPlayer_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitPlayer_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitPlayer_03.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitPlayer_04.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitPlayer_05.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitPlayer_06.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitPlayer_07.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_03.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_04.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_05.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_06.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_07.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_08.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_09.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_10.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_11.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_12.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_13.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_14.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_15.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_16.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_BulletHitWall_17.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Empty.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Casing_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Casing_02.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Casing_03.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Casing_04.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Casing_05.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Casing_06.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Reload.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shoot.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_01_A.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_01_B.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_01_C.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_02_A.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_02_B.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_02_C.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_03_A.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_03_B.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_Handgun_Shot_03_C.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_PlasmaGun_Ambient_Primary_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_PlasmaGun_Ambient_Secondary_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_PlasmaGun_Impact_Primary_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_PlasmaGun_Impact_Secondary_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_PlasmaGun_Shot_Primary_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_PlasmaGun_Shot_Secondary_01.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_RocketLauncher_Shot_01_A.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_RocketLauncher_Shot_01_B.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Weapons_RocketLauncher_Shot_01_C.wav",
+		"C:/liblast-framework/addons/liblast_framework/data/audio/sfx/Archive/Wind.wav"
+	],
+	"textures": [
+		"C:/liblast-framework/assets/textures/PavingStones138_1K-PNG/PavingStones138_1K-PNG_AmbientOcclusion.png",
+		"C:/liblast-framework/assets/textures/PavingStones138_1K-PNG/PavingStones138_1K-PNG_Color.png",
+		"C:/liblast-framework/assets/textures/PavingStones138_1K-PNG/PavingStones138_1K-PNG_Displacement.png",
+		"C:/liblast-framework/assets/textures/PavingStones138_1K-PNG/PavingStones138_1K-PNG_NormalDX.png",
+		"C:/liblast-framework/assets/textures/PavingStones138_1K-PNG/PavingStones138_1K-PNG_NormalGL.png",
+		"C:/liblast-framework/assets/textures/PavingStones138_1K-PNG/PavingStones138_1K-PNG_Roughness.png"
+	],
+	"materials": [
+		"C:/liblast-framework/addons/liblast_framework/data/materials/debug/basic_material.tres",
+		"C:/liblast-framework/addons/liblast_framework/data/materials/debug/highlight_material.tres"
+	]
+}

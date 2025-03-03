@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://xwo5rnujc3ry"]
+[gd_scene load_steps=35 format=4 uid="uid://xwo5rnujc3ry"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/slant_container.gd" id="1_erjrr"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/main_menu.gd" id="1_tg8mk"]
@@ -6,9 +6,15 @@
 [ext_resource type="FontFile" uid="uid://dm4n0pfyuc8lj" path="res://addons/liblast_framework/data/fonts/ScienceGothic[YOPQ,slnt,wdth,wght].ttf" id="3_1eq2f"]
 [ext_resource type="PackedScene" uid="uid://w4px73kh1tkq" path="res://addons/liblast_framework/gui/main_menu/3d_marquee.tscn" id="3_4imy1"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/marquee.gd" id="5_0qhle"]
+[ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/widget_option_button.gd" id="6_q3d16"]
 [ext_resource type="AudioStream" uid="uid://b43kwdlekrb2t" path="res://addons/liblast_framework/data/audio/sfx/Archive/UI_Hover.wav" id="7_mq0bh"]
 [ext_resource type="Script" path="res://addons/liblast_framework/gui/main_menu/ticker.gd" id="7_xtmr7"]
 [ext_resource type="AudioStream" uid="uid://bv4jpqs7lgfob" path="res://addons/liblast_framework/data/audio/sfx/Archive/UI_Click.wav" id="8_805wa"]
+[ext_resource type="AudioStream" uid="uid://wq8y6lfwv4b7" path="res://addons/liblast_framework/data/audio/sfx/Archive/UI_Message.wav" id="8_f85g8"]
+[ext_resource type="AudioStream" uid="uid://foercdvqe40p" path="res://addons/liblast_framework/data/audio/sfx/Archive/Pickups_HealthPack.wav" id="9_nm0ry"]
+[ext_resource type="AudioStream" uid="uid://byhymx25tu8tu" path="res://addons/liblast_framework/data/audio/sfx/Archive/HUD_Confirm_Hit.wav" id="10_xm7th"]
+[ext_resource type="Script" path="res://addons/godot_sfxr/SfxrStreamPlayer.gd" id="11_4siqx"]
+[ext_resource type="AudioStream" uid="uid://b66igjkb15ns7" path="res://addons/liblast_framework/data/audio/sfx/Archive/Player_Spawn.wav" id="11_5eggs"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_arakt"]
 
@@ -127,6 +133,9 @@ shadow_offset = Vector2(0, 1)
 anti_aliasing_size = 1.5
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_73tnl"]
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_wkf3a"]
+data = PackedByteArray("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AgIDAwMDAwMDAwMDAgICAgICAgICAgICAgICAgICAgEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB////////////////////////////////////////////////////////////////////////////////////////////AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB")
 
 [node name="MainMenu" type="Control" node_paths=PackedStringArray("slant_container")]
 layout_mode = 3
@@ -296,12 +305,14 @@ item_count = 2
 popup/item_0/text = "option 1"
 popup/item_1/text = "option 2"
 popup/item_1/id = 1
-script = ExtResource("2_aucrx")
+script = ExtResource("6_q3d16")
 hover_sound = ExtResource("7_mq0bh")
-press_sound = ExtResource("8_805wa")
-offset = Vector2(15, 0)
-start_duration = 0.2
-end_duration = 0.1
+leave_sound = ExtResource("8_f85g8")
+press_sound = ExtResource("9_nm0ry")
+focus_sound = ExtResource("10_xm7th")
+selected_sound = ExtResource("11_5eggs")
+start_duration = 0.5
+end_duration = 0.025
 
 [node name="Button2" type="Button" parent="SlantContainer/VBox"]
 custom_minimum_size = Vector2(0, 45)
@@ -319,8 +330,8 @@ script = ExtResource("2_aucrx")
 hover_sound = ExtResource("7_mq0bh")
 press_sound = ExtResource("8_805wa")
 offset = Vector2(15, 0)
-start_duration = 0.2
-end_duration = 0.1
+start_duration = 0.5
+end_duration = 0.025
 
 [node name="Button3" type="Button" parent="SlantContainer/VBox"]
 custom_minimum_size = Vector2(0, 45)
@@ -338,8 +349,8 @@ script = ExtResource("2_aucrx")
 hover_sound = ExtResource("7_mq0bh")
 press_sound = ExtResource("8_805wa")
 offset = Vector2(15, 0)
-start_duration = 0.2
-end_duration = 0.1
+start_duration = 0.5
+end_duration = 0.025
 
 [node name="Button4" type="Button" parent="SlantContainer/VBox"]
 custom_minimum_size = Vector2(0, 45)
@@ -357,8 +368,8 @@ script = ExtResource("2_aucrx")
 hover_sound = ExtResource("7_mq0bh")
 press_sound = ExtResource("8_805wa")
 offset = Vector2(15, 0)
-start_duration = 0.2
-end_duration = 0.1
+start_duration = 0.5
+end_duration = 0.025
 
 [node name="SubViewport" type="SubViewportContainer" parent="."]
 z_index = 5
@@ -378,3 +389,32 @@ size_2d_override_stretch = true
 render_target_update_mode = 4
 
 [node name="Node3D" parent="SubViewport/SubViewport" instance=ExtResource("3_4imy1")]
+
+[node name="SfxrStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamWAV_wkf3a")
+script = ExtResource("11_4siqx")
+wave/type = 1
+sample_params/sound_vol = 0.25
+sample_params/sample_rate = 44100.0
+envelope/attack_time = 0.0
+envelope/sustain_time = 0.110944
+envelope/punch_time = 0.0
+envelope/decay_time = 0.207816
+frequency/start_frequency = 0.276363
+frequency/min_freq_cutoff = 0.0
+frequency/slide = 0.141514
+frequency/delta_slide = 0.0
+vibrato/depth = 0.0
+vibrato/speed = 0.0
+arpeggiation/frequency_mult = 0.0
+arpeggiation/change_speed = 0.0
+duty_cycle/duty_cycle = 0.502313
+duty_cycle/sweep = 0.0
+retrigger/rate = 0.0
+flanger/offset = 0.0
+flanger/sweep = 0.0
+low_pass_filter/cutoff_frequency = 1.0
+low_pass_filter/cutoff_sweep = 0.0
+low_pass_filter/resonance = 0.0
+high_pass_filter/cutoff_frequency = 0.0
+high_pass_filter/cutoff_sweep = 0.0
