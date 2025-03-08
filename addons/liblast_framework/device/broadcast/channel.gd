@@ -18,4 +18,4 @@ var connected_radios : Array[RID]
 
 func recieve_data(content):
 	broadcast_log.append(content)
-	#Core.lf_log(Radio.RADIO_LOG_PREFIX + content)
+	#print(Radio.RADIO_LOG_PREFIX + content)

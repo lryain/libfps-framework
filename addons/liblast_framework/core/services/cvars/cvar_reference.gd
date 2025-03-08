@@ -20,6 +20,8 @@ var cvar : CVar:
 
 var uuid : UUID
 
+var _placeholder_value : Variant
+
 @export_storage var cvar_path : String
 @export_storage var uuid_string : String:
 	set(value):
@@ -36,7 +38,7 @@ var uuid : UUID
 var value : Variant:
 	get():
 		if not is_instance_valid(cvar):
-			return null
+			return _placeholder_value
 		else:
 			return cvar.value
 	set(_value):
@@ -66,7 +68,7 @@ func link_property(object: Object, property : StringName):
 
 
 
-func _init(cvar_path: String, uuid = null):
+func _init(cvar_path: String, uuid = null, placeholder_value = null):
 	self.cvar_path = cvar_path
 	if uuid is String:
 		self.uuid = UUID.from_string(uuid)
@@ -81,3 +83,6 @@ func _init(cvar_path: String, uuid = null):
 		self.uuid_string = ""
 
 	cvar = CVars.resolve_cvar_ref(self)
+
+	if placeholder_value != null:
+		_placeholder_value = placeholder_value

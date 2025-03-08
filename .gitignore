@@ -7,8 +7,14 @@
 /addons/bless-godot
 /addons/gltf-extension-library
 
-# ignore utilities ?
-#/addons/utilities/
 /addons/liblast_framework/data/audio/sfx
 addons/liblast_framework/data/materials/.material_lib
 addons/liblast_framework/data/materials/.material_lib
+# These ignores should be reevaluated
+/addons/anthonyec.camera_preview
+*.tmp
+/addons/liblast_framework/data/audio/sfx/Archive
+/addons/utilities/todo_manager
+
+# Project-specific ignores
+docs/classes

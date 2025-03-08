@@ -13,10 +13,14 @@ signal value_changed(new_value: Variant)
 var cvar_path : String:
 	get():
 		return get_current_path()
-@export var uuid : UUID
-@export var parent_directory : CVarDirectory
+@export var uuid : UUID ## for an override this must match the original
+@export var parent_directory : CVarDirectory ## for an override this must link to the original's parent
+
+@export var is_override : bool = false ## is this CVar an override of another one?
+@export var override_source_tree_uuid : UUID ## UUID of the tree that the source CVar belongs to
+var parent_directory_uuid : UUID
 @export var parent_path : String
-var parent_tree : CVarTree:
+var parent_tree : CVarTree: ## override CVars reference original trees in override_source_tree_uuid here mark their own
 	set = set_tree
 @export_storage var value : Variant:
 	get = get_value, set = set_value
@@ -44,17 +48,23 @@ var parent_tree : CVarTree:
 
 @export var owner_uuid : UUID ## Unique identifier of the owner of this CVar
 @export var owner_name : String ## Name
-@export var permissions : Core.LFPermissionFlags:
-	set(value):
-		if value:
-			permissions = value
-			permissions_inherited = false
-		else:
-			permissions_inherited = true
-
-@export var permissions_inherited : bool  = true# if true, permissions of the parent CVarDir uis used instead
 @export var creation_time : int
 @export var modification_time : int # tracks the value only
+
+
+func set_parent_path(new_parent_path : String) -> CVar:
+	self.parent_path = new_parent_path
+	return self
+
+
+func set_uuid(new_uuid) -> CVar:
+	if new_uuid is String:
+		self.uuid = UUID.from_string(new_uuid)
+	elif new_uuid is PackedByteArray:
+		self.uuid = UUID.new(new_uuid)
+	elif new_uuid is UUID:
+		self.uuid = new_uuid
+	return self
 
 
 func _init(cvar_name: StringName = &"", value_default: Variant = null, description: String = "",\
@@ -100,19 +110,27 @@ func get_value() -> Variant:
 	else:
 		return type_convert(value_default, value_type)
 
+
+func get_override() -> CVar:
+	var override = self.duplicate()
+	override.is_override = true
+	override.override_source_tree_uuid = parent_tree.uuid
+	return override
+
+
 ## Whenever a CVar is attached to a CVarTree, it should register with it
 func set_tree(new_tree: CVarTree):
 	if new_tree == parent_tree:
 		return
 	if is_instance_valid(parent_tree):
-		# unregisted wiht the old tree
+		# unregister with the old tree first
 		if parent_tree is CVarTree:
-			parent_tree.unregister_cvar(self)
+			parent_tree.remove_cvar(self)
 
 	parent_tree = new_tree as CVarTree
 
 	# register with the new tree
-	parent_tree.register_cvar(self)
+	parent_tree.add_cvar(self)
 
 	#parent_tree.uuid_map[self.uuid] = self
 	#parent_tree.path_map[self.cvar_path] = self
@@ -138,7 +156,7 @@ func get_current_path() -> String:
 
 func delete():
 	if is_instance_valid(parent_tree):
-		parent_tree.unregister_cvar(self)
+		parent_tree.remove_cvar(self)
 	elif is_instance_valid(parent_directory):
 		parent_directory.delete(self)
 	else:
@@ -150,10 +168,14 @@ func to_dict() -> Dictionary:
 	dict["type"] = CVars.CVAR_OBJECT_TYPE.TYPE_CVAR
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
 	dict["cvar_name"] = cvar_name
-	dict["cvar_path"] = get_current_path()
-	dict["uuid"] = uuid.uuid.hex_encode()
-	dict["parent_path"] = parent_directory.get_path()
-	dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
+	#dict["cvar_path"] = get_current_path()
+	dict["uuid"] = str(uuid)
+	dict["is_override"] = is_override
+	dict["override_source_tree_uuid"] = str(override_source_tree_uuid)
+	dict["parent_path"] = parent_path #parent_directory.get_current_path()
+	if is_instance_valid(parent_directory):
+		dict["parent_dir_uuid"] = str(parent_directory.uuid)
+
 	dict["value"] = type_convert(value, value_type)
 	dict["value_default"] = type_convert(value_default, value_type)
 	dict["value_type"] = value_type
@@ -162,11 +184,9 @@ func to_dict() -> Dictionary:
 	dict["value_step"] = value_step
 	dict["description"] = description
 	if is_instance_valid(owner_uuid):
-		dict["owner_uuid"] = owner_uuid.uuid.hex_encode()
+		dict["owner_uuid"] = str(owner_uuid)
 	if owner_name:
 		dict["owner_name"] = owner_name
-	dict["permissions"] = permissions
-	dict["permissions_inherited"] = permissions_inherited
 	dict["creation_time"] = creation_time
 	dict["modification_time"] = modification_time
 	return dict
@@ -185,29 +205,34 @@ static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 	var cvar = CVar.new(dict.cvar_name, dict.value_default, dict.description)
 	#cvar.cvar_name = dict["cvar_name"]
-	cvar.uuid = UUID.new(dict.uuid.hex_decode())
+	cvar.uuid = UUID.from_string(dict.uuid)
+	cvar.is_override = dict.is_override
+	cvar.override_source_tree_uuid = UUID.from_string(dict.override_source_tree_uuid)
 	#cvar.parent_dir = parent_dir
-	#cvar.parent_path = parent_dir.get_current_path()
+	# In overlay trees a CVar can exist without a parent directory existing in the same tree, in that case the path takes precedence over UUID
+	cvar.parent_path = dict.parent_path
 	cvar.parent_tree = parent_tree
 
 	# this needs to find a directory by UUID instead
-	if parent_tree.uuid_map.keys().has(dict.parent_dir_uuid):
-		var parent_dir = parent_tree.uuid_map[dict.parent_dir_uuid]
-		cvar.parent_directory = parent_dir
-		cvar.parent_path = parent_dir.get_current_path()
+	if dict.keys().has("parent_dir_uuid"):
+		cvar.parent_directory_uuid = UUID.from_string(dict.parent_dir_uuid)
+		if parent_tree.uuid_map.keys().has(dict.parent_dir_uuid):
+			var parent_dir = parent_tree.uuid_map[dict.parent_dir_uuid]
+			cvar.parent_directory = parent_dir
+			cvar.parent_path = parent_dir.get_current_path()
 
-	cvar.cvar_path = dict.cvar_path
+	#cvar.cvar_path = dict.cvar_path
 	cvar.value_type = dict.value_type as int
 	cvar.value = type_convert(dict.value, cvar.value_type)
 	cvar.value_default = type_convert(dict.value_default, cvar.value_type)
 	cvar.value_min = dict.value_min
 	cvar.value_max = dict.value_max
 	cvar.value_step = dict.value_step
-	cvar.owner_uuid = UUID.new(dict.owner_uuid.hex_decode())
+	cvar.owner_uuid = UUID.from_string(dict.owner_uuid)
 	if dict.keys().has("owner_name"):
 		cvar.owner_name = dict.owner_name
-	cvar.permissions = dict.permissions
-	cvar.permissions_inherited = dict.permissions_inherited
+	#cvar.permissions = dict.permissions
+	#cvar.permissions_inherited = dict.permissions_inherited
 	cvar.creation_time = dict.creation_time
 	cvar.modification_time = dict.modification_time
 

@@ -25,10 +25,10 @@ func _ready():
 	radio_log_style.link_property(self, "radio_log_prefix")
 
 
-	Core.lf_log(radio_log_prefix + "radio online.")
-	Core.lf_log(radio_log_prefix + "radio id:" + str(id) + " owner " + str(owner.name))
-	Core.lf_log(radio_log_prefix + "radio connecting....")
-	Core.lf_log(radio_log_prefix + "radio trying map: " + str(owner.owner.name))
+	print_rich(radio_log_prefix + "radio online.")
+	print_rich(radio_log_prefix + "radio id:" + str(id) + " owner " + str(owner.name))
+	print_rich(radio_log_prefix + "radio connecting....")
+	print_rich(radio_log_prefix + "radio trying map: " + str(owner.owner.name))
 
 	if owner.owner is Map:
 		var map = owner.owner
@@ -38,9 +38,9 @@ func _ready():
 		global.broadcast_log
 
 	if connected_channels.size() == 0:
-		Core.lf_log(radio_log_prefix + "no radio channels connected..")
+		print_rich(radio_log_prefix + "no radio channels connected..")
 	else:
 		for channel in connected_channels:
-			Core.lf_log(radio_log_prefix + "radio connected to " + channel.channel_name)
+			print_rich(radio_log_prefix + "radio connected to " + channel.channel_name)
 			#print("connected users :", channel.connected_users)
-			Core.lf_log(radio_log_prefix + channel.welcome_message)
+			print_rich(radio_log_prefix + channel.welcome_message)

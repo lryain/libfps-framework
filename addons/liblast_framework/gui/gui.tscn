@@ -44,12 +44,15 @@ layout_mode = 2
 [node name="play" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
 unique_name_in_owner = true
 size = Vector2i(111, 100)
-item_count = 3
+item_count = 4
 item_0/text = "play"
 item_1/text = "setup game"
-item_1/id = 2
-item_2/text = "quit"
-item_2/id = 1
+item_1/id = 1
+item_2/text = "leave"
+item_2/id = 2
+item_2/disabled = true
+item_3/text = "quit"
+item_3/id = 3
 
 [node name="network" type="PopupMenu" parent="Menu/MainMenu/panel/elements/menu"]
 auto_translate_mode = 1

@@ -22,7 +22,7 @@ var characters_root : Node
 
 func load_and_spawn_map():
 
-	Core.lf_log("Loading a map from file %s" % map_path)
+	print("Loading a map from file %s" % map_path)
 
 	if map_path.is_empty():
 		push_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
@@ -48,6 +48,21 @@ func spawn_character(owner_pid: int = 1) -> Character:
 	char.services = services
 
 	return char
+
+
+func leave(reason: String):
+	match role:
+		Role.SINGLE: # TODO
+			print("Stop single-player game")
+		Role.CLIENT: # TODO
+			print("Disconnect from server")
+		Role.SERVER: # TODO
+			print("Disconnect all clients and stop server")
+		Role.DEDICATED_SERVER: # TODO
+			print("Disconnect all clients and stop dedicated server")
+
+	print("Reason given: ", reason)
+	queue_free()
 
 
 func _init(role: Role, params: Dictionary):

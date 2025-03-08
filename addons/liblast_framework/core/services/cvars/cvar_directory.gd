@@ -6,22 +6,21 @@ var parent_tree : CVarTree
 var parent_directory : CVarDirectory
 var parent_path : String
 var description : String
-var permissions: Core.LFPermissionFlags
 var contents : Dictionary
 var uuid : UUID
 var owner_uuid : UUID
 var owner_name : String
 
 
-func _init(parent_tree: CVarTree, directory_name: StringName, permissions: Core.LFPermissionFlags, description: String = "",\
+func _init(parent_tree: CVarTree, directory_name: StringName, description: String = "",\
 		uuid:= UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "") -> void:
 	self.directory_name = directory_name
-	self.permissions = permissions
 	self.description = description
 	self.uuid = uuid
 	self.owner_uuid = owner_uuid
 	self.owner_name = owner_name
 	self.parent_tree = parent_tree
+
 
 func add(what):
 	var items : Array
@@ -33,7 +32,7 @@ func add(what):
 		item.parent_directory = self
 		item.parent_path = get_current_path()
 		item.parent_tree = parent_tree
-		print("parent_tree: ", parent_tree)
+		#print("parent_tree: ", parent_tree)
 		if item is CVar:
 			contents[item.cvar_name] = item
 			var path = (item.parent_path + '.' + item.cvar_name).lstrip('.')
@@ -89,27 +88,26 @@ func to_dict() -> Dictionary:
 	dict["type"] = CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
 	dict["name"] = directory_name
-	dict["uuid"] = uuid.uuid.hex_encode()
-	dict["permissions"] = permissions
+	dict["uuid"] = str(uuid)
 	if is_instance_valid(parent_directory):
-		dict["parent_dir_uuid"] = parent_directory.uuid.uuid.hex_encode()
+		dict["parent_dir_uuid"] = str(parent_directory.uuid)
 	if is_instance_valid(parent_directory):
 		dict["parent_path"] = parent_directory.get_current_path()
 	if is_instance_valid(owner_uuid):
-		dict["owner_uuid"] = owner_uuid.uuid.hex_encode()
+		dict["owner_uuid"] = str(owner_uuid)
 	if owner_name:
 		dict["owner_name"] = owner_name
 
 	dict["description"] = description
 	dict["contents"] = {}
 
-	if contents.is_empty():
-		return dict
-
-	for i in contents.keys():
-		dict.contents[i] = contents[i].to_dict()
-
+	#if contents.is_empty():
 	return dict
+
+	#for i in contents.keys():
+		#dict.contents[i] = contents[i].to_dict()
+#
+	#return dict
 
 
 static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVarDirectory:
@@ -130,31 +128,30 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict) -> CVarDirectory
 	var dir := CVarDirectory.new(\
 			parent_tree,
 			dict.name,
-			dict.permissions as Core.LFPermissionFlags,
 			dict.description)
 
 	# restore the dir's UUID
-	dir.uuid = UUID.new(dict["uuid"].hex_decode())
+	dir.uuid = UUID.from_string(dict["uuid"])
 	# also UUID of the dir's owner
-	dir.owner_uuid = UUID.new(dict["owner_uuid"].hex_decode())
+	dir.owner_uuid = UUID.from_string(dict["owner_uuid"])
 
 	# prepare to deserielizing the dir contents
 	dir.contents = {}
 
 
-	if dict.contents.is_empty():
-		return dir # skip empty contents
+	#if dict.contents.is_empty():
+	return dir # skip empty contents
 
 	# cycle through each item
-	for i in dict.contents.keys():
-		match dict.contents[i].type: # treat CVars and CVarDirectiories differently
-			CVars.CVAR_OBJECT_TYPE.TYPE_CVAR:
-				var cvar = CVar.from_dict(parent_tree, dict.contents[i]) #CVars don't recurse here
-				cvar.parent_directory = dir
-				dir.contents[i] = cvar
-			CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR:
-				var cvar_dir = CVarDirectory.from_dict(parent_tree, dict.contents[i]) # RECURSION
-				cvar_dir.parent_directory = dir
-				dir.contents[i] = cvar_dir
-
-	return dir # returning from RECURSION
+	#for i in dict.contents.keys():
+		#match dict.contents[i].type: # treat CVars and CVarDirectiories differently
+			#CVars.CVAR_OBJECT_TYPE.TYPE_CVAR:
+				#var cvar = CVar.from_dict(parent_tree, dict.contents[i]) #CVars don't recurse here
+				#cvar.parent_directory = dir
+				#dir.contents[i] = cvar
+			#CVars.CVAR_OBJECT_TYPE.TYPE_CVAR_DIR:
+				#var cvar_dir = CVarDirectory.from_dict(parent_tree, dict.contents[i]) # RECURSION
+				#cvar_dir.parent_directory = dir
+				#dir.contents[i] = cvar_dir
+#
+	#return dir # returning from RECURSION

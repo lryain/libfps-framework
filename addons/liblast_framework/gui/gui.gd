@@ -1,28 +1,24 @@
 extends Node
 class_name GUI
 
-## Maximum number of idle frames to pass waiting for stuff to be considered ready
-const MAX_INIT_WAIT_FRAMES = 10
-
-var _lfa_token : PackedByteArray
 var services : Dictionary
 
-var _console_lfa_token : PackedByteArray
-var _cvar_editor_lfa_token : PackedByteArray
-
 var game : Game : set = game_changed
-var mouse_captured = false
+var mouse_captured = false: ## TODO this logic should probably be moved higher up the framework (-u)
+## In Liblast Legacy I had a global FOCUS enum that could be either GAME, MENU, CONSOLE, CHAT or AFK
+## it was used to manage mouse capture state and also show info tags about player's head so that
+## team mates could tell why someone isn't moving
+## AFK was set by character input when player didn't give any inputs for a while, there was also LAG
+## That networking could show when ping and/or packet loss exceeded a specified threshold...
+	set(value):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value else Input.MOUSE_MODE_VISIBLE
+		mouse_captured = value
 
 
 func _input(event):
-	# Check if the "ui_cancel" action is pressed to toggle mouse capture.
+	# Toggle mouse capture
 	if Input.is_action_just_pressed("ui_cancel"):
-		if mouse_captured:
-			mouse_captured = false
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			mouse_captured = true
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		mouse_captured = ! mouse_captured
 
 
 func game_changed(new_game: Game):
@@ -45,27 +41,15 @@ func leave_game(selection):
 
 
 func _init() -> void:
-	#_lfa_token = lfa_token
-	#services = core_services
-
 	# wait for services
 	if not is_node_ready():
 		await ready
-
-	var frames = 0
-	while services.is_empty() or frames >= MAX_INIT_WAIT_FRAMES:
-		frames += 1
-		await get_tree().process_frame
-	#Core.lf_log("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
 
 	assert(not services.is_empty(), "GUI has no core services available")
 
 
 	%Console.get_child(0).services = services
 	%CVarEditor.get_child(0).services = services
-
-	%Console.get_child(0)._lfa_token = _console_lfa_token
-	%CVarEditor.get_child(0)._lfa_token = _cvar_editor_lfa_token
 
 	%Console.get_child(0).request_ready()
 	%CVarEditor.get_child(0).request_ready()
@@ -79,9 +63,15 @@ func _init() -> void:
 
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		services.Commands.callv_command(_lfa_token, &"play", ["res://addons/liblast_framework/data/maps/test_map.tscn"])
-	if selection == 1:
+		services.Commands.run_command(&"play",\
+				["res://addons/liblast_framework/data/maps/test_map.tscn"])
+		mouse_captured = true;
+	elif selection == 1:
 		%Game.show()
+	elif selection == 2:
+		services.Commands.run_command(&"leave", ["user left the game"])
+	elif selection == 3:
+		services.Commands.run_command(&"quit", ["-f"])
 
 
 func _on_user_index_pressed(selection):

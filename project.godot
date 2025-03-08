@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Liblast Framework"
 config/tags=PackedStringArray("project")
-run/main_scene="res://addons/liblast_framework/main.tscn"
+run/main_scene="res://addons/liblast_framework/boot.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -22,7 +22,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg", "res://addons/utilities/bless/plugin.cfg", "res://addons/utilities/camera_preview/plugin.cfg", "res://addons/utilities/class_factory/plugin.cfg", "res://addons/utilities/gltf_extension_library/plugin.cfg")
+enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg", "res://addons/utilities/camera_preview/plugin.cfg")
 
 [file_customization]
 
@@ -174,6 +174,11 @@ look_down={
 "events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":3,"axis_value":1.0,"script":null)
 ]
 }
+console_suggest={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194306,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 
 [layer_names]
 
@@ -185,10 +190,3 @@ look_down={
 
 anti_aliasing/quality/msaa_3d=2
 lights_and_shadows/positional_shadow/atlas_size=16384
-
-[shader_globals]
-
-world_noise={
-"type": "sampler3D",
-"value": "res://addons/liblast_framework/data/textures/environment/world_noise.tres"
-}

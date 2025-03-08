@@ -14,14 +14,14 @@ albedo_texture = SubResource("ViewportTexture_b2qis")
 [sub_resource type="QuadMesh" id="QuadMesh_itfuw"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_0kop2")
-size = Vector2(3, 2)
+size = Vector2(3.2, 1.8)
 
 [node name="Quad" type="MeshInstance3D"]
 mesh = SubResource("QuadMesh_itfuw")
 script = ExtResource("1_0beup")
 
 [node name="SubViewport" type="SubViewport" parent="."]
-size = Vector2i(1080, 720)
+size = Vector2i(1280, 720)
 
 [node name="Content" type="Control" parent="SubViewport"]
 layout_mode = 3
@@ -31,6 +31,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MissingContent" parent="SubViewport" instance=ExtResource("2_x6k7t")]
-
 [node name="NoConnection" parent="SubViewport" instance=ExtResource("3_u18ta")]
+texture = null
+
+[node name="MissingContent" parent="SubViewport" instance=ExtResource("2_x6k7t")]

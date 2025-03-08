@@ -47,7 +47,7 @@ static func find_map(searched_map_name : String):
 			best_match_score = score
 			best_match_map = map_name
 
-	Core.lf_log("Find Map matches: %s" % str(matches))
+	print("Find Map matches: %s" % str(matches))
 
 	if best_match_score == 0:
 		return ERR_DOES_NOT_EXIST
