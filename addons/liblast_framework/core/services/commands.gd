@@ -70,7 +70,7 @@ static func run_command_from_string(input : String):
 	# Check if the command exists in the commands dictionary
 	if not command_name in commands:
 		#push_warning("Command '%s' not recognized." % command_name)
-		return ERR_QUERY_FAILED
+		return null
 
 	var command: Command = commands[command_name]
 

@@ -183,7 +183,7 @@ static func _get_default_cvar_tree() -> CVarTree:
 
 
 # TODO make it work with a stack of trees
-static func find_cvars_from_string(search_term: String) -> Array:
+static func find_cvar_paths_from_string(search_term: String) -> Array:
 	var searched_tree = tree_stack.back()
 
 	var matches : Array
@@ -211,6 +211,15 @@ static func find_cvars_from_string(search_term: String) -> Array:
 		#print(" · %.02f - %s" % [m[0], m[1]])
 
 	return matches
+
+
+static func get_cvar_from_path(cvar_path: String):
+	var cvar
+	for tree in tree_stack:
+			cvar = tree.get_from_path(cvar_path)
+			if is_instance_valid(cvar):
+				break
+	return cvar
 
 
 # TODO: make sure this works with the tree stack

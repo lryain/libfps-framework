@@ -4,7 +4,6 @@ extends LineEdit
 @export var console_output : RichTextLabel
 
 var services: Dictionary
-var command_output
 
 var item_icons = {
 	"cvar" : preload("res://addons/liblast_framework/gui/cvar_editor/cvar_icon.tres"),
@@ -15,6 +14,7 @@ var item_icons = {
 }
 
 var active_suggestion: Dictionary
+
 
 func _input(event: InputEvent) -> void:
 	# is the user requesting a suggestion?
@@ -69,85 +69,42 @@ func suggest(prompt: String) -> Array:
 
 	var matches = []
 	matches.append_array(services.Commands.find_commands_from_string(prompt))
-	matches.append_array(services.CVars.find_cvars_from_string(prompt))
+	matches.append_array(services.CVars.find_cvar_paths_from_string(prompt))
 
 	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
 
 	return matches
 
-func _on_text_submitted(new_text):
-	var suggestions: Array
-	if active_suggestion.is_empty():
-		suggestions = suggest(new_text)
-
-	if suggestions.is_empty():
+func _on_text_submitted(new_text: String):
+	if new_text.strip_edges().is_empty():
+		clear()
 		return
-	else:
-		active_suggestion = suggestions[0]
 
-	match active_suggestion.type:
-			"command":
-				command_output = Commands.run_command_from_string(new_text)
-				if is_instance_valid(command_output):
-					console_output.newline()
-					console_output.append_text("\n[i][color=#b0ffb0]\t%s[/color][/i]" % str(command_output))
-					clear()
-					return
-			"cvar":
-				var cvar = services.CVars.find_cvars_from_string(new_text)[0]
-				command_output = cvar.value
-				if is_instance_valid(command_output):
-					console_output.newline()
-					console_output.append_text("\n[i][color=#ffffb0]\t%s[/color][/i]" % str(command_output))
-					clear()
-					return
-			"cvardir":
-				var cvardir = services.CVars.find_cvars_from_string(new_text)[0]
-				command_output = cvardir.contents
-				if is_instance_valid(command_output):
-					console_output.newline()
-					console_output.append_text("\n[i][color=#ffb0b0]\t%s[/color][/i]" % str(command_output))
-					clear()
-					return
-			"cvardir_empty":
-				var cvardir = services.CVars.find_cvars_from_string(new_text)[0]
-				command_output = "empty"
-				if is_instance_valid(command_output):
-					console_output.newline()
-					console_output.append_text("\n[i][color=#ffb0b0]\t%s[/color][/i]" % str(command_output))
-					clear()
-					return
-			_:
-				command_output = "unhandled type: " + active_suggestion.type
-				if is_instance_valid(command_output):
-					console_output.newline()
-					console_output.append_text("\n[i][color=#b0b0ff]\t%s[/color][/i]" % str(command_output))
-					clear()
-					return
-	#console_output.append_text("\n[color=b0ffb0]> %s[/color]\n" % new_text)
-	#command_output = Commands.run_command_from_string(new_text)
-#
-	#if command_output != ERR_QUERY_FAILED:
-		#console_output.newline()
-		#console_output.append_text("\n[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output))
-		#clear()
-		#return
-#
-	#var cvar = services.CVars.find_cvars_from_string(new_text)[0]
-	#if is_instance_valid(cvar):
-		##push_warning("cvar not found")
-		#console_output.newline()
-		#if cvar is CVar:
-			#console_output.append_text("\n[i][color=#b080f0]\t%s[/color][/i]"%\
-					#[cvar.get_path() + '.' + cvar.cvar_name])
-		#elif cvar is CVarDirectory:
-			#console_output.append_text("\n[i][color=#b0f080]\t%s[/color][/i]"%\
-					#[cvar.get_path() + '.' + cvar.directory_name])
-		#clear()
-		#return
+	print_rich("\n[color=b0ffb0]> %s[/color]\n" % new_text)
+	var command_output = Commands.run_command_from_string(new_text)
 
-			#console_output.append_text(cvar.cvar_name + " : " + str(cvar.value) + ' ('+str(cvar.value_type) + ')')
-	#console_output.newline()
+	if is_instance_valid(command_output):
+		print("Command output is: ")
+		console_output.newline()
+		print_rich("\n[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output))
+		clear()
+		return
+
+	var cvar = services.CVars.get_cvar_from_path(new_text)
+	if not is_instance_valid(cvar):
+		#print("Cvar doesn't exist.")
+		return
+
+	console_output.newline()
+	if cvar is CVar:
+		print("Cvar value is: ")
+		print_rich("\n[i][color=#b080f0]\t%s[/color][/i]"%\
+				[str(cvar.value)])
+	elif cvar is CVarDirectory:
+		print("CvarDir content is: ")
+		print_rich("\n[i][color=#b0f080]\t%s[/color][/i]"%\
+				[str(cvar.contents)])
+	clear()
 
 
 func _on_console_suggestions_item_selected(index: int) -> void:
