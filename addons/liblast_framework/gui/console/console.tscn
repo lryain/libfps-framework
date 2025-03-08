@@ -7,8 +7,8 @@
 
 [node name="Console" type="CanvasLayer" node_paths=PackedStringArray("console_input", "console_output")]
 script = ExtResource("1_ueenm")
-console_input = NodePath("Console/console_input")
-console_output = NodePath("Console/console_output")
+console_input = NodePath("Console/ConsoleInput")
+console_output = NodePath("Console/ConsoleOutput")
 
 [node name="Console" type="VBoxContainer" parent="."]
 anchors_preset = 15
@@ -21,7 +21,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 alignment = 2
 
-[node name="console_output" type="RichTextLabel" parent="Console" node_paths=PackedStringArray("log", "console_input")]
+[node name="ConsoleOutput" type="RichTextLabel" parent="Console" node_paths=PackedStringArray("log", "console_input")]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_default_cursor_shape = 1
@@ -32,12 +32,29 @@ deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 script = ExtResource("2_vj5va")
 log = NodePath("NativeLog")
-console_input = NodePath("../console_input")
+console_input = NodePath("../ConsoleInput")
 
-[node name="NativeLog" type="Node" parent="Console/console_output"]
+[node name="NativeLog" type="Node" parent="Console/ConsoleOutput"]
 script = ExtResource("3_xhy57")
 
-[node name="console_input" type="LineEdit" parent="Console" node_paths=PackedStringArray("console_output")]
+[node name="ScrollContainer" type="ScrollContainer" parent="Console"]
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Panel" type="PanelContainer" parent="Console/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ConsoleSuggestions" type="ItemList" parent="Console/ScrollContainer/Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+allow_search = false
+auto_height = true
+
+[node name="ConsoleInput" type="LineEdit" parent="Console" node_paths=PackedStringArray("console_output")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 8
@@ -46,7 +63,9 @@ clear_button_enabled = true
 caret_blink = true
 caret_force_displayed = true
 script = ExtResource("1_n78m8")
-console_output = NodePath("../console_output")
+console_output = NodePath("../ConsoleOutput")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="text_submitted" from="Console/console_input" to="Console/console_input" method="_on_text_submitted"]
+[connection signal="item_activated" from="Console/ScrollContainer/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_activated"]
+[connection signal="item_selected" from="Console/ScrollContainer/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_selected"]
+[connection signal="text_submitted" from="Console/ConsoleInput" to="Console/ConsoleInput" method="_on_text_submitted"]

@@ -26,6 +26,8 @@ static var tree_stack: Array[CVarTree] ## directory_name : CVarDirectory / cvar_
 static func _static_init() -> void:
 	# Get the first layer of config - hardcoded framework defaults
 	add_tree_to_stack(_get_default_cvar_tree())
+	print_debug("tree stack: ", tree_stack)
+	print_debug("base tree path map: ", tree_stack[0].path_map)
 
 	# Testing TREE overlays
 	var tree2 = CVarTree.new()
@@ -175,23 +177,40 @@ static func _get_default_cvar_tree() -> CVarTree:
 
 	# make sure the tree is ready to answer queries
 	new_tree.update_index()
+	#print_debug("base tree path map: ", new_tree.path_map)
 
 	return new_tree
 
 
 # TODO make it work with a stack of trees
-static func find_cvar(search_term: String):
+static func find_cvars_from_string(search_term: String) -> Array:
+	var searched_tree = tree_stack.back()
+
 	var matches : Array
-
-	var best_match_path : String
-	var best_match_score : float = -1
-
-	for match_path in tree_stack[0].path_map.keys():
+	for match_path in searched_tree.path_map.keys():
 		var score = search_term.similarity(match_path)
-		matches.append({score : match_path})
-		if score > best_match_score:
-			best_match_score = score
-			best_match_path = match_path
+		if score > 0:
+			var cvar = searched_tree.path_map[match_path]
+			var type : String
+			if cvar is CVar:
+				type = "cvar"
+			elif cvar is CVarDirectory:
+				type = "cvardir" if not cvar.contents.is_empty() else "cvardir_empty"
+
+			matches.append({
+				"score" : score,
+				"type" : type,
+				"name" : match_path,
+				})
+	if matches.is_empty():
+		return []
+
+	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
+	#print("CVar search matches (sorted): ")
+	#for m in matches:
+		#print(" · %.02f - %s" % [m[0], m[1]])
+
+	return matches
 
 
 # TODO: make sure this works with the tree stack

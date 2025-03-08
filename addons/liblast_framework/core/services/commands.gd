@@ -19,6 +19,31 @@ class Command:
 		description = in_description
 
 
+static func find_commands_from_string(search_term: String) -> Array:
+	var matches : Array[Dictionary]
+
+	for command in commands.keys():
+		# store all commands with their similarity score to the search term
+		var score = command.similarity(search_term)
+		if score > 0:
+			matches.append({
+				"score" : score,
+				"type" : "command",
+				"name" : command,
+				})
+
+	#assert(not matches.is_empty(), "There are no commands available to search through")
+	if matches.is_empty():
+		return []
+
+	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
+	#print("Command search matches (sorted): ")
+	#for m in matches:
+		#print(" · %.02f - %s" % [m[0], commands.find_key(m[1])])
+
+	return matches
+
+
 ## Executes a command
 static func run_command(command_name: StringName, args: Array) -> Variant:
 	if command_name not in commands:
@@ -44,8 +69,8 @@ static func run_command_from_string(input : String):
 
 	# Check if the command exists in the commands dictionary
 	if not command_name in commands:
-		push_error("Error: Command '%s' not recognized." % command_name)
-		return ERR_DOES_NOT_EXIST
+		#push_warning("Command '%s' not recognized." % command_name)
+		return ERR_QUERY_FAILED
 
 	var command: Command = commands[command_name]
 
@@ -54,7 +79,7 @@ static func run_command_from_string(input : String):
 		return command.description
 
 	# Execute the function with the arguments and pass over it's return value
-	run_command(command_name, args)
+	return run_command(command_name, args)
 
 
 func add_base_commands():
