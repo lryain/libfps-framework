@@ -1,9 +1,0 @@
-newmtl __TB_empty
-map_Kd textures/__TB_empty.png
-
-newmtl test1
-map_Kd textures/test1.png
-
-newmtl warning
-map_Kd textures/warning.png
-

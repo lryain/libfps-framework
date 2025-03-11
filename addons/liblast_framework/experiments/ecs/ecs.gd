@@ -12,13 +12,13 @@ var projectiles : Array[RID]
 
 class Projectile extends RefCounted:
 	var instance : RID
-	
+
 	var position : Vector3
 	var rotation : Vector3
 	var velocity : Vector3
-	
+
 	var mesh : ArrayMesh
-	
+
 	func _init():
 		mesh.get_rid()
 		instance = RenderingServer.instance_create()

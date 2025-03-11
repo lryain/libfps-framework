@@ -10,7 +10,7 @@ class_name GameMode
 
 
 @export_category("Rounds")
-## 
+##
 @export var use_rounds = false
 @export var rounds = 0
 @export var round_time = 0

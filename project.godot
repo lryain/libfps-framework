@@ -22,7 +22,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg", "res://addons/utilities/camera_preview/plugin.cfg")
+enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg")
 
 [file_customization]
 
@@ -190,3 +190,10 @@ console_suggest={
 
 anti_aliasing/quality/msaa_3d=2
 lights_and_shadows/positional_shadow/atlas_size=16384
+
+[shader_globals]
+
+world_noise={
+"type": "sampler3D",
+"value": "res://addons/liblast_framework/data/textures/environment/world_noise.tres"
+}

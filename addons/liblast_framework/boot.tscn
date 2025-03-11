@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://bsto06uwu3wy3"]
+[gd_scene load_steps=3 format=3 uid="uid://l2oecv4rb2lq"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/core/core.gd" id="1_55cym"]
 [ext_resource type="PackedScene" uid="uid://b1lrm1bbeayy8" path="res://addons/liblast_framework/gui/gui.tscn" id="2_stbve"]
