@@ -8,7 +8,7 @@ class_name WeaponProfile
 # Weapon Identity
 @export_group("Identity")
 @export var name: String
-@export var manufacturer: Faction
+#@export var manufacturer: Faction
 @export var model_code: String
 #@export var mesh: ArrayMesh
 @export var scene: PackedScene
