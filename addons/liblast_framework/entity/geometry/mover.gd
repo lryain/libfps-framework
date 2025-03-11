@@ -1,5 +1,5 @@
 class_name Mover
-extends Geometry
+extends AnimatableBody3D
 
 @onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
 
@@ -25,7 +25,7 @@ signal target_reached
 		if value == active:
 			return # skip non-updates
 		active = value
-		
+
 		if not debug_indicator:
 			return
 		update_debug_indicator_text()
@@ -51,12 +51,12 @@ func _physics_process(delta: float) -> void:
 		move_progress += delta / move_duration_seconds;
 	elif not active and move_progress > 0:
 		move_progress -= delta / move_duration_seconds;
-	
+
 	if move_progress == 0:
-		start_reached.emit() 
-	
+		start_reached.emit()
+
 	if move_progress == 1:
 		target_reached.emit()
-	
-	
+
+
 	move_progress = clampf(move_progress, 0, 1)

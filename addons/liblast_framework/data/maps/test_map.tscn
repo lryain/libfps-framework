@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
 [ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="4_rjk4v"]
-
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
@@ -44,11 +43,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_75v2h"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_f4o14"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tvwbk"]
-
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1c300"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_qrwv7")
@@ -64,12 +62,11 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_75v2h")
+shader_parameter/texture_emission = SubResource("ViewportTexture_f4o14")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_tvwbk")
-
+material = SubResource("ShaderMaterial_1c300")
 size = Vector2(3, 1.655)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]
@@ -81,7 +78,6 @@ preview_camera = NodePath("PreviewCamera")
 [node name="PreviewCamera" type="Camera3D" parent="."]
 transform = Transform3D(0.766213, 0, -0.642587, 0, 1, 0, 0.642587, 0, 0.766213, -10.4439, 5.27586, 1.42034)
 top_level = true
-current = true
 script = ExtResource("8_1cfq5")
 
 [node name="Environment" type="Node3D" parent="."]
@@ -126,13 +122,11 @@ mesh = SubResource("BoxMesh_g4vjc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("ConcavePolygonShape3D_jas34")
 
-[node name="LED" type="MeshInstance3D" parent="Computer"]
+[node name="LED" type="MeshInstance3D" parent="Computer" node_paths=PackedStringArray("connection")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.189853, 1.05109, 0.435171)
 mesh = SubResource("BoxMesh_x0bqh")
 script = ExtResource("4_cqn6b")
-
-[node name="LED" type="Node" parent="Computer/LED"]
-script = ExtResource("4_cqn6b")
+connection = NodePath("..")
 
 [node name="Display" parent="Computer" node_paths=PackedStringArray("connection") instance=ExtResource("6_eg46t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000811994, 2.54654, 0.140901)

@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://3mirwsrnfv8t"]
+[gd_scene load_steps=6 format=3 uid="uid://3mirwsrnfv8t"]
 
+[ext_resource type="Texture2D" uid="uid://cwd4lnnshxkoh" path="res://addons/liblast_framework/data/textures/test_card/test_card_720p.png" id="1_8h51x"]
 [ext_resource type="Script" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_e0gxy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rk10h"]
@@ -7,6 +8,7 @@ bg_color = Color(0.18, 0.18, 0.18, 1)
 
 [sub_resource type="SystemFont" id="SystemFont_iyp3w"]
 font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_lt5ch"]
 font = SubResource("SystemFont_iyp3w")
@@ -21,6 +23,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rk10h")
+
+[node name="TestCard720p" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_8h51x")
+stretch_mode = 3
 
 [node name="MissingContent" type="Label" parent="."]
 layout_mode = 1

@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 [ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
-[ext_resource type="PackedScene" uid="uid://dymqtpon8cetn" path="res://addons/liblast_framework/data/models/character/bot_2/bot_2.gltf" id="6_w6ktm"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_1/bot01.gltf" id="6_ocwt8"]
 
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_yvtyp"]
 
@@ -74,53 +74,9 @@ hand = 1
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
-[node name="bot_2" parent="." instance=ExtResource("6_w6ktm")]
-
-[node name="Skeleton3D" parent="bot_2/Skeleton" index="0"]
-bones/1/rotation = Quaternion(-0.0644764, 7.12024e-15, 0, 0.997919)
-bones/2/scale = Vector3(1, 1, 1)
-bones/3/rotation = Quaternion(-0.0126376, 1.192e-07, -1.50652e-09, 0.99992)
-bones/4/rotation = Quaternion(0.0541087, -2.38069e-07, 0, 0.998535)
-bones/5/rotation = Quaternion(-0.00960915, 1.19204e-07, 1.1455e-09, 0.999954)
-bones/6/rotation = Quaternion(-0.0103561, -7.14667e-15, -7.91161e-16, 0.999946)
-bones/7/rotation = Quaternion(-0.562648, -0.39189, -0.417004, 0.596621)
-bones/8/rotation = Quaternion(-0.403667, 0.637229, -0.42345, 0.50168)
-bones/8/scale = Vector3(1, 1, 1)
-bones/9/rotation = Quaternion(0.187141, 0.117194, -0.00597713, 0.975299)
-bones/9/scale = Vector3(1, 1, 1)
-bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127267, 0.999239)
-bones/11/rotation = Quaternion(-0.0429756, -0.00389133, -0.114312, 0.992507)
-bones/11/scale = Vector3(1, 1, 1)
-bones/12/rotation = Quaternion(0.28209, 0.00380144, -0.0861259, 0.955507)
-bones/13/rotation = Quaternion(-0.0753675, 7.58954e-09, -0.0158437, 0.99703)
-bones/13/scale = Vector3(1, 1, 1)
-bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
-bones/15/rotation = Quaternion(-0.403667, -0.637229, 0.42345, 0.50168)
-bones/15/scale = Vector3(1, 1, 1)
-bones/16/rotation = Quaternion(0.187141, -0.117194, 0.00597715, 0.975299)
-bones/16/scale = Vector3(1, 1, 1)
-bones/17/rotation = Quaternion(-0.0316019, 0.0228432, -0.00127267, 0.999239)
-bones/18/rotation = Quaternion(-0.0429757, 0.00389133, 0.114312, 0.992507)
-bones/19/rotation = Quaternion(0.28209, -0.00380141, 0.0861259, 0.955507)
-bones/19/scale = Vector3(1, 1, 1)
-bones/20/rotation = Quaternion(-0.0753675, -2.06669e-08, 0.0158437, 0.99703)
-bones/21/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
-bones/22/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
-bones/23/rotation = Quaternion(-0.152455, -0.793331, -0.285504, 0.515627)
-bones/23/scale = Vector3(1, 1, 1)
-bones/24/rotation = Quaternion(-0.152455, 0.793331, 0.285504, 0.515627)
-bones/24/scale = Vector3(1, 1, 1)
-bones/25/rotation = Quaternion(0.98801, 0.0148764, -0.00231485, 0.153657)
-bones/25/scale = Vector3(1, 1, 1)
-bones/26/rotation = Quaternion(0.0987718, 0.00189558, 0.0106818, 0.995051)
-bones/28/scale = Vector3(1, 1, 1)
-bones/30/rotation = Quaternion(0.98801, -0.0148764, 0.00231485, 0.153657)
-bones/30/scale = Vector3(1, 1, 1)
-bones/33/rotation = Quaternion(-5.54757e-08, 0.940742, -0.339123, -2.95314e-07)
-bones/33/scale = Vector3(1, 1, 1)
+[node name="bot01" parent="." instance=ExtResource("6_ocwt8")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_hqqxb")
-
-[editable path="bot_2"]

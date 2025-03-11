@@ -11,9 +11,9 @@ func _ready():
 	if target is Mover:
 		target.connect("start_reached", start)
 		target.connect("target_reached", finished)
-	
+
 func start():
 	pass
-	
+
 func finished():
 	pass
