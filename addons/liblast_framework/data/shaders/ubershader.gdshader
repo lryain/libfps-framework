@@ -80,7 +80,7 @@ group_uniforms;
 
 group_uniforms UdimVariants;
 uniform bool udim_variants = false;
-uniform int  udim_variants_active : hint_range(0,3) = 0;
+uniform int  udim_variants_active : hint_range(0,4) = 0;
 uniform int udim_variants_uv_channel : hint_range(0,5) = 1;
 uniform ivec2 udim_variants_direction = ivec2(1,0);
 
