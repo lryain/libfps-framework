@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://c82mumtesepdj"]
+[gd_scene load_steps=22 format=3 uid="uid://c82mumtesepdj"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="3_f5p3q"]
@@ -9,8 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
-[ext_resource type="Script" path="res://addons/liblast_framework/components/item/pickup/item_pickup.gd" id="8_jbujb"]
-[ext_resource type="PackedScene" uid="uid://2p40nbgorvs2" path="res://addons/liblast_framework/data/models/weapon/springmore.gltf" id="9_vl8k3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -43,10 +41,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_f4o14"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_mglxj"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1c300"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ilo0s"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_qrwv7")
@@ -62,14 +60,12 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_f4o14")
+shader_parameter/texture_emission = SubResource("ViewportTexture_mglxj")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_1c300")
+material = SubResource("ShaderMaterial_ilo0s")
 size = Vector2(3, 1.655)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_6pulc"]
 
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
 script = ExtResource("1_f8pe1")
@@ -133,12 +129,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000811994, 2.54654, 0.14090
 mesh = SubResource("QuadMesh_tlak1")
 skeleton = NodePath("../..")
 connection = NodePath("..")
-
-[node name="ItemPickup" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.12137)
-script = ExtResource("8_jbujb")
-scene = ExtResource("9_vl8k3")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemPickup"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("SphereShape3D_6pulc")

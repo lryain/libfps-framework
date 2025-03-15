@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://2p40nbgorvs2"
-path="res://.godot/imported/springmore.gltf-fdf4b385921c785040762086c987bf58.scn"
+uid="uid://d20lq060b8yfe"
+path="res://.godot/imported/bot01.gltf-3b0e97320458857d02a3ff59025d49c2.scn"
 
 [deps]
 
-source_file="res://addons/liblast_framework/data/models/weapon/springmore.gltf"
-dest_files=["res://.godot/imported/springmore.gltf-fdf4b385921c785040762086c987bf58.scn"]
+source_file="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf"
+dest_files=["res://.godot/imported/bot01.gltf-3b0e97320458857d02a3ff59025d49c2.scn"]
 
 [params]
 
