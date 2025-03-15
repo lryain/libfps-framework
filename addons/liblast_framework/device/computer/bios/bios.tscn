@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bwulmjtmvmvya"]
 
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="1_ptro2"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/computer/bios/bios.gd" id="2_3ckgb"]
+[ext_resource type="Script" uid="uid://pd3pt32hddjn" path="res://addons/liblast_framework/device/computer/bios/bios.gd" id="2_3ckgb"]
 
 [sub_resource type="Theme" id="Theme_tkq34"]
 default_font = ExtResource("1_ptro2")

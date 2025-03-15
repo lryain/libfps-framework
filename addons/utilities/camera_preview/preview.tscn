@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://ebj0snj4q4cs"]
 
-[ext_resource type="Script" path="res://addons/utilities/camera_preview/preview.gd" id="1_5n1ts"]
+[ext_resource type="Script" uid="uid://b0vcny1vfept1" path="res://addons/utilities/camera_preview/preview.gd" id="1_5n1ts"]
 [ext_resource type="Texture2D" uid="uid://bm0uvt864galh" path="res://addons/utilities/camera_preview/GuiResizerTopLeft.svg" id="2_6wjut"]
 [ext_resource type="Texture2D" uid="uid://t1c1o3r051yu" path="res://addons/utilities/camera_preview/GuiResizerTopRight.svg" id="3_imtgw"]
 [ext_resource type="Texture2D" uid="uid://bdyix6tje5fo3" path="res://addons/utilities/camera_preview/Pin.svg" id="4_beixk"]

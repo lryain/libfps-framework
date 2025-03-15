@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Faction" load_steps=3 format=3 uid="uid://brb7ykxgd1sxf"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/lore/worldbuilding/faction.gd" id="1_3gjtv"]
+[ext_resource type="Script" uid="uid://beedfwq6ifkii" path="res://addons/liblast_framework/lore/worldbuilding/faction.gd" id="1_3gjtv"]
 [ext_resource type="Texture2D" uid="uid://b7cgqgsk4pag1" path="res://addons/liblast_framework/lore/worldbuilding/corporations/golt.svg" id="1_qtu5u"]
 
 [resource]

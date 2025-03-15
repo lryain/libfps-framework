@@ -1,7 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://dfuxfilyi152p"]
 
-[ext_resource type="Texture2D" uid="uid://dwxmbyw4tq3t6" path="res://addons/liblast_framework/data/textures/test_card.svg" id="1_i6phn"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_mb752"]
+[ext_resource type="Script" uid="uid://bju00hiijscmc" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_mb752"]
+
+[sub_resource type="Resource" id="Resource_cvx7r"]
+metadata/__load_path__ = "res://addons/liblast_framework/data/textures/test_card.svg"
 
 [sub_resource type="SystemFont" id="SystemFont_yw5rk"]
 subpixel_positioning = 0
@@ -22,7 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_i6phn")
+texture = SubResource("Resource_cvx7r")
 expand_mode = 1
 
 [node name="NoConnection" type="Label" parent="."]

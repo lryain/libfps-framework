@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Faction" load_steps=3 format=3 uid="uid://cqautyaijoajx"]
 
 [ext_resource type="Texture2D" uid="uid://ckk5wrwh7v7l5" path="res://addons/liblast_framework/lore/worldbuilding/corporations/dnt_ballistics.svg" id="1_bxemb"]
-[ext_resource type="Script" path="res://addons/liblast_framework/lore/worldbuilding/faction.gd" id="1_jxscn"]
+[ext_resource type="Script" uid="uid://beedfwq6ifkii" path="res://addons/liblast_framework/lore/worldbuilding/faction.gd" id="1_jxscn"]
 
 [resource]
 script = ExtResource("1_jxscn")

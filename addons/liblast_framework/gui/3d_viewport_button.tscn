@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://bow4y2mk0731u"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/3d_viewport_button.gd" id="1_4w3hp"]
+[ext_resource type="Script" uid="uid://b8f8gt3ayy3cv" path="res://addons/liblast_framework/gui/3d_viewport_button.gd" id="1_4w3hp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4dhb2"]
 

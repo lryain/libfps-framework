@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://ckkm4y27v8dp6"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/entity/seat/vehicle_seat.gd" id="1_8rulg"]
+[ext_resource type="Script" uid="uid://cnmnx7k32yll1" path="res://addons/liblast_framework/entity/seat/vehicle_seat.gd" id="1_8rulg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d16bv"]
 

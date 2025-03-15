@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://6a8agta4he3o"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
-[ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
-[ext_resource type="Script" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
-[ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
+[ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
+[ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
+[ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
+[ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
+[ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
