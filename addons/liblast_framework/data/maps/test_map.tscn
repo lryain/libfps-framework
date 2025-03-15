@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://c82mumtesepdj"]
+[gd_scene load_steps=23 format=3 uid="uid://c82mumtesepdj"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="3_f5p3q"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
 [ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="4_rjk4v"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
+[ext_resource type="PackedScene" uid="uid://chsig3c4t7pbk" path="res://addons/liblast_framework/components/debug_indicator/debug_indicator.tscn" id="7_g2a1u"]
 [ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
 [ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
 
@@ -41,10 +42,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_mglxj"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_jhx7c"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ilo0s"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lg2x6"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_qrwv7")
@@ -60,11 +61,11 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_mglxj")
+shader_parameter/texture_emission = SubResource("ViewportTexture_jhx7c")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_ilo0s")
+material = SubResource("ShaderMaterial_lg2x6")
 size = Vector2(3, 1.655)
 
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
@@ -109,6 +110,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.4525)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("4_nku6c")
+
+[node name="DebugIndicator" parent="Computer" instance=ExtResource("7_g2a1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31656, 0)
+property_name = &"powered"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Computer"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

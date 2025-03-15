@@ -4,8 +4,6 @@ extends Device
 
 @export var device_list : Array[Device]
 @export var storage_drives : Array[StorageDrive]
-
-
 @export var powered := false
 
 signal powered_on
@@ -25,6 +23,7 @@ func switch_on():
 	powered_on.emit()
 	print("COMPUTER ON")
 
+
 func switch_off():
 	powered = false
 	powered_off.emit()
@@ -32,7 +31,7 @@ func switch_off():
 
 ## interact with a raycast:
 func interact(user : Character):
-	## something like 
+	## something like
 	if powered:
 		switch_off()
 	else:

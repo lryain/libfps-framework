@@ -1,9 +1,9 @@
 [gd_scene load_steps=4 format=3 uid="uid://chsig3c4t7pbk"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/helpers/debug_indicator.gd" id="1_2duct"]
+[ext_resource type="Script" path="res://addons/liblast_framework/components/debug_indicator/debug_indicator.gd" id="1_2duct"]
 
 [sub_resource type="Gradient" id="Gradient_0mjuk"]
-offsets = PackedFloat32Array(0.816514, 0.963303, 1)
+offsets = PackedFloat32Array(0.729682, 0.89576, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_4m6bm"]
@@ -16,6 +16,7 @@ fill_to = Vector2(0.5, 0)
 
 [node name="DebugIndicator" type="Node3D"]
 script = ExtResource("1_2duct")
+property_name = &"name"
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
 offset = Vector2(0, 23.355)
@@ -26,4 +27,4 @@ texture = SubResource("GradientTexture2D_4m6bm")
 [node name="Label3D" type="Label3D" parent="."]
 billboard = 1
 no_depth_test = true
-text = "DebugIndicator"
+text = "Debug Indicator"
