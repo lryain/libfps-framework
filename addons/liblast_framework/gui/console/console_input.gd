@@ -14,37 +14,55 @@ var item_icons = {
 }
 
 var active_suggestion: Dictionary
+var suggestions_tween : Tween
+var suggestion_count = 0
 
 
-func _input(event: InputEvent) -> void:
-	# is the user requesting a suggestion?
-	if event.is_action_pressed("console_suggest"):
-		get_tree().root.set_input_as_handled()
-		var suggestions = suggest(text)
-		if suggestions.is_empty():
-			%ConsoleSuggestions.hide()
-		else:
-			%ConsoleSuggestions.clear()
-			for suggestion in suggestions:
-				var icon : Texture2D = item_icons[suggestion.type]
-				%ConsoleSuggestions.add_item(suggestion.name, icon)
-				var item_index = %ConsoleSuggestions.get_item_count() - 1
-				%ConsoleSuggestions.set_item_metadata(item_index, suggestion)
-			%ConsoleSuggestions.show()
-			%ConsoleSuggestions.select(0)
-	# if there are no available suggestions, the rest is not relevant
-	if not %ConsoleSuggestions.visible:
-		return
+func update_suggestions():
+	get_tree().root.set_input_as_handled()
+	var suggestions = suggest(text)
 
-	if event.is_action_pressed("ui_cancel"):
+	if suggestions.is_empty():
 		%ConsoleSuggestions.hide()
-		self.grab_focus()
+	else:
+		%ConsoleSuggestions.clear()
+		for suggestion in suggestions:
+			
+			suggestion_count += 1
+			
+			var icon : Texture2D = item_icons[suggestion.type]
+			%ConsoleSuggestions.add_item(suggestion.name, icon)
+			var item_index = %ConsoleSuggestions.get_item_count() - 1
+			%ConsoleSuggestions.set_item_metadata(item_index, suggestion)
+		%ConsoleSuggestions.show()
+		
+		if is_instance_valid(suggestions_tween):
+			if suggestions_tween.is_running():
+				suggestions_tween.kill()
+
+		suggestions_tween = create_tween()
+		suggestions_tween.tween_property(%ConsoleSuggestions as ItemList, "custom_minimum_size", Vector2(0, 30 * min(suggestion_count, 8)), 0.25)
+		
+		%ConsoleSuggestions.select(0)
+		suggestion_count = 0
+
+
+func _input(event):
+	if event.is_action_pressed("ui_cancel"):
+		grab_focus()
+		
+		if is_instance_valid(suggestions_tween):
+			if suggestions_tween.is_running():
+				suggestions_tween.kill()
+		suggestions_tween = create_tween()
+		suggestions_tween.tween_property(%ConsoleSuggestions as ItemList, "custom_minimum_size", Vector2(0, 0), 0.25)
+		
+		suggestion_count = 0
 		return
 
 	if event.is_action_pressed("ui_text_caret_up") or\
 			event.is_action_pressed("ui_text_caret_down"):
 		%ConsoleSuggestions.grab_focus()
-		#Input.parse_input_event(event)
 		return
 
 	# is the user accepting a selected suggestion?
@@ -66,7 +84,6 @@ func _ready() -> void:
 
 
 func suggest(prompt: String) -> Array:
-
 	var matches = []
 	matches.append_array(services.Commands.find_commands_from_string(prompt))
 	matches.append_array(services.CVars.find_cvar_paths_from_string(prompt))
@@ -74,6 +91,7 @@ func suggest(prompt: String) -> Array:
 	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
 
 	return matches
+
 
 func _on_text_submitted(new_text: String):
 	if new_text.strip_edges().is_empty():
@@ -120,3 +138,7 @@ func _on_console_suggestions_item_activated(index: int) -> void:
 	%ConsoleSuggestions.hide()
 	grab_focus()
 	self.text_submitted.emit(text)
+
+
+func _on_text_changed(new_text):
+	update_suggestions()

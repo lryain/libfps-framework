@@ -46,7 +46,6 @@ size_flags_horizontal = 3
 unique_name_in_owner = true
 layout_mode = 2
 allow_search = false
-auto_height = true
 
 [node name="ConsoleInput" type="LineEdit" parent="Console" node_paths=PackedStringArray("console_output")]
 unique_name_in_owner = true
@@ -63,4 +62,5 @@ console_output = NodePath("../ConsoleOutput")
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="item_activated" from="Console/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_activated"]
 [connection signal="item_selected" from="Console/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_selected"]
+[connection signal="text_changed" from="Console/ConsoleInput" to="Console/ConsoleInput" method="_on_text_changed"]
 [connection signal="text_submitted" from="Console/ConsoleInput" to="Console/ConsoleInput" method="_on_text_submitted"]
