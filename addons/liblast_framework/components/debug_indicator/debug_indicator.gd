@@ -1,38 +1,57 @@
-#@tool
+@tool
 class_name DebugIndicator ## An entity Component that can visualize properties of entity that owns it
 extends Node3D
 
 @export var property_name: StringName:
 	set = _set_property_name
-#@export var property_color_map: Dictionary
-#@export var property_text_map: Dictionary
-
 @export var property_format_string: String = "%s"
 @export var update_frequency: int = 15
 
+
+var dot_textures = [\
+		preload("res://addons/liblast_framework/components/debug_indicator/circle_01.tres"),
+		preload("res://addons/liblast_framework/components/debug_indicator/circle_02.tres"),
+		]
+
+
 var watcher_tween : Tween
-
+var dot_tween : Tween
 var property_type: Variant.Type
-
 var entity_name: String
 
 var label_text : String = "? : ?":
 	set(value):
+		if label_text == value:
+			return
 		label_text = value
 		$Label3D.text = label_text
 
+		# Animate dot to indicate momentary change
+
+		if is_instance_valid(dot_tween):
+			if dot_tween.is_running():
+				dot_tween.kill()
+
+		$Sprite3D.texture = dot_textures[1] # set texture that indicates change
+
+		dot_tween = create_tween()
+		dot_tween.tween_interval(1.0 / float(update_frequency))
+		dot_tween.chain()
+		dot_tween.tween_property($Sprite3D, "texture", dot_textures[0], 0) # reset to base texture
+		dot_tween.play()
+
 var dot_color : Color = Color.WHITE:
 	set(value):
-		#if value == label_text:
-			#return
+		if value == dot_color:
+			return
 		dot_color = value
 		$Sprite3D.modulate = dot_color
 
-#var gradient: Gradient
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	property_name = property_name # trigger the setter
+	$Sprite3D.texture = dot_textures[0] # set base texture
 
 
 func _set_property_name(value):
@@ -65,10 +84,11 @@ func _poll_property(_idx: int) -> void:
 	var value = get_parent_node_3d().get(property_name)
 	label_text = ("%s.%s : " + property_format_string) % [entity_name, property_name, value]
 
-	if value == true:
-		dot_color = Color.GREEN
-	elif value == false:
-		dot_color = Color.RED
+	if typeof(value) == TYPE_BOOL:
+		if value == true:
+			dot_color = Color.GREEN
+		elif value == false:
+			dot_color = Color.RED
 	elif value == null:
 		dot_color = Color.BLACK
 	elif typeof(value) == TYPE_INT:
@@ -77,25 +97,5 @@ func _poll_property(_idx: int) -> void:
 		dot_color = Color.DARK_VIOLET if not value.is_zero_approx() else Color.GRAY
 	elif typeof(value) == TYPE_STRING:
 		dot_color = Color.LIGHT_SALMON if not value.is_empty() else Color.GRAY
-
-	#if property_type in [TYPE_INT, TYPE_FLOAT]:
-		#var matches : Array[Dictionary]
-		#for i in property_color_map.keys():
-			#matches.append({
-				#"color" : property_color_map[i],
-				#"distance" : value - i
-			#})
-#
-		#matches.sort_custom(func(a,b): return true if abs(a.distance) < abs(b.distance) else false)
-		#var grad = Gradient.new()
-		#grad.interpolation_color_space = Gradient.GRADIENT_COLOR_SPACE_OKLAB
-		#grad.add_point(0, matches[0].color)
-		#grad.add_point(1, matches[1].color)
-		#var color = grad.sample((matches[0].distance - matches[1].distance) / (matches[0].distance + matches[1].distance))
-		#dot_color = color
-	#else: # elif property_type in [TYPE_BOOL, TYPE_STRING]:
-		#if property_color_map.find_key(value):
-			#dot_color = property_color_map[value]
-		#else:
-			#push_error("Debug Indicator of %s: cannot map property value to color" % get_parent_node_3d().name)
-	#else:
+	else:
+		dot_color = Color.LIGHT_STEEL_BLUE

@@ -1,18 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://chsig3c4t7pbk"]
+[gd_scene load_steps=3 format=3 uid="uid://chsig3c4t7pbk"]
 
 [ext_resource type="Script" path="res://addons/liblast_framework/components/debug_indicator/debug_indicator.gd" id="1_2duct"]
-
-[sub_resource type="Gradient" id="Gradient_0mjuk"]
-offsets = PackedFloat32Array(0.729682, 0.89576, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_4m6bm"]
-gradient = SubResource("Gradient_0mjuk")
-width = 24
-height = 24
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
+[ext_resource type="Texture2D" uid="uid://5ycmo0ipykid" path="res://addons/liblast_framework/components/debug_indicator/circle_01.tres" id="2_slg4r"]
 
 [node name="DebugIndicator" type="Node3D"]
 script = ExtResource("1_2duct")
@@ -22,7 +11,7 @@ property_name = &"name"
 offset = Vector2(0, 23.355)
 billboard = 1
 no_depth_test = true
-texture = SubResource("GradientTexture2D_4m6bm")
+texture = ExtResource("2_slg4r")
 
 [node name="Label3D" type="Label3D" parent="."]
 billboard = 1

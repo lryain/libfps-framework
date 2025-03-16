@@ -42,10 +42,10 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_jhx7c"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_32cgq"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lg2x6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7tp4"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_qrwv7")
@@ -61,11 +61,11 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_jhx7c")
+shader_parameter/texture_emission = SubResource("ViewportTexture_32cgq")
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_lg2x6")
+material = SubResource("ShaderMaterial_b7tp4")
 size = Vector2(3, 1.655)
 
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
@@ -104,6 +104,18 @@ skeleton = NodePath("../../..")
 shape = SubResource("ConvexPolygonShape3D_gjnum")
 
 [node name="Character" parent="." instance=ExtResource("3_f5p3q")]
+
+[node name="DebugIndicator" parent="Character" instance=ExtResource("7_g2a1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0664388, -3.83842)
+property_name = &"velocity"
+
+[node name="DebugIndicator3" parent="Character" instance=ExtResource("7_g2a1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00451875, -1.14726, -3.83842)
+property_name = &"position"
+
+[node name="DebugIndicator2" parent="Character" instance=ExtResource("7_g2a1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0119555, -0.591882, -3.83842)
+property_name = &"rotation"
 
 [node name="Computer" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.4525)
