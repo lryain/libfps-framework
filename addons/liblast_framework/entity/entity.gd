@@ -1,3 +1,4 @@
+## Entity is an object that exists in the Game World and posesses a variable state
 class_name Entity
 extends Node
 
@@ -9,7 +10,7 @@ extends Node
 @export_range(0, 64) var networking_priority : int
 
 
-## current state of the WorldObject
+## current state of the Entity
 var state : Dictionary
 
 
@@ -23,6 +24,8 @@ func _init():
 	"rot" : &"rotation",
 	"scl" : &"scale",
 }
+
+@export_node_path("AcceptDialog") var test
 
 
 
