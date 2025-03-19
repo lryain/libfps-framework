@@ -101,9 +101,9 @@ func process_commandline_arguments():
 				pos = Vector2i(coords[0] as int, coords[1] as int)
 				size = Vector2i(coords[2] as int, coords[3] as int)
 
-			if pos != Vector2i.ZERO:
-				print("Setting window position to %s " % [pos])
-				DisplayServer.window_set_position(pos)
 			if size != Vector2i.ZERO:
 				print("Setting window size to %s " % [size])
 				DisplayServer.window_set_size(size)
+			if pos != Vector2i.ZERO:
+				print("Setting window position to %s " % [pos])
+				DisplayServer.window_set_position(pos)
