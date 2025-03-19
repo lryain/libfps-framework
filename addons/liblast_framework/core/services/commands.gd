@@ -88,7 +88,7 @@ func add_base_commands():
 	add_command("join", join, 2, 1, "Start a client and join a remote game under a given IP address (and port)")
 	add_command("host", host, 2, 1, "Start a server on a specified map")
 	add_command("leave", leave, 1, 0, "Leave current game, optionally specifying a reason")
-	add_command("get_window_coords", get_window_coords, 0, 0, "Prints position and size of the window that can be used with --coords launch argument")
+	add_command("get_window_rect", get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
 
 
 func _ready():
@@ -190,8 +190,8 @@ func leave(reason: String = "unknown") -> void:
 	current_game = null
 
 
-func get_window_coords(_arg) -> void:
-	print("Window position and size:\n--coords %d,%d,%d,%d" % [
+func get_window_rect(_arg) -> void:
+	print_rich("Window position and size:\n--rect %d,%d,%d,%d" % [
 			DisplayServer.window_get_position().x,
 			DisplayServer.window_get_position().y,
 			DisplayServer.window_get_size().x,

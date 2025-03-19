@@ -72,12 +72,11 @@ func _init() -> void:
 	await ready
 
 	process_commandline_arguments()
-
-	start_game()
+	spawn_gui()
 
 
 ## instantiates the main scene of the game under core
-func start_game():
+func spawn_gui():
 	var entry_point = entry_point_scene.instantiate()
 	entry_point.services = services
 	add_child(entry_point)
@@ -86,24 +85,50 @@ func start_game():
 func process_commandline_arguments():
 	var args = OS.get_cmdline_args()
 	#print("CMD ARGS: ", args)
+
+	var pos: Vector2i
+	var size: Vector2i
+
+	var command: String
+	var command_arg: String
+
 	for arg in args:
-		if arg.begins_with("--pos") or arg.begins_with("--size") or arg.begins_with("--coords"):
-			var coords = args[args.find(arg) + 1].split_floats(",", false)
-
-			var pos: Vector2i
-			var size: Vector2i
-
-			if arg.begins_with("--pos"):
+		match arg:
+			## WINDOW COMMANDS
+			"--pos":
+				var coords = args[args.find(arg) + 1].split_floats(",", false)
 				pos = Vector2i(coords[0] as int, coords[1] as int)
-			if arg.begins_with("--size"):
+			"--size":
+				var coords = args[args.find(arg) + 1].split_floats(",", false)
 				size = Vector2i(coords[0] as int, coords[1] as int)
-			if arg.begins_with("--coords"): # the above two in one
+			"--rect": # the above two in one
+				var coords = args[args.find(arg) + 1].split_floats(",", false)
 				pos = Vector2i(coords[0] as int, coords[1] as int)
 				size = Vector2i(coords[2] as int, coords[3] as int)
+			## GAME COMMANDS
+			"--dedicated-host":
+				command = "dedicated_host"
+				command_arg = args[args.find(arg) + 1]
+			"--host":
+				command = "host"
+				command_arg = args[args.find(arg) + 1]
+			"--join":
+				command = "join"
+				command_arg = args[args.find(arg) + 1]
+			"_":
+				pass
 
-			if size != Vector2i.ZERO:
-				print("Setting window size to %s " % [size])
-				DisplayServer.window_set_size(size)
-			if pos != Vector2i.ZERO:
-				print("Setting window position to %s " % [pos])
-				DisplayServer.window_set_position(pos)
+	if size != Vector2i.ZERO:
+		print("Setting window size to %s " % [size])
+		DisplayServer.window_set_size(size)
+	if pos != Vector2i.ZERO:
+		print("Setting window position to %s " % [pos])
+		DisplayServer.window_set_position(pos)
+
+	if command:
+		# HACK the window title change gets reverted unless delayed here
+		await get_tree().process_frame
+		DisplayServer.window_set_title("Liblast Framework | %s" % \
+				[command.to_upper().replace("-", " ")])
+
+		services.Commands.run_command_from_string(command + " " + command_arg)
