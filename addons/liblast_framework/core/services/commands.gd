@@ -4,7 +4,7 @@ class_name Commands
 
 static var commands: Dictionary = {}
 
-var current_game: Game = null
+var current_game: Game
 
 class Command:
 	var function : Callable
@@ -119,10 +119,10 @@ static func remove_command(command_name : StringName) -> void:
 func quit(arg):
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 
-	if current_game is Game and not force:
+	if current_game and not force:
 		print("Cannot quit while a game is in progress. Add --force / -f argument to override.")
 		return
-	elif current_game is Game and force:
+	elif current_game and force:
 		leave("user closed application")
 		get_tree().quit()
 	elif current_game == null:
@@ -130,6 +130,10 @@ func quit(arg):
 
 
 func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
+	if current_game:
+		print("Cannot join a new game, another game is in progress! Leave game first.")
+		return null
+
 	var game = Game.new(Game.Role.CLIENT, {
 		"server_addr": addr,
 		"port": port,
@@ -142,18 +146,27 @@ func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
 	return game
 
 
-func play(what: String) -> Game:
+func find_map_path_from_string(what: String) -> String:
 	var map_path = Map.find_map(what)
 
 	if map_path is not String:
 		push_error("Play: can't find map: %s" % error_string(map_path))
-		return
+		return ""
 
 	if map_path.is_empty():
 		push_error("Cannot find a map to play %s" % what)
+		return ""
+
+	return map_path
+
+
+func play(what: String) -> Game:
+	if current_game is Game:
+		print("Cannot play a new game, another game is in progress! Leave game first.")
+		return null
 
 	var game = Game.new(Game.Role.SINGLE, {
-		"map" : map_path
+		"map_path" : find_map_path_from_string(what),
 		})
 
 	game.name = "SinglePlayerGame"
@@ -163,13 +176,14 @@ func play(what: String) -> Game:
 	return game
 
 
-func host(server_name: String = "my_game_server", port: int = Game.DEFAULT_PORT) -> Game:
+func host(what: String, port: int = Game.DEFAULT_PORT) -> Game:
 	if current_game is Game:
-		print("Cannot host a new game, another game is in progress!")
+		print("Cannot host a new game, another game is in progress! Leave game first.")
 		return null
 
 	var game = Game.new(Game.Role.SERVER, {
-		"server_name": server_name,
+		"map_path": find_map_path_from_string(what),
+		"server_name": "Liblast Framework Game Server",
 		"port": port,
 		})
 

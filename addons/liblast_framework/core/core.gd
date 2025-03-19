@@ -115,7 +115,10 @@ func process_commandline_arguments():
 			"--join":
 				command = "join"
 				command_arg = args[args.find(arg) + 1]
-			"_":
+			"--play":
+				command = "play"
+				command_arg = args[args.find(arg) + 1]
+			_:
 				pass
 
 	if size != Vector2i.ZERO:
