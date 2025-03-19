@@ -29,7 +29,6 @@ func load_and_spawn_map():
 
 	var map_scene = load(map_path)
 
-
 	if map_scene is not PackedScene:
 		push_error("Map failed to load from file %s" % map_path)
 		return ERR_FILE_NOT_FOUND
@@ -73,7 +72,7 @@ func _init(role: Role, params: Dictionary):
 			load_and_spawn_map()
 		Role.CLIENT:
 			multiplayer_peer = ENetMultiplayerPeer.new()
-			multiplayer_peer.create_client(params.address, params.port)
+			multiplayer_peer.create_client(params.server_addr, params.port)
 		Role.SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			multiplayer_peer.create_server(params.port)
