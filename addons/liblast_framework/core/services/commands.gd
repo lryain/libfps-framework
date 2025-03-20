@@ -53,7 +53,8 @@ static func run_command(command_name: StringName, args: Array) -> Variant:
 
 	if args.size() < command.required:
 		# Handle the case where not enough arguments were provided
-		push_error("Error: The command requires at least %d arguments." % command.required)
+		Logger.log("Error: The command requires at least %d arguments." % command.required,\
+				Logger.MessageType.ERROR)
 		return ERR_INVALID_PARAMETER
 
 	return command.function.callv(args)
@@ -89,6 +90,7 @@ func add_base_commands():
 	add_command("host", host, 2, 1, "Start a server on a specified map")
 	add_command("leave", leave, 1, 0, "Leave current game, optionally specifying a reason")
 	add_command("get_window_rect", get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
+	add_command("help", leave, 1, 0, "Prints information about using the Console, it's commands etc.")
 
 
 func _ready():
@@ -120,7 +122,8 @@ func quit(arg):
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 
 	if current_game and not force:
-		print("Cannot quit while a game is in progress. Add --force / -f argument to override.")
+		Logger.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
+				Logger.MessageType.WARNING)
 		return
 	elif current_game and force:
 		leave("user closed application")
@@ -131,7 +134,8 @@ func quit(arg):
 
 func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
 	if current_game:
-		print("Cannot join a new game, another game is in progress! Leave game first.")
+		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
+				Logger.MessageType.WARNING)
 		return null
 
 	var game = Game.new(Game.Role.CLIENT, {
@@ -150,11 +154,14 @@ func find_map_path_from_string(what: String) -> String:
 	var map_path = Map.find_map(what)
 
 	if map_path is not String:
-		push_error("Play: can't find map: %s" % error_string(map_path))
+		Logger.log("Play: can't find map: %s" % error_string(map_path),\
+				Logger.MessageType.ERROR)
 		return ""
 
 	if map_path.is_empty():
-		push_error("Cannot find a map to play %s" % what)
+		Logger.log("Cannot find a map to play %s" % what,\
+				Logger.MessageType.ERROR)
+
 		return ""
 
 	return map_path
@@ -162,7 +169,8 @@ func find_map_path_from_string(what: String) -> String:
 
 func play(what: String) -> Game:
 	if current_game is Game:
-		print("Cannot play a new game, another game is in progress! Leave game first.")
+		Logger.log("Cannot play a new game, another game is in progress! Leave game first.",\
+				Logger.MessageType.WARNING)
 		return null
 
 	var game = Game.new(Game.Role.SINGLE, {
@@ -178,7 +186,8 @@ func play(what: String) -> Game:
 
 func host(what: String, port: int = Game.DEFAULT_PORT) -> Game:
 	if current_game is Game:
-		print("Cannot host a new game, another game is in progress! Leave game first.")
+		Logger.log("Cannot host a new game, another game is in progress! Leave game first.",\
+				Logger.MessageType.WARNING)
 		return null
 
 	var game = Game.new(Game.Role.SERVER, {
@@ -197,17 +206,18 @@ func host(what: String, port: int = Game.DEFAULT_PORT) -> Game:
 
 func leave(reason: String = "unknown") -> void:
 	if current_game == null:
-		print("No game in progress, cannot leave!")
+		Logger.log("No game in progress, cannot leave!",\
+				Logger.MessageType.WARNING)
 		return
 
 	current_game.leave(reason)
 	current_game = null
 
 
-func get_window_rect(_arg) -> void:
-	print_rich("Window position and size:\n--rect %d,%d,%d,%d" % [
+func get_window_rect() -> void:
+	Logger.log("Window position and size:\n--rect %d,%d,%d,%d" % [
 			DisplayServer.window_get_position().x,
 			DisplayServer.window_get_position().y,
 			DisplayServer.window_get_size().x,
 			DisplayServer.window_get_size().y,
-			])
+			], Logger.MessageType.INFO)

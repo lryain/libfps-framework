@@ -15,7 +15,7 @@ var services_path = "res://addons/liblast_framework/core/services/"
 var service_paths : Array = [
 	"commands.gd",
 	"cvars.gd",
-	"logger.gd", # STUB
+	"logger.gd",
 	"pool.gd", # STUB
 	"stats.gd", # STUB
 	"storage.gd", # STUB
@@ -28,7 +28,7 @@ static var services : Dictionary
 
 
 func _init() -> void:
-	print_rich("[b]initializing...[/b]")
+	Logger.log("[b]initializing...[/b]", Logger.MessageType.INFO)
 
 	var lf_ver : String = "%d.%d.%d" % [
 			LF_VERSION.major,
@@ -39,14 +39,14 @@ func _init() -> void:
 	var game_ver = ProjectSettings.get_setting_with_override("application/config/version")
 	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
 
-	print("Liblast framework v. %s" % [lf_ver])
+	Logger.log("Liblast framework v. %s" % [lf_ver], Logger.MessageType.INFO)
 
 	if game_name:
-		print("%s" % [game_name])
+		Logger.log("%s" % [game_name])
 	if game_ver:
-		print("v. %s" % [game_ver])
+		Logger.log("v. %s" % [game_ver])
 
-	print("loading core services...")
+	Logger.log("loading core services...", Logger.MessageType.INFO)
 
 	var errors : int = 0
 
@@ -60,7 +60,8 @@ func _init() -> void:
 			add_child(node)
 			services[component_name] = node
 		else:
-			push_error("FAILED to load service from path %s " % [[i]])
+			Logger.log("FAILED to load service from path %s " % [[i]],\
+					Logger.MessageType.ERROR)
 			errors += 1
 
 	assert(errors == 0, "%d errors occured while loading core services" % [errors])
@@ -122,10 +123,10 @@ func process_commandline_arguments():
 				pass
 
 	if size != Vector2i.ZERO:
-		print("Setting window size to %s " % [size])
+		Logger.log("Setting window size to %s " % [size], Logger.MessageType.INFO)
 		DisplayServer.window_set_size(size)
 	if pos != Vector2i.ZERO:
-		print("Setting window position to %s " % [pos])
+		Logger.log("Setting window position to %s " % [pos], Logger.MessageType.INFO)
 		DisplayServer.window_set_position(pos)
 
 	if command:
