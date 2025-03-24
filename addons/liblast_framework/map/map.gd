@@ -19,9 +19,9 @@ var global_radio = RadioChannel.new()
 
 
 static func _static_init() -> void:
-	print("STATIC Map.gd - discovering maps")
+	Logger.log("STATIC Map.gd - discovering maps", Logger.MessageType.INFO)
 	discover_maps()
-	print("Discovered maps:")
+	Logger.log("Discovered maps:")
 	print(map_scene_files)
 
 
@@ -47,10 +47,12 @@ static func find_map(searched_map_name : String):
 			best_match_score = score
 			best_match_map = map_name
 
-	print("Find Map matches: %s" % str(matches))
+	Logger.log("Find Map matches: %s" % str(matches), Logger.MessageType.SUCCESS)
+
 
 	if best_match_score == 0:
 		return ERR_DOES_NOT_EXIST
+		Logger.log("No matching map found for \"%s\"" % str(searched_map_name), Logger.MessageType.ERROR)
 
 	return map_scene_files[best_match_map]
 

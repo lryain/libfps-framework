@@ -48,6 +48,19 @@ func _ready() -> void:
 	%CVarProperties.hide()
 	%CVarTreeLayerList.hide()
 
+	%CVarType.clear()
+
+
+	# add all variant types to the CVarType dropdown
+	var type_idx: int = 1
+	while true:
+		var variant = type_convert(1,type_idx)
+		if variant != null:
+			%CVarType.add_item(type_string(typeof(variant)))
+			type_idx += 1
+		else:
+			break
+
 	# need to wait for services to get populated from outside
 	while services.is_empty():
 		await get_tree().process_frame

@@ -2,12 +2,39 @@
 class_name Logger
 extends CoreService
 
-enum MessageType {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, MAX}
+enum MessageType {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, PASSTHROUGH, MAX}
+
+## An invisible prefix character that is usedfor all messages printed to stdout through the Logger service
+## The NativeLog LogSource uses that character to avoid Logger's rich_print() to get fed back to Logger again
+const INVISIBLE_PREFIX = char(1)
 
 ## Multiplayer API override; GameState should set this
+static var instance_identifier : String
 static var _multiplayer : MultiplayerAPI
 
-static var _log_history : PackedStringArray
+static var _log_history : Array[Dictionary]
+
+#static var message_prefix_by_type: Dictionary = {
+	#MessageType.NONE: " · ",
+	#MessageType.INFO: '[color=80a0ff][ℹ][/color]',
+	#MessageType.WARNING: "[color=ffa020][!][/color]",
+	#MessageType.QUESTION: "[color=20ff2f][?][/color]",
+	#MessageType.ERROR: "[color=ff2020][x][/color]",
+	#MessageType.SUCCESS: "[color=20ff80][✓][/color]",
+	#MessageType.PANIC: "[color=ff2020][💀]",
+	#MessageType.PASSTHROUGH: "[color=808080] - [/color]",
+	#}
+
+	#MessageType.NONE: " ",
+	#MessageType.INFO: "ℹ",
+	#MessageType.WARNING: "❗",
+	#MessageType.QUESTION: "❔",
+	#MessageType.ERROR: "❌",
+	#MessageType.SUCCESS: "✅",
+	#MessageType.PANIC: "🔥",
+	#MessageType.PASSTHROUGH: "⌁",
+
+
 
 #signal message_logged(message: String, message_type: MessageType)
 
@@ -24,26 +51,25 @@ func set_multiplayer(new_multiplayer: MultiplayerAPI):
 	_multiplayer = new_multiplayer
 
 
-static func _get_message_type_symbol(message_type : MessageType) -> String:
-	match message_type:
-		MessageType.NONE:
-			return "·"
-		MessageType.INFO:
-			return "ℹ"
-		MessageType.WARNING:
-			return "❕"
-		MessageType.QUESTION:
-			return "❔"
-		MessageType.ERROR:
-			return "❌"
-		MessageType.SUCCESS:
-			return "✅"
-		MessageType.PANIC:
-			return "🔥"
-		_:
-			return " "
+static func _get_message_type_style(message_type : MessageType) -> Dictionary:
+	if CVars.get_cvar_from_path("core.logs.styles.style_name") != null:
+		var style_name = str(MessageType.keys()[message_type]).to_lower()
+		var style = {
+			"prefix": CVars.get_cvar_from_path("core.logs.styles.%s.prefix" % style_name).value,
+			"color": CVars.get_cvar_from_path("core.logs.styles.%s.color" % style_name).value,
+			"bold": CVars.get_cvar_from_path("core.logs.styles.%s.bold" % style_name).value,
+			"italic": CVars.get_cvar_from_path("core.logs.styles.%s.italic" % style_name).value,
+		}
+		return style
+	else:
+		return {
+			"prefix": "   ",
+			"color": Color.GRAY,
+			"bold": false,
+			"italic": false,
+			}
 
-		# Other possibly useful symbols: ❎❌❌🕱✅☑🗹🛈ℹ❗❕◉◎⌁⚡
+# Other possibly useful symbols: ❎❌❌🕱✅☑🗹🛈ℹ❗❕◉◎⌁⚡
 
 
 static func log(what : Variant, message_type := MessageType.NONE) -> void:
@@ -57,37 +83,66 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 		pid = -1
 
 	var log_color : Color
-	var log_prefix : String
+	var log_instance_id : String
 
 	match pid:
 		-1: # OFFLINE
 			log_color = Color.WHITE_SMOKE
-			log_prefix = ""
+			log_instance_id = instance_identifier
 		1: # SERVER
 			log_color = Color.MEDIUM_VIOLET_RED
-			log_prefix = "SRV"
+			log_instance_id = "SRV"
 		_: # CLIENT
 			log_color = _get_color_from_pid(pid)
-			log_prefix = str(pid).left(3)
+			log_instance_id = str(pid).left(3)
 
 	# Convert the log message to a string, trying to do a clean job
 	var args : Array = []
-	args.append(log_color.to_html(false)) # color
-	args.append(_get_message_type_symbol(message_type))
-	args.append(log_prefix)
+
+	var style = _get_message_type_style(message_type)
+
+	args.append(style.prefix) # 1 prefix
+	args.append(log_color.to_html(false)) # 2 color
+	args.append(log_instance_id) # 3 ID
 	var msg : String = ''
 	if what is Array:
 		for i in what:
 			msg += str(str(i).strip_edges()) + ' '
 	else:
-		msg = str(what)
+		msg = str(what) # core message
+
+	# adding styling to the message
+	msg = "[color=%s]%s[/color]" % [msg, style.color]
+	if style.bold:
+		msg = "[b]%s[/b]" % msg
+	if style.italic:
+		msg = "[i]%s[/i]" % msg
 	msg.strip_edges()
 
-	args.append(msg)
+	args.append(msg) # message
 
-	var final_msg = "[color=%s]%c [b]%s[/b] [i]%s" % args
+	var final_msg
+	if args.is_empty():
+		final_msg = msg
+	else:			#1			#2			#3																		#4
+		final_msg = ("%s[color=%s]" + (" [b]%s[/b][/color]" if not log_instance_id.is_empty() else "%s[/color]") + " %s") % args
 
-	_log_history.append(final_msg)
-	print_rich(final_msg)
+	_log_history.append({"message": final_msg, "message_type": message_type})
+	print_rich(INVISIBLE_PREFIX + final_msg)
 
 	#message_logged.emit(final_msg, message_type)
+
+func _ready() -> void:
+	super()
+	self.log("self-test following:", MessageType.NONE)
+	_self_test()
+
+
+func _self_test():
+	self.log("None type message test", MessageType.NONE)
+	self.log("Info type message test", MessageType.INFO)
+	self.log("Warning type message test", MessageType.WARNING)
+	self.log("Question type message test", MessageType.QUESTION)
+	self.log("Error type message test", MessageType.ERROR)
+	self.log("Succcess type message test", MessageType.SUCCESS)
+	self.log("Panic message test", MessageType.PANIC)

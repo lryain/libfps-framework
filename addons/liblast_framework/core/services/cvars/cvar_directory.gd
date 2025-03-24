@@ -22,6 +22,11 @@ func _init(parent_tree: CVarTree, directory_name: StringName, description: Strin
 	self.parent_tree = parent_tree
 
 
+func with(what) -> CVarDirectory:
+	add(what)
+	return self
+
+
 func add(what):
 	var items : Array
 	if what is Array:

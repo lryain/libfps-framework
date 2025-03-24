@@ -10,7 +10,7 @@ const SUPPORTED_PROTOCOL_VERSION : int = 1
 
 var game_state_scene_path := "res://system/game/game_state.tscn"
 var game_state_scene : PackedScene
-var game_state : GameState
+var game_state : Game
 var map_ready := false
 
 

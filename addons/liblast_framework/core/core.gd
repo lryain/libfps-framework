@@ -28,7 +28,7 @@ static var services : Dictionary
 
 
 func _init() -> void:
-	Logger.log("[b]initializing...[/b]", Logger.MessageType.INFO)
+	#Logger.log("[b]initializing...[/b]", Logger.MessageType.INFO)
 
 	var lf_ver : String = "%d.%d.%d" % [
 			LF_VERSION.major,
@@ -41,10 +41,10 @@ func _init() -> void:
 
 	Logger.log("Liblast framework v. %s" % [lf_ver], Logger.MessageType.INFO)
 
-	if game_name:
-		Logger.log("%s" % [game_name])
-	if game_ver:
-		Logger.log("v. %s" % [game_ver])
+	#if game_name:
+		#Logger.log("%s" % [game_name])
+	#if game_ver:
+		#Logger.log("v. %s" % [game_ver])
 
 	Logger.log("loading core services...", Logger.MessageType.INFO)
 
@@ -110,15 +110,27 @@ func process_commandline_arguments():
 			"--dedicated-host":
 				command = "dedicated_host"
 				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "DSV"
 			"--host":
 				command = "host"
 				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "SRV"
 			"--join":
 				command = "join"
 				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "CLN"
 			"--play":
 				command = "play"
 				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "LCL"
+			"--id":
+				command_arg = args[args.find(arg) + 1]
+				Logger.instance_identifier = command_arg
+				Logger.log("Setting instance identifier to [b]%s[/b] " % [command_arg], Logger.MessageType.INFO)
 			_:
 				pass
 
@@ -132,7 +144,7 @@ func process_commandline_arguments():
 	if command:
 		# HACK the window title change gets reverted unless delayed here
 		await get_tree().process_frame
-		DisplayServer.window_set_title("Liblast Framework | %s" % \
-				[command.to_upper().replace("-", " ")])
+		DisplayServer.window_set_title("Liblast Framework | %s%s" % \
+				[command.to_upper().replace("-", " "), "" if Logger.instance_identifier.is_empty() else " | id: " + Logger.instance_identifier])
 
 		services.Commands.run_command_from_string(command + " " + command_arg)

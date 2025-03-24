@@ -137,25 +137,92 @@ static func _get_default_cvar_tree() -> CVarTree:
 	other.add(mutators)
 
 	### LOG STYLES
-
 	var logs = CVarDirectory.new(new_tree, &"logs", "logger configuration")
 	var styles = CVarDirectory.new(new_tree, &"styles", "rich print style BBtag strings to be used for console and stdout as prefixes")
 	core.add(logs)
 	logs.add(styles)
 
-	var information = CVar.new(&"information",	"[color=d0d0d0][b][INF][/b] [i]")
-	var default = CVar.new(&"default",			"[color=ffdd44]")
-	var error = CVar.new(&"error",				"[color=ff4444][b][ERR][/b] [i]")
-	var warning = CVar.new(&"warning",			"[color=ffff44][b][WRN][/b] [i]")
-	var error_stack = CVar.new(&"error_stack", 	"[color=909090]\t")
-	var radio = CVar.new(&"radio", 				"[color=b0b0ff][b][RDO][/b] [i]")
+	var log_styles: Array
 
-	styles.add(information)
-	styles.add(default)
-	styles.add(error)
-	styles.add(warning)
-	styles.add(error_stack)
-	styles.add(radio)
+	#log_styles.append(CVar.new(&"none",		"[color=ffdd44]")) #
+	#log_styles.append(CVar.new(&"info",		"[color=d0d0d0]"))
+	#log_styles.append(CVar.new(&"error",	"[b][color=ff4444]"))
+	#log_styles.append(CVar.new(&"warning",	"[color=ffff44]"))
+	#log_styles.append(CVar.new(&"question",	"[color=909090]"))
+	#log_styles.append(CVar.new(&"success",	"[color=303090]"))
+	##log_styles.append(CVar.new(&"failure",	"[color=ff8080]"))
+	#log_styles.append(CVar.new(&"panic",	"[b][color=909090]"))
+	#log_styles.append(CVar.new(&"radio",	"[color=b0b0ff]"))
+
+	log_styles.append(CVarDirectory.new(new_tree, &"none").with([
+		CVar.new(&"color",	Color("808080")),
+		CVar.new(&"prefix", " · "),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", false),
+		]))
+	log_styles.append(CVarDirectory.new(new_tree, &"info").with([
+		CVar.new(&"color",	Color("80a0ff")),
+		CVar.new(&"prefix", "[ℹ]"),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", false),
+		]))
+	log_styles.append(CVarDirectory.new(new_tree, &"error").with([
+		CVar.new(&"color",	Color("ff2020")),
+		CVar.new(&"prefix", "[x]"),
+		CVar.new(&"bold", true),
+		CVar.new(&"italics", false),
+		]))
+	log_styles.append(CVarDirectory.new(new_tree, &"warning").with([
+		CVar.new(&"color",	Color("ffa020")),
+		CVar.new(&"prefix", "[!]"),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", false),
+		]))
+	log_styles.append(CVarDirectory.new(new_tree, &"question").with([
+		CVar.new(&"color",	Color("20ff2f")),
+		CVar.new(&"prefix", "[ℹ]"),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", false),
+		]))
+	log_styles.append(CVarDirectory.new(new_tree, &"success").with([
+		CVar.new(&"color",	Color("20ff80")),
+		CVar.new(&"prefix", "[✓]"),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", false),
+		]))
+	#log_styles.append(CVaDirectoryr.new(&"failure",	"[color=ff8080]"))
+	log_styles.append(CVarDirectory.new(new_tree, &"panic").with([
+		CVar.new(&"color",	Color("ff2020")),
+		CVar.new(&"prefix", "[↯]"),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", false),
+		]))
+	log_styles.append(CVarDirectory.new(new_tree, &"passthrough").with([
+		CVar.new(&"color",	Color("8080808")),
+		CVar.new(&"prefix", "  "),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", true),
+		]))
+	log_styles.append(CVarDirectory.new(new_tree, &"radio").with([
+		CVar.new(&"color",	Color("b0b0ff")),
+		CVar.new(&"prefix", "[R]"),
+		CVar.new(&"bold", false),
+		CVar.new(&"italics", false),
+		]))
+
+
+	#MessageType.NONE: " · ",
+	#MessageType.INFO: '[color=80a0ff][ℹ][/color]',
+	#MessageType.WARNING: "[color=ffa020][!][/color]",
+	#MessageType.QUESTION: "[color=20ff2f][?][/color]",
+	#MessageType.ERROR: "[color=ff2020][x][/color]",
+	#MessageType.SUCCESS: "[color=20ff80][✓][/color]",
+	#MessageType.PANIC: "[color=ff2020][💀]",
+	#MessageType.PASSTHROUGH: "[color=808080] - [/color]",
+	#MessageType.RADIO: "[color=808080] - [/color]",
+	#}
+
+	styles.add(log_styles)
 
 
 	var balance = CVarDirectory.new(new_tree, &"balance", "game balance configuration")
@@ -243,6 +310,9 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 
 	if not cvar:
 		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
+	if cvar is not CVar:
+		push_error("CVarRef with uuid: \"%s\" and path \"%s\" resolves to a CVarDirectory!" % [cvar_ref.uuid, cvar_ref.cvar_path])
+		return null
 	return cvar
 
 #static func load
