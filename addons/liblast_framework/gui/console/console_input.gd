@@ -80,7 +80,7 @@ func _on_text_submitted(new_text: String):
 		clear()
 		return
 
-	print_rich("\n[color=b0ffb0]> %s[/color]\n" % new_text)
+	Logger.log("\n[color=b0ffb0]> %s[/color]\n" % new_text)
 	var command_output = Commands.run_command_from_string(new_text)
 
 	if command_output != null:
@@ -122,6 +122,7 @@ func _on_text_submitted(new_text: String):
 		print("CvarDir content is: ")
 		print_rich("\n[i][color=#b0f080]\t%s[/color][/i]"%\
 				[str(cvar.contents)])
+
 	clear()
 
 
