@@ -36,7 +36,7 @@ var currently_selected_cvar : CVar: ## Reference to the currently selected CVar 
 		%CVarName.text = currently_selected_cvar.cvar_name
 		if not %CVarValue.has_focus(): # avoid changing the text while the user is typing
 			%CVarValue.text = str(currently_selected_cvar.value)
-		%CVarType.select(currently_selected_cvar.value_type) # set proper data type
+		%CVarType.select(%CVarType.get_item_index(currently_selected_cvar.value_type)) # set proper data type
 		if not %CVarDescription.has_focus(): # try not to
 			%CVarDescription.text = currently_selected_cvar.description
 
@@ -157,7 +157,7 @@ func _on_tree_cell_selected() -> void:
 	%CopyReferenceButton.disabled = not cvar_item is CVar
 	%DeleteButton.disabled = not cvar_item is CVar
 
-	# Only when a Directory is selected can the user create a new Cvar or CVarDirectory
+	# Only when a Directory is selected can the user create a new CVar or CVarDirectory
 	%NewCVarButton.disabled = not cvar_item is CVarDirectory
 	%NewCVarDirButton.disabled = not cvar_item is CVarDirectory
 
