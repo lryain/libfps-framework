@@ -26,8 +26,8 @@ static var tree_stack: Array[CVarTree] ## directory_name : CVarDirectory / cvar_
 static func _static_init() -> void:
 	# Get the first layer of config - hardcoded framework defaults
 	add_tree_to_stack(_get_default_cvar_tree())
-	print_debug("tree stack: ", tree_stack)
-	print_debug("base tree path map: ", tree_stack[0].path_map)
+	#print_debug("tree stack: ", tree_stack)
+	#print_debug("base tree path map: ", tree_stack[0].path_map)
 
 	# Testing TREE overlays
 	var tree2 = CVarTree.new()
@@ -90,9 +90,9 @@ static func add_tree_to_stack(tree: CVarTree):
 	tree_stack.append(tree)
 	tree_stack.sort_custom(func(a,b): return true if a.priority > b.priority else false)
 
-	print("Tree Stack (in order):")
-	for t in tree_stack:
-		print(t.priority, "\t", t.tree_name)
+	#print("Tree Stack (in order):")
+	#for t in tree_stack:
+		#print(t.priority, "\t", t.tree_name)
 
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
@@ -150,62 +150,62 @@ static func _get_default_cvar_tree() -> CVarTree:
 	#log_styles.append(CVar.new(&"warning",	"[color=ffff44]"))
 	#log_styles.append(CVar.new(&"question",	"[color=909090]"))
 	#log_styles.append(CVar.new(&"success",	"[color=303090]"))
-	##log_styles.append(CVar.new(&"failure",	"[color=ff8080]"))
+	#log_styles.append(CVar.new(&"failure",	"[color=ff8080]"))
 	#log_styles.append(CVar.new(&"panic",	"[b][color=909090]"))
 	#log_styles.append(CVar.new(&"radio",	"[color=b0b0ff]"))
 
 	log_styles.append(CVarDirectory.new(new_tree, &"none").with([
 		CVar.new(&"color",	Color("808080")),
-		CVar.new(&"prefix", " · "),
+		CVar.new(&"prefix", " · ", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", false),
 		]))
 	log_styles.append(CVarDirectory.new(new_tree, &"info").with([
 		CVar.new(&"color",	Color("80a0ff")),
-		CVar.new(&"prefix", "[ℹ]"),
+		CVar.new(&"prefix", "[ℹ]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", false),
 		]))
 	log_styles.append(CVarDirectory.new(new_tree, &"error").with([
 		CVar.new(&"color",	Color("ff2020")),
-		CVar.new(&"prefix", "[x]"),
+		CVar.new(&"prefix", "[x]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", true),
 		CVar.new(&"italics", false),
 		]))
 	log_styles.append(CVarDirectory.new(new_tree, &"warning").with([
 		CVar.new(&"color",	Color("ffa020")),
-		CVar.new(&"prefix", "[!]"),
+		CVar.new(&"prefix", "[!]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", false),
 		]))
 	log_styles.append(CVarDirectory.new(new_tree, &"question").with([
 		CVar.new(&"color",	Color("20ff2f")),
-		CVar.new(&"prefix", "[ℹ]"),
+		CVar.new(&"prefix", "[ℹ]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", false),
 		]))
 	log_styles.append(CVarDirectory.new(new_tree, &"success").with([
 		CVar.new(&"color",	Color("20ff80")),
-		CVar.new(&"prefix", "[✓]"),
+		CVar.new(&"prefix", "[✓]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", false),
 		]))
 	#log_styles.append(CVaDirectoryr.new(&"failure",	"[color=ff8080]"))
 	log_styles.append(CVarDirectory.new(new_tree, &"panic").with([
 		CVar.new(&"color",	Color("ff2020")),
-		CVar.new(&"prefix", "[↯]"),
+		CVar.new(&"prefix", "[↯]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", false),
 		]))
 	log_styles.append(CVarDirectory.new(new_tree, &"passthrough").with([
-		CVar.new(&"color",	Color("8080808")),
-		CVar.new(&"prefix", "  "),
+		CVar.new(&"color",	Color("808080")),
+		CVar.new(&"prefix", "  ", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", true),
 		]))
 	log_styles.append(CVarDirectory.new(new_tree, &"radio").with([
 		CVar.new(&"color",	Color("b0b0ff")),
-		CVar.new(&"prefix", "[R]"),
+		CVar.new(&"prefix", "[R]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italics", false),
 		]))
@@ -310,8 +310,11 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 
 	if not cvar:
 		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
-	if cvar is not CVar:
+	if cvar is CVarDirectory:
 		push_error("CVarRef with uuid: \"%s\" and path \"%s\" resolves to a CVarDirectory!" % [cvar_ref.uuid, cvar_ref.cvar_path])
+		return null
+	else:
+		push_error("CVarRef with uuid: \"%s\" and path \"%s\" does not exist!" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		return null
 	return cvar
 
