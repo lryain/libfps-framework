@@ -143,6 +143,102 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 
 func _ready() -> void:
 	super()
+
+	### LOG STYLES
+	var core: CVarDirectory = CVars.get_cvar_from_path(&"core")
+	var base_tree = core.parent_tree
+	var logs = CVarDirectory.new(base_tree, &"logs", "logger configuration")
+	var styles = CVarDirectory.new(base_tree, &"styles", "rich print style BBtag strings to be used for console and stdout as prefixes")
+	core.add(logs)
+	logs.add(styles)
+
+	var log_styles: Array
+
+	#log_styles.append(CVar.new(&"none",		"[color=ffdd44]")) #
+	#log_styles.append(CVar.new(&"info",		"[color=d0d0d0]"))
+	#log_styles.append(CVar.new(&"error",	"[b][color=ff4444]"))
+	#log_styles.append(CVar.new(&"warning",	"[color=ffff44]"))
+	#log_styles.append(CVar.new(&"question",	"[color=909090]"))
+	#log_styles.append(CVar.new(&"success",	"[color=303090]"))
+	#log_styles.append(CVar.new(&"failure",	"[color=ff8080]"))
+	#log_styles.append(CVar.new(&"panic",	"[b][color=909090]"))
+	#log_styles.append(CVar.new(&"radio",	"[color=b0b0ff]"))
+
+	Logger.log("Logger: initializing log style configuration")
+
+	log_styles.append(CVarDirectory.new(base_tree, &"none").with([
+		CVar.new(&"color",	Color("808080")),
+		CVar.new(&"prefix", " · ", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+	log_styles.append(CVarDirectory.new(base_tree, &"info").with([
+		CVar.new(&"color",	Color("80a0ff")),
+		CVar.new(&"prefix", "[ℹ]", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+	log_styles.append(CVarDirectory.new(base_tree, &"error").with([
+		CVar.new(&"color",	Color("ff2020")),
+		CVar.new(&"prefix", "[x]", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", true),
+		CVar.new(&"italic", false),
+		]))
+	log_styles.append(CVarDirectory.new(base_tree, &"warning").with([
+		CVar.new(&"color",	Color("ffa020")),
+		CVar.new(&"prefix", "[!]", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+	log_styles.append(CVarDirectory.new(base_tree, &"question").with([
+		CVar.new(&"color",	Color("20ff2f")),
+		CVar.new(&"prefix", "[ℹ]", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+	log_styles.append(CVarDirectory.new(base_tree, &"success").with([
+		CVar.new(&"color",	Color("20ff80")),
+		CVar.new(&"prefix", "[✓]", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+	#log_styles.append(CVaDirectoryr.new(&"failure",	"[color=ff8080]"))
+	log_styles.append(CVarDirectory.new(base_tree, &"panic").with([
+		CVar.new(&"color",	Color("ff2020")),
+		CVar.new(&"prefix", "[↯]", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+	log_styles.append(CVarDirectory.new(base_tree, &"passthrough").with([
+		CVar.new(&"color",	Color("808080")),
+		CVar.new(&"prefix", "  ", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", true),
+		]))
+	log_styles.append(CVarDirectory.new(base_tree, &"radio").with([
+		CVar.new(&"color",	Color("b0b0ff")),
+		CVar.new(&"prefix", "[R]", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+
+	Logger.log("Logger: done", Logger.MessageType.SUCCESS)
+
+
+	#MessageType.NONE: " · ",
+	#MessageType.INFO: '[color=80a0ff][ℹ][/color]',
+	#MessageType.WARNING: "[color=ffa020][!][/color]",
+	#MessageType.QUESTION: "[color=20ff2f][?][/color]",
+	#MessageType.ERROR: "[color=ff2020][x][/color]",
+	#MessageType.SUCCESS: "[color=20ff80][✓][/color]",
+	#MessageType.PANIC: "[color=ff2020][💀]",
+	#MessageType.PASSTHROUGH: "[color=808080] - [/color]",
+	#MessageType.RADIO: "[color=808080] - [/color]",
+	#}
+
+	styles.add(log_styles)
+
+
 	self.log("self-test following:", MessageType.NONE)
 	_self_test()
 

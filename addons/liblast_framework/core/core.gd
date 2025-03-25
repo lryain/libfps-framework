@@ -13,13 +13,13 @@ var services_path = "res://addons/liblast_framework/core/services/"
 
 
 var service_paths : Array = [
-	"commands.gd",
 	"cvars.gd",
 	"logger.gd",
-	"pool.gd", # STUB
-	"stats.gd", # STUB
-	"storage.gd", # STUB
-	"user.gd", # STUB
+	"commands.gd",
+	#"pool.gd", # STUB
+	#"stats.gd", # STUB
+	#"storage.gd", # STUB
+	#"user.gd", # STUB
 ]
 
 static var services : Dictionary
