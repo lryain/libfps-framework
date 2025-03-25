@@ -22,7 +22,7 @@ var parent_directory_uuid : UUID
 @export var parent_path : String
 var parent_tree : CVarTree: ## override CVars reference original trees in override_source_tree_uuid here mark their own
 	set = set_tree
-@export_storage var value : Variant:
+@export_storage var value: Variant:
 	get = get_value, set = set_value
 @export_storage  var value_default : Variant
 @export var value_type: Variant.Type:
@@ -42,7 +42,6 @@ var parent_tree : CVarTree: ## override CVars reference original trees in overri
 	set(value):
 		if description == value:
 			return
-
 		description = value
 		got_dirty.emit()
 
@@ -67,17 +66,18 @@ func set_uuid(new_uuid) -> CVar:
 	return self
 
 
-func _init(cvar_name: StringName = &"", value_default: Variant = null, description: String = "",\
-		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "", derive_type: bool = true,\
-		custom_type : Variant.Type = Variant.Type.TYPE_NIL) -> void:
+func _init(cvar_name: StringName = &"", value_default: Variant = null,\
+		description: String = "", custom_type: Variant.Type = Variant.Type.TYPE_NIL,\
+		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "",) -> void:
 	self.cvar_name = cvar_name
 	self.uuid = uuid
-	self.value = null
-	self.value_default = value_default
-	if derive_type:
-		self.value_type = typeof(value_default)
-	elif custom_type != Variant.Type.TYPE_NIL:
+	self.value = value_default
+	if custom_type != Variant.Type.TYPE_NIL:
 		self.value_type = custom_type
+	else:
+		self.value_type = typeof(value_default)
+
+	#self.value_default = type_convert(value_default, value_type)
 	if not description.is_empty():
 		self.description = description
 	self.owner_uuid = owner_uuid
@@ -86,10 +86,10 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null, descripti
 
 
 func set_value(_value):
-	if typeof(_value) != value_type:
+	if false and typeof(_value) != value_type:
 		var value_converted = type_convert(_value, value_type)
-		if value_converted == null:
-			push_error("Failed to set CVar %s (path: %s) value to %s " % [cvar_name, cvar_path, var_to_str(_value)])
+		if typeof(value_converted) == Variant.Type.TYPE_NIL:
+			push_error("Failed to set CVar %s (path: %s) value to %s as %s " % [cvar_name, cvar_path, var_to_str(_value), type_string(value_type)])
 			return false # failure to accept new value
 		else:
 			value = value_converted
@@ -99,16 +99,15 @@ func set_value(_value):
 	modification_time = Time.get_unix_time_from_system() as int
 	#print("CVAr sends signal that value changed")
 	value_changed.emit(value)
-
 	got_dirty.emit()
 	return true
 
 
 func get_value() -> Variant:
 	if value != null:
-		return type_convert(value, value_type)
+		return value
 	else:
-		return type_convert(value_default, value_type)
+		return value_default
 
 
 func get_override() -> CVar:
@@ -179,7 +178,7 @@ func to_dict() -> Dictionary:
 
 	dict["value"] = type_convert(value, value_type)
 	dict["value_default"] = type_convert(value_default, value_type)
-	dict["value_type"] = value_type
+	dict["value_type"] = value_type as Variant.Type
 	dict["value_min"] = value_min
 	dict["value_max"] = value_max
 	dict["value_step"] = value_step
@@ -223,7 +222,7 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 			cvar.parent_path = parent_dir.get_current_path()
 
 	#cvar.cvar_path = dict.cvar_path
-	cvar.value_type = dict.value_type as int
+	cvar.value_type = dict.value_type as Variant.Type
 	cvar.value = type_convert(dict.value, cvar.value_type)
 	cvar.value_default = type_convert(dict.value_default, cvar.value_type)
 	cvar.value_min = dict.value_min

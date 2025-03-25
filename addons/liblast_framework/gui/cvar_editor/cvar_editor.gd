@@ -56,7 +56,7 @@ func _ready() -> void:
 	while true:
 		var variant = type_convert(1,type_idx)
 		if variant != null:
-			%CVarType.add_item(type_string(typeof(variant)))
+			%CVarType.add_item(type_string(typeof(variant)), type_idx)
 			type_idx += 1
 		else:
 			break
@@ -222,7 +222,8 @@ func _on_new_c_var_button_pressed() -> void:
 
 func _on_add_c_var_button_pressed() -> void:
 	var new_cvar = CVar.new(%CVarName.text as StringName, str_to_var(%CVarValue.text),\
-			%CVarDescription.text, UUID.new(), UUID.new(PackedByteArray(), true))
+			%CVarDescription.text, %CVarType.get_selected_id() as Variant.Type,\
+			UUID.new(), UUID.new(PackedByteArray(), true))
 
 	var parent_dir : CVarDirectory = added_cvar_parent.get_metadata(0)
 
@@ -242,16 +243,16 @@ func _on_add_c_var_button_pressed() -> void:
 func on_cvar_value_changed(value):
 	if %CVarValue.has_focus():
 		return
-	%CVarValue.text = str(value)
+	%CVarValue.text = var_to_str(value)
 
 
 func _on_c_var_type_item_selected(index: int) -> void:
 	if is_adding_cvar:
 		return
 
-	print("CVar Type is changed to ", type_string(index as Variant.Type))
+	print("CVar Type is changed to ", type_string(%CVarType.get_item_id(index) as Variant.Type))
 
-	currently_selected_cvar.value_type = index # update cvar type
+	currently_selected_cvar.value_type = %CVarType.get_item_id(index) # update cvar type
 	#currently_selected_cvar.value = cvar_item.value # update the cvar value
 
 
@@ -266,7 +267,7 @@ func _on_c_var_value_focus_exited() -> void:
 		return
 
 	if is_instance_valid(currently_selected_cvar):
-		currently_selected_cvar.value = %CVarValue.text
+		currently_selected_cvar.value = str_to_var(%CVarValue.text)
 
 
 func _on_delete_button_pressed() -> void:

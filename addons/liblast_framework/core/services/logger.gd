@@ -2,7 +2,7 @@
 class_name Logger
 extends CoreService
 
-enum MessageType {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, PASSTHROUGH, MAX}
+enum MessageType {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, PASSTHROUGH, RADIO, MAX}
 
 ## An invisible prefix character that is usedfor all messages printed to stdout through the Logger service
 ## The NativeLog LogSource uses that character to avoid Logger's rich_print() to get fed back to Logger again
@@ -52,7 +52,7 @@ func set_multiplayer(new_multiplayer: MultiplayerAPI):
 
 
 static func _get_message_type_style(message_type : MessageType) -> Dictionary:
-	if CVars.get_cvar_from_path("core.logs.styles.style_name") != null:
+	if CVars.get_cvar_from_path("core.logs.styles.style_name") != null: #and message_type != MessageType.NONE:
 		var style_name = str(MessageType.keys()[message_type]).to_lower()
 		var style = {
 			"prefix": CVars.get_cvar_from_path("core.logs.styles.%s.prefix" % style_name).value,
@@ -62,6 +62,10 @@ static func _get_message_type_style(message_type : MessageType) -> Dictionary:
 		}
 		return style
 	else:
+		# in case we can't get valid style CVars for the specified message_type,
+		# let's use some fallaback defaults
+		#Logger.log("Logger: cannot get style information for Log MesageType %s, using fallback values instead" % \
+				#MessageType.keys()[message_type], MessageType.NONE)
 		return {
 			"prefix": "   ",
 			"color": Color.GRAY,
@@ -82,18 +86,18 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 	else:
 		pid = -1
 
-	var log_color : Color
+	var id_instance_color : Color
 	var log_instance_id : String
 
 	match pid:
 		-1: # OFFLINE
-			log_color = Color.WHITE_SMOKE
+			id_instance_color = Color.WHITE_SMOKE
 			log_instance_id = instance_identifier
 		1: # SERVER
-			log_color = Color.MEDIUM_VIOLET_RED
+			id_instance_color = Color.MEDIUM_VIOLET_RED
 			log_instance_id = "SRV"
 		_: # CLIENT
-			log_color = _get_color_from_pid(pid)
+			id_instance_color = _get_color_from_pid(pid)
 			log_instance_id = str(pid).left(3)
 
 	# Convert the log message to a string, trying to do a clean job
@@ -102,7 +106,7 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 	var style = _get_message_type_style(message_type)
 
 	args.append(style.prefix) # 1 prefix
-	args.append(log_color.to_html(false)) # 2 color
+	args.append(id_instance_color.to_html(false)) # 2 color
 	args.append(log_instance_id) # 3 ID
 	var msg : String = ''
 	if what is Array:
@@ -112,7 +116,7 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 		msg = str(what) # core message
 
 	# adding styling to the message
-	msg = "[color=%s]%s[/color]" % [msg, style.color]
+	msg = "[color=%s]%s[/color]" % [style.color.to_html(false), msg]
 	if style.bold:
 		msg = "[b]%s[/b]" % msg
 	if style.italic:
