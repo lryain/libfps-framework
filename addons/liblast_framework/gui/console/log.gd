@@ -20,29 +20,8 @@ func _ready():
 		log_source.log_message_recieved.connect(_on_log_message_recieved)
 
 
-func _on_log_message_recieved(msg: String, message_type: Logger.MessageType):
-	#var style : String
-	#if log_message_style_by_type.keys().has(message_type):
-		#style = log_message_style_by_type[message_type].value
-	#var line = msg
-	#pop_all()
-
-	# Close all BB tags at the end of the message
-
-	#if (style).contains("[b]"):
-		#if not (style).contains("[/b]"):
-			#line += "[/b]"
-	#if (style).contains("[i]"):
-		#if not (style).contains("[/i]"):
-			#line += "[/i]"
-	#if (style).contains("[color"):
-		#if not (style).contains("[/color]"):
-			#line += "[/color]"
-
-	#text += log_message_style_by_type[Logger.MessageType.NONE].value
-	#line += "\n\n"
-
-	append_text(msg)
+func _on_log_message_recieved(msg: Variant, message_type: Logger.MessageType):
+	append_text(Logger.style_message(msg, message_type))
 	newline()
 
 

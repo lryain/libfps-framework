@@ -3,7 +3,7 @@ extends Node
 
 const UPDATE_INTERVAL = 0.1 #seconds
 
-signal log_message_recieved(msg: String, type: Logger.MessageType)
+signal log_message_recieved(msg: Variant, type: Logger.MessageType)
 
 var processed_log_message_count: int = 0
 

@@ -51,32 +51,7 @@ func set_multiplayer(new_multiplayer: MultiplayerAPI):
 	_multiplayer = new_multiplayer
 
 
-static func _get_message_type_style(message_type : MessageType) -> Dictionary:
-	if CVars.get_cvar_from_path("core.logs.styles.style_name") != null: #and message_type != MessageType.NONE:
-		var style_name = str(MessageType.keys()[message_type]).to_lower()
-		var style = {
-			"prefix": CVars.get_cvar_from_path("core.logs.styles.%s.prefix" % style_name).value,
-			"color": CVars.get_cvar_from_path("core.logs.styles.%s.color" % style_name).value,
-			"bold": CVars.get_cvar_from_path("core.logs.styles.%s.bold" % style_name).value,
-			"italic": CVars.get_cvar_from_path("core.logs.styles.%s.italic" % style_name).value,
-		}
-		return style
-	else:
-		# in case we can't get valid style CVars for the specified message_type,
-		# let's use some fallaback defaults
-		#Logger.log("Logger: cannot get style information for Log MesageType %s, using fallback values instead" % \
-				#MessageType.keys()[message_type], MessageType.NONE)
-		return {
-			"prefix": "   ",
-			"color": Color.GRAY,
-			"bold": false,
-			"italic": false,
-			}
-
-# Other possibly useful symbols: ❎❌❌🕱✅☑🗹🛈ℹ❗❕◉◎⌁⚡
-
-
-static func log(what : Variant, message_type := MessageType.NONE) -> void:
+static func style_message(what: Variant, message_type: MessageType) -> String:
 	var pid : int
 
 	if is_instance_valid(_multiplayer):
@@ -131,8 +106,38 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 	else:			#1			#2			#3																		#4
 		final_msg = ("%s[color=%s]" + (" [b]%s[/b][/color]" if not log_instance_id.is_empty() else "%s[/color]") + " %s") % args
 
-	_log_history.append({"message": final_msg, "message_type": message_type})
-	print_rich(INVISIBLE_PREFIX + final_msg)
+	return final_msg
+
+
+static func _get_message_type_style(message_type : MessageType) -> Dictionary:
+	if CVars.get_cvar_from_path("core.logs.styles.style_name") != null: #and message_type != MessageType.NONE:
+		var style_name = str(MessageType.keys()[message_type]).to_lower()
+		var style = {
+			"prefix": CVars.get_cvar_from_path("core.logs.styles.%s.prefix" % style_name).value,
+			"color": CVars.get_cvar_from_path("core.logs.styles.%s.color" % style_name).value,
+			"bold": CVars.get_cvar_from_path("core.logs.styles.%s.bold" % style_name).value,
+			"italic": CVars.get_cvar_from_path("core.logs.styles.%s.italic" % style_name).value,
+		}
+		return style
+	else:
+		# in case we can't get valid style CVars for the specified message_type,
+		# let's use some fallaback defaults
+		#Logger.log("Logger: cannot get style information for Log MesageType %s, using fallback values instead" % \
+				#MessageType.keys()[message_type], MessageType.NONE)
+		return {
+			"prefix": "   ",
+			"color": Color.GRAY,
+			"bold": false,
+			"italic": false,
+			}
+
+# Other possibly useful symbols: ❎❌❌🕱✅☑🗹🛈ℹ❗❕◉◎⌁⚡
+
+
+static func log(what : Variant, message_type := MessageType.NONE) -> void:
+	var styled_message = style_message(what, message_type)
+	_log_history.append({"message": styled_message , "message_type": message_type})
+	print_rich(INVISIBLE_PREFIX + styled_message)
 
 	#message_logged.emit(final_msg, message_type)
 
