@@ -107,7 +107,7 @@ func _on_text_submitted(new_text: String):
 			cvar.value = new_value_str # CVar class will convert the string to var itself
 			print("New cvar value is: ")
 			print_rich("\n[i][color=#b0f080]\t%s[/color][/i]"%\
-					[str(cvar.value)])
+					[var_to_str(cvar.value)])
 		elif new_value_str is String:
 			print("Failed changing cvar value. Invalid data type: %s. Expected: %s" %\
 					[
@@ -117,7 +117,7 @@ func _on_text_submitted(new_text: String):
 		elif new_value_str == null: # the user isn't trying to set a new value
 			print("Cvar value is: ")
 			print_rich("\n[i][color=#b080f0]\t%s[/color][/i]"%\
-					[str(cvar.value)])
+					[var_to_str(cvar.value)])
 	elif cvar is CVarDirectory:
 		print("CvarDir content is: ")
 		print_rich("\n[i][color=#b0f080]\t%s[/color][/i]"%\

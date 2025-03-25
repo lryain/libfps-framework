@@ -35,7 +35,7 @@ var currently_selected_cvar : CVar: ## Reference to the currently selected CVar 
 		# Update the UI
 		%CVarName.text = currently_selected_cvar.cvar_name
 		if not %CVarValue.has_focus(): # avoid changing the text while the user is typing
-			%CVarValue.text = str(currently_selected_cvar.value)
+			%CVarValue.text = var_to_str(currently_selected_cvar.value)
 		%CVarType.select(%CVarType.get_item_index(currently_selected_cvar.value_type)) # set proper data type
 		if not %CVarDescription.has_focus(): # try not to
 			%CVarDescription.text = currently_selected_cvar.description
@@ -267,7 +267,7 @@ func _on_c_var_value_focus_exited() -> void:
 		return
 
 	if is_instance_valid(currently_selected_cvar):
-		currently_selected_cvar.value = str_to_var(%CVarValue.text)
+		currently_selected_cvar.value = type_convert( str_to_var(%CVarValue.text), currently_selected_cvar.value_type)
 
 
 func _on_delete_button_pressed() -> void:
