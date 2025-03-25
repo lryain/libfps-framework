@@ -142,8 +142,6 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 	#message_logged.emit(final_msg, message_type)
 
 func _ready() -> void:
-	super()
-
 	### LOG STYLES
 	var core: CVarDirectory = CVars.get_cvar_from_path(&"core")
 	var base_tree = core.parent_tree
@@ -242,12 +240,15 @@ func _ready() -> void:
 	self.log("self-test following:", MessageType.NONE)
 	_self_test()
 
+	super()
+
 
 func _self_test():
-	self.log("None type message test", MessageType.NONE)
-	self.log("Info type message test", MessageType.INFO)
-	self.log("Warning type message test", MessageType.WARNING)
-	self.log("Question type message test", MessageType.QUESTION)
-	self.log("Error type message test", MessageType.ERROR)
-	self.log("Succcess type message test", MessageType.SUCCESS)
-	self.log("Panic message test", MessageType.PANIC)
+	Logger.log("None type message test", MessageType.NONE)
+	Logger.log("Info type message test", MessageType.INFO)
+	Logger.log("Warning type message test", MessageType.WARNING)
+	Logger.log("Question type message test", MessageType.QUESTION)
+	Logger.log("Error type message test", MessageType.ERROR)
+	Logger.log("Succcess type message test", MessageType.SUCCESS)
+	Logger.log("Panic message test", MessageType.PANIC)
+	Logger.log("Radio message test", MessageType.RADIO)
