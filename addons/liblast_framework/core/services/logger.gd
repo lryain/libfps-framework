@@ -220,6 +220,9 @@ func _ready() -> void:
 		CVar.new(&"italic", false),
 		]))
 
+	styles.add(log_styles)
+	base_tree.update_index()
+
 	Logger.log("Logger: done", Logger.MessageType.SUCCESS)
 
 
@@ -233,8 +236,6 @@ func _ready() -> void:
 	#MessageType.PASSTHROUGH: "[color=808080] - [/color]",
 	#MessageType.RADIO: "[color=808080] - [/color]",
 	#}
-
-	styles.add(log_styles)
 
 
 	self.log("self-test following:", MessageType.NONE)

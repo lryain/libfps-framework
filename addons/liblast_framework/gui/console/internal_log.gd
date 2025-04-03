@@ -4,13 +4,8 @@ extends LogSource
 
 func _read_data():
 	while processed_log_message_count < (Logger._log_history.size() - 1):
-		processed_log_message_count += 1
-
-		#Logger.log(Logger._log_history[processed_log_message_count - 1].message,\
-				#Logger._log_history[processed_log_message_count - 1].message_type,
-				#)
-
 		log_message_recieved.emit(\
-				Logger._log_history[processed_log_message_count - 1].message,
-				Logger._log_history[processed_log_message_count - 1].message_type,
+				Logger._log_history[processed_log_message_count].message,
+				Logger._log_history[processed_log_message_count].message_type,
 				)
+		processed_log_message_count += 1
