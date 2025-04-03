@@ -2,10 +2,25 @@
 @tool
 class_name CVarDirectory extends Resource
 var directory_name : StringName
-var parent_tree : CVarTree
-var parent_directory : CVarDirectory
-var parent_path : String
 var description : String
+var parent_tree : CVarTree
+var parent_directory : CVarDirectory:
+	set(value):
+		if parent_directory == value:
+			return
+		parent_directory = value
+		self.parent_path = parent_directory.get_current_path()
+		if contents.is_empty():
+			return
+		Logger.log("CVD %s parent dir changeed, updating contents..." % directory_name, Logger.MessageType.INFO)
+		for item in contents.keys():
+			Logger.log("Updating %s" % item, Logger.MessageType.INFO)
+			Logger.log("Old path: " + item.parent_path, Logger.MessageType.INFO)
+			item.parent_path = get_current_path()
+			item.parent_tree = self.parent_tree
+
+
+var parent_path : String#:
 var contents : Dictionary
 var uuid : UUID
 var owner_uuid : UUID
@@ -46,6 +61,7 @@ func add(what):
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
 			var path = (item.parent_path + '.' + item.directory_name).lstrip('.')
+			#item.update_content_paths()
 			parent_tree.path_map[path] = item
 			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		else:
@@ -53,19 +69,33 @@ func add(what):
 			return
 
 
-func update_path_map(is_tree_root:bool = false):
-	if not parent_directory and not is_tree_root:
-		print("Skipping path map update for CVarDir %s, as parent dir is %s" % [str(self), str(parent_directory)])
-		return
+#func update_path_map(is_tree_root:bool = false):
+	#if not parent_directory and not is_tree_root:
+		#print("Skipping path map update for CVarDir %s, as parent dir is %s" % [str(self), str(parent_directory)])
+		#return
+#
+	#var path = get_current_path()
+	#parent_tree.path_map[path] = self
+	#parent_tree.hash_map[CVarTree.hash_path(path)] = self
+#
+	#if contents.is_empty():
+		#return
+	#for i in contents:
+		#update_path_map()
 
-	var path = get_current_path()
-	parent_tree.path_map[path] = self
-	parent_tree.hash_map[CVarTree.hash_path(path)] = self
 
-	if contents.is_empty():
-		return
-	for i in contents:
-		update_path_map()
+# if the parent path of the directory is changed, that means all the contents of the directory might have invalid paths now
+#func update_content_paths():
+	#if contents.is_empty():
+		#return
+#
+	#for item in contents.keys():
+		#if contents[item] is CVar:
+			#item.parent_path = get_current_path() + "." + item.cvar_name
+		#elif contents[item] is CVarDirectory:
+			#item.parent_path = get_current_path() + "." + item.directory_name # this is gonna trigger recursive updates
+		#else:
+			#Logger.log(["CVarDirectory: found invalid entry: ", var_to_str(item)], Logger.MessageType.ERROR)
 
 
 func delete(what):

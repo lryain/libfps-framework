@@ -137,14 +137,14 @@ func set_tree(new_tree: CVarTree):
 	#self.got_dirty.connect(parent_tree.on_cvar_got_dirty.bind(self))
 
 
-func update_path_map():
-	if not parent_directory:
-		print("Skipping path map entry for CVar %s, as parent dir is %s" % [cvar_name, str(parent_directory)])
-		return
-
-	var path = get_current_path()
-	parent_tree.path_map[path] = self
-	parent_tree.hash_map[CVarTree.hash_path(path)] = self
+#func update_path_map():
+	#if not parent_directory:
+		#print("Skipping path map entry for CVar %s, as parent dir is %s" % [cvar_name, str(parent_directory)])
+		#return
+#
+	#var path = get_current_path()
+	#parent_tree.path_map[path] = self
+	#parent_tree.hash_map[CVarTree.hash_path(path)] = self
 
 
 func get_current_path() -> String:

@@ -216,7 +216,7 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 
 	if not cvar:
 		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
-	if cvar is CVarDirectory:
+	elif cvar is CVarDirectory:
 		push_error("CVarRef with uuid: \"%s\" and path \"%s\" resolves to a CVarDirectory!" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		return null
 	else:

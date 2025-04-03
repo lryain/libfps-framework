@@ -84,9 +84,9 @@ func _on_text_submitted(new_text: String):
 	var command_output = Commands.run_command_from_string(new_text)
 
 	if command_output != null:
-		print("Command output is: ")
+		#print("Command output is: ")
 		#console_output.newline()
-		print_rich("\n[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output))
+		Logger.log("[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output), Logger.MessageType.PASSTHROUGH)
 		clear()
 		return
 
@@ -105,23 +105,20 @@ func _on_text_submitted(new_text: String):
 	if cvar is CVar:
 		if new_value_str is String and typeof(str_to_var(new_value_str)) == cvar.value_type:
 			cvar.value = new_value_str # CVar class will convert the string to var itself
-			print("New cvar value is: ")
-			print_rich("\n[i][color=#b0f080]\t%s[/color][/i]"%\
-					[var_to_str(cvar.value)])
+			Logger.log("changed to: [i][color=#b0f080]%s[/color][/i]" %\
+					[var_to_str(cvar.value)], Logger.MessageType.SUCCESS)
 		elif new_value_str is String:
-			print("Failed changing cvar value. Invalid data type: %s. Expected: %s" %\
+			Logger.log("Failed changing cvar value. Invalid data type: %s. Expected: %s" %\
 					[
 						type_string(typeof(new_value_str)),
 						type_string(cvar.value_type),
-					])
+					], Logger.MessageType.ERROR)
 		elif new_value_str == null: # the user isn't trying to set a new value
-			print("Cvar value is: ")
-			print_rich("\n[i][color=#b080f0]\t%s[/color][/i]"%\
-					[var_to_str(cvar.value)])
+			Logger.log("[i][color=#b080f0]\t%s[/color][/i]" %\
+					[var_to_str(cvar.value)], Logger.MessageType.INFO)
 	elif cvar is CVarDirectory:
-		print("CvarDir content is: ")
-		print_rich("\n[i][color=#b0f080]\t%s[/color][/i]"%\
-				[str(cvar.contents)])
+		Logger.log("CvarDir content is: [i][color=#b0f080]\t%s[/color][/i]"%\
+				[str(cvar.contents)], Logger.MessageType.INFO)
 
 	clear()
 

@@ -64,7 +64,7 @@ func get_from_path(path:String):
 
 
 func get_from_uuid(uuid: UUID):
-	if uuid== null:
+	if uuid == null:
 		return null
 	# try the fast way first
 	if uuid_map.keys().has(uuid.to_string()):
@@ -176,6 +176,7 @@ func update_index() -> void:
 
 	print("indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
 
+
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
 func remove_cvar(cvar: CVar) -> void:
 	uuid_map.erase(cvar.uuid)
@@ -187,7 +188,6 @@ func remove_cvar(cvar: CVar) -> void:
 	is_dirty = true
 	if not is_loading:
 		save_to_file()
-
 
 ## Crates an override to a selected CVar and adds it to the tree
 func override_cvar(original : CVar) -> void:
@@ -235,7 +235,6 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 
 func to_dict() -> Dictionary:
 	var dict : Dictionary
-
 	dict["is_enabled"] = is_enabled
 	dict["root_path"] = root_path
 	dict["tree_name"] = tree_name
@@ -246,7 +245,6 @@ func to_dict() -> Dictionary:
 	# TODO replace recursive serialization with iterative one
 	#dict["root_dir"] = root_dir.to_dict()
 	#return dict
-
 	var cvd_array = []
 	for i in cvar_directories:
 		cvd_array.append(i.to_dict())
