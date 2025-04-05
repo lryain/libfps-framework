@@ -1,7 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://gy2wcqd14qma"]
 
-[ext_resource type="PackedScene" uid="uid://dymqtpon8cetn" path="res://addons/liblast_framework/data/models/character/bot_2/bot_2.gltf" id="1_yqkln"]
-[ext_resource type="PackedScene" uid="uid://tor1r4faou17" path="res://addons/liblast_framework/lore/worldbuilding/stock_ticker.tscn" id="2_mm1j4"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_1/bot01.gltf" id="1_yqkln"]
 
 [sub_resource type="Environment" id="Environment_5o8iv"]
 background_mode = 1
@@ -19,9 +18,12 @@ border_width_left = 85
 border_width_right = 65
 border_color = Color(0.537255, 0, 0, 1)
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gjpa2"]
+
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dsw2j"]
 width = 64
 height = 64
+noise = SubResource("FastNoiseLite_gjpa2")
 
 [node name="News" type="Node3D"]
 
@@ -115,7 +117,4 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0.537255, 0, 0, 1)
-text = "what is love? baby don't hurt me, don't hurt me.. no more..."
-
-[node name="StockTicker" parent="Elements/Control/Split/MarginContainer/Panel/NewsHeadline/VBoxContainer" instance=ExtResource("2_mm1j4")]
-layout_mode = 2
+text = "blah blah blah"

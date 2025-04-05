@@ -4,9 +4,9 @@ extends Device
 
 @export var device_list : Array[Device]
 @export var storage_drives : Array[StorageDrive]
+@export var is_powered_on := false
 
-
-@export var powered := false
+@export var video_signal : SubViewport
 
 signal powered_on
 signal powered_off
@@ -21,19 +21,20 @@ func initialize_devices():
 		device.connect_device_to(self)
 
 func switch_on():
-	powered = true
+	is_powered_on = true
 	powered_on.emit()
 	print("COMPUTER ON")
 
+
 func switch_off():
-	powered = false
+	is_powered_on = false
 	powered_off.emit()
 	print("COMPUTER OFF")
 
 ## interact with a raycast:
 func interact(user : Character):
-	## something like 
-	if powered:
+	## something like
+	if is_powered_on:
 		switch_off()
 	else:
 		switch_on()

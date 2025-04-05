@@ -1,29 +1,47 @@
 [gd_scene load_steps=7 format=3 uid="uid://cf5cofusq5d2x"]
 
 [ext_resource type="Script" uid="uid://ctde6je5xq5l1" path="res://addons/liblast_framework/device/display/display.gd" id="1_0beup"]
-[ext_resource type="PackedScene" uid="uid://3mirwsrnfv8t" path="res://addons/liblast_framework/device/display/missing_content.tscn" id="2_x6k7t"]
+[ext_resource type="Shader" uid="uid://bb0w1g5d5w7yp" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="1_wsft5"]
 [ext_resource type="PackedScene" uid="uid://dfuxfilyi152p" path="res://addons/liblast_framework/device/display/no_connection.tscn" id="3_u18ta"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_b2qis"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0kop2"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vg8dm"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_b2qis")
+render_priority = 0
+shader = ExtResource("1_wsft5")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.2
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/texture_emission = SubResource("ViewportTexture_b2qis")
+shader_parameter/emission = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 2.0
+shader_parameter/uv1_scale = Vector2(1, 1)
+shader_parameter/uv1_offset = Vector2(0, 0)
+shader_parameter/uv2_scale = Vector2(1, 1)
+shader_parameter/uv2_offset = Vector2(0, 0)
 
 [sub_resource type="QuadMesh" id="QuadMesh_itfuw"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_0kop2")
+material = SubResource("ShaderMaterial_vg8dm")
 size = Vector2(3.2, 1.8)
 
-[node name="Quad" type="MeshInstance3D"]
-mesh = SubResource("QuadMesh_itfuw")
+[node name="Display" type="Node3D"]
 script = ExtResource("1_0beup")
 
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_itfuw")
+
 [node name="SubViewport" type="SubViewport" parent="."]
+disable_3d = true
 size = Vector2i(1280, 720)
 
 [node name="Content" type="Control" parent="SubViewport"]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +49,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NoConnection" parent="SubViewport" instance=ExtResource("3_u18ta")]
-texture = null
+[node name="NoConnection" parent="SubViewport/Content" instance=ExtResource("3_u18ta")]
 
-[node name="MissingContent" parent="SubViewport" instance=ExtResource("2_x6k7t")]
+[node name="ColorRect" parent="SubViewport/Content/NoConnection" index="0"]
+color = Color(0, 0.501961, 0.501961, 1)
+
+[node name="NoConnection" parent="SubViewport/Content/NoConnection" index="1"]
+text = "DISPLAY  INITIALIZED"
+autowrap_mode = 3
+
+[editable path="SubViewport/Content/NoConnection"]

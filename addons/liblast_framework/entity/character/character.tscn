@@ -5,12 +5,9 @@
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
-radius = 0.3
-height = 1.8
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_3by87"]
 radius = 0.3
 height = 1.8
 
@@ -19,8 +16,8 @@ physics_interpolation_mode = 1
 collision_layer = 6
 collision_mask = 7
 script = ExtResource("1_ldby3")
-camera = NodePath("Head/Camera3D")
-collision = NodePath("CollisionShape3D")
+camera = NodePath("Head/FirstPersonCamera")
+collision = NodePath("Collision")
 joypad_deadzone = 0.5
 
 [node name="Radio" type="Node" parent="."]
@@ -30,13 +27,11 @@ script = ExtResource("2_170a7")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57453, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
+[node name="FirstPersonCamera" type="Camera3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
-current = true
 
 [node name="Interaction" type="RayCast3D" parent="Head" node_paths=PackedStringArray("character")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
-visible = false
 target_position = Vector3(0, 0, -4)
 collision_mask = 7
 script = ExtResource("2_xipcx")
@@ -65,15 +60,15 @@ hitscan = NodePath("Hitscan")
 hand = 1
 
 [node name="Hitscan" type="RayCast3D" parent="Head/WeaponLeft"]
-visible = false
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="Head_SpringArm3D#ThirdPersonCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.38419e-07, 0.00406623, 2.60996)
+
+[node name="bot01" parent="." instance=ExtResource("6_ocwt8")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_hqqxb")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_3by87")
-skeleton = NodePath("../Head/Camera3D")

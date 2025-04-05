@@ -8,6 +8,6 @@ class_name ItemPickup
 func _ready():
 	get_child(0).add_child(scene.instantiate())
 
+
 func _process(delta):
-	rotate_y(0.01)
-		
+	rotate_y(1.0 * delta)

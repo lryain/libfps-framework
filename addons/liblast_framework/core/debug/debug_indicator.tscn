@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4fl1l81c0m4k"]
+
+[ext_resource type="Script" uid="uid://cdvpnw4dicdte" path="res://addons/liblast_framework/core/debug/debug_indicator.gd" id="1_2duct"]
+[ext_resource type="Texture2D" uid="uid://c643pk4hq1vbr" path="res://addons/liblast_framework/core/debug/circle_01.tres" id="2_j4giv"]
+
+[node name="DebugIndicator" type="Node3D"]
+script = ExtResource("1_2duct")
+property_name = &"name"
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+offset = Vector2(0, 23.355)
+billboard = 1
+no_depth_test = true
+texture = ExtResource("2_j4giv")
+
+[node name="Label3D" type="Label3D" parent="."]
+billboard = 1
+no_depth_test = true
+text = "DebugIndicator"

@@ -18,10 +18,10 @@ func _process(delta):
 func _ready():
 	for animation in anim.get_animation_list():
 		%AnimationOption.add_item(animation)
-	
+
 	%AnimationOption.item_selected.connect(animate)
 	#%AnimationOption.select(%AnimationOption.item_count-1)
-	
+
 	for body_material in range(body_mesh.mesh.get_surface_count()):
 		var color_picker = color_picker_scene.instantiate()
 		var mat = body_mesh.mesh.surface_get_material(body_material)
@@ -29,12 +29,12 @@ func _ready():
 		color_picker.color = mat.albedo_color
 		color_picker.connect("color_changed", change_material_albedo.bind(body_material))
 		%Colors.add_child(color_picker)
-		
+
 func change_material_albedo(new_color, body_material):
 	var mat = body_mesh.mesh.surface_get_material(body_material)
 	mat.albedo_color = new_color
-	
-	
+
+
 func animate(selected):
 	anim.play(%AnimationOption.get_item_text(selected))
 

@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://3sv7oklxhxta"]
-
-[ext_resource type="Script" uid="uid://bh8incurx280j" path="res://addons/liblast_framework/device/computer/computer.gd" id="1_gqyek"]
-
-[node name="Computer" type="Node3D" node_paths=PackedStringArray("device_list")]
-script = ExtResource("1_gqyek")
-device_list = [null]

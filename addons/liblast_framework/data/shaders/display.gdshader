@@ -31,26 +31,26 @@ https://bgolus.medium.com/the-best-darn-grid-shader-yet-727f9278b9d8
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
-uniform vec4 albedo : source_color;
+uniform vec4 albedo : source_color = vec4(1);
 uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
 uniform float point_size : hint_range(0.1, 128.0, 0.1);
 
-uniform float roughness : hint_range(0.0, 1.0);
+uniform float roughness : hint_range(0.0, 1.0) = 0.2;
 uniform sampler2D texture_metallic : hint_default_white, filter_nearest, repeat_enable;
 uniform vec4 metallic_texture_channel;
 uniform sampler2D texture_roughness : hint_roughness_r, filter_nearest, repeat_enable;
 
-uniform float specular : hint_range(0.0, 1.0, 0.01);
-uniform float metallic : hint_range(0.0, 1.0, 0.01);
+uniform float specular : hint_range(0.0, 1.0, 0.01) = 0.5;
+uniform float metallic : hint_range(0.0, 1.0, 0.01) = 0.0;
 
 uniform sampler2D texture_emission : source_color, hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform vec4 emission : source_color;
-uniform float emission_energy : hint_range(0.0, 100.0, 0.01);
+uniform vec4 emission : source_color = vec4(1);
+uniform float emission_energy : hint_range(0.0, 8.0, 0.01) = 2.0;
 
-uniform vec3 uv1_scale;
-uniform vec3 uv1_offset;
-uniform vec3 uv2_scale;
-uniform vec3 uv2_offset;
+uniform vec2 uv1_scale = vec2(1,1);
+uniform vec2 uv1_offset = vec2(0,0);
+uniform vec2 uv2_scale = vec2(1,1);
+uniform vec2 uv2_offset = vec2(0,0);
 
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;

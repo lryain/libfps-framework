@@ -22,6 +22,7 @@ signal input_action(action_name: String)
 
 var control_signals : Array[String]
 
+
 func setup_control_signals():
 	for action in InputMap.get_actions():
 		if not action.begins_with("ui_"):
@@ -30,11 +31,14 @@ func setup_control_signals():
 				control_signals.append(signal_name)
 				add_user_signal(signal_name)
 
+
 func _init():
 	setup_control_signals()
 
+
 func _ready():
-	pass # Remove unused sprint_speed variable
+	%Head.get_child(0).set_current(true) #
+
 
 func _input(event):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
@@ -71,9 +75,11 @@ func _physics_process(delta: float) -> void:
 
 	rotate_camera(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
 
+
 func rotate_camera(x: float, y: float):
 	%Head.rotation.x = clamp(%Head.rotation.x + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
 	rotation.y += x * mouse_sensitivity
+
 
 func process_control_signals():
 	for control in control_signals:

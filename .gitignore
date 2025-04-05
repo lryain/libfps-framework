@@ -2,6 +2,14 @@
 .godot/
 /android/
 
+# ignore external repositories
+/addons/terrain_3d
+/addons/bless-godot
+/addons/gltf-extension-library
+
+/addons/liblast_framework/data/audio/sfx
+addons/liblast_framework/data/materials/.material_lib
+addons/liblast_framework/data/materials/.material_lib
 # These ignores should be reevaluated
 /addons/anthonyec.camera_preview
 *.tmp

@@ -123,6 +123,11 @@ static func _get_default_cvar_tree() -> CVarTree:
 	new_tree.root_dir.add(other)
 	new_tree.root_dir.add(runtime)
 
+
+	var display_name = CVar.new(&"display_name", "player")
+
+	user.add(display_name)
+
 	var mods = CVarDirectory.new(new_tree, &"mods", "mod-specific cvars", UUID.new(PackedByteArray([5, 1])))
 	var maps = CVarDirectory.new(new_tree, &"maps", "map-specific cvars", UUID.new(PackedByteArray([5, 2])))
 	var mutators = CVarDirectory.new(new_tree, &"mutators", "mutator-specific cvars", UUID.new(PackedByteArray([5, 3])))

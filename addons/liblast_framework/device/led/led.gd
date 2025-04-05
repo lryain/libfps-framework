@@ -12,7 +12,7 @@ func _ready():
 	add_child(timer)
 	timer.timeout.connect(flash)
 	timer.wait_time = 0.1
-	
+
 	if connection is Computer:
 		connection as Computer
 		connection.powered_on.connect(power_on)

@@ -2,6 +2,7 @@
 extends Node3D
 class_name Map
 
+
 static var map_scene_files : Dictionary # name : file_path
 static var map_search_paths = [
 	"res://addons/liblast_framework/data/maps",
