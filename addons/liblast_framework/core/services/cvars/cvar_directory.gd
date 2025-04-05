@@ -15,9 +15,9 @@ var parent_directory : CVarDirectory:
 		Logger.log("CVD %s parent dir changeed, updating contents..." % directory_name, Logger.MessageType.INFO)
 		for item in contents.keys():
 			Logger.log("Updating %s" % item, Logger.MessageType.INFO)
-			Logger.log("Old path: " + item.parent_path, Logger.MessageType.INFO)
-			item.parent_path = get_current_path()
-			item.parent_tree = self.parent_tree
+			Logger.log("Old path: " + contents[item].parent_path, Logger.MessageType.INFO)
+			contents[item].parent_path = get_current_path()
+			contents[item].parent_tree = self.parent_tree
 
 
 var parent_path : String#:
