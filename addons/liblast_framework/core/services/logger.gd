@@ -110,8 +110,8 @@ static func style_message(what: Variant, message_type: MessageType) -> String:
 
 
 static func _get_message_type_style(message_type : MessageType) -> Dictionary:
-	if CVars.get_cvar_from_path("core.logs.styles.style_name") != null: #and message_type != MessageType.NONE:
-		var style_name = str(MessageType.keys()[message_type]).to_lower()
+	var style_name = str(MessageType.keys()[message_type]).to_lower()
+	if CVars.get_cvar_from_path("core.logs.styles.%s" % [style_name]) : #and message_type != MessageType.NONE:
 		var style = {
 			"prefix": CVars.get_cvar_from_path("core.logs.styles.%s.prefix" % style_name).value,
 			"color": CVars.get_cvar_from_path("core.logs.styles.%s.color" % style_name).value,
@@ -238,7 +238,7 @@ func _ready() -> void:
 	#}
 
 
-	self.log("self-test following:", MessageType.NONE)
+	self.log("self-test following:", MessageType.INFO)
 	_self_test()
 
 	super()

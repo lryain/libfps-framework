@@ -12,12 +12,13 @@ var parent_directory : CVarDirectory:
 		self.parent_path = parent_directory.get_current_path()
 		if contents.is_empty():
 			return
-		Logger.log("CVD %s parent dir changeed, updating contents..." % directory_name, Logger.MessageType.INFO)
+		#Logger.log("CVD %s parent dir changeed, updating contents..." % directory_name, Logger.MessageType.INFO)
 		for item in contents.keys():
-			Logger.log("Updating %s" % item, Logger.MessageType.INFO)
-			Logger.log("Old path: " + contents[item].parent_path, Logger.MessageType.INFO)
+			#Logger.log("Updating %s" % item, Logger.MessageType.INFO)
+			#Logger.log("Old path: " + contents[item].parent_path, Logger.MessageType.INFO)
 			contents[item].parent_path = get_current_path()
 			contents[item].parent_tree = self.parent_tree
+			#Logger.log("New path: " + contents[item].parent_path, Logger.MessageType.INFO)
 
 
 var parent_path : String#:
