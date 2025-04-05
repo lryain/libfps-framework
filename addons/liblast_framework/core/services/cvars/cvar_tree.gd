@@ -93,11 +93,12 @@ func save_to_file(file_path : String = file_path):
 		save_timer = Engine.get_main_loop().create_timer(save_interval)
 		save_timer.timeout.connect(save_to_file)
 
-
 	var file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
 
 	if not file:
 		push_error("CVarTree can't save to file: opened file handle is %s" % [file_path + FILE_EXTENSION, file])
+		return
+
 
 	var dict = self.to_dict()
 	file.store_string(var_to_str(dict))
