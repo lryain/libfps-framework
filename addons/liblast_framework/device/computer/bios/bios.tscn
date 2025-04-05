@@ -1,14 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://bwulmjtmvmvya"]
+[gd_scene load_steps=5 format=3 uid="uid://bwulmjtmvmvya"]
 
-[ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="1_ptro2"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/computer/bios/bios.gd" id="2_3ckgb"]
-
-[sub_resource type="Theme" id="Theme_tkq34"]
-default_font = ExtResource("1_ptro2")
-default_font_size = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0o7a7"]
-bg_color = Color(0, 0, 0, 1)
+[ext_resource type="Script" uid="uid://pd3pt32hddjn" path="res://addons/liblast_framework/device/computer/bios/bios.gd" id="2_3ckgb"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s0a5r"]
 
@@ -16,18 +8,18 @@ bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dgo1h"]
 
-[node name="BIOS" type="Panel"]
+[node name="BIOS" type="CanvasLayer"]
+script = ExtResource("2_3ckgb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_tkq34")
-theme_override_styles/panel = SubResource("StyleBoxFlat_0o7a7")
-script = ExtResource("2_3ckgb")
+color = Color(0, 0, 0, 1)
 
 [node name="Terminal" type="VBoxContainer" parent="."]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -35,8 +27,34 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Terminal" type="Label" parent="Terminal"]
+clip_contents = true
+custom_minimum_size = Vector2(480, 240)
 layout_mode = 2
-size_flags_vertical = 1
+size_flags_vertical = 3
+text = "Boom It Operating System
+booting up...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ready.
+>"
+autowrap_mode = 2
 
 [node name="LineEdit" type="LineEdit" parent="Terminal"]
 layout_mode = 2

@@ -1,20 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://dfuxfilyi152p"]
+[gd_scene load_steps=5 format=3 uid="uid://dfuxfilyi152p"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_mb752"]
-
-[sub_resource type="Gradient" id="Gradient_pxkan"]
-interpolation_mode = 2
-interpolation_color_space = 2
-offsets = PackedFloat32Array(0, 0.522968, 1)
-colors = PackedColorArray(0.38676, 0.612929, 0.636719, 1, 0, 0.372857, 0.429688, 1, 0, 0.186429, 0.214844, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ee773"]
-gradient = SubResource("Gradient_pxkan")
-width = 128
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0, 0)
-metadata/_snap_enabled = true
+[ext_resource type="Script" uid="uid://bju00hiijscmc" path="res://addons/liblast_framework/device/display/scrolling_label.gd" id="1_mb752"]
 
 [sub_resource type="SystemFont" id="SystemFont_yw5rk"]
 subpixel_positioning = 0
@@ -29,17 +15,17 @@ font_size = 100
 outline_size = 16
 outline_color = Color(0, 0, 0, 1)
 
-[node name="NoConnection" type="TextureRect"]
+[node name="NoConnection" type="CanvasLayer"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_ee773")
-expand_mode = 1
+color = Color(0, 0, 0, 1)
 
 [node name="NoConnection" type="Label" parent="."]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

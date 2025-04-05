@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://ci48gsgaoaikq"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/console/console_input.gd" id="1_n78m8"]
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/console/console.gd" id="1_ueenm"]
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/console/log.gd" id="2_vj5va"]
-[ext_resource type="Script" path="res://addons/liblast_framework/core/services/logger/native_log.gd" id="3_xhy57"]
+[ext_resource type="Script" uid="uid://ummrvbpvlqb0" path="res://addons/liblast_framework/gui/console/console_input.gd" id="1_n78m8"]
+[ext_resource type="Script" uid="uid://kaar05cqrsun" path="res://addons/liblast_framework/gui/console/console.gd" id="1_ueenm"]
+[ext_resource type="Script" uid="uid://b3lv7ymrh7uqj" path="res://addons/liblast_framework/gui/console/log.gd" id="2_vj5va"]
+[ext_resource type="Script" uid="uid://d1xbgimt8la2b" path="res://addons/liblast_framework/core/services/logger/native_log.gd" id="3_xhy57"]
 
 [node name="Console" type="CanvasLayer" node_paths=PackedStringArray("console_input", "console_output")]
 script = ExtResource("1_ueenm")

@@ -1,15 +1,15 @@
-[gd_scene load_steps=23 format=3 uid="uid://c82mumtesepdj"]
+[gd_scene load_steps=24 format=3 uid="uid://c82mumtesepdj"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
-[ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="3_f5p3q"]
-[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_olhde"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
-[ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="4_rjk4v"]
+[ext_resource type="Script" uid="uid://djgr7ppq1p6aa" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
+[ext_resource type="Script" uid="uid://dik8n2eq2yul3" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_olhde"]
+[ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="4_2hybl"]
+[ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="4_81sll"]
+[ext_resource type="Script" uid="uid://crohw1pfgyp06" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
+[ext_resource type="Script" uid="uid://bh8incurx280j" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
-[ext_resource type="PackedScene" uid="uid://chsig3c4t7pbk" path="res://addons/liblast_framework/components/debug_indicator/debug_indicator.tscn" id="7_g2a1u"]
-[ext_resource type="Shader" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="7_qrwv7"]
-[ext_resource type="Script" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
+[ext_resource type="PackedScene" uid="uid://bwulmjtmvmvya" path="res://addons/liblast_framework/device/computer/bios/bios.tscn" id="7_81sll"]
+[ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_g2a1u"]
+[ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -30,6 +30,41 @@ size = Vector3(2000, 0.1, 2000)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gjnum"]
 points = PackedVector3Array(-1000, -0.05, -1000, -1000, 0.05, -1000, 1000, -0.05, -1000, -1000, -0.05, 1000, -1000, 0.05, 1000, 1000, 0.05, -1000, 1000, -0.05, 1000, 1000, 0.05, 1000)
 
+[sub_resource type="Gradient" id="Gradient_7h4yv"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.7, 0.848684, 0.868421, 0.911842, 0.988158)
+colors = PackedColorArray(1, 1, 1, 1, 1.0385, 1.0385, 1.0385, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_81sll"]
+gradient = SubResource("Gradient_7h4yv")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_um72w"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(512, 1, 1)
+angle_min = -1153.5
+angle_max = 720.0
+inherit_velocity_ratio = -0.055
+direction = Vector3(0, -1, 0)
+initial_velocity_max = 14.1
+angular_velocity_min = -1.85002
+angular_velocity_max = 9.22998
+gravity = Vector3(0, 98, 0)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+turbulence_enabled = true
+turbulence_noise_speed = Vector3(0, 1.32, 0)
+turbulence_noise_speed_random = 0.32
+turbulence_influence_min = 0.04
+turbulence_influence_max = 0.05
+
+[sub_resource type="LabelSettings" id="LabelSettings_81sll"]
+font_size = 200
+font_color = Color(0, 0, 0, 1)
+outline_size = 20
+
 [sub_resource type="BoxMesh" id="BoxMesh_g4vjc"]
 size = Vector3(0.5, 1, 1)
 
@@ -41,32 +76,6 @@ data = PackedVector3Array(-0.25, 0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.2
 [sub_resource type="BoxMesh" id="BoxMesh_x0bqh"]
 material = SubResource("StandardMaterial3D_873hd")
 size = Vector3(0.05, 0.05, 0.05)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_32cgq"]
-viewport_path = NodePath("SubViewport")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7tp4"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("7_qrwv7")
-shader_parameter/albedo = Color(0.113281, 0.113281, 0.113281, 1)
-shader_parameter/point_size = 1.0
-shader_parameter/roughness = 0.365
-shader_parameter/metallic_texture_channel = null
-shader_parameter/specular = 0.5
-shader_parameter/metallic = 0.0
-shader_parameter/emission = Color(1, 1, 1, 1)
-shader_parameter/emission_energy = 1.0
-shader_parameter/uv1_scale = Vector3(1, 1, 1)
-shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(1, 1, 1)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/texture_emission = SubResource("ViewportTexture_32cgq")
-
-[sub_resource type="QuadMesh" id="QuadMesh_tlak1"]
-resource_local_to_scene = true
-material = SubResource("ShaderMaterial_b7tp4")
-size = Vector2(3, 1.655)
 
 [node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
 script = ExtResource("1_f8pe1")
@@ -96,14 +105,14 @@ script = ExtResource("3_olhde")
 [node name="Floor" type="StaticBody3D" parent="Environment"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Floor"]
-material_override = ExtResource("4_rjk4v")
+material_override = ExtResource("4_2hybl")
 mesh = SubResource("BoxMesh_su0qv")
 skeleton = NodePath("../../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor"]
 shape = SubResource("ConvexPolygonShape3D_gjnum")
 
-[node name="Character" parent="." instance=ExtResource("3_f5p3q")]
+[node name="Character" parent="." instance=ExtResource("4_81sll")]
 
 [node name="DebugIndicator" parent="Character" instance=ExtResource("7_g2a1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0664388, -3.83842)
@@ -117,15 +126,63 @@ property_name = &"position"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0119555, -0.591882, -3.83842)
 property_name = &"rotation"
 
-[node name="Computer" type="StaticBody3D" parent="."]
+[node name="Computer" type="StaticBody3D" parent="." node_paths=PackedStringArray("device_list", "video_signal", "connection")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.4525)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("4_nku6c")
+device_list = [NodePath("Display")]
+video_signal = NodePath("VideoSignal")
+connection = NodePath("Display")
+
+[node name="VideoSignal" type="SubViewport" parent="Computer"]
+process_mode = 4
+disable_3d = true
+size = Vector2i(1170, 720)
+
+[node name="BIOS" parent="Computer/VideoSignal" instance=ExtResource("7_81sll")]
+visible = false
+
+[node name="ScreenSaver" type="Control" parent="Computer/VideoSignal"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Computer/VideoSignal/ScreenSaver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.586402, 0.0898186, 1)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Computer/VideoSignal/ScreenSaver"]
+position = Vector2(640, -32)
+amount = 256
+texture = SubResource("GradientTexture2D_81sll")
+lifetime = 15.0
+visibility_rect = Rect2(-831.326, -127.175, 1249.59, 3320.09)
+process_material = SubResource("ParticleProcessMaterial_um72w")
+
+[node name="Label" type="Label" parent="Computer/VideoSignal/ScreenSaver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WELCOME"
+label_settings = SubResource("LabelSettings_81sll")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DebugIndicator" parent="Computer" instance=ExtResource("7_g2a1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31656, 0)
-property_name = &"powered"
+property_name = &"is_powered_on"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Computer"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -143,6 +200,4 @@ connection = NodePath("..")
 
 [node name="Display" parent="Computer" node_paths=PackedStringArray("connection") instance=ExtResource("6_eg46t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000811994, 2.54654, 0.140901)
-mesh = SubResource("QuadMesh_tlak1")
-skeleton = NodePath("../..")
 connection = NodePath("..")

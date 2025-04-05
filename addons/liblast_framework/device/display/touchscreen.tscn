@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://chvtjmqc88w3p"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/device/display/touchscreen/gui_3d.gd" id="1_5r846"]
-[ext_resource type="Script" path="res://addons/liblast_framework/device/display/display.gd" id="2_7hvit"]
+[ext_resource type="Script" uid="uid://deimnchbkdefi" path="res://addons/liblast_framework/device/display/touchscreen/gui_3d.gd" id="1_5r846"]
+[ext_resource type="Script" uid="uid://ctde6je5xq5l1" path="res://addons/liblast_framework/device/display/display.gd" id="2_7hvit"]
 [ext_resource type="PackedScene" uid="uid://3mirwsrnfv8t" path="res://addons/liblast_framework/device/display/missing_content.tscn" id="2_ihic5"]
 [ext_resource type="PackedScene" uid="uid://dfuxfilyi152p" path="res://addons/liblast_framework/device/display/no_connection.tscn" id="3_vmn57"]
 

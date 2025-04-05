@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://4kgpnay2rmvu"]
 
-[ext_resource type="Script" path="res://addons/utilities/internet_radio/internet_radio.gd" id="1_8f7bv"]
+[ext_resource type="Script" uid="uid://p3lwnuicmsud" path="res://addons/utilities/internet_radio/internet_radio.gd" id="1_8f7bv"]
 
 [node name="InternetRadio" type="HTTPRequest" node_paths=PackedStringArray("player")]
 script = ExtResource("1_8f7bv")

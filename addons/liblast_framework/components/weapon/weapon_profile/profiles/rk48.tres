@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponProfile" load_steps=6 format=3 uid="uid://cg1qcymkm0b5i"]
 
 [ext_resource type="PackedScene" uid="uid://ckuvmajq6l4hw" path="res://addons/liblast_framework/data/models/weapon/rk48.gltf" id="1_gwo6w"]
-[ext_resource type="Script" path="res://addons/liblast_framework/components/weapon/weapon_profile/weapon_profile.gd" id="2_870q1"]
+[ext_resource type="Script" uid="uid://ttxldvseq61m" path="res://addons/liblast_framework/components/weapon/weapon_profile/weapon_profile.gd" id="2_870q1"]
 [ext_resource type="AudioStream" uid="uid://lc23skxquw1u" path="res://addons/liblast_framework/data/audio/sfx/404561__superphat__assaultrifle2.wav" id="3_gya4b"]
 [ext_resource type="AudioStream" uid="uid://ch88si5kw8h4d" path="res://addons/liblast_framework/data/audio/sfx/170272__knova__gun-click.wav" id="3_vi73y"]
 [ext_resource type="AudioStream" uid="uid://bygl4pm12p41x" path="res://addons/liblast_framework/data/audio/sfx/442847__krucifix__gun-cock.wav" id="5_3ap6o"]

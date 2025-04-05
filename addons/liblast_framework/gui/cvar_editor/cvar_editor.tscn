@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b5mfqgy7kyii0"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor.gd" id="1_enlry"]
+[ext_resource type="Script" uid="uid://e0gyr6856se6" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor.gd" id="1_enlry"]
 
 [sub_resource type="SystemFont" id="SystemFont_bx2su"]
 font_names = PackedStringArray("Monospace")
@@ -47,6 +47,7 @@ button_pressed = true
 unique_name_in_owner = true
 layout_mode = 2
 item_count = 1
+popup/item_0/id = 0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
@@ -233,6 +234,7 @@ unique_name_in_owner = true
 layout_mode = 2
 item_count = 5
 popup/item_0/text = "null"
+popup/item_0/id = 0
 popup/item_0/disabled = true
 popup/item_1/text = "bool"
 popup/item_1/id = 1

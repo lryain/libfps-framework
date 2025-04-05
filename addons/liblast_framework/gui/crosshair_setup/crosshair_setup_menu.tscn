@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ccndey0ym416n"]
 
 [ext_resource type="PackedScene" uid="uid://c06v6cimfhuha" path="res://addons/liblast_framework/gui/crosshair/crosshair.tscn" id="1_2p7wj"]
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/crosshair_setup/crosshair_setup_menu.gd" id="1_kw5mu"]
+[ext_resource type="Script" uid="uid://b03we0bh3u427" path="res://addons/liblast_framework/gui/crosshair_setup/crosshair_setup_menu.gd" id="1_kw5mu"]
 
 [node name="CrosshairSetupMenu" type="Control" node_paths=PackedStringArray("crosshair")]
 layout_mode = 3

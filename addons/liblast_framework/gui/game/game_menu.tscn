@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cgo71ewj2oocj"]
 
-[ext_resource type="Script" path="res://addons/liblast_framework/gui/game/game_menu.gd" id="1_ebxat"]
+[ext_resource type="Script" uid="uid://c5w6wx5t6i8bw" path="res://addons/liblast_framework/gui/game/game_menu.gd" id="1_ebxat"]
 
 [node name="GameMenu" type="Control"]
 layout_mode = 3

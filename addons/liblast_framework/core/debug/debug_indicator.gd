@@ -9,8 +9,8 @@ extends Node3D
 
 
 var dot_textures = [\
-		preload("res://addons/liblast_framework/components/debug_indicator/circle_01.tres"),
-		preload("res://addons/liblast_framework/components/debug_indicator/circle_02.tres"),
+		preload("res://addons/liblast_framework/core/debug/circle_01.tres"),
+		preload("res://addons/liblast_framework/core/debug/circle_02.tres"),
 		]
 
 
