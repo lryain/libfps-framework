@@ -19,9 +19,7 @@ var suggestion_count = 0
 
 
 func update_suggestions():
-	get_tree().root.set_input_as_handled()
 	var suggestions = suggest(text)
-
 	if suggestions.is_empty():
 		%ConsoleSuggestions.hide()
 	else:
@@ -56,14 +54,12 @@ func _input(event):
 				suggestions_tween.kill()
 		suggestions_tween = create_tween()
 		suggestions_tween.tween_property(%ConsoleSuggestions as ItemList, "custom_minimum_size", Vector2(0, 0), 0.25)
-		
 		suggestion_count = 0
 		return
 
 	if event.is_action_pressed("ui_text_caret_up") or\
 			event.is_action_pressed("ui_text_caret_down"):
 		%ConsoleSuggestions.grab_focus()
-		return
 
 	# is the user accepting a selected suggestion?
 	if event.is_action_pressed("ui_text_caret_right") or\
