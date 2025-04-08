@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qnec6xpn4j2c"
-path="res://.godot/imported/icon.png-286af6e06be3677f647656e1e0dc8b32.ctex"
+path="res://.godot/imported/icon.png-4c1ccf502fe8062d5089f491fda26024.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/spatial_audio_3d/icon.png"
-dest_files=["res://.godot/imported/icon.png-286af6e06be3677f647656e1e0dc8b32.ctex"]
+source_file="res://addons/liblast_framework/lib/spatial_audio_3d/icon.png"
+dest_files=["res://.godot/imported/icon.png-4c1ccf502fe8062d5089f491fda26024.ctex"]
 
 [params]
 
