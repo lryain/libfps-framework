@@ -66,7 +66,7 @@ func add(what):
 			parent_tree.path_map[path] = item
 			parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		else:
-			printerr("Can't add %s to CVarDirectory %s" % [str(item), self.directory_name])
+			push_error("Can't add %s to CVarDirectory %s" % [str(item), self.directory_name])
 			return
 
 

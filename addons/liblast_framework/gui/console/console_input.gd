@@ -80,13 +80,13 @@ func _on_text_submitted(new_text: String):
 		clear()
 		return
 
-	Logger.log("\n[color=b0ffb0]> %s[/color]\n" % new_text)
+	Logger.log(new_text, Logger.MessageType.PROMPT)
 	var command_output = Commands.run_command_from_string(new_text)
 
 	if command_output != null:
 		#print("Command output is: ")
 		#console_output.newline()
-		Logger.log("[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output), Logger.MessageType.PASSTHROUGH)
+		#Logger.log(str(command_output), Logger.MessageType.PASSTHROUGH)
 		clear()
 		return
 

@@ -2,7 +2,7 @@
 class_name Logger
 extends CoreService
 
-enum MessageType {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, PASSTHROUGH, RADIO, MAX}
+enum MessageType {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, PASSTHROUGH, RADIO, PROMPT, MAX}
 
 ## An invisible prefix character that is usedfor all messages printed to stdout through the Logger service
 ## The NativeLog LogSource uses that character to avoid Logger's rich_print() to get fed back to Logger again
@@ -10,9 +10,16 @@ const INVISIBLE_PREFIX = char(1)
 
 ## Multiplayer API override; GameState should set this
 static var instance_identifier : String
-static var _multiplayer : MultiplayerAPI
+static var _multiplayer: MultiplayerAPI
 
-static var _log_history : Array[Dictionary]
+static var _log_history: Array[Dictionary]
+
+static var _log_history_access_semaphore: Semaphore
+
+
+static func _static_init() -> void:
+	_log_history_access_semaphore = Semaphore.new()
+	_log_history_access_semaphore.post(1)
 
 
 ## Generate a unique color from a network peer id
@@ -28,29 +35,29 @@ func set_multiplayer(new_multiplayer: MultiplayerAPI):
 	_multiplayer = new_multiplayer
 
 
-static func style_message(what: Variant, message_type: MessageType) -> String:
-	var pid : int
-
-	if is_instance_valid(_multiplayer):
-		pid = _multiplayer.get_unique_id()
-	#elif is_instance_valid(multiplayer):
-		#pid = multiplayer.get_unique_id()
-	else:
-		pid = -1
-
+static func style_message(what: Variant, message_type: MessageType, use_instance_id: bool = false) -> String:
 	var id_instance_color : Color
 	var log_instance_id : String
 
-	match pid:
-		-1: # OFFLINE
-			id_instance_color = Color.WHITE_SMOKE
-			log_instance_id = instance_identifier
-		1: # SERVER
-			id_instance_color = Color.MEDIUM_VIOLET_RED
-			log_instance_id = "SRV"
-		_: # CLIENT
-			id_instance_color = _get_color_from_id(pid)
-			log_instance_id = str(pid).left(3)
+	if use_instance_id:
+		var pid : int
+
+		if is_instance_valid(_multiplayer):
+			pid = _multiplayer.get_unique_id()
+		#elif is_instance_valid(multiplayer):
+			#pid = multiplayer.get_unique_id()
+		else:
+			pid = -1
+		match pid:
+			-1: # OFFLINE
+				id_instance_color = Color.WHITE_SMOKE
+				log_instance_id = instance_identifier
+			1: # SERVER
+				id_instance_color = Color.MEDIUM_VIOLET_RED
+				log_instance_id = "SRV"
+			_: # CLIENT
+				id_instance_color = _get_color_from_id(pid)
+				log_instance_id = str(pid).left(3)
 
 	# Convert the log message to a string, trying to do a clean job
 
@@ -61,8 +68,9 @@ static func style_message(what: Variant, message_type: MessageType) -> String:
 	var params: Dictionary
 	params['prefix'] = style.prefix
 	params['color'] = style.color
-	params['id'] = log_instance_id
-	params['id_color'] = id_instance_color
+	if use_instance_id:
+		params['id'] = log_instance_id
+		params['id_color'] = id_instance_color
 	var msg : String = ''
 	if what is Array:
 		for i in what:
@@ -80,10 +88,10 @@ static func style_message(what: Variant, message_type: MessageType) -> String:
 	styled_msg.strip_edges()
 
 	var final_msg
-	if log_instance_id.is_empty(): # without instance ID
-		final_msg = ("[color=%s][b]%s[/b][/color]\t%s") % [params.color, params.prefix, styled_msg]
+	if log_instance_id.is_empty() or use_instance_id == false: # without instance ID
+		final_msg = ("[color=%s][b]%s[/b][/color]\t%s") % [params.color.to_html(false), params.prefix, styled_msg]
 	else: # with instance ID
-		final_msg = ("[b][color=%s]%s [color=%s]%s[/color]\t[/color][/b]%s") % [
+		final_msg = ("[b][color=%s]%s[/color] [color=%s]%s[/color]\t[/b]%s") % [
 					params.color.to_html(false),
 					params.prefix,
 					params.id_color.to_html(false),
@@ -106,31 +114,33 @@ static func _get_message_type_style(message_type : MessageType) -> Dictionary:
 		return style
 	else:
 		# in case we can't get valid style CVars for the specified message_type,
-		# let's use some fallaback defaults
-		#Logger.log("Logger: cannot get style information for Log MesageType %s, using fallback values instead" % \
-				#MessageType.keys()[message_type], MessageType.NONE)
+		# here's fallback defaults - if you see the "---" prefix in the console,
+		# you know that was styled before Logger initialized the style conmfiguration.
 		return {
-			"prefix": "   ",
+			"prefix": "---",
 			"color": Color.GRAY,
 			"bold": false,
 			"italic": false,
 			}
 
-# Other possibly useful symbols: ❎❌❌🕱✅☑🗹🛈ℹ❗❕◉◎⌁⚡
 
 
 static func log(what : Variant, message_type := MessageType.NONE) -> void:
-	var styled_message = style_message(what, message_type)
-	_log_history.append({"styled_message": styled_message, "message_type": message_type, "message": what})
+	var styled_message_no_id = style_message(what, message_type, false)
+	var styled_message_with_id = style_message(what, message_type, true)
 
-	# invisible prefix is used in native logger to prevent logs from here to be fed back into the console
-	print_rich(INVISIBLE_PREFIX + styled_message)
-	#message_logged.emit(final_msg, message_type)
+	_log_history_access_semaphore.wait()
+	_log_history.append({"styled_message": styled_message_no_id, "message_type": message_type, "message": what})
+	# INVISIBLE_PREFIX is used in NativeLog to prevent logs from here to be fed back into the console
+	# without filtering the messages printed from Logger, there's an absolute chaos going on
+	print_rich(INVISIBLE_PREFIX + styled_message_with_id)
+	_log_history_access_semaphore.post(1)
 
 
 func _ready() -> void:
-	### LOG STYLES
-	var core: CVarDirectory = CVars.get_cvar_from_path(&"core")
+	# Initialize the Logger configuration
+
+	var core: CVarDirectory = CVars.get_cvar_from_path(&"core") # get parent CVD
 	var base_tree = core.parent_tree
 	var logs = CVarDirectory.new(base_tree, &"logs", "logger configuration")
 	var styles = CVarDirectory.new(base_tree, &"styles", "rich print style BBtag strings to be used for console and stdout as prefixes")
@@ -139,75 +149,79 @@ func _ready() -> void:
 
 	var log_styles: Array
 
-	Logger.log("Logger: initializing log style configuration")
+	Logger.log("Logger: initializing log style configuration", MessageType.INFO)
 
 	log_styles.append(CVarDirectory.new(base_tree, &"none").with([
-		CVar.new(&"color",	Color("808080")),
+		CVar.new(&"color", Color("808080")),
 		CVar.new(&"prefix", " · ", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italic", false),
 		]))
 	log_styles.append(CVarDirectory.new(base_tree, &"info").with([
-		CVar.new(&"color",	Color("80a0ff")),
+		CVar.new(&"color", Color("80a0ff")),
 		CVar.new(&"prefix", "[·]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italic", false),
 		]))
 	log_styles.append(CVarDirectory.new(base_tree, &"error").with([
-		CVar.new(&"color",	Color("ff6060")),
+		CVar.new(&"color", Color("ff6060")),
 		CVar.new(&"prefix", "[X]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", true),
 		CVar.new(&"italic", false),
 		]))
 	log_styles.append(CVarDirectory.new(base_tree, &"warning").with([
-		CVar.new(&"color",	Color("ffa020")),
+		CVar.new(&"color", Color("ffa020")),
 		CVar.new(&"prefix", "[!]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", true),
 		CVar.new(&"italic", false),
 		]))
 	log_styles.append(CVarDirectory.new(base_tree, &"question").with([
-		CVar.new(&"color",	Color("ffff60")),
+		CVar.new(&"color", Color("ffff60")),
 		CVar.new(&"prefix", "[?]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italic", false),
 		]))
 	log_styles.append(CVarDirectory.new(base_tree, &"success").with([
-		CVar.new(&"color",	Color("60ffa0")),
+		CVar.new(&"color", Color("60ffa0")),
 		CVar.new(&"prefix", "[✓]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italic", false),
 		]))
-	#log_styles.append(CVaDirectoryr.new(&"failure",	"[color=ff8080]"))
 	log_styles.append(CVarDirectory.new(base_tree, &"panic").with([
-		CVar.new(&"color",	Color("ff3030")),
+		CVar.new(&"color", Color("ff3030")),
 		CVar.new(&"prefix", "[↯]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", true),
 		CVar.new(&"italic", false),
 		]))
 	log_styles.append(CVarDirectory.new(base_tree, &"passthrough").with([
-		CVar.new(&"color",	Color("808080")),
+		CVar.new(&"color", Color("808080")),
 		CVar.new(&"prefix", "   ", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italic", true),
 		]))
 	log_styles.append(CVarDirectory.new(base_tree, &"radio").with([
-		CVar.new(&"color",	Color("b0b0ff")),
+		CVar.new(&"color", Color("b0b0ff")),
 		CVar.new(&"prefix", "[R]", "", Variant.Type.TYPE_STRING),
 		CVar.new(&"bold", false),
 		CVar.new(&"italic", true),
 		]))
 
+	log_styles.append(CVarDirectory.new(base_tree, &"prompt").with([
+		CVar.new(&"color", Color("b0ffb0")),
+		CVar.new(&"prefix", " > ", "", Variant.Type.TYPE_STRING),
+		CVar.new(&"bold", false),
+		CVar.new(&"italic", false),
+		]))
+
 	styles.add(log_styles)
 	base_tree.update_index()
 
-	Logger.log("Logger: done", Logger.MessageType.SUCCESS)
-
-	self.log("self-test following:", MessageType.INFO)
-	_self_test()
-
 	super()
 
-	services.Commands.add_command(&"logger_self_test", _self_test, [], 0, "prints out all possible logger message types to check the styling")
+	#self.log("self-test following:", MessageType.INFO)
+	#_self_test()
+
+	services.Commands.add_command(&"logger_test", _self_test, [], 0, "prints out all possible logger message types to check the styling")
 
 
 func _self_test():
@@ -220,3 +234,4 @@ func _self_test():
 	Logger.log("Succcess type message test", MessageType.SUCCESS)
 	Logger.log("Panic message test", MessageType.PANIC)
 	Logger.log("Radio message test", MessageType.RADIO)
+	Logger.log("Prompt message test", MessageType.PROMPT)

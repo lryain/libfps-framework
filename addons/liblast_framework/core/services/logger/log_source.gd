@@ -1,7 +1,7 @@
 class_name LogSource
 extends Node
 
-const UPDATE_INTERVAL = 0.1 #seconds
+const UPDATE_INTERVAL = 0.05 #seconds
 
 signal log_message_recieved(msg: Variant, type: Logger.MessageType)
 

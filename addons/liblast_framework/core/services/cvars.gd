@@ -40,20 +40,19 @@ static func _static_init() -> void:
 	tree2.add_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
 	tree2.add_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
 	#tree2.root_dir.add(client)
+
+	tree2.update_index()
 	add_tree_to_stack(tree2)
 
 	var tree3 = CVarTree.new()
 	tree3.priority = 2
 	tree3.tree_name = "third tree"
 
+	tree3.override_cvar(tree2.get_from_path("user.display_name"), "Overriden Player Name")
+	tree3.override_cvar(tree2.get_from_path("user.primary_color"), "ff00ff")
+	tree3.override_cvar(tree2.get_from_path("user.secondary_color"), "00ff00")
 
-
-	#tree3.override_cvar(CVar.new(&"display_name", "Player", "name used to identify player in the game"),"user")
-	#tree3.override_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
-	#tree3.override_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
-
-
-
+	tree3.update_index()
 	add_tree_to_stack(tree3)
 
 	#tree.save_to_file()

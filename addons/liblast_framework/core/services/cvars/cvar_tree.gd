@@ -191,8 +191,12 @@ func remove_cvar(cvar: CVar) -> void:
 		save_to_file()
 
 ## Crates an override to a selected CVar and adds it to the tree
-func override_cvar(original : CVar) -> void:
-	var override : CVar = original.get_override()
+func override_cvar(original : CVar, override_value: Variant) -> void:
+	if original == null:
+		push_error("Attempting to override a CVar but original is ", original)
+		return
+	var override: CVar = original.get_override()
+	override.value = override_value
 	add_cvar(override)
 
 

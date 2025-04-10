@@ -52,13 +52,13 @@ func spawn_character(owner_pid: int = 1) -> Character:
 func leave(reason: String):
 	match role:
 		Role.SINGLE: # TODO
-			print("Stop single-player game")
+			print("Stopping single-player game")
 		Role.CLIENT: # TODO
-			print("Disconnect from server")
+			print("Disconnecting from server")
 		Role.SERVER: # TODO
-			print("Disconnect all clients and stop server")
+			print("Disconnecting all clients and stopping server")
 		Role.DEDICATED_SERVER: # TODO
-			print("Disconnect all clients and stop dedicated server")
+			print("Disconnecting all clients and stopping dedicated server")
 
 	print("Reason given: ", reason)
 	queue_free()

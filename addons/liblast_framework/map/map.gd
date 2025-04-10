@@ -19,10 +19,9 @@ var global_radio = RadioChannel.new()
 
 
 static func _static_init() -> void:
-	Logger.log("STATIC Map.gd - discovering maps", Logger.MessageType.INFO)
+	Logger.log("Discovering maps...", Logger.MessageType.INFO)
 	discover_maps()
-	Logger.log("Discovered maps:")
-	print(map_scene_files)
+	Logger.log(["Discovered maps:", map_scene_files], Logger.MessageType.INFO)
 
 
 static func discover_maps():
@@ -60,7 +59,4 @@ static func find_map(searched_map_name : String):
 func _init():
 	global_radio.channel_id = 0
 	global_radio.channel_name = str(name) + "global chat"
-	global_radio.welcome_message = "
-	welcome! please be nice and have fun!.
-	For more info: <link>
-	"
+	global_radio.welcome_message = "welcome!"
