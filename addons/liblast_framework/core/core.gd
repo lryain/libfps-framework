@@ -134,17 +134,27 @@ func process_commandline_arguments():
 			_:
 				pass
 
+	# skip the rest if there were no special requests
+	if command.is_empty():
+		return
+
+	# HACK trying to avoid the changes to be reverted by Godot...
+	await get_tree().process_frame
+
 	if size != Vector2i.ZERO:
 		Logger.log("Setting window size to %s " % [size], Logger.MessageType.INFO)
-		DisplayServer.window_set_size(size)
+		get_window().size = size
 	if pos != Vector2i.ZERO:
 		Logger.log("Setting window position to %s " % [pos], Logger.MessageType.INFO)
-		DisplayServer.window_set_position(pos)
+		get_window().position = pos
 
-	if command:
-		# HACK the window title change gets reverted unless delayed here
+	var window_title = "Liblast Framework | %s%s" % \
+		[command.to_upper().replace("-", " "), "" if Logger.instance_identifier.is_empty() else\
+		 " | id: " + Logger.instance_identifier]
+
+
+	while get_window().title != window_title:
 		await get_tree().process_frame
-		DisplayServer.window_set_title("Liblast Framework | %s%s" % \
-				[command.to_upper().replace("-", " "), "" if Logger.instance_identifier.is_empty() else " | id: " + Logger.instance_identifier])
+		get_window().title = window_title
 
-		services.Commands.run_command_from_string(command + " " + command_arg)
+	services.Commands.run_command_from_string(command + " " + command_arg)
