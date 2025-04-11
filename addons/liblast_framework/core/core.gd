@@ -135,8 +135,8 @@ func process_commandline_arguments():
 				pass
 
 	# skip the rest if there were no special requests
-	if command.is_empty():
-		return
+	#if command.is_empty():
+		#return
 
 	# HACK trying to avoid the changes to be reverted by Godot...
 	await get_tree().process_frame

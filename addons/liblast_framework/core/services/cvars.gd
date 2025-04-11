@@ -16,24 +16,30 @@ static var config_paths: Array[String] = [
 	]
 
 
-static var is_tree_ready : bool = false
+static var is_ready : bool = false
 
 ## A stack of CVarTrees holding the current configuration
 
 static var tree_stack: Array[CVarTree] ## directory_name : CVarDirectory / cvar_name : CVar
 
+## Global CVar lookup tables
+#static var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
+#static var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
+#static var path_map: Dictionary # maps cvar_paths to CVars
+
 
 static func _static_init() -> void:
 	# Get the first layer of config - hardcoded framework defaults
-	add_tree_to_stack(_get_default_cvar_tree())
+	add_tree_to_stack(_get_default_cvar_tree(), true)
 	#print_debug("tree stack: ", tree_stack)
 	#print_debug("base tree path map: ", tree_stack[0].path_map)
 
+	is_ready = true
+
 	# Testing TREE overlays
 	var tree2 = CVarTree.new()
-	tree2.priority = 1
-	#tree2.root_dir = CVarDirectory.new(tree2, "root")
-	tree2.tree_name = "second tree"
+	tree2.tree_name = "test tree"
+	tree2.root_path = "user"
 	#var client = CVarDirectory.new(tree2, &"client")
 
 	tree2.add_cvar(CVar.new(&"display_name", "Player", "name used to identify player in the game"),"user")
@@ -45,8 +51,8 @@ static func _static_init() -> void:
 	add_tree_to_stack(tree2)
 
 	var tree3 = CVarTree.new()
-	tree3.priority = 2
-	tree3.tree_name = "third tree"
+	tree3.tree_name = "override test tree"
+	tree3.root_path = "user"
 
 	tree3.override_cvar(tree2.get_from_path("user.display_name"), "Overriden Player Name")
 	tree3.override_cvar(tree2.get_from_path("user.primary_color"), "ff00ff")
@@ -55,28 +61,19 @@ static func _static_init() -> void:
 	tree3.update_index()
 	add_tree_to_stack(tree3)
 
-	#tree.save_to_file()
-	#print("CVarTree file %s is missing, recreated a default Cvar Tree" % tree_file_path)
 
-	#tree.update_path_map() # build path map based on loaded contents
-	#print(tree.path_map)
-
-	is_tree_ready = true
-	#print("CVarTree is READY")
-	#print(tree.hash_map)
-	#print(tree.uuid_map)
-
-static func add_tree_to_stack(tree: CVarTree):
-	# is the tree being added a reserved default base tree?
-	if tree.uuid == UUID.from_string(BASE_TREE_RESERVED_UUID):
-		# in that case, the tree_stack must be empty, because that one MUST be added first
-		if tree_stack.is_empty():
-			# if so, let's make sure it's priority is 0:
-			tree.priority = 0
-		else:
-			# otherwise report an error
-			push_error("CVar Service cannot add a base tree if the tree stack is not empty")
-			return ERR_ALREADY_EXISTS
+static func add_tree_to_stack(tree: CVarTree, force:bool = false):
+	if not is_ready and not force:
+		push_error("CVars: attempting to add a Tree to stack but CVars is not ready yet")
+		return
+	# the first tree added is the base tree
+	if tree_stack.is_empty():
+		# if so, let's make sure it's priority is 0:
+		tree.priority = 0
+		tree.uuid = UUID.from_string(BASE_TREE_RESERVED_UUID)
+	else:
+		# all subsequent trees added must have higher priority number to avoid collisions
+		tree.priority = tree_stack.size()
 
 	var priorities = []
 	for i in tree_stack:
@@ -86,12 +83,55 @@ static func add_tree_to_stack(tree: CVarTree):
 		push_error("CVar Service cannot add tree to stack: DUPLICATE PRIORITY! Tree priority: %d, existing priorities: %s" % [tree.priority, var_to_str(priorities)])
 		return ERR_ALREADY_IN_USE
 
+	# Take care of the root directory / path
+	var existing_root_dir = get_cvar_from_path(tree.root_path)
+
+	if existing_root_dir:
+		push_error("CVars: adding Tree to stack, but the root directory \"%s\" already exists!" % tree.root_path)
+		var old_root_dir = tree.root_dir
+		tree.root_dir = existing_root_dir
+		existing_root_dir.add(old_root_dir.contents.values())
+		existing_root_dir.description = old_root_dir.description
+
+	var root_parent_path = tree.root_path.rsplit(".", 2)[0]
+	var existing_root_parent_dir = get_cvar_from_path(root_parent_path)
+
+	print("Checking if direct parent to the root (\"%s\") dir exists" % root_parent_path)
+	if existing_root_parent_dir:
+		existing_root_parent_dir.add(tree.root_dir)
+		print( "YES")
+	else:
+		print("NO")
+
+	#Logger.log("CVars - adding tree to stack: Tree's root dir is \"%s\"" % tree.root_dir)
+	#Logger.log("Which has name \"%s\" and path \"%s\"" % [tree.root_dir.directory_name, tree.root_dir.get_current_path()])
+	#Logger.log("CVars adding tree to stack = Tree's root path is \"%s\"" % tree.root_path)
+
+	# we need to walk the root path of the tree and make sure each directory in the path exists
+	#if false:
+		#var root_path_steps := tree.root_path.split('.')
+		#var rebuilt_root_path := ""
+		#var root_dir_steps : Array[CVarDirectory]
+		#for path_step in root_path_steps:
+			#if rebuilt_root_path.is_empty():
+				#rebuilt_root_path = path_step
+			#else:
+				#rebuilt_root_path += "." + path_step
+			#var dir = get_cvar_from_path(rebuilt_root_path)
+			#if dir is CVarDirectory:
+				#print("Directory under path \"%s\" exists" % rebuilt_root_path)
+				##if not dir.directory_name == "": # root path of the entire config tree stack
+			#else:
+				#print("Directory under path \"%s\" does NOT exist yet" % rebuilt_root_path)
+				##root_dir_steps.back().add(dir)
+
+
 	tree_stack.append(tree)
 	tree_stack.sort_custom(func(a,b): return true if a.priority > b.priority else false)
 
-	#print("Tree Stack (in order):")
-	#for t in tree_stack:
-		#print(t.priority, "\t", t.tree_name)
+	Logger.log("Tree Stack (in order):", Logger.MessageType.INFO)
+	for t in tree_stack:
+		Logger.log([t.priority, "\t", t.tree_name], Logger.MessageType.NONE)
 
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
@@ -159,7 +199,6 @@ static func _get_default_cvar_tree() -> CVarTree:
 
 	# make sure the tree is ready to answer queries
 	new_tree.update_index()
-	#print_debug("base tree path map: ", new_tree.path_map)
 
 	return new_tree
 
@@ -188,15 +227,20 @@ static func find_cvar_paths_from_string(search_term: String) -> Array:
 		return []
 
 	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
-	#print("CVar search matches (sorted): ")
-	#for m in matches:
-		#print(" · %.02f - %s" % [m[0], m[1]])
 
 	return matches
 
 
 static func get_cvar_from_path(cvar_path: String):
+	if cvar_path == "" and is_ready: # special case - root dir of the entire config stack
+		return tree_stack.front().root_dir
+	elif cvar_path == "":
+		return false
+
 	var cvar
+	#print("CVars - getting CVar from path %s" % cvar_path)
+	#print("Current tree Stack is: %s" % str(tree_stack))
+	var cvar_tree_stack = tree_stack
 	for tree in tree_stack:
 			cvar = tree.get_from_path(cvar_path)
 			if is_instance_valid(cvar):
@@ -207,7 +251,7 @@ static func get_cvar_from_path(cvar_path: String):
 # TODO: make sure this works with the tree stack
 static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 	#print("Resolving a CVar Ref")
-	assert(is_tree_ready, "Attempted to resove a CVarRef but the tree is not ready")
+	assert(is_ready, "Attempted to resove a CVarRef but the tree is not ready")
 
 	var cvar = null
 
@@ -227,5 +271,3 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 		push_error("CVarRef with uuid: \"%s\" and path \"%s\" does not exist!" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		return null
 	return cvar
-
-#static func load

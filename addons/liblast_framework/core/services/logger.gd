@@ -124,10 +124,13 @@ static func _get_message_type_style(message_type : MessageType) -> Dictionary:
 			}
 
 
-
 static func log(what : Variant, message_type := MessageType.NONE) -> void:
 	var styled_message_no_id = style_message(what, message_type, false)
 	var styled_message_with_id = style_message(what, message_type, true)
+
+	if _log_history_access_semaphore is not Semaphore:
+		_log_history_access_semaphore = Semaphore.new()
+		_log_history_access_semaphore.post(1)
 
 	_log_history_access_semaphore.wait()
 	_log_history.append({"styled_message": styled_message_no_id, "message_type": message_type, "message": what})
@@ -140,11 +143,24 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 func _ready() -> void:
 	# Initialize the Logger configuration
 
-	var core: CVarDirectory = CVars.get_cvar_from_path(&"core") # get parent CVD
-	var base_tree = core.parent_tree
-	var logs = CVarDirectory.new(base_tree, &"logs", "logger configuration")
-	var styles = CVarDirectory.new(base_tree, &"styles", "rich print style BBtag strings to be used for console and stdout as prefixes")
-	core.add(logs)
+	while not CVars.is_ready:
+		await get_tree().process_frame
+
+	#var base_tree = core.parent_tree
+
+	var base_tree = CVarTree.new()
+	base_tree.tree_name = "logger"
+	base_tree.description = "Logger service configuration"
+	base_tree.root_path = "core.logger"
+	base_tree.priority = 1
+	#var core =  CVarDirectory.new(base_tree, &"logs")
+
+	var logs = CVarDirectory.new(base_tree, &"logger", "logger configuration")
+	var styles = CVarDirectory.new(base_tree, &"styles", "BBcode styling information for each log messge type")
+	#core.add(logs)
+
+	base_tree.root_dir = logs
+	logs.parent_path = "core"
 	logs.add(styles)
 
 	var log_styles: Array
@@ -216,12 +232,12 @@ func _ready() -> void:
 	styles.add(log_styles)
 	base_tree.update_index()
 
-	super()
-
-	#self.log("self-test following:", MessageType.INFO)
-	#_self_test()
+	CVars.add_tree_to_stack(base_tree)
 
 	services.Commands.add_command(&"logger_test", _self_test, [], 0, "prints out all possible logger message types to check the styling")
+
+	# CoreService standard stuff - reports this Core Servie as ready
+	super()
 
 
 func _self_test():

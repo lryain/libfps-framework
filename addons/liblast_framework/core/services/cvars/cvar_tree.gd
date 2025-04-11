@@ -15,11 +15,11 @@ var tree_name = "unnamed":
 	set(value):
 		tree_name = value
 		if file_path.is_empty():
-			file_path = CVars.config_paths[0].path_join(value)
+			file_path = CVars.config_paths[0].path_join(value).replace(" ", "_")
 
 var description = "unnamed cvar tree"
 var uuid : UUID
-var priority: int = 1000: ## cannot be negative priority used to order the tree stack (lower values put the tree lower in the tree stack. framework defaults has lowest possible priority)
+var priority: int = 0: ## cannot be negative priority used to order the tree stack (lower values put the tree lower in the tree stack. framework defaults has lowest possible priority)
 	set(value):
 		if value < 0:
 			return false
@@ -127,37 +127,36 @@ func add_cvar(cvar: CVar, parent_path : String = "") -> void:
 
 
 func update_index() -> void:
-	## recursive option
-	#root_dir.update_path_map(true)
-
-	## flat option
-
-	print("indexing uuid map")
+	Logger.log("CVarTree: indexing uuid map", Logger.MessageType.INFO)
 
 	var dir_count := 0
 	var cvar_count := 0
 	var error_count := 0
+
+	# we might create duplicates if we don't clear these beforehand
+	path_map.clear()
+	hash_map.clear()
 
 	for uuid in uuid_map:
 		var item = uuid_map[uuid]
 		if item is CVarDirectory:
 			if not cvar_directories.has(item):
 				cvar_directories.append(item)
-				print("indexed CvarDirectory: ", item.directory_name)
+				Logger.log(["indexed CvarDirectory: ", item.directory_name], Logger.MessageType.INFO)
 				dir_count += 1
 		elif item is CVar:
 			if not cvars.has(item):
 				cvars.append(item)
-				print("indexed CVar: ", item.cvar_name)
+				Logger.log(["indexed CVar: ", item.cvar_name], Logger.MessageType.INFO)
 				cvar_count += 1
 		else:
 			push_error("Invalid item found in CvarTree during indexing: UUID: ", uuid, " item: ", str(item))
 			error_count += 1
 
 
-	print("Found %d new CVarDirectories and %d new CVars with %d errors" % [dir_count, cvar_count, error_count])
+	Logger.log("Found %d new CVarDirectories and %d new CVars with %d errors" % [dir_count, cvar_count, error_count], Logger.MessageType.INFO)
 
-	print("populating path_map and hash_map with CVarDirectries")
+	Logger.log("populating path_map and hash_map with CVarDirectries", Logger.MessageType.INFO)
 	dir_count = 0
 	for dir in cvar_directories:
 		var path = (dir.parent_path + '.' + dir.directory_name).lstrip('.')
@@ -166,7 +165,7 @@ func update_index() -> void:
 		dir_count += 1
 
 	cvar_count = 0
-	print("populating path_map and hash_map with CVars")
+	Logger.log("populating path_map and hash_map with CVars", Logger.MessageType.INFO)
 	for cvar in cvars:
 		var path = cvar.cvar_path
 		if not path:
@@ -175,7 +174,7 @@ func update_index() -> void:
 		hash_map[hash_path(path)] = cvar
 		cvar_count += 1
 
-	print("indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
+	Logger.log("indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count], Logger.MessageType.SUCCESS)
 
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)

@@ -22,7 +22,7 @@ var characters_root : Node
 
 func load_and_spawn_map():
 
-	print("Loading a map from file %s" % map_path)
+	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
 
 	if map_path.is_empty():
 		push_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
@@ -52,15 +52,15 @@ func spawn_character(owner_pid: int = 1) -> Character:
 func leave(reason: String):
 	match role:
 		Role.SINGLE: # TODO
-			print("Stopping single-player game")
+			Logger.log("Stopping single-player game", Logger.MessageType.INFO)
 		Role.CLIENT: # TODO
-			print("Disconnecting from server")
+			Logger.log("Disconnecting from server", Logger.MessageType.INFO)
 		Role.SERVER: # TODO
-			print("Disconnecting all clients and stopping server")
+			Logger.log("Disconnecting all clients and stopping server", Logger.MessageType.INFO)
 		Role.DEDICATED_SERVER: # TODO
-			print("Disconnecting all clients and stopping dedicated server")
+			Logger.log("Disconnecting all clients and stopping dedicated server", Logger.MessageType.INFO)
 
-	print("Reason given: ", reason)
+	Logger.log(["Reason given:", reason], Logger.MessageType.INFO)
 	queue_free()
 
 
