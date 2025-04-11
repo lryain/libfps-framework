@@ -4,10 +4,12 @@ class_name CVarEditor extends Control
 var services = {}
 ## CVarEditor needs a Core access token for development
 
-@export var cvar_test_field : CVar ## For testing future inspector widgets
-@export var cvar_ref_test_field : CVarRef ## For testing future inspector widgets
-@export var cvar_directory_test_field : CVarDirectory ## For testing future inspector widgets
-@export var cvar_tree_test_field : CVarTree ## For testing future inspector widgets
+@export var cvar_test_field: CVar ## For testing future inspector widgets
+@export var cvar_ref_test_field: CVarRef ## For testing future inspector widgets
+@export var cvar_directory_test_field: CVarDirectory ## For testing future inspector widgets
+@export var cvar_tree_test_field: CVarTree ## For testing future inspector widgets
+
+var tree_item_map: Dictionary[Variant, TreeItem] # Mapping CVar items to tree items
 
 var icon_cvardir_closed =	 	preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_closed_icon.tres")
 var icon_cvardir_open = 		preload("res://addons/liblast_framework/gui/cvar_editor/cvardir_open_icon.tres")
@@ -65,17 +67,19 @@ func _ready() -> void:
 	while services.is_empty():
 		await get_tree().process_frame
 
-	populate_ui()
+	#populate_ui()
 
 
 func populate_ui():
 	var root : TreeItem = %Tree.create_item()
-	%Tree.hide_root = true
 	root.set_cell_mode(0, TreeItem.CELL_MODE_STRING)
-	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
+	root.set_custom_color(0, Color(0.6, 0.6, 0.4))
 	root.set_text(0, "root")
-
-	#print("CVars.tree_stack:", services.CVars.tree_stack)
+	root.set_icon(0, icon_cvardir_open)
+	var root_cvd = services.CVars.get_cvar_from_path("")
+	root.set_metadata(0, root_cvd)
+	%Tree.hide_root = true
+	tree_item_map[root_cvd] = root # save for future reference
 
 	%TreeSelector.clear()
 	for tree in services.CVars.tree_stack:
@@ -83,7 +87,7 @@ func populate_ui():
 		var tree_idx = %TreeSelector.get_item_index(tree.priority)
 		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
 		%TreeSelector.set_item_icon(tree_idx, icon_cvartree)
-		walk_cvar_tree(root, tree) # start at the CVarTree root directory
+		walk_cvar_tree(tree_item_map[tree.root_dir], tree) # start at the CVarTree root directory
 
 	%TreeSelector.select(%TreeSelector.item_count - 1) # select lowest level (base)
 	_on_tree_selector_item_selected(%TreeSelector.selected) # update styling
@@ -98,9 +102,9 @@ func walk_cvar_tree(root : TreeItem, what):
 	var dir
 	if what is CVarTree:
 		dir = what.root_dir
+
 	elif what is CVarDirectory:
 		dir = what
-
 
 	if not is_instance_valid(dir):
 		push_error("CVar Editor: item is not a CVarDirectry: %s" % [inst_to_dict(what)])
@@ -113,23 +117,21 @@ func walk_cvar_tree(root : TreeItem, what):
 
 	for i in dir.contents.keys():
 		var item : TreeItem = %Tree.create_item(root)
+
+		tree_item_map[i] = item # for future referene
+
 		item.set_text(0, i)
 		item.set_metadata(0, dir.contents[i]) # save reference to the CVar object to custom metadata
+
 		if dir.contents[i] is CVarDirectory:
 			if dir.contents[i].contents.is_empty():
 				item.set_icon(0, icon_cvardir_open_empty)
 			else:
 				item.set_icon(0, icon_cvardir_open)
-
 			walk_cvar_tree(item, dir.contents[i])
 		else:
 			item.set_icon(0, icon_cvar)
 			item.set_custom_color(0, Color.WHITE)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 
 func _on_tree_cell_selected() -> void:
