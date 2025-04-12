@@ -64,7 +64,7 @@ func get_from_path(path:String):
 
 
 func get_from_uuid(uuid: UUID):
-	if uuid== null:
+	if uuid == null:
 		return null
 	# try the fast way first
 	if uuid_map.keys().has(uuid.to_string()):
@@ -93,11 +93,12 @@ func save_to_file(file_path : String = file_path):
 		save_timer = Engine.get_main_loop().create_timer(save_interval)
 		save_timer.timeout.connect(save_to_file)
 
-	var file := FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
+	var file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
 
-	if not is_instance_valid(file):
-		push_error("CVarTree failed to open file " + file_path + FILE_EXTENSION + " in write mode")
+	if not file:
+		push_error("CVarTree can't save to file: opened file handle is %s" % [file_path + FILE_EXTENSION, file])
 		return
+
 
 	var dict = self.to_dict()
 	file.store_string(var_to_str(dict))
@@ -176,6 +177,7 @@ func update_index() -> void:
 
 	print("indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
 
+
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
 func remove_cvar(cvar: CVar) -> void:
 	uuid_map.erase(cvar.uuid)
@@ -188,10 +190,13 @@ func remove_cvar(cvar: CVar) -> void:
 	if not is_loading:
 		save_to_file()
 
-
 ## Crates an override to a selected CVar and adds it to the tree
-func override_cvar(original : CVar) -> void:
-	var override : CVar = original.get_override()
+func override_cvar(original : CVar, override_value: Variant) -> void:
+	if original == null:
+		push_error("Attempting to override a CVar but original is ", original)
+		return
+	var override: CVar = original.get_override()
+	override.value = override_value
 	add_cvar(override)
 
 
@@ -235,7 +240,6 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 
 func to_dict() -> Dictionary:
 	var dict : Dictionary
-
 	dict["is_enabled"] = is_enabled
 	dict["root_path"] = root_path
 	dict["tree_name"] = tree_name
@@ -246,7 +250,6 @@ func to_dict() -> Dictionary:
 	# TODO replace recursive serialization with iterative one
 	#dict["root_dir"] = root_dir.to_dict()
 	#return dict
-
 	var cvd_array = []
 	for i in cvar_directories:
 		cvd_array.append(i.to_dict())

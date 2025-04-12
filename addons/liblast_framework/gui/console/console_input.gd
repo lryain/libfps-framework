@@ -80,30 +80,46 @@ func _on_text_submitted(new_text: String):
 		clear()
 		return
 
-	print_rich("\n[color=b0ffb0]> %s[/color]\n" % new_text)
+	Logger.log(new_text, Logger.MessageType.PROMPT)
 	var command_output = Commands.run_command_from_string(new_text)
 
-	if is_instance_valid(command_output):
-		print("Command output is: ")
-		console_output.newline()
-		print_rich("\n[i][color=#b0b0b0]\t%s[/color][/i]" % str(command_output))
+	if command_output != null:
+		#print("Command output is: ")
+		#console_output.newline()
+		#Logger.log(str(command_output), Logger.MessageType.PASSTHROUGH)
 		clear()
 		return
 
-	var cvar = services.CVars.get_cvar_from_path(new_text)
+	# the prompt doesn't match any commands, so must be a CVar
+
+	# extract a parameter after cvar path if there is one, otherwise set it to null
+	var new_value_str = new_text.get_slice(" ", 1) if new_text.findn(" ") > 0 else null
+	var cvar = services.CVars.get_cvar_from_path(new_text.get_slice(" ", 0))
+
+
 	if not is_instance_valid(cvar):
-		#print("Cvar doesn't exist.")
+		# Such a CVar doesn't exist
 		return
 
-	console_output.newline()
+	#console_output.newline()
 	if cvar is CVar:
-		print("Cvar value is: ")
-		print_rich("\n[i][color=#b080f0]\t%s[/color][/i]"%\
-				[str(cvar.value)])
+		if new_value_str is String and typeof(str_to_var(new_value_str)) == cvar.value_type:
+			cvar.value = new_value_str # CVar class will convert the string to var itself
+			Logger.log("changed to: [i][color=#b0f080]%s[/color][/i]" %\
+					[var_to_str(cvar.value)], Logger.MessageType.SUCCESS)
+		elif new_value_str is String:
+			Logger.log("Failed changing cvar value. Invalid data type: %s. Expected: %s" %\
+					[
+						type_string(typeof(new_value_str)),
+						type_string(cvar.value_type),
+					], Logger.MessageType.ERROR)
+		elif new_value_str == null: # the user isn't trying to set a new value
+			Logger.log("[i][color=#b080f0]\t%s[/color][/i]" %\
+					[var_to_str(cvar.value)], Logger.MessageType.INFO)
 	elif cvar is CVarDirectory:
-		print("CvarDir content is: ")
-		print_rich("\n[i][color=#b0f080]\t%s[/color][/i]"%\
-				[str(cvar.contents)])
+		Logger.log("CvarDir content is: [i][color=#b0f080]\t%s[/color][/i]"%\
+				[str(cvar.contents)], Logger.MessageType.INFO)
+
 	clear()
 
 

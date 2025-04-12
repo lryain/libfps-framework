@@ -47,19 +47,12 @@ func _init() -> void:
 
 	assert(not services.is_empty(), "GUI has no core services available")
 
-
 	%Console.get_child(0).services = services
 	%CVarEditor.get_child(0).services = services
 
 	%Console.get_child(0).request_ready()
 	%CVarEditor.get_child(0).request_ready()
 
-
-#func _ready() -> void:
-
-
-
-	#services.Commands.callv_command(_lfa_token, &"_test_core_perms", ["ghghg"])
 
 func _on_play_index_pressed(selection):
 	if selection == 0:
@@ -94,3 +87,7 @@ func _on_network_index_pressed(index: int) -> void:
 			services.Commands
 		1: # hoxst server
 			pass
+
+
+func _on_console_go_back_requested() -> void:
+	pass # Replace with function body.

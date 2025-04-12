@@ -35,8 +35,8 @@ var currently_selected_cvar : CVar: ## Reference to the currently selected CVar 
 		# Update the UI
 		%CVarName.text = currently_selected_cvar.cvar_name
 		if not %CVarValue.has_focus(): # avoid changing the text while the user is typing
-			%CVarValue.text = str(currently_selected_cvar.value)
-		%CVarType.select(currently_selected_cvar.value_type) # set proper data type
+			%CVarValue.text = var_to_str(currently_selected_cvar.value)
+		%CVarType.select(%CVarType.get_item_index(currently_selected_cvar.value_type)) # set proper data type
 		if not %CVarDescription.has_focus(): # try not to
 			%CVarDescription.text = currently_selected_cvar.description
 
@@ -47,6 +47,19 @@ func _ready() -> void:
 	%CVarDirectoryProperties.hide()
 	%CVarProperties.hide()
 	%CVarTreeLayerList.hide()
+
+	%CVarType.clear()
+
+
+	# add all variant types to the CVarType dropdown
+	var type_idx: int = 1
+	while true:
+		var variant = type_convert(1,type_idx)
+		if variant != null:
+			%CVarType.add_item(type_string(typeof(variant)), type_idx)
+			type_idx += 1
+		else:
+			break
 
 	# need to wait for services to get populated from outside
 	while services.is_empty():
@@ -144,7 +157,7 @@ func _on_tree_cell_selected() -> void:
 	%CopyReferenceButton.disabled = not cvar_item is CVar
 	%DeleteButton.disabled = not cvar_item is CVar
 
-	# Only when a Directory is selected can the user create a new Cvar or CVarDirectory
+	# Only when a Directory is selected can the user create a new CVar or CVarDirectory
 	%NewCVarButton.disabled = not cvar_item is CVarDirectory
 	%NewCVarDirButton.disabled = not cvar_item is CVarDirectory
 
@@ -209,7 +222,8 @@ func _on_new_c_var_button_pressed() -> void:
 
 func _on_add_c_var_button_pressed() -> void:
 	var new_cvar = CVar.new(%CVarName.text as StringName, str_to_var(%CVarValue.text),\
-			%CVarDescription.text, UUID.new(), UUID.new(PackedByteArray(), true))
+			%CVarDescription.text, %CVarType.get_selected_id() as Variant.Type,\
+			UUID.new(), UUID.new(PackedByteArray(), true))
 
 	var parent_dir : CVarDirectory = added_cvar_parent.get_metadata(0)
 
@@ -229,16 +243,16 @@ func _on_add_c_var_button_pressed() -> void:
 func on_cvar_value_changed(value):
 	if %CVarValue.has_focus():
 		return
-	%CVarValue.text = str(value)
+	%CVarValue.text = var_to_str(value)
 
 
 func _on_c_var_type_item_selected(index: int) -> void:
 	if is_adding_cvar:
 		return
 
-	print("CVar Type is changed to ", type_string(index as Variant.Type))
+	print("CVar Type is changed to ", type_string(%CVarType.get_item_id(index) as Variant.Type))
 
-	currently_selected_cvar.value_type = index # update cvar type
+	currently_selected_cvar.value_type = %CVarType.get_item_id(index) # update cvar type
 	#currently_selected_cvar.value = cvar_item.value # update the cvar value
 
 
@@ -253,7 +267,7 @@ func _on_c_var_value_focus_exited() -> void:
 		return
 
 	if is_instance_valid(currently_selected_cvar):
-		currently_selected_cvar.value = %CVarValue.text
+		currently_selected_cvar.value = type_convert( str_to_var(%CVarValue.text), currently_selected_cvar.value_type)
 
 
 func _on_delete_button_pressed() -> void:

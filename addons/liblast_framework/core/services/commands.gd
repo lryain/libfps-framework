@@ -4,7 +4,7 @@ class_name Commands
 
 static var commands: Dictionary = {}
 
-var current_game: Game = null
+var current_game: Game
 
 class Command:
 	var function : Callable
@@ -45,7 +45,7 @@ static func find_commands_from_string(search_term: String) -> Array:
 
 
 ## Executes a command
-static func run_command(command_name: StringName, args: Array) -> Variant:
+static func run_command(command_name: StringName, args: Array):
 	if command_name not in commands:
 		return null
 
@@ -53,7 +53,8 @@ static func run_command(command_name: StringName, args: Array) -> Variant:
 
 	if args.size() < command.required:
 		# Handle the case where not enough arguments were provided
-		push_error("Error: The command requires at least %d arguments." % command.required)
+		Logger.log("Error: The command requires at least %d arguments." % command.required,\
+				Logger.MessageType.ERROR)
 		return ERR_INVALID_PARAMETER
 
 	return command.function.callv(args)
@@ -88,6 +89,8 @@ func add_base_commands():
 	add_command("join", join, 2, 1, "Start a client and join a remote game under a given IP address (and port)")
 	add_command("host", host, 2, 1, "Start a server on a specified map")
 	add_command("leave", leave, 1, 0, "Leave current game, optionally specifying a reason")
+	add_command("get_window_rect", get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
+	add_command("help", leave, 1, 0, "Prints information about using the Console, it's commands etc.")
 
 
 func _ready():
@@ -115,20 +118,29 @@ static func remove_command(command_name : StringName) -> void:
 	commands.erase(command_name)
 
 
-func quit(arg):
+func quit(arg) -> bool:
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 
-	if current_game is Game and not force:
-		print("Cannot quit while a game is in progress. Add --force / -f argument to override.")
-		return
-	elif current_game is Game and force:
+	if current_game and not force:
+		Logger.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
+				Logger.MessageType.WARNING)
+		return false # command unsucessful
+	elif current_game and force:
 		leave("user closed application")
 		get_tree().quit()
+		return true
 	elif current_game == null:
 		get_tree().quit()
+		return true
 
+	return false
 
-func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
+func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Variant:
+	if current_game:
+		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
+				Logger.MessageType.WARNING)
+		return false
+
 	var game = Game.new(Game.Role.CLIENT, {
 		"server_addr": addr,
 		"port": port,
@@ -141,18 +153,31 @@ func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Game:
 	return game
 
 
-func play(what: String) -> Game:
+func find_map_path_from_string(what: String) -> Variant:
 	var map_path = Map.find_map(what)
 
 	if map_path is not String:
-		push_error("Play: can't find map: %s" % error_string(map_path))
-		return
+		Logger.log("Play: can't find map: %s" % error_string(map_path),\
+				Logger.MessageType.ERROR)
+		return false
 
 	if map_path.is_empty():
-		push_error("Cannot find a map to play %s" % what)
+		Logger.log("Cannot find a map to play %s" % what,\
+				Logger.MessageType.ERROR)
+
+		return false
+
+	return map_path
+
+
+func play(what: String) -> Variant:
+	if current_game is Game:
+		Logger.log("Cannot play a new game, another game is in progress! Leave game first.",\
+				Logger.MessageType.WARNING)
+		return false
 
 	var game = Game.new(Game.Role.SINGLE, {
-		"map" : map_path
+		"map_path" : find_map_path_from_string(what),
 		})
 
 	game.name = "SinglePlayerGame"
@@ -162,13 +187,15 @@ func play(what: String) -> Game:
 	return game
 
 
-func host(server_name: String = "my_game_server", port: int = Game.DEFAULT_PORT) -> Game:
+func host(what: String, port: int = Game.DEFAULT_PORT) -> Variant:
 	if current_game is Game:
-		print("Cannot host a new game, another game is in progress!")
-		return null
+		Logger.log("Cannot host a new game, another game is in progress! Leave game first.",\
+				Logger.MessageType.WARNING)
+		return false
 
 	var game = Game.new(Game.Role.SERVER, {
-		"server_name": server_name,
+		"map_path": find_map_path_from_string(what),
+		"server_name": "Liblast Framework Game Server",
 		"port": port,
 		})
 
@@ -180,10 +207,22 @@ func host(server_name: String = "my_game_server", port: int = Game.DEFAULT_PORT)
 	return game
 
 
-func leave(reason: String = "unknown") -> void:
+func leave(reason: String = "unknown") -> bool:
 	if current_game == null:
-		print("No game in progress, cannot leave!")
-		return
+		Logger.log("No game in progress, cannot leave!",\
+				Logger.MessageType.WARNING)
+		return false
 
 	current_game.leave(reason)
 	current_game = null
+	return true
+
+
+func get_window_rect() -> bool:
+	Logger.log("Window position and size:\n--rect %d,%d,%d,%d" % [
+			DisplayServer.window_get_position().x,
+			DisplayServer.window_get_position().y,
+			DisplayServer.window_get_size().x,
+			DisplayServer.window_get_size().y,
+			], Logger.MessageType.INFO)
+	return true

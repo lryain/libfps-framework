@@ -29,7 +29,6 @@ func load_and_spawn_map():
 
 	var map_scene = load(map_path)
 
-
 	if map_scene is not PackedScene:
 		push_error("Map failed to load from file %s" % map_path)
 		return ERR_FILE_NOT_FOUND
@@ -53,13 +52,13 @@ func spawn_character(owner_pid: int = 1) -> Character:
 func leave(reason: String):
 	match role:
 		Role.SINGLE: # TODO
-			print("Stop single-player game")
+			print("Stopping single-player game")
 		Role.CLIENT: # TODO
-			print("Disconnect from server")
+			print("Disconnecting from server")
 		Role.SERVER: # TODO
-			print("Disconnect all clients and stop server")
+			print("Disconnecting all clients and stopping server")
 		Role.DEDICATED_SERVER: # TODO
-			print("Disconnect all clients and stop dedicated server")
+			print("Disconnecting all clients and stopping dedicated server")
 
 	print("Reason given: ", reason)
 	queue_free()
@@ -69,17 +68,19 @@ func _init(role: Role, params: Dictionary):
 	match role:
 		Role.SINGLE:
 			multiplayer_peer = OfflineMultiplayerPeer.new()
-			map_path = params.map
+			map_path = params.map_path
 			load_and_spawn_map()
 		Role.CLIENT:
 			multiplayer_peer = ENetMultiplayerPeer.new()
-			multiplayer_peer.create_client(params.address, params.port)
+			multiplayer_peer.create_client(params.server_addr, params.port)
 		Role.SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
+			map_path = params.map_path
 			multiplayer_peer.create_server(params.port)
 			load_and_spawn_map()
 		Role.DEDICATED_SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
+			map_path = params.map_path
 			load_and_spawn_map()
 		_:
 			assert(false, "Game created with unknown role")

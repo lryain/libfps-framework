@@ -40,3 +40,8 @@ func _process(delta: float) -> void:
 func _on_visibility_changed() -> void:
 	console_input.grab_focus()
 	console_input.grab_click_focus()
+
+
+func _on_console_output_draw() -> void:
+	#print(".")
+	%Background.material.set("shader_parameter/scroll", %ConsoleOutput.get_v_scroll_bar().value / (-35000.0 + 1.0))

@@ -13,13 +13,13 @@ var services_path = "res://addons/liblast_framework/core/services/"
 
 
 var service_paths : Array = [
-	"commands.gd",
 	"cvars.gd",
-	"logger.gd", # STUB
-	"pool.gd", # STUB
-	"stats.gd", # STUB
-	"storage.gd", # STUB
-	"user.gd", # STUB
+	"logger.gd",
+	"commands.gd",
+	#"pool.gd", # STUB
+	#"stats.gd", # STUB
+	#"storage.gd", # STUB
+	#"user.gd", # STUB
 ]
 
 static var services : Dictionary
@@ -28,7 +28,7 @@ static var services : Dictionary
 
 
 func _init() -> void:
-	print_rich("[b]initializing...[/b]")
+	#Logger.log("[b]initializing...[/b]", Logger.MessageType.INFO)
 
 	var lf_ver : String = "%d.%d.%d" % [
 			LF_VERSION.major,
@@ -39,14 +39,14 @@ func _init() -> void:
 	var game_ver = ProjectSettings.get_setting_with_override("application/config/version")
 	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
 
-	print("Liblast framework v. %s" % [lf_ver])
+	Logger.log("Liblast framework v. %s" % [lf_ver], Logger.MessageType.INFO)
 
-	if game_name:
-		print("%s" % [game_name])
-	if game_ver:
-		print("v. %s" % [game_ver])
+	#if game_name:
+		#Logger.log("%s" % [game_name])
+	#if game_ver:
+		#Logger.log("v. %s" % [game_ver])
 
-	print("loading core services...")
+	Logger.log("loading core services...", Logger.MessageType.INFO)
 
 	var errors : int = 0
 
@@ -60,7 +60,8 @@ func _init() -> void:
 			add_child(node)
 			services[component_name] = node
 		else:
-			push_error("FAILED to load service from path %s " % [[i]])
+			Logger.log("FAILED to load service from path %s " % [[i]],\
+					Logger.MessageType.ERROR)
 			errors += 1
 
 	assert(errors == 0, "%d errors occured while loading core services" % [errors])
@@ -70,11 +71,90 @@ func _init() -> void:
 		services[i].services = services
 
 	await ready
-	start_game()
+
+	process_commandline_arguments()
+	spawn_gui()
 
 
 ## instantiates the main scene of the game under core
-func start_game():
+func spawn_gui():
 	var entry_point = entry_point_scene.instantiate()
 	entry_point.services = services
 	add_child(entry_point)
+
+
+func process_commandline_arguments():
+	var args = OS.get_cmdline_args()
+	#print("CMD ARGS: ", args)
+
+	var pos: Vector2i
+	var size: Vector2i
+
+	var command: String
+	var command_arg: String
+
+	for arg in args:
+		match arg:
+			## WINDOW COMMANDS
+			"--pos":
+				var coords = args[args.find(arg) + 1].split_floats(",", false)
+				pos = Vector2i(coords[0] as int, coords[1] as int)
+			"--size":
+				var coords = args[args.find(arg) + 1].split_floats(",", false)
+				size = Vector2i(coords[0] as int, coords[1] as int)
+			"--rect": # the above two in one
+				var coords = args[args.find(arg) + 1].split_floats(",", false)
+				pos = Vector2i(coords[0] as int, coords[1] as int)
+				size = Vector2i(coords[2] as int, coords[3] as int)
+			## GAME COMMANDS
+			"--dedicated-host":
+				command = "dedicated_host"
+				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "DSV"
+			"--host":
+				command = "host"
+				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "SRV"
+			"--join":
+				command = "join"
+				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "CLN"
+			"--play":
+				command = "play"
+				command_arg = args[args.find(arg) + 1]
+				if Logger.instance_identifier.is_empty():
+					Logger.instance_identifier = "LCL"
+			"--id":
+				command_arg = args[args.find(arg) + 1]
+				Logger.instance_identifier = command_arg
+				Logger.log("Setting instance identifier to [b]%s[/b] " % [command_arg], Logger.MessageType.INFO)
+			_:
+				pass
+
+	# skip the rest if there were no special requests
+	if command.is_empty():
+		return
+
+	# HACK trying to avoid the changes to be reverted by Godot...
+	await get_tree().process_frame
+
+	if size != Vector2i.ZERO:
+		Logger.log("Setting window size to %s " % [size], Logger.MessageType.INFO)
+		get_window().size = size
+	if pos != Vector2i.ZERO:
+		Logger.log("Setting window position to %s " % [pos], Logger.MessageType.INFO)
+		get_window().position = pos
+
+	var window_title = "Liblast Framework | %s%s" % \
+		[command.to_upper().replace("-", " "), "" if Logger.instance_identifier.is_empty() else\
+		 " | id: " + Logger.instance_identifier]
+
+
+	while get_window().title != window_title:
+		await get_tree().process_frame
+		get_window().title = window_title
+
+	services.Commands.run_command_from_string(command + " " + command_arg)

@@ -1,16 +1,69 @@
-[gd_scene load_steps=5 format=3 uid="uid://ci48gsgaoaikq"]
+[gd_scene load_steps=16 format=3 uid="uid://ci48gsgaoaikq"]
 
 [ext_resource type="Script" uid="uid://ummrvbpvlqb0" path="res://addons/liblast_framework/gui/console/console_input.gd" id="1_n78m8"]
 [ext_resource type="Script" uid="uid://kaar05cqrsun" path="res://addons/liblast_framework/gui/console/console.gd" id="1_ueenm"]
 [ext_resource type="Script" uid="uid://b3lv7ymrh7uqj" path="res://addons/liblast_framework/gui/console/log.gd" id="2_vj5va"]
+[ext_resource type="Shader" uid="uid://d1j565mmpw7yx" path="res://addons/liblast_framework/gui/console/background_shader.tres" id="3_ark3m"]
 [ext_resource type="Script" uid="uid://d1xbgimt8la2b" path="res://addons/liblast_framework/core/services/logger/native_log.gd" id="3_xhy57"]
+[ext_resource type="Script" uid="uid://cttgxavwfbnoy" path="res://addons/liblast_framework/gui/console/internal_log.gd" id="5_ark3m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1oaha"]
+shader = ExtResource("3_ark3m")
+shader_parameter/scroll = 0.0
+shader_parameter/Density = 85
+
+[sub_resource type="Theme" id="Theme_ark3m"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ark3m"]
+frequency = 0.627
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1oaha"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_ark3m")
+
+[sub_resource type="SystemFont" id="SystemFont_jawl8"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
+
+[sub_resource type="FontVariation" id="FontVariation_ark3m"]
+base_font = SubResource("SystemFont_jawl8")
+variation_embolden = 0.28
+variation_transform = Transform2D(1, 0.25, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="FontVariation_1oaha"]
+base_font = SubResource("SystemFont_jawl8")
+variation_embolden = 0.75
+variation_transform = Transform2D(1, 0.25, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="FontVariation_pilnf"]
+base_font = SubResource("SystemFont_jawl8")
+variation_embolden = 0.75
+
+[sub_resource type="SystemFont" id="SystemFont_ark3m"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
 [node name="Console" type="CanvasLayer" node_paths=PackedStringArray("console_input", "console_output")]
 script = ExtResource("1_ueenm")
 console_input = NodePath("Console/ConsoleInput")
 console_output = NodePath("Console/ConsoleOutput")
 
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(0.783073, 0.96875, 0.920313, 0.6)
+material = SubResource("ShaderMaterial_1oaha")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ark3m")
+texture = SubResource("NoiseTexture2D_1oaha")
+stretch_mode = 1
+
 [node name="Console" type="VBoxContainer" parent="."]
+z_index = 7
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,19 +74,29 @@ size_flags_vertical = 3
 mouse_filter = 2
 alignment = 2
 
-[node name="ConsoleOutput" type="RichTextLabel" parent="Console" node_paths=PackedStringArray("log", "console_input")]
+[node name="ConsoleOutput" type="RichTextLabel" parent="Console" node_paths=PackedStringArray("log_sources", "console_input")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 mouse_default_cursor_shape = 1
+theme_override_fonts/normal_font = SubResource("SystemFont_jawl8")
+theme_override_fonts/italics_font = SubResource("FontVariation_ark3m")
+theme_override_fonts/bold_italics_font = SubResource("FontVariation_1oaha")
+theme_override_fonts/bold_font = SubResource("FontVariation_pilnf")
 bbcode_enabled = true
 scroll_following = true
 context_menu_enabled = true
 deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 script = ExtResource("2_vj5va")
-log = NodePath("NativeLog")
+log_sources = [NodePath("InternalLog"), NodePath("NativeLog")]
 console_input = NodePath("../ConsoleInput")
+
+[node name="InternalLog" type="Node" parent="Console/ConsoleOutput"]
+process_mode = 3
+physics_interpolation_mode = 2
+script = ExtResource("5_ark3m")
 
 [node name="NativeLog" type="Node" parent="Console/ConsoleOutput"]
 script = ExtResource("3_xhy57")
@@ -53,6 +116,7 @@ unique_name_in_owner = true
 z_index = -1
 layout_mode = 2
 size_flags_vertical = 8
+theme_override_fonts/font = SubResource("SystemFont_ark3m")
 placeholder_text = "> type 'help' to learn about the console"
 clear_button_enabled = true
 caret_blink = true
@@ -61,6 +125,7 @@ script = ExtResource("1_n78m8")
 console_output = NodePath("../ConsoleOutput")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="draw" from="Console/ConsoleOutput" to="." method="_on_console_output_draw"]
 [connection signal="item_activated" from="Console/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_activated"]
 [connection signal="item_selected" from="Console/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_selected"]
 [connection signal="text_submitted" from="Console/ConsoleInput" to="Console/ConsoleInput" method="_on_text_submitted"]

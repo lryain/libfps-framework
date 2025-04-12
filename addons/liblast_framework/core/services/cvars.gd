@@ -26,8 +26,8 @@ static var tree_stack: Array[CVarTree] ## directory_name : CVarDirectory / cvar_
 static func _static_init() -> void:
 	# Get the first layer of config - hardcoded framework defaults
 	add_tree_to_stack(_get_default_cvar_tree())
-	print_debug("tree stack: ", tree_stack)
-	print_debug("base tree path map: ", tree_stack[0].path_map)
+	#print_debug("tree stack: ", tree_stack)
+	#print_debug("base tree path map: ", tree_stack[0].path_map)
 
 	# Testing TREE overlays
 	var tree2 = CVarTree.new()
@@ -40,20 +40,19 @@ static func _static_init() -> void:
 	tree2.add_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
 	tree2.add_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
 	#tree2.root_dir.add(client)
+
+	tree2.update_index()
 	add_tree_to_stack(tree2)
 
 	var tree3 = CVarTree.new()
 	tree3.priority = 2
 	tree3.tree_name = "third tree"
 
+	tree3.override_cvar(tree2.get_from_path("user.display_name"), "Overriden Player Name")
+	tree3.override_cvar(tree2.get_from_path("user.primary_color"), "ff00ff")
+	tree3.override_cvar(tree2.get_from_path("user.secondary_color"), "00ff00")
 
-
-	#tree3.override_cvar(CVar.new(&"display_name", "Player", "name used to identify player in the game"),"user")
-	#tree3.override_cvar(CVar.new(&"primary_color", "40ff20", "primary color used to identify player in the game"),"user")
-	#tree3.override_cvar(CVar.new(&"secondary_color", "808020", "secondary color used to identify player in the game"),"user")
-
-
-
+	tree3.update_index()
 	add_tree_to_stack(tree3)
 
 	#tree.save_to_file()
@@ -90,9 +89,9 @@ static func add_tree_to_stack(tree: CVarTree):
 	tree_stack.append(tree)
 	tree_stack.sort_custom(func(a,b): return true if a.priority > b.priority else false)
 
-	print("Tree Stack (in order):")
-	for t in tree_stack:
-		print(t.priority, "\t", t.tree_name)
+	#print("Tree Stack (in order):")
+	#for t in tree_stack:
+		#print(t.priority, "\t", t.tree_name)
 
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
@@ -135,28 +134,6 @@ static func _get_default_cvar_tree() -> CVarTree:
 	other.add(mods)
 	other.add(maps)
 	other.add(mutators)
-
-	### LOG STYLES
-
-	var logs = CVarDirectory.new(new_tree, &"logs", "logger configuration")
-	var styles = CVarDirectory.new(new_tree, &"styles", "rich print style BBtag strings to be used for console and stdout as prefixes")
-	core.add(logs)
-	logs.add(styles)
-
-	var information = CVar.new(&"information",	"[color=d0d0d0][b][INF][/b] [i]")
-	var default = CVar.new(&"default",			"[color=ffdd44]")
-	var error = CVar.new(&"error",				"[color=ff4444][b][ERR][/b] [i]")
-	var warning = CVar.new(&"warning",			"[color=ffff44][b][WRN][/b] [i]")
-	var error_stack = CVar.new(&"error_stack", 	"[color=909090]\t")
-	var radio = CVar.new(&"radio", 				"[color=b0b0ff][b][RDO][/b] [i]")
-
-	styles.add(information)
-	styles.add(default)
-	styles.add(error)
-	styles.add(warning)
-	styles.add(error_stack)
-	styles.add(radio)
-
 
 	var balance = CVarDirectory.new(new_tree, &"balance", "game balance configuration")
 	var weapons = CVarDirectory.new(new_tree, &"weapons", "weapons balancing")
@@ -243,6 +220,12 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 
 	if not cvar:
 		push_error("Unable to resolve CVarRef with uuid: \"%s\" and path \"%s\"" % [cvar_ref.uuid, cvar_ref.cvar_path])
+	elif cvar is CVarDirectory:
+		push_error("CVarRef with uuid: \"%s\" and path \"%s\" resolves to a CVarDirectory!" % [cvar_ref.uuid, cvar_ref.cvar_path])
+		return null
+	else:
+		push_error("CVarRef with uuid: \"%s\" and path \"%s\" does not exist!" % [cvar_ref.uuid, cvar_ref.cvar_path])
+		return null
 	return cvar
 
 #static func load
