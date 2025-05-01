@@ -11,14 +11,14 @@
 radius = 0.3
 height = 1.8
 
-[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "collision")]
+[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "head", "collision")]
 physics_interpolation_mode = 1
 collision_layer = 6
 collision_mask = 7
 script = ExtResource("1_ldby3")
-camera = NodePath("Head/FirstPersonCamera")
+camera = NodePath("Head/Camera")
+head = NodePath("Head")
 collision = NodePath("Collision")
-joypad_deadzone = 0.5
 
 [node name="Radio" type="Node" parent="."]
 script = ExtResource("2_170a7")
@@ -27,7 +27,8 @@ script = ExtResource("2_170a7")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57453, 0)
 
-[node name="FirstPersonCamera" type="Camera3D" parent="Head"]
+[node name="Camera" type="Camera3D" parent="Head"]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
 
 [node name="Interaction" type="RayCast3D" parent="Head" node_paths=PackedStringArray("character")]
@@ -63,12 +64,10 @@ hand = 1
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
-[node name="Head_SpringArm3D#ThirdPersonCamera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.38419e-07, 0.00406623, 2.60996)
-
 [node name="bot01" parent="." instance=ExtResource("6_ocwt8")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_hqqxb")
