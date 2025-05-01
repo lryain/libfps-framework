@@ -1,17 +1,20 @@
 class_name Character
 extends CharacterBody3D
 
+enum Medium {GROUND, AIR, WATER}
+
 @export_group("General")
-@export var camera: Camera3D
-@export var collision: CollisionShape3D
+@export var camera: Camera3D = %Camera
+@export var head: Node3D = %Head
+@export var collision: CollisionShape3D = %Collision
 @export var height := 2.0 #m
 
+@export_range(0.0, 1.0) var mouse_sensitivity = 0.05
 
 @export_group("Movement")
 @export var movement_speed := 8.0
 @export var sprint_factor := 2.0
-@export var jump_force := 10.0
-@export var mouse_sensitivity := 0.05
+@export var jump_velocity := 10.0
 @export var gravity_factor := 2.0
 @export var joypad_look_sensitivity := 1.0
 @export var joypad_deadzone := 0.1
@@ -23,10 +26,19 @@ var current_speed: float
 var input_dir: Vector2
 var direction: Vector3
 
+var medium_accel = {
+	Medium.GROUND : 8.0,
+	Medium.AIR : 1.0,
+	Medium.WATER : 3.0,
+}
+
+var medium : Medium
 
 signal input_action(action_name: String)
 
 var control_signals : Array[String]
+
+var interactor_target: Node3D
 
 
 func setup_control_signals():
@@ -43,12 +55,12 @@ func _init():
 
 
 func _ready():
-	%Head.get_child(0).set_current(true) #
+	camera.set_current(true)
 
 
 func _input(event):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
-		rotate_camera(-event.relative.x * mouse_sensitivity, -event.relative.y * mouse_sensitivity)
+		look(-event.screen_relative.x * mouse_sensitivity, -event.screen_relative.y * mouse_sensitivity)
 
 	process_control_signals()
 
@@ -59,16 +71,23 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_factor * delta
+		medium = Medium.AIR
 
+	elif is_on_floor() and medium == Medium.AIR:
+		# character lands on the ground
+		medium = Medium.GROUND
 
 	if input_active:
 		if Input.is_action_just_pressed("move_jump") and is_on_floor():
-			velocity.y = jump_force
-
+			velocity.y = jump_velocity
 		current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	else:
+		input_dir = Vector2.ZERO
 
+	direction = direction.move_toward(\
+			(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),\
+			delta * medium_accel[medium])
 
 	if direction:
 		velocity.x = direction.x * current_speed
@@ -80,17 +99,12 @@ func _physics_process(delta: float) -> void:
 	if not seated:
 		move_and_slide()
 
-	# TODO is this not better done with Input.get_vector()? -unfa
-	var look = Vector2(
-		Input.get_action_strength("look_left") - Input.get_action_strength("look_right"),
-		Input.get_action_strength("look_up") - Input.get_action_strength("look_down")
-	).limit_length(1.0)
-
-	rotate_camera(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
+	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	look(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
 
 
-func rotate_camera(x: float, y: float):
-	%Head.rotation.x = clamp(%Head.rotation.x + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
+func look(x: float, y: float):
+	head.rotation.x = clamp(head.rotation.x + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
 	rotation.y += x * mouse_sensitivity
 
 
