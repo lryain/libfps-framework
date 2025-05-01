@@ -1,7 +1,7 @@
 extends Node
 class_name GUI
 
-var services : Dictionary
+#var services : Dictionary
 
 var game : Game : set = game_changed
 var mouse_captured = false: ## TODO this logic should probably be moved higher up the framework (-u)
@@ -40,31 +40,17 @@ func leave_game(selection):
 		game.queue_free()
 
 
-func _init() -> void:
-	# wait for services
-	if not is_node_ready():
-		await ready
-
-	assert(not services.is_empty(), "GUI has no core services available")
-
-	%Console.get_child(0).services = services
-	%CVarEditor.get_child(0).services = services
-
-	%Console.get_child(0).request_ready()
-	%CVarEditor.get_child(0).request_ready()
-
-
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		services.Commands.run_command(&"play",\
+		Commands.run_command(&"play",\
 				["res://addons/liblast_framework/data/maps/test_map.tscn"])
 		mouse_captured = true;
 	elif selection == 1:
 		%Game.show()
 	elif selection == 2:
-		services.Commands.run_command(&"leave", ["user left the game"])
+		Commands.run_command(&"leave", ["user left the game"])
 	elif selection == 3:
-		services.Commands.run_command(&"quit", ["-f"])
+		Commands.run_command(&"quit", ["-f"])
 
 
 func _on_user_index_pressed(selection):
@@ -84,8 +70,8 @@ func _on_tools_index_pressed(selection) -> void:
 func _on_network_index_pressed(index: int) -> void:
 	match index:
 		0: # join server
-			services.Commands
-		1: # hoxst server
+			pass
+		1: # host server
 			pass
 
 

@@ -4,7 +4,7 @@ const SUPPORTED_PROTOCOL_VERSION : int = 1
 
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
 @export var server_name : String = "my Liblast server"
-@export var game_config : GameConfig
+var game_config
 
 @export var spatial_origin_position : Vector3
 

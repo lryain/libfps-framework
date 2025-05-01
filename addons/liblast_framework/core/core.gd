@@ -22,25 +22,23 @@ var service_paths : Array = [
 	#"user.gd", # STUB
 ]
 
-static var services : Dictionary
+var services : Dictionary
 
 @export var entry_point_scene: PackedScene
 
 
 func _init() -> void:
-	#Logger.log("[b]initializing...[/b]", Logger.MessageType.INFO)
-
 	var lf_ver : String = "%d.%d.%d" % [
-			LF_VERSION.major,
-			LF_VERSION.minor,
-			LF_VERSION.patch,
-			]
+		LF_VERSION.major,
+		LF_VERSION.minor,
+		LF_VERSION.patch,
+		]
 
 	var game_ver = ProjectSettings.get_setting_with_override("application/config/version")
 	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
 
-	Logger.log("Liblast framework v. %s" % [lf_ver], Logger.MessageType.INFO)
-
+	print_rich("[b]Liblast Framework[/b] v. %s" % [lf_ver])
+	#Logger.log("[b]initializing...[/b]", Logger.MessageType.INFO)
 	#if game_name:
 		#Logger.log("%s" % [game_name])
 	#if game_ver:
@@ -73,13 +71,13 @@ func _init() -> void:
 	await ready
 
 	process_commandline_arguments()
+
 	spawn_gui()
 
 
 ## instantiates the main scene of the game under core
 func spawn_gui():
 	var entry_point = entry_point_scene.instantiate()
-	entry_point.services = services
 	add_child(entry_point)
 
 
@@ -134,10 +132,6 @@ func process_commandline_arguments():
 			_:
 				pass
 
-	# skip the rest if there were no special requests
-	if command.is_empty():
-		return
-
 	# HACK trying to avoid the changes to be reverted by Godot...
 	await get_tree().process_frame
 
@@ -157,4 +151,4 @@ func process_commandline_arguments():
 		await get_tree().process_frame
 		get_window().title = window_title
 
-	services.Commands.run_command_from_string(command + " " + command_arg)
+	Commands.run_command_from_string(command + " " + command_arg)

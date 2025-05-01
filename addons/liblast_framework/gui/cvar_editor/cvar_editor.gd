@@ -1,9 +1,6 @@
 class_name CVarEditor extends Control
 ## This is the LiblastFramework CVarEditor GUI
 
-var services = {}
-## CVarEditor needs a Core access token for development
-
 @export var cvar_test_field : CVar ## For testing future inspector widgets
 @export var cvar_ref_test_field : CVarRef ## For testing future inspector widgets
 @export var cvar_directory_test_field : CVarDirectory ## For testing future inspector widgets
@@ -62,8 +59,8 @@ func _ready() -> void:
 			break
 
 	# need to wait for services to get populated from outside
-	while services.is_empty():
-		await get_tree().process_frame
+	#while services.is_empty():
+		#await get_tree().process_frame
 
 	populate_ui()
 
@@ -75,10 +72,10 @@ func populate_ui():
 	root.set_custom_color(0, Color(0.6, 0.4, 0.4))
 	root.set_text(0, "root")
 
-	#print("CVars.tree_stack:", services.CVars.tree_stack)
+	#print("CVars.tree_stack:", CVars.tree_stack)
 
 	%TreeSelector.clear()
-	for tree in services.CVars.tree_stack:
+	for tree in CVars.tree_stack:
 		%TreeSelector.add_item(tree.tree_name, tree.priority)
 		var tree_idx = %TreeSelector.get_item_index(tree.priority)
 		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
@@ -190,16 +187,16 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			pass
-			#services.CVars.tree.save_to_file()
+			#CVars.tree.save_to_file()
 
 
 func _on_save_tree_pressed() -> void:
 	print("Saving active CVarTree...")
-	services.CVars.tree_stack
+	CVars.tree_stack
 
 
 func _on_delete_saved_tree_pressed() -> void:
-	DirAccess.remove_absolute(services.CVars.tree.file_path)
+	DirAccess.remove_absolute(CVars.tree_stack.back().file_path)
 
 
 func _on_new_c_var_button_pressed() -> void:
@@ -334,7 +331,7 @@ func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
 
 func _on_tree_selector_item_selected(index: int) -> void:
 	# confirm that the selection worked
-	var new_tree = services.CVars.tree_stack[index] as CVarTree
+	var new_tree = CVars.tree_stack[index] as CVarTree
 	%TreeEnabled.button_pressed = new_tree.is_enabled
 	%TreeEnabled.disabled = new_tree.priority == 0 # this makes the active checkbox disabled for the base tree (that as the only one can have priority 0)
 	# color all items that belong to the tree

@@ -132,7 +132,7 @@ func update_index() -> void:
 
 	## flat option
 
-	print("indexing uuid map")
+	#print("indexing uuid map")
 
 	var dir_count := 0
 	var cvar_count := 0
@@ -143,21 +143,21 @@ func update_index() -> void:
 		if item is CVarDirectory:
 			if not cvar_directories.has(item):
 				cvar_directories.append(item)
-				print("indexed CvarDirectory: ", item.directory_name)
+				#print("indexed CvarDirectory: ", item.directory_name)
 				dir_count += 1
 		elif item is CVar:
 			if not cvars.has(item):
 				cvars.append(item)
-				print("indexed CVar: ", item.cvar_name)
+				#print("indexed CVar: ", item.cvar_name)
 				cvar_count += 1
 		else:
 			push_error("Invalid item found in CvarTree during indexing: UUID: ", uuid, " item: ", str(item))
 			error_count += 1
 
 
-	print("Found %d new CVarDirectories and %d new CVars with %d errors" % [dir_count, cvar_count, error_count])
+	#print("Found %d new CVarDirectories and %d new CVars with %d errors" % [dir_count, cvar_count, error_count])
 
-	print("populating path_map and hash_map with CVarDirectries")
+	#print("populating path_map and hash_map with CVarDirectries")
 	dir_count = 0
 	for dir in cvar_directories:
 		var path = (dir.parent_path + '.' + dir.directory_name).lstrip('.')
@@ -166,7 +166,7 @@ func update_index() -> void:
 		dir_count += 1
 
 	cvar_count = 0
-	print("populating path_map and hash_map with CVars")
+	#print("populating path_map and hash_map with CVars")
 	for cvar in cvars:
 		var path = cvar.cvar_path
 		if not path:
@@ -175,7 +175,7 @@ func update_index() -> void:
 		hash_map[hash_path(path)] = cvar
 		cvar_count += 1
 
-	print("indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
+	print("CVars: indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
 
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
