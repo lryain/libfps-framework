@@ -17,6 +17,12 @@ extends CharacterBody3D
 @export var joypad_deadzone := 0.1
 
 var seated := false # the character is sitting in a Seat
+var input_active := false
+
+var current_speed: float
+var input_dir: Vector2
+var direction: Vector3
+
 
 signal input_action(action_name: String)
 
@@ -48,15 +54,21 @@ func _input(event):
 
 
 func _physics_process(delta: float) -> void:
+	# if the mouse is not in captured mode, the character should not react to any inputs (like key strokes)
+	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_factor * delta
 
-	if Input.is_action_just_pressed("move_jump") and is_on_floor():
-		velocity.y = jump_force
 
-	var current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
-	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if input_active:
+		if Input.is_action_just_pressed("move_jump") and is_on_floor():
+			velocity.y = jump_force
+
+		current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
+		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+
 
 	if direction:
 		velocity.x = direction.x * current_speed
@@ -68,6 +80,7 @@ func _physics_process(delta: float) -> void:
 	if not seated:
 		move_and_slide()
 
+	# TODO is this not better done with Input.get_vector()? -unfa
 	var look = Vector2(
 		Input.get_action_strength("look_left") - Input.get_action_strength("look_right"),
 		Input.get_action_strength("look_up") - Input.get_action_strength("look_down")
