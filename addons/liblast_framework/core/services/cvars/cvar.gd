@@ -1,10 +1,9 @@
-## CVar a.k.a Configuration Variable.
+## CVar a.k.a Configuration Variable. An abstract class that is used to store, provide and update various values at runtime
 @tool
 class_name CVar extends Resource
 
-#enum CVarType {TYPE_NULL, TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_STRING, TYPE_PACKED_BYTE_ARRAY}
-# signalo to the parent tree to flip the the is_dirty flag
 signal got_dirty
+
 # signal to CVarRefs to update their state
 signal value_changed(new_value: Variant)
 
@@ -48,7 +47,7 @@ var parent_tree : CVarTree: ## override CVars reference original trees in overri
 @export var owner_uuid : UUID ## Unique identifier of the owner of this CVar
 @export var owner_name : String ## Name
 @export var creation_time : int
-@export var modification_time : int # tracks the value only
+@export var modification_time : int ## tracks the value changes only
 
 
 func set_parent_path(new_parent_path : String) -> CVar:
@@ -77,7 +76,6 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 	else:
 		self.value_type = typeof(value_default)
 
-	#self.value_default = type_convert(value_default, value_type)
 	if not description.is_empty():
 		self.description = description
 	self.owner_uuid = owner_uuid
@@ -97,7 +95,7 @@ func set_value(_value):
 		value = _value
 
 	modification_time = Time.get_unix_time_from_system() as int
-	#print("CVAr sends signal that value changed")
+
 	value_changed.emit(value)
 	got_dirty.emit()
 	return true
@@ -131,21 +129,6 @@ func set_tree(new_tree: CVarTree):
 	# register with the new tree
 	parent_tree.add_cvar(self)
 
-	#parent_tree.uuid_map[self.uuid] = self
-	#parent_tree.path_map[self.cvar_path] = self
-	#parent_tree.hash_map[CVarTree.hash_path(self.cvar_path)] = self
-	#self.got_dirty.connect(parent_tree.on_cvar_got_dirty.bind(self))
-
-
-#func update_path_map():
-	#if not parent_directory:
-		#print("Skipping path map entry for CVar %s, as parent dir is %s" % [cvar_name, str(parent_directory)])
-		#return
-#
-	#var path = get_current_path()
-	#parent_tree.path_map[path] = self
-	#parent_tree.hash_map[CVarTree.hash_path(path)] = self
-
 
 func get_current_path() -> String:
 	if parent_directory:
@@ -168,11 +151,10 @@ func to_dict() -> Dictionary:
 	dict["type"] = CVars.CVAR_OBJECT_TYPE.TYPE_CVAR
 	dict["version"] = CVars.SERIALIZED_FORMAT_VERSION
 	dict["cvar_name"] = cvar_name
-	#dict["cvar_path"] = get_current_path()
 	dict["uuid"] = str(uuid)
-	dict["is_override"] = is_override
+	dict["is_override"] = is_override # is this cvar an override of an existing one?
 	dict["override_source_tree_uuid"] = str(override_source_tree_uuid)
-	dict["parent_path"] = parent_path #parent_directory.get_current_path()
+	dict["parent_path"] = parent_path # obtained with parent_directory.get_current_path()
 	if is_instance_valid(parent_directory):
 		dict["parent_dir_uuid"] = str(parent_directory.uuid)
 
@@ -204,11 +186,10 @@ static func from_dict(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 
 static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> CVar:
 	var cvar = CVar.new(dict.cvar_name, dict.value_default, dict.description)
-	#cvar.cvar_name = dict["cvar_name"]
 	cvar.uuid = UUID.from_string(dict.uuid)
 	cvar.is_override = dict.is_override
 	cvar.override_source_tree_uuid = UUID.from_string(dict.override_source_tree_uuid)
-	#cvar.parent_dir = parent_dir
+
 	# In overlay trees a CVar can exist without a parent directory existing in the same tree, in that case the path takes precedence over UUID
 	cvar.parent_path = dict.parent_path
 	cvar.parent_tree = parent_tree
@@ -221,7 +202,6 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 			cvar.parent_directory = parent_dir
 			cvar.parent_path = parent_dir.get_current_path()
 
-	#cvar.cvar_path = dict.cvar_path
 	cvar.value_type = dict.value_type as Variant.Type
 	cvar.value = type_convert(dict.value, cvar.value_type)
 	cvar.value_default = type_convert(dict.value_default, cvar.value_type)
@@ -231,8 +211,6 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 	cvar.owner_uuid = UUID.from_string(dict.owner_uuid)
 	if dict.keys().has("owner_name"):
 		cvar.owner_name = dict.owner_name
-	#cvar.permissions = dict.permissions
-	#cvar.permissions_inherited = dict.permissions_inherited
 	cvar.creation_time = dict.creation_time
 	cvar.modification_time = dict.modification_time
 

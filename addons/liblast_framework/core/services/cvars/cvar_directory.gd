@@ -20,8 +20,7 @@ var parent_directory : CVarDirectory:
 			contents[item].parent_tree = self.parent_tree
 			#Logger.log("New path: " + contents[item].parent_path, Logger.MessageType.INFO)
 
-
-var parent_path : String#:
+var parent_path : String
 var contents : Dictionary
 var uuid : UUID
 var owner_uuid : UUID
@@ -38,6 +37,8 @@ func _init(parent_tree: CVarTree, directory_name: StringName, description: Strin
 	self.parent_tree = parent_tree
 
 
+## method used to add contents to a CVD in-line
+## for example: `var cvd = CVarDirectory.new().with([my_cvars])`
 func with(what) -> CVarDirectory:
 	add(what)
 	return self
