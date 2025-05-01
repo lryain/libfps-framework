@@ -1,38 +1,64 @@
+## Class handling a console scene, that provides a text-based interface to the framework's
+## (and by extension - game's) inner world. Indispensable as a development, debugging and modding tool
 class_name Console
 extends CanvasLayer
 
-const MAX_INIT_WAIT_FRAMES : int = 4
+@export var console_input: LineEdit ## Handles user input as well as processing it
+@export var console_output: RichTextLabel ## Handles printing text
 
-@export var console_input: LineEdit
-@export var console_output: RichTextLabel
-
-
-var services : Dictionary:
-	set(value):
-		services = value
-		console_input.services
+var visibility_parent: Node = null
 
 
-func _ready():
-	# wait for services to arrive
-	var frames = 0
-	while services.is_empty() or frames >= MAX_INIT_WAIT_FRAMES:
-		frames += 1
-		await get_tree().process_frame
+func _init() -> void:
+	# if there are none, add the console actions
+	if InputMap.has_action(&"console_toggle"):
+		return
+	else:
+		InputMap.add_action(&"console_toggle")
+		var key = InputEventKey.new()
+		key.keycode = KEY_QUOTELEFT
 
-	#print("%s waited %d frames to get services" % [self.get_script().get_global_name(), frames])
-	assert(not services.is_empty(), "Console has no access to services")
+		InputMap.action_add_event(&"console_toggle", key)
 
-	console_input.services = services
+
+func _input(event: InputEvent) -> void:
+	#FIXME this does not work in a global context if the parent is a window
+	if Input.is_action_just_pressed(&"console_toggle"):
+		visibility_parent.visible = ! visibility_parent.visible
+		get_viewport().set_input_as_handled()
 
 
 func command_clear():
-	print(console_output.get_visible_line_count())
-	for i in range(0, console_output.get_visible_line_count()):
-		console_output.newline()
+	%ConsoleOutput.clear()
+	return true
 
 
-func _process(delta: float) -> void:
+func _ready() -> void:
+	# if we're child of a window we should be toggling visibility of that window, not ourselves in it
+	var parent: Node = self
+	while not visibility_parent:
+		parent = parent.get_parent()
+		if parent is Window:
+			visibility_parent = parent
+		elif parent is CanvasLayer:
+			visibility_parent = parent
+		elif parent is Panel:
+			visibility_parent = parent
+		elif parent == null:
+			break
+
+	# if we failed to find anything suitable, last resort is using self
+	if not is_instance_valid(visibility_parent):
+		visibility_parent = self
+
+	print("console visibility parent: ", str(visibility_parent))
+
+	visibility_parent.hide() # start the console hidden
+
+	Commands.add_command(&"clear", command_clear, [], 0, "clears the console log")
+
+
+func _process(_delta: float) -> void:
 	console_input.grab_focus()
 	console_input.grab_click_focus()
 
@@ -43,5 +69,6 @@ func _on_visibility_changed() -> void:
 
 
 func _on_console_output_draw() -> void:
-	#print(".")
-	%Background.material.set("shader_parameter/scroll", %ConsoleOutput.get_v_scroll_bar().value / (-35000.0 + 1.0))
+	# update the animated background to seem like it's scrolling together with the text
+	%Background.material.set("shader_parameter/scroll",\
+			%ConsoleOutput.get_v_scroll_bar().value / (-35000.0 + 1.0))

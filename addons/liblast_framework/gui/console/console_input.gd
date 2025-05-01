@@ -1,9 +1,9 @@
+## handles user' input s interactions with the console. Taking input, processing and executing it,
+## providing suggestions, autocompletion etc.
 class_name ConsoleInput
 extends LineEdit
 
 @export var console_output : RichTextLabel
-
-var services: Dictionary
 
 var item_icons = {
 	"cvar" : preload("res://addons/liblast_framework/gui/cvar_editor/cvar_icon.tres"),
@@ -16,9 +16,20 @@ var item_icons = {
 var active_suggestion: Dictionary
 
 
+func _init() -> void:
+	if InputMap.has_action(&"console_suggest"):
+		return
+	else:
+		InputMap.add_action(&"console_suggest")
+		var key = InputEventKey.new()
+		key.keycode = KEY_TAB
+
+		InputMap.action_add_event(&"console_suggest", key)
+
+
 func _input(event: InputEvent) -> void:
 	# is the user requesting a suggestion?
-	if event.is_action_pressed("console_suggest"):
+	if event.is_action_pressed(&"console_suggest"):
 		get_tree().root.set_input_as_handled()
 		var suggestions = suggest(text)
 		if suggestions.is_empty():
@@ -68,12 +79,13 @@ func _ready() -> void:
 func suggest(prompt: String) -> Array:
 
 	var matches = []
-	matches.append_array(services.Commands.find_commands_from_string(prompt))
-	matches.append_array(services.CVars.find_cvar_paths_from_string(prompt))
+	matches.append_array(Commands.find_commands_from_string(prompt))
+	matches.append_array(CVars.find_cvar_paths_from_string(prompt))
 
 	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
 
 	return matches
+
 
 func _on_text_submitted(new_text: String):
 	if new_text.strip_edges().is_empty():
@@ -84,21 +96,21 @@ func _on_text_submitted(new_text: String):
 	var command_output = Commands.run_command_from_string(new_text)
 
 	if command_output != null:
-		#print("Command output is: ")
-		#console_output.newline()
-		#Logger.log(str(command_output), Logger.MessageType.PASSTHROUGH)
 		clear()
+		grab_focus()
+		grab_click_focus()
 		return
-
-	# the prompt doesn't match any commands, so must be a CVar
 
 	# extract a parameter after cvar path if there is one, otherwise set it to null
 	var new_value_str = new_text.get_slice(" ", 1) if new_text.findn(" ") > 0 else null
-	var cvar = services.CVars.get_cvar_from_path(new_text.get_slice(" ", 0))
+	var cvar = CVars.get_cvar_from_path(new_text.get_slice(" ", 0))
 
 
 	if not is_instance_valid(cvar):
 		# Such a CVar doesn't exist
+		#clear()
+		grab_focus()
+		grab_click_focus()
 		return
 
 	#console_output.newline()
@@ -120,7 +132,8 @@ func _on_text_submitted(new_text: String):
 		Logger.log("CvarDir content is: [i][color=#b0f080]\t%s[/color][/i]"%\
 				[str(cvar.contents)], Logger.MessageType.INFO)
 
-	clear()
+	grab_focus()
+	grab_click_focus()
 
 
 func _on_console_suggestions_item_selected(index: int) -> void:
