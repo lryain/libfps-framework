@@ -25,6 +25,7 @@ var input_active := false
 var current_speed: float
 var input_dir: Vector2
 var direction: Vector3
+var jump_active: bool = false
 
 @export var medium_accel: Dictionary[Medium, float] = {
 	Medium.GROUND : 8.0,
@@ -79,6 +80,7 @@ func _physics_process(delta: float) -> void:
 
 	if input_active:
 		if Input.is_action_just_pressed("move_jump") and is_on_floor():
+			jump_active = true
 			velocity.y = jump_velocity
 		current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -96,8 +98,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, current_speed)
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 
+	if not jump_active:
+		pass#apply_floor_snap()
+
 	if not seated:
 		move_and_slide()
+
 
 	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	look(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
