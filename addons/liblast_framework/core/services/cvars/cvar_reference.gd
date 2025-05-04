@@ -40,12 +40,12 @@ var value : Variant:
 		if not is_instance_valid(cvar):
 			return _placeholder_value
 		else:
-			return cvar.value
+			return value
 	set(_value):
-		value = _value
+		value = str_to_var(_value)
 		update_linked_property()
 		if setter:
-			setter.callv([value])
+			setter.callv([_value])
 
 var setter : Callable
 
