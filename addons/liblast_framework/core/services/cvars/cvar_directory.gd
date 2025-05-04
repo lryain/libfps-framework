@@ -59,13 +59,13 @@ func add(what):
 			contents[item.cvar_name] = item
 			var path = (item.parent_path + '.' + item.cvar_name).lstrip('.')
 			parent_tree.path_map[path] = item
-			parent_tree.hash_map[CVarTree.hash_path(path)] = item
+			#parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		elif item is CVarDirectory:
 			contents[item.directory_name] = item
 			var path = (item.parent_path + '.' + item.directory_name).lstrip('.')
 			#item.update_content_paths()
 			parent_tree.path_map[path] = item
-			parent_tree.hash_map[CVarTree.hash_path(path)] = item
+			#parent_tree.hash_map[CVarTree.hash_path(path)] = item
 		else:
 			push_error("Can't add %s to CVarDirectory %s" % [str(item), self.directory_name])
 			return

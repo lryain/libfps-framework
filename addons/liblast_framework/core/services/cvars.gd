@@ -70,7 +70,11 @@ static func _get_default_cvar_tree() -> CVarTree:
 	var server = CVarDirectory.new(new_tree, &"server", "server cvars",UUID.new(PackedByteArray([3])))
 	var client = CVarDirectory.new(new_tree, &"client", "client cvars",UUID.new(PackedByteArray([4])))
 	var other = CVarDirectory.new(new_tree, &"other", "other cvars", UUID.new(PackedByteArray([5])))
-	var runtime = CVarDirectory.new(new_tree, &"runtime", "runtime cvars", UUID.new(PackedByteArray([5])))
+	var runtime = CVarDirectory.new(new_tree, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
+
+	var debug = CVarDirectory.new(new_tree, &"debug", "debug cvars",UUID.new(PackedByteArray([4,1])))
+
+	client.add(debug)
 
 	new_tree.root_dir.add(core)
 	new_tree.root_dir.add(user)
@@ -180,7 +184,7 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 	elif cvar is CVarDirectory:
 		push_error("CVarRef with uuid: \"%s\" and path \"%s\" resolves to a CVarDirectory!" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		return null
-	else:
-		push_error("CVarRef with uuid: \"%s\" and path \"%s\" does not exist!" % [cvar_ref.uuid, cvar_ref.cvar_path])
-		return null
+	#else:
+		#push_error("CVarRef with uuid: \"%s\" and path \"%s\" does not exist!" % [cvar_ref.uuid, cvar_ref.cvar_path])
+		#return null
 	return cvar

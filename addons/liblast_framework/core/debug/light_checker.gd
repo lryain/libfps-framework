@@ -1,11 +1,6 @@
 extends Node3D
-
 var light_checker_enabled: CVarRef
 
-var active: bool:
-	set(value):
-		active = value
-		switch(active)
 
 ## add config CVars
 func _init() -> void:
@@ -29,12 +24,7 @@ func aim_at_camera(node: Node) -> void:
 func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)
 	light_checker_enabled = CVarRef.new("client.debug.light_checker", null, false)
-	light_checker_enabled.link_property(self, &"active")
-
-
-func switch(active: bool) -> void:
-	print("Light Checker active: ", active)
-	visible = active
+	light_checker_enabled.link_property(self, &"visible")
 
 
 func _on_visibility_changed() -> void:

@@ -57,6 +57,8 @@ func _init():
 
 func _ready():
 	camera.set_current(true)
+	%WorldModel.hide()
+	%ViewModel.show()
 
 
 func _input(event):
@@ -81,7 +83,7 @@ func _physics_process(delta: float) -> void:
 	if input_active:
 		if Input.is_action_just_pressed("move_jump") and is_on_floor():
 			jump_active = true
-			velocity.y = jump_velocity
+			velocity.y += jump_velocity
 		current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	else:

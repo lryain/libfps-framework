@@ -55,8 +55,7 @@ background_mode = 2
 sky = SubResource("Sky_y031y")
 tonemap_mode = 4
 ssr_max_steps = 512
-ssil_radius = 3.0
-ssil_intensity = 10.0
+sdfgi_use_occlusion = true
 glow_enabled = true
 glow_levels/1 = 16.0
 glow_levels/2 = 12.0
@@ -65,7 +64,6 @@ glow_levels/4 = 6.0
 glow_levels/5 = 0.0
 glow_normalized = true
 glow_intensity = 0.06
-glow_strength = 2.0
 glow_mix = 0.239
 glow_blend_mode = 0
 glow_hdr_threshold = 2.0
@@ -73,8 +71,8 @@ glow_hdr_luminance_cap = 64.0
 glow_map_strength = 0.14
 glow_map = SubResource("NoiseTexture2D_jmyey")
 volumetric_fog_enabled = true
-volumetric_fog_length = 17.22
-volumetric_fog_ambient_inject = 0.23
+volumetric_fog_density = 0.045
+volumetric_fog_detail_spread = 4.0
 adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
@@ -113,8 +111,6 @@ environment = SubResource("Environment_f5t72")
 [node name="Character" parent="." instance=ExtResource("3_wflhs")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, 0)
 floor_snap_length = 0.3
-jump_velocity = 4.0
-gravity_factor = 1.0
 
 [node name="DebugIndicator" parent="Character" instance=ExtResource("4_jmyey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0664388, -3.83842)
@@ -1811,6 +1807,62 @@ spot_angle = 45.65
 [node name="SpotLight3D3" type="SpotLight3D" parent="movement_test_map"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -1.2985, 17.6265, 0.123503)
 light_color = Color(1, 0.972733, 0.657584, 1)
+light_energy = 15.0
+light_size = 0.665
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+distance_fade_shadow = 20.0
+distance_fade_length = 25.0
+spot_range = 20.0
+spot_angle = 45.65
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="movement_test_map"]
+transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 11.1026)
+light_color = Color(1, 0.972733, 0.657584, 1)
+light_energy = 15.0
+light_size = 0.665
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+distance_fade_shadow = 20.0
+distance_fade_length = 25.0
+spot_range = 20.0
+spot_angle = 45.65
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="movement_test_map"]
+transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 17.9118)
+light_color = Color(1, 0.972733, 0.657584, 1)
+light_energy = 15.0
+light_size = 0.665
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+distance_fade_shadow = 20.0
+distance_fade_length = 25.0
+spot_range = 20.0
+spot_angle = 45.65
+
+[node name="SpotLight3D6" type="SpotLight3D" parent="movement_test_map"]
+transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 17.9118)
+light_color = Color(0.640625, 1, 1, 1)
+light_energy = 15.0
+light_size = 0.665
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+distance_fade_shadow = 20.0
+distance_fade_length = 25.0
+spot_range = 20.0
+spot_angle = 45.65
+
+[node name="SpotLight3D7" type="SpotLight3D" parent="movement_test_map"]
+transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 11.1026)
+light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
 light_size = 0.665
 shadow_enabled = true
