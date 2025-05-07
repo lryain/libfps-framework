@@ -93,6 +93,7 @@ func _on_text_submitted(new_text: String):
 		return
 
 	Logger.log(new_text, Logger.MessageType.PROMPT)
+
 	var command_output = Commands.run_command_from_string(new_text)
 
 	if command_output != null:

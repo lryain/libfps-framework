@@ -84,13 +84,13 @@ static func run_command_from_string(input : String):
 
 
 func add_base_commands():
-	add_command("quit", quit, 1, 0, "Terminate the program. Will refuse if there is a game in progress. Override this behaviour with --force or -f argument.")
-	add_command("play", play, 1, 1, "Start a local single-player server and join a map")
-	add_command("join", join, 2, 1, "Start a client and join a remote game under a given IP address (and port)")
-	add_command("host", host, 2, 1, "Start a server on a specified map")
-	add_command("leave", leave, 1, 0, "Leave current game, optionally specifying a reason")
-	add_command("get_window_rect", get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
-	add_command("help", leave, 1, 0, "Prints information about using the Console, it's commands etc.")
+	add_command("quit", command_quit, 1, 0, "Terminate the program. Will refuse if there is a game in progress. Override this behaviour with --force or -f argument.")
+	add_command("play", command_play, 1, 1, "Start a local single-player server and join a map")
+	add_command("join", command_join, 2, 1, "Start a client and join a remote game under a given IP address (and port)")
+	add_command("host", command_host, 2, 1, "Start a server on a specified map")
+	add_command("leave", command_leave, 1, 0, "Leave current game, optionally specifying a reason")
+	add_command("get_window_rect", command_get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
+	add_command("help", command_help, 1, 0, "Prints information about using the Console, it's commands etc.")
 
 
 func _ready():
@@ -118,41 +118,6 @@ static func remove_command(command_name : StringName) -> void:
 	commands.erase(command_name)
 
 
-func quit(arg) -> bool:
-	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
-
-	if current_game and not force:
-		Logger.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
-				Logger.MessageType.WARNING)
-		return false # command unsucessful
-	elif current_game and force:
-		leave("user closed application")
-		get_tree().quit()
-		return true
-	elif current_game == null:
-		get_tree().quit()
-		return true
-
-	return false
-
-func join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Variant:
-	if current_game:
-		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
-				Logger.MessageType.WARNING)
-		return false
-
-	var game = Game.new(Game.Role.CLIENT, {
-		"server_addr": addr,
-		"port": port,
-		})
-
-	game.name = "RemoteGame"
-	game.services = services
-	get_tree().root.add_child(game)
-	current_game = game
-	return game
-
-
 func find_map_path_from_string(what: String) -> Variant:
 	var map_path = Map.find_map(what)
 
@@ -170,7 +135,43 @@ func find_map_path_from_string(what: String) -> Variant:
 	return map_path
 
 
-func play(what: String) -> Variant:
+func command_quit(arg = "") -> bool:
+	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
+
+	if current_game and not force:
+		Logger.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
+				Logger.MessageType.WARNING)
+		return false # command unsucessful
+	elif current_game and force:
+		command_leave("force quitting game")
+		get_tree().quit()
+		return true
+	elif current_game == null:
+		get_tree().quit()
+		return true
+
+	return false
+
+
+func command_join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Variant:
+	if current_game:
+		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
+				Logger.MessageType.WARNING)
+		return false
+
+	var game = Game.new(Game.Role.CLIENT, {
+		"server_addr": addr,
+		"port": port,
+		})
+
+	game.name = "RemoteGame"
+	game.services = services
+	get_tree().root.add_child(game)
+	current_game = game
+	return game
+
+
+func command_play(what: String) -> Variant:
 	if current_game is Game:
 		Logger.log("Cannot play a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
@@ -187,7 +188,7 @@ func play(what: String) -> Variant:
 	return game
 
 
-func host(what: String, port: int = Game.DEFAULT_PORT) -> Variant:
+func command_host(what: String, port: int = Game.DEFAULT_PORT) -> Variant:
 	if current_game is Game:
 		Logger.log("Cannot host a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
@@ -207,7 +208,7 @@ func host(what: String, port: int = Game.DEFAULT_PORT) -> Variant:
 	return game
 
 
-func leave(reason: String = "unknown") -> bool:
+func command_leave(reason: String = "unknown") -> bool:
 	if current_game == null:
 		Logger.log("No game in progress, cannot leave!",\
 				Logger.MessageType.WARNING)
@@ -218,7 +219,7 @@ func leave(reason: String = "unknown") -> bool:
 	return true
 
 
-func get_window_rect() -> bool:
+func command_get_window_rect() -> bool:
 	Logger.log("Window position and size:\n--rect %d,%d,%d,%d" % [
 			DisplayServer.window_get_position().x,
 			DisplayServer.window_get_position().y,
@@ -226,3 +227,32 @@ func get_window_rect() -> bool:
 			DisplayServer.window_get_size().y,
 			], Logger.MessageType.INFO)
 	return true
+
+
+func get_action_event_text(action_name: StringName) -> String:
+	return "[b]" + InputMap.action_get_events(action_name)[0].as_text() + "[/b]"
+
+
+func command_help() -> bool:
+	var help_text = "Welcome to Liblast Framework Console!\n\
+This is a power tool that's mostly useful for development, \
+debugging and tweaking.\nYou can toggle the console by hitting "
+	help_text += get_action_event_text(&"console") + ". "
+	help_text += "\nWhen you enter as little as 2 characters and hit "\
+	+ get_action_event_text(&"console_suggest") +\
+" you should see a suggestion box. You can then navigate the list using "
+	help_text += get_action_event_text(&"ui_up") + "\\"
+	help_text += get_action_event_text(&"ui_down") + " "
+	help_text += "keys or your mouse and pick something with "
+	help_text += get_action_event_text(&"ui_accept") + ". "
+	help_text += "\nYou can back off from te suggestions by hitting "
+	help_text += get_action_event_text(&"ui_cancel") + "."
+
+	Logger.log(help_text, Logger.MessageType.INFO)
+	return true
+
+
+#func command_commands() -> bool:
+	#for command: Command in commands:
+		#Logger.log(command, Logger.MessageType.INFO)
+	#return true

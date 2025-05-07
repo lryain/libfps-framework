@@ -8,6 +8,9 @@ extends CoreService
 
 var visibility_parent: Node = null
 
+#var shell_current_path: String = "res://"
+
+var shell_dir_access: DirAccess
 
 func _init() -> void:
 
@@ -34,6 +37,47 @@ func command_clear():
 	return true
 
 
+func command_ls(path: String = ""):
+	var ls_path = path
+	if ls_path.is_empty():
+		path = shell_dir_access.get_current_dir()
+
+	if not shell_dir_access.dir_exists(ls_path):
+		Logger.log("cd: invalid directory \"%s\"" % [path], Logger.MessageType.ERROR)
+		return false
+
+	var dirs = shell_dir_access.get_directories_at(path)
+	var files = DirAccess.get_files_at(path)
+	#var files = ResourceLoader.list_directory(path)
+	Logger.log(["[color=60FFFF]", dirs, "[/color]"], Logger.MessageType.PASSTHROUGH)
+	Logger.log(["[color=D0F040]", files, "[/color]"], Logger.MessageType.PASSTHROUGH)
+
+	return true
+
+
+func command_pwd():
+	Logger.log(shell_dir_access.get_current_dir(), Logger.MessageType.PASSTHROUGH)
+
+
+func command_cd(path: String = ""):
+	var err = shell_dir_access.change_dir(path)
+	if err == OK:
+		return true
+	else:
+		Logger.log("cd: invalid directory \"%s\" (%s)" % [path, error_string(err)], Logger.MessageType.ERROR)
+		return false
+	#if path.begins_with("res://") or path.begins_with("user://") or path.begins_with("/"):
+		#if shell_dir_access.dir_exists_absolute(path):
+			#shell_current_path = path
+		#else:
+			#Logger.log("Invalid path: \"%s\"" % path, Logger.MessageType.ERROR)
+	#else:
+		#if DirAccess.dir_exists_absolute(shell_current_path.path_join(path)):
+			#DirAccess.open(path)
+
+
+
+
 func _ready() -> void:
 	# if we're child of a window we should be toggling visibility of that window, not ourselves in it
 	var parent: Node = self
@@ -58,6 +102,12 @@ func _ready() -> void:
 	visibility_parent.hide() # start the console hidden
 
 	Commands.add_command(&"clear", command_clear, [], 0, "clears the console log")
+
+	Commands.add_command(&"ls", command_ls, ["directory path"], 0, "lists directory contents")
+	Commands.add_command(&"cd", command_cd, ["directory path"], 1, "changes current directory")
+	Commands.add_command(&"pwd", command_pwd, [], 0, "prints working directory path")
+
+	shell_dir_access = DirAccess.open("res://")
 
 	super()
 
