@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dh4w1qcbpu7u0"]
+[gd_scene load_steps=7 format=3 uid="uid://dh4w1qcbpu7u0"]
 
 [ext_resource type="Script" uid="uid://d1u4bdrpphope" path="res://addons/liblast_framework/gui/window/fancy_window.gd" id="1_p0jkw"]
 
@@ -9,6 +9,8 @@ background_canvas_max_layer = 1
 
 [sub_resource type="World3D" id="World3D_kyih1"]
 environment = SubResource("Environment_jsih2")
+
+[sub_resource type="Theme" id="Theme_2n3os"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8kc13"]
 content_margin_left = 3.0
@@ -52,7 +54,7 @@ expand_margin_bottom = 4.0
 shadow_color = Color(0, 0, 0, 0.215686)
 shadow_size = 9
 
-[node name="Console" type="Window"]
+[node name="FancyWindow" type="Window"]
 auto_translate_mode = 1
 disable_3d = true
 own_world_3d = true
@@ -64,6 +66,7 @@ initial_position = 1
 size = Vector2i(800, 300)
 transparent = true
 keep_title_visible = true
+theme = SubResource("Theme_2n3os")
 theme_override_colors/title_outline_modulate = Color(0.386719, 0.386719, 0.386719, 1)
 theme_override_constants/title_outline_size = 8
 theme_override_styles/embedded_border = SubResource("StyleBoxFlat_8kc13")

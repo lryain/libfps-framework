@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ci48gsgaoaikq"]
+[gd_scene load_steps=17 format=3 uid="uid://ci48gsgaoaikq"]
 
 [ext_resource type="Script" uid="uid://ummrvbpvlqb0" path="res://addons/liblast_framework/gui/console/console_input.gd" id="1_n78m8"]
 [ext_resource type="Script" uid="uid://kaar05cqrsun" path="res://addons/liblast_framework/gui/console/console.gd" id="1_ueenm"]
@@ -7,10 +7,30 @@
 [ext_resource type="Script" uid="uid://d1xbgimt8la2b" path="res://addons/liblast_framework/core/services/logger/native_log.gd" id="3_xhy57"]
 [ext_resource type="Script" uid="uid://cttgxavwfbnoy" path="res://addons/liblast_framework/gui/console/internal_log.gd" id="5_ark3m"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mysvu"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22, 0.22, 0.22, 0)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.552521, 0.554688, 0.550354, 1)
+border_blend = true
+corner_detail = 1
+shadow_color = Color(0, 0, 0, 0.215686)
+shadow_size = 16
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1oaha"]
 shader = ExtResource("3_ark3m")
+shader_parameter/PixelSize = 3.0
 shader_parameter/scroll = 0.0
 shader_parameter/Density = 85
+shader_parameter/Background = Color(0.14, 0.14, 0.14, 0.356863)
+shader_parameter/BackgroundBlend = Color(0.14919, 0.210031, 0.214844, 1)
 
 [sub_resource type="Theme" id="Theme_ark3m"]
 
@@ -44,26 +64,11 @@ variation_embolden = 0.75
 font_names = PackedStringArray("Monospace")
 subpixel_positioning = 0
 
-[node name="Console" type="CanvasLayer" node_paths=PackedStringArray("console_input", "console_output")]
-script = ExtResource("1_ueenm")
-console_input = NodePath("Console/ConsoleInput")
-console_output = NodePath("Console/ConsoleOutput")
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 10
 
-[node name="Background" type="TextureRect" parent="."]
-unique_name_in_owner = true
-modulate = Color(0.783073, 0.96875, 0.920313, 0.6)
-material = SubResource("ShaderMaterial_1oaha")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_ark3m")
-texture = SubResource("NoiseTexture2D_1oaha")
-stretch_mode = 1
-
-[node name="Console" type="VBoxContainer" parent="."]
-z_index = 7
+[node name="Console" type="PanelContainer" parent="." node_paths=PackedStringArray("console_input", "console_output")]
+z_index = 1000
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -71,15 +76,42 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_mysvu")
+script = ExtResource("1_ueenm")
+console_input = NodePath("Console/ConsoleInput")
+console_output = NodePath("Console/ConsoleOutput")
+
+[node name="Background" type="TextureRect" parent="Console"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_1oaha")
+layout_mode = 2
+theme = SubResource("Theme_ark3m")
+texture = SubResource("NoiseTexture2D_1oaha")
+stretch_mode = 1
+
+[node name="Console" type="VBoxContainer" parent="Console"]
+z_index = 7
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 2
 alignment = 2
 
-[node name="ConsoleOutput" type="RichTextLabel" parent="Console" node_paths=PackedStringArray("log_sources", "console_input")]
+[node name="ConsoleOutput" type="RichTextLabel" parent="Console/Console" node_paths=PackedStringArray("log_sources", "console_input")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 mouse_default_cursor_shape = 1
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.52549)
+theme_override_constants/text_highlight_v_padding = 0
+theme_override_constants/text_highlight_h_padding = 0
+theme_override_constants/outline_size = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/line_separation = 0
 theme_override_fonts/normal_font = SubResource("SystemFont_jawl8")
 theme_override_fonts/italics_font = SubResource("FontVariation_ark3m")
 theme_override_fonts/bold_italics_font = SubResource("FontVariation_1oaha")
@@ -93,25 +125,25 @@ script = ExtResource("2_vj5va")
 log_sources = [NodePath("InternalLog"), NodePath("NativeLog")]
 console_input = NodePath("../ConsoleInput")
 
-[node name="InternalLog" type="Node" parent="Console/ConsoleOutput"]
+[node name="InternalLog" type="Node" parent="Console/Console/ConsoleOutput"]
 process_mode = 3
 physics_interpolation_mode = 2
 script = ExtResource("5_ark3m")
 
-[node name="NativeLog" type="Node" parent="Console/ConsoleOutput"]
+[node name="NativeLog" type="Node" parent="Console/Console/ConsoleOutput"]
 script = ExtResource("3_xhy57")
 
-[node name="Panel" type="PanelContainer" parent="Console"]
+[node name="Panel" type="PanelContainer" parent="Console/Console"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ConsoleSuggestions" type="ItemList" parent="Console/Panel"]
+[node name="ConsoleSuggestions" type="ItemList" parent="Console/Console/Panel"]
 unique_name_in_owner = true
 layout_mode = 2
 allow_search = false
 auto_height = true
 
-[node name="ConsoleInput" type="LineEdit" parent="Console" node_paths=PackedStringArray("console_output")]
+[node name="ConsoleInput" type="LineEdit" parent="Console/Console" node_paths=PackedStringArray("console_output")]
 unique_name_in_owner = true
 z_index = -1
 layout_mode = 2
@@ -124,8 +156,8 @@ caret_force_displayed = true
 script = ExtResource("1_n78m8")
 console_output = NodePath("../ConsoleOutput")
 
-[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="draw" from="Console/ConsoleOutput" to="." method="_on_console_output_draw"]
-[connection signal="item_activated" from="Console/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_activated"]
-[connection signal="item_selected" from="Console/Panel/ConsoleSuggestions" to="Console/ConsoleInput" method="_on_console_suggestions_item_selected"]
-[connection signal="text_submitted" from="Console/ConsoleInput" to="Console/ConsoleInput" method="_on_text_submitted"]
+[connection signal="visibility_changed" from="Console" to="Console" method="_on_visibility_changed"]
+[connection signal="draw" from="Console/Console/ConsoleOutput" to="Console" method="_on_console_output_draw"]
+[connection signal="item_activated" from="Console/Console/Panel/ConsoleSuggestions" to="Console/Console/ConsoleInput" method="_on_console_suggestions_item_activated"]
+[connection signal="item_selected" from="Console/Console/Panel/ConsoleSuggestions" to="Console/Console/ConsoleInput" method="_on_console_suggestions_item_selected"]
+[connection signal="text_submitted" from="Console/Console/ConsoleInput" to="Console/Console/ConsoleInput" method="_on_text_submitted"]

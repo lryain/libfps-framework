@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b1lrm1bbeayy8"]
+[gd_scene load_steps=8 format=3 uid="uid://b1lrm1bbeayy8"]
 
 [ext_resource type="Script" uid="uid://dnv7vyw2rfmad" path="res://addons/liblast_framework/gui/gui.gd" id="1_8b7p3"]
 [ext_resource type="PackedScene" uid="uid://c06v6cimfhuha" path="res://addons/liblast_framework/gui/crosshair/crosshair.tscn" id="5_hox2b"]
@@ -6,9 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bmeqba14dy7ye" path="res://addons/liblast_framework/gui/character_setup/character_setup_menu.tscn" id="6_dvkll"]
 [ext_resource type="Script" uid="uid://d1u4bdrpphope" path="res://addons/liblast_framework/gui/window/fancy_window.gd" id="6_lph21"]
 [ext_resource type="PackedScene" uid="uid://b5mfqgy7kyii0" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor.tscn" id="7_ijq4i"]
-[ext_resource type="PackedScene" uid="uid://ci48gsgaoaikq" path="res://addons/liblast_framework/gui/console/console.tscn" id="7_m1ioh"]
 [ext_resource type="PackedScene" uid="uid://ccndey0ym416n" path="res://addons/liblast_framework/gui/crosshair_setup/crosshair_setup_menu.tscn" id="8_43uco"]
-[ext_resource type="PackedScene" uid="uid://dh4w1qcbpu7u0" path="res://addons/liblast_framework/gui/window/fancy_window.tscn" id="8_kyih1"]
 
 [node name="GUI" type="CanvasLayer"]
 script = ExtResource("1_8b7p3")
@@ -133,13 +131,6 @@ size = Vector2i(500, 500)
 visible = false
 script = ExtResource("6_lph21")
 metadata/_custom_type_script = "uid://d1u4bdrpphope"
-
-[node name="Console" parent="." instance=ExtResource("8_kyih1")]
-unique_name_in_owner = true
-title = "Console"
-visible = false
-
-[node name="Console" parent="Console" instance=ExtResource("7_m1ioh")]
 
 [node name="CVarEditor" type="Window" parent="."]
 unique_name_in_owner = true
