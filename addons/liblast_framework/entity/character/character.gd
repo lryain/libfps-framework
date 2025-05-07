@@ -18,6 +18,9 @@ enum Medium {GROUND, AIR, WATER}
 @export var gravity_factor := 2.0
 @export var joypad_look_sensitivity := 1.0
 @export var joypad_deadzone := 0.1
+@export var step_height := 0.4
+@export var step_depth := 0.3
+
 
 var seated := false # the character is sitting in a Seat
 var input_active := false
@@ -102,9 +105,25 @@ func _physics_process(delta: float) -> void:
 
 	if not jump_active:
 		pass#apply_floor_snap()
+	
+	if direction.length() > Vector2(get_real_velocity().x, get_real_velocity().z).length():
+		print(Engine.get_physics_frames())
+		print("Move blocked")
+		if not test_move(global_transform.translated(Vector3.UP * step_height), velocity * delta):
+			if not test_move(global_transform.translated(Vector3.UP * step_height), velocity.normalized() * step_depth):
+				print("STEP HEIGHT REACHABLE")
+				var step_collision: KinematicCollision3D
+				if test_move(global_transform.translated(Vector3.UP * step_height + velocity.normalized() * step_depth), Vector3.DOWN, step_collision):
+					print("STEPPING UP: ", inst_to_dict(step_collision))
+					move_and_collide(Vector3.UP * step_height)
+					move_and_collide(velocity * delta)
+					move_and_collide(Vector3.DOWN * step_height)
+					move_and_collide(- velocity * delta) # move back so move_and_slide can do it's job
+			else:
+				print("STEP TOO HIGH or TOO SHALLOW")
+	move_and_slide()
 
-	if not seated:
-		move_and_slide()
+	#if not seated:
 
 
 	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
