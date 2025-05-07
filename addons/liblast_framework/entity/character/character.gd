@@ -105,22 +105,23 @@ func _physics_process(delta: float) -> void:
 
 	if not jump_active:
 		pass#apply_floor_snap()
-	
+
 	if direction.length() > Vector2(get_real_velocity().x, get_real_velocity().z).length():
 		print(Engine.get_physics_frames())
-		print("Move blocked")
+		#print("Move blocked")
 		if not test_move(global_transform.translated(Vector3.UP * step_height), velocity * delta):
 			if not test_move(global_transform.translated(Vector3.UP * step_height), velocity.normalized() * step_depth):
-				print("STEP HEIGHT REACHABLE")
+				#print("STEP HEIGHT REACHABLE")
 				var step_collision: KinematicCollision3D
 				if test_move(global_transform.translated(Vector3.UP * step_height + velocity.normalized() * step_depth), Vector3.DOWN, step_collision):
-					print("STEPPING UP: ", inst_to_dict(step_collision))
+					#print("STEPPING UP: ", inst_to_dict(step_collision))
 					move_and_collide(Vector3.UP * step_height)
 					move_and_collide(velocity * delta)
 					move_and_collide(Vector3.DOWN * step_height)
 					move_and_collide(- velocity * delta) # move back so move_and_slide can do it's job
 			else:
-				print("STEP TOO HIGH or TOO SHALLOW")
+				pass
+				#print("STEP TOO HIGH or TOO SHALLOW")
 	move_and_slide()
 
 	#if not seated:
