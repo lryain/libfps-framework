@@ -18,7 +18,7 @@ static var is_tree_ready : bool = false
 static var tree_stack: Array[CVarTree]
 
 
-static func _static_init() -> void:
+func _init() -> void:
 	add_tree_to_stack(_get_default_cvar_tree())
 	is_tree_ready = true
 

@@ -13,8 +13,9 @@ var services_path = "res://addons/liblast_framework/core/services/"
 
 
 var service_paths: Array = [
-	"cvars.gd",
 	"logger.gd",
+	"cvars.gd",
+	"map_discovery.gd",
 	"commands.gd",
 	#"pool.gd", # STUB
 	#"stats.gd", # STUB
@@ -71,12 +72,13 @@ func _init() -> void:
 	for i in services.keys():
 		services[i].services = services
 
-	Logger.log("instantiating console...", Logger.MessageType.INFO)
-	spawn_console()
 
 	await ready
 
 	process_commandline_arguments()
+
+	Logger.log("instantiating console...", Logger.MessageType.INFO)
+	spawn_console()
 
 	spawn_gui()
 
@@ -88,8 +90,8 @@ func spawn_gui() -> void:
 
 
 func spawn_console() -> void:
-	var console_scene: PackedScene = load("res://addons/liblast_framework/gui/console/console.tscn")
-	var console = console_scene.instantiate(PackedScene.GEN_EDIT_STATE_MAIN)
+	var console_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/console/console.tscn")
+	var console = console_scene.instantiate()
 	add_child(console)
 
 

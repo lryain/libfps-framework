@@ -186,7 +186,7 @@ func update_index() -> void:
 		#hash_map[hash_path(path)] = cvar
 		cvar_count += 1
 
-	print("CVars: indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
+	Logger.log("CVars: indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count], Logger.MessageType.INFO)
 
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)

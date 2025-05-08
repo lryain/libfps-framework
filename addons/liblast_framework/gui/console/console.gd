@@ -25,10 +25,14 @@ func _init() -> void:
 		InputMap.action_add_event(&"console_toggle", key)
 
 
+func console_toggle_visibility() -> void:
+	visibility_parent.visible = ! visibility_parent.visible
+
+
 func _input(event: InputEvent) -> void:
 	#FIXME this does not work in a global context if the parent is a window
 	if Input.is_action_just_pressed(&"console_toggle"):
-		visibility_parent.visible = ! visibility_parent.visible
+		console_toggle_visibility()
 		get_viewport().set_input_as_handled()
 
 
@@ -37,7 +41,7 @@ func command_clear():
 	return true
 
 
-func command_ls(path: String = ""):
+func command_ls(path: String = "") -> bool:
 	var ls_path = path
 	if ls_path.is_empty():
 		path = shell_dir_access.get_current_dir()
@@ -55,27 +59,23 @@ func command_ls(path: String = ""):
 	return true
 
 
-func command_pwd():
-	Logger.log(shell_dir_access.get_current_dir(), Logger.MessageType.PASSTHROUGH)
+func command_pwd() -> bool:
+	Logger.log(shell_dir_access.get_current_dir(), Logger.MessageType.INFO)
+	return true
 
 
-func command_cd(path: String = ""):
+func command_cd(path: String = "") -> bool:
 	var err = shell_dir_access.change_dir(path)
 	if err == OK:
 		return true
 	else:
 		Logger.log("cd: invalid directory \"%s\" (%s)" % [path, error_string(err)], Logger.MessageType.ERROR)
 		return false
-	#if path.begins_with("res://") or path.begins_with("user://") or path.begins_with("/"):
-		#if shell_dir_access.dir_exists_absolute(path):
-			#shell_current_path = path
-		#else:
-			#Logger.log("Invalid path: \"%s\"" % path, Logger.MessageType.ERROR)
-	#else:
-		#if DirAccess.dir_exists_absolute(shell_current_path.path_join(path)):
-			#DirAccess.open(path)
 
 
+func command_console() -> bool:
+	console_toggle_visibility()
+	return true
 
 
 func _ready() -> void:
@@ -97,7 +97,7 @@ func _ready() -> void:
 
 	# if we failed to find anything suitable, last resort is using self
 
-	print("console visibility parent: ", str(visibility_parent))
+	#print("console visibility parent: ", str(visibility_parent))
 
 	visibility_parent.hide() # start the console hidden
 
@@ -105,17 +105,12 @@ func _ready() -> void:
 
 	Commands.add_command(&"ls", command_ls, ["directory path"], 0, "lists directory contents")
 	Commands.add_command(&"cd", command_cd, ["directory path"], 1, "changes current directory")
-	Commands.add_command(&"pwd", command_pwd, [], 0, "prints working directory path")
+	Commands.add_command(&"pwd", command_pwd, 0, 0, "prints working directory path")
+	Commands.add_command(&"console", command_console, 0, 0, "toggles console visibility")
 
 	shell_dir_access = DirAccess.open("res://")
 
 	super()
-
-
-#func _process(_delta: float) -> void:
-	#if visibility_parent.visible:
-		#console_input.grab_focus()
-		#console_input.grab_click_focus()
 
 
 func _on_visibility_changed() -> void:
@@ -126,33 +121,13 @@ func _on_visibility_changed() -> void:
 
 			get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 			get_viewport().scaling_3d_scale = 0.333
-			#get_viewport().vrs_mode = Viewport.VRS_TEXTURE
-			#var vrs_img = Image.new()
-			#vrs_img.resize(1,1)
 
-			#- 1×1 = rgb(0, 0, 0)     - #000000
-			#- 1×2 = rgb(0, 85, 0)    - #005500
-			#- 2×1 = rgb(85, 0, 0)    - #550000
-			#- 2×2 = rgb(85, 85, 0)   - #555500
-			#- 2×4 = rgb(85, 170, 0)  - #55aa00
-			#- 4×2 = rgb(170, 85, 0)  - #aa5500
-			#- 4×4 = rgb(170, 170, 0) - #aaaa00
-			#- 4×8 = rgb(170, 255, 0) - #aaff00 - Not supported on most hardware
-			#- 8×4 = rgb(255, 170, 0) - #ffaa00 - Not supported on most hardware
-			#- 8×8 = rgb(255, 255, 0) - #ffff00 - Not supported on most hardware
-#
-			#vrs_img.fill(Color("#000000"))
-			#var vrs_tex = ImageTexture.create_from_image(vrs_img)
-			#get_viewport().vrs_texture = vrs_tex
-			#get_viewport().vrs_update_mode = Viewport.VRS_UPDATE_ALWAYS
 			Engine.max_fps = 30
-			#get_viewport().get_texture()
+
 
 		else:
-			#get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_
 			get_viewport().scaling_3d_scale = 1.0
 			Engine.max_fps = 0
-			#get_viewport().vrs_mode = Viewport.VRS_DISABLED
 
 
 func _on_console_output_draw() -> void:

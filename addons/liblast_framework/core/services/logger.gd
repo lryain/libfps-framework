@@ -139,6 +139,8 @@ static func log(what : Variant, message_type := MessageType.NONE) -> void:
 
 func _ready() -> void:
 	# Initialize the Logger configuration
+	while not CVars.is_tree_ready:
+		await get_tree().process_frame
 
 	var core: CVarDirectory = CVars.get_cvar_from_path(&"core") # get parent CVD
 	var base_tree = core.parent_tree

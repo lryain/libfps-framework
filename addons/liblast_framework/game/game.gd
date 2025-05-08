@@ -21,17 +21,23 @@ var characters_root : Node
 
 
 func load_and_spawn_map():
-
-	print("Loading a map from file %s" % map_path)
-
+	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
 	if map_path.is_empty():
 		push_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
 
-	var map_scene = load(map_path)
+	var start_time = Time.get_ticks_msec()
+	ResourceLoader.load_threaded_request(map_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
+	var map_scene = ResourceLoader.load_threaded_get(map_path)
+
+	var end_time = Time.get_ticks_msec()
+
+	var time_elapsed = end_time - start_time
 
 	if map_scene is not PackedScene:
 		push_error("Map failed to load from file %s" % map_path)
 		return ERR_FILE_NOT_FOUND
+
+	Logger.log("Loaded map from file %s in %0.2f seconds" % [map_path, time_elapsed / 1000.0], Logger.MessageType.SUCCESS)
 
 	map = map_scene.instantiate()
 	map.name = "Map"
@@ -41,8 +47,9 @@ func load_and_spawn_map():
 func spawn_character(owner_pid: int = 1) -> Character:
 	if not is_node_ready():
 		await ready
-
-	var char = preload("res://addons/liblast_framework/entity/character/character.tscn").instantiate()
+	var res_path: String = "res://addons/liblast_framework/entity/character/character.tscn"
+	ResourceLoader.load_threaded_request(res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
+	var char = ResourceLoader.load_threaded_get(res_path).instantiate()
 	char.global_transform = map.get_spawn_transform()
 	char.services = services
 
@@ -52,15 +59,15 @@ func spawn_character(owner_pid: int = 1) -> Character:
 func leave(reason: String):
 	match role:
 		Role.SINGLE: # TODO
-			print("Stopping single-player game")
+			Logger.log("Stopping single-player game", Logger.MessageType.INFO)
 		Role.CLIENT: # TODO
-			print("Disconnecting from server")
+			Logger.log("Disconnecting from server", Logger.MessageType.INFO)
 		Role.SERVER: # TODO
-			print("Disconnecting all clients and stopping server")
+			Logger.log("Disconnecting all clients and stopping server", Logger.MessageType.INFO)
 		Role.DEDICATED_SERVER: # TODO
-			print("Disconnecting all clients and stopping dedicated server")
+			Logger.log("Disconnecting all clients and stopping dedicated server", Logger.MessageType.INFO)
 
-	print("Reason given: ", reason)
+	Logger.log("Reason given: %s" % reason, Logger.MessageType.INFO)
 	queue_free()
 
 
