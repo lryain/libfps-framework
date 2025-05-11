@@ -87,7 +87,7 @@ func add_base_commands():
 	add_command("quit", command_quit, 1, 0, "Terminate the program. Will refuse if there is a game in progress. Override this behaviour with --force or -f argument.")
 	add_command("play", command_play, 1, 1, "Start a local single-player server and join a map")
 	add_command("join", command_join, 2, 1, "Start a client and join a remote game under a given IP address (and port)")
-	add_command("host", command_host, 2, 1)
+	add_command("host", command_host, 2, 1, "Start a local multiplayer server and join a map")
 	add_command("leave", command_leave, 1, 0, "Leave current game, optionally specifying a reason")
 	add_command("get_window_rect", command_get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
 	add_command("help", command_help, 1, 0, "Prints information about using the Console, it's commands etc.")
@@ -208,7 +208,7 @@ func command_host(what: String, port: int = Game.DEFAULT_PORT) -> Variant:
 	return game
 
 
-func command_leave(reason: String = "unknown") -> bool:
+func command_leave(reason: String = "") -> bool:
 	if current_game == null:
 		Logger.log("No game in progress, cannot leave!",\
 				Logger.MessageType.WARNING)
