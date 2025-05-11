@@ -9,6 +9,7 @@ class_name Map
 
 var global_radio = RadioChannel.new()
 
+
 func _init():
 	global_radio.channel_id = 0
 	global_radio.channel_name = str(name) + "global chat"

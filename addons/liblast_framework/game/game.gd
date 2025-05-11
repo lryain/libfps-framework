@@ -5,6 +5,22 @@ extends Node
 var services : Dictionary
 
 enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
+enum MapLoadingState {
+	NONE, # haven't started
+	LOADING, # loading the map data from disk
+	SPAWNING, # instantiating the map
+	INITIALIZING, # letting the ReflectionProbes in the map bake
+	INITIALIZED, # teh scene image is stable
+	READY, # the map is ready
+	}
+
+
+
+var map_loading_state: MapLoadingState = MapLoadingState.NONE
+
+var vp_texture: ViewportTexture
+var vp_prev_image: Image
+var vp_stable_frames: int = 0
 
 const DEFAULT_PORT = 30012 # unfa subs on YT at 2024-08-25 19:07 CET
 
@@ -19,15 +35,40 @@ var players : Dictionary
 
 var characters_root : Node
 
+@onready var loading_screen: Node = preload("res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn").instantiate()
+
 
 func load_and_spawn_map():
-	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
+	await ready
+
 	if map_path.is_empty():
 		push_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
 
+
+	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
+
+	add_child(loading_screen)
+
+	if not loading_screen.is_node_ready():
+		await loading_screen.ready
+
 	var start_time = Time.get_ticks_msec()
-	ResourceLoader.load_threaded_request(map_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
+
+	# wait until we're part of the scene tree
+	#await loading_screen.ready
+
+	map_loading_state = MapLoadingState.LOADING
+	ResourceLoader.load_threaded_request(map_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
+	set_process(true) # stat up[dating the loading screen
+	var load_status
+	while map_loading_state != MapLoadingState.SPAWNING:
+		await get_tree().process_frame
+		load_status = ResourceLoader.load_threaded_get_status(map_path)
+		if load_status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
+			map_loading_state = MapLoadingState.SPAWNING
+
 	var map_scene = ResourceLoader.load_threaded_get(map_path)
+	map_loading_state = MapLoadingState.SPAWNING
 
 	var end_time = Time.get_ticks_msec()
 
@@ -41,7 +82,61 @@ func load_and_spawn_map():
 
 	map = map_scene.instantiate()
 	map.name = "Map"
+
+	#var map_init_viewport_container := SubViewportContainer.new()
+	#var map_init_viewport := SubViewport.new()
+#
+	#add_child(map_init_viewport_container)
+	#map_init_viewport_container.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	#map_init_viewport_container.add_child(map_init_viewport)
+	#map_init_viewport.size = Vector2i(160,90)
+
+	map_loading_state = MapLoadingState.INITIALIZING
+	if not loading_screen.is_node_ready():
+		await loading_screen.ready
+	loading_screen.subviewport.add_child(map)
+
+	vp_texture = loading_screen.subviewport.get_texture()
+
+	var initalization_frames: int = 0
+	while map_loading_state != MapLoadingState.INITIALIZED:
+		await get_tree().process_frame
+		initalization_frames += 1
+
+	Logger.log("Map was initialized in %d frames" % initalization_frames, Logger.MessageType.INFO)
+
+	loading_screen.subviewport.remove_child(map)
+	loading_screen.queue_free()
 	add_child(map)
+
+	map_loading_state = MapLoadingState.READY
+
+
+func update_loading_screen() -> void:
+
+	if map_loading_state == MapLoadingState.LOADING:
+		var progress: Array
+		ResourceLoader.load_threaded_get_status(map_path, progress)
+		loading_screen.progress = progress[0]
+		#print("Map loading progress: ", progress)
+	elif map_loading_state == MapLoadingState.INITIALIZING:
+		if not loading_screen.subviewport:
+			Logger.log("Subviewport unavailable", Logger.MessageType.ERROR)
+			return
+		var vp_img: Image = vp_texture.get_image()
+		var vp_metrics = vp_img.compute_image_metrics(vp_prev_image, true)
+
+		loading_screen.progress = -1
+		#Logger.log("Image metrics: " + var_to_str(vp_metrics), Logger.MessageType.INFO)
+		vp_prev_image = vp_img
+
+		if vp_metrics.max == 1.0 and vp_metrics.mean < 0.015:
+			vp_stable_frames += 1
+		else:
+			vp_stable_frames = 0
+
+		if vp_stable_frames >= 5:
+			map_loading_state = MapLoadingState.INITIALIZED
 
 
 func spawn_character(owner_pid: int = 1) -> Character:
@@ -96,3 +191,7 @@ func _init(role: Role, params: Dictionary):
 	var characters_root = Node.new()
 	characters_root.name = "Characters"
 	add_child(characters_root)
+
+
+func _process(delta: float) -> void:
+	update_loading_screen()
