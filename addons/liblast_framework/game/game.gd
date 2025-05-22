@@ -68,19 +68,19 @@ func _init(role: Role, params: Dictionary):
 	match role:
 		Role.SINGLE:
 			multiplayer_peer = OfflineMultiplayerPeer.new()
-			map_path = params.map_path
+			map_path = params.map_path as String
 			load_and_spawn_map()
 		Role.CLIENT:
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			multiplayer_peer.create_client(params.server_addr, params.port)
 		Role.SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
-			map_path = params.map_path
+			map_path = params.map_path  as String
 			multiplayer_peer.create_server(params.port)
 			load_and_spawn_map()
 		Role.DEDICATED_SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
-			map_path = params.map_path
+			map_path = params.map_path  as String
 			load_and_spawn_map()
 		_:
 			assert(false, "Game created with unknown role")

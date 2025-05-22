@@ -46,10 +46,6 @@ static func add_tree_to_stack(tree: CVarTree):
 	tree_stack.append(tree)
 	tree_stack.sort_custom(func(a,b): return true if a.priority > b.priority else false)
 
-	#print("Tree Stack (in order):")
-	#for t in tree_stack:
-		#print(t.priority, "\t", t.tree_name)
-
 
 ## Builds the DEFAULT CvarTree from scratch using HARD-CODED values
 static func _get_default_cvar_tree() -> CVarTree:
@@ -116,7 +112,6 @@ static func _get_default_cvar_tree() -> CVarTree:
 
 	# make sure the tree is ready to answer queries
 	new_tree.update_index()
-	#print_debug("base tree path map: ", new_tree.path_map)
 
 	return new_tree
 
@@ -145,9 +140,6 @@ static func find_cvar_paths_from_string(search_term: String) -> Array:
 		return []
 
 	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
-	#print("CVar search matches (sorted): ")
-	#for m in matches:
-		#print(" · %.02f - %s" % [m[0], m[1]])
 
 	return matches
 

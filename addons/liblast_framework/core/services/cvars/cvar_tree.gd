@@ -3,6 +3,7 @@
 class_name CVarTree extends Resource
 
 const FILE_EXTENSION = ".cvt" ## CVarTree
+const FILE_ACCESS_ENABLED = false ## TODO this is a temporary flag to
 
 ## Root directory of the tree. Analogous to a root directory in a Unix-like filesystem
 var root_dir : CVarDirectory
@@ -54,19 +55,15 @@ func on_cvar_got_dirty(cvar: CVar) -> void:
 
 func get_from_path(path:String):
 	var path_hash: PackedByteArray = CVarTree.hash_path(path)
-	# try the fast way first
 	if hash_map.keys().has(path_hash):
 		return hash_map[path_hash]
 	elif path_map.keys().has(path):
 		return path_map[path]
-	#else:
-		#push_error("Cannot find cvar by path: %s" % path)
 
 
 func get_from_uuid(uuid: UUID):
 	if uuid == null:
 		return null
-	# try the fast way first
 	if uuid_map.keys().has(uuid.to_string()):
 		return uuid_map[uuid.to_string()]
 	else:
@@ -74,6 +71,10 @@ func get_from_uuid(uuid: UUID):
 
 
 func save_to_file(file_path : String = file_path):
+	if FILE_ACCESS_ENABLED == false:
+		push_warning("CVar Tree attempted to save to file, but file access is disabled")
+		return
+
 	if is_loading:
 		push_error("A CVarTree cannot be saved to file, while it has not finished loading yet!")
 		return
@@ -104,7 +105,6 @@ func save_to_file(file_path : String = file_path):
 	file.store_string(var_to_str(dict))
 	var err = file.get_error()
 
-	#print("Tree saved")
 	is_dirty = false
 	return err
 
@@ -120,20 +120,13 @@ func add_cvar(cvar: CVar, parent_path : String = "") -> void:
 	uuid_map[cvar.uuid] = cvar
 	cvars.append(cvar)
 	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
-	#cvar.value_changed.connect(on_cvar_value_changed.bind(cvar))
-	is_dirty = true
-	#if not is_loading:
-		#save_to_file()
+	is_dirty = true # data on disk is now out of date
+
+	if not is_loading:
+		save_to_file()
 
 
 func update_index() -> void:
-	## recursive option
-	#root_dir.update_path_map(true)
-
-	## flat option
-
-	#print("indexing uuid map")
-
 	var dir_count := 0
 	var cvar_count := 0
 	var error_count := 0
@@ -143,21 +136,16 @@ func update_index() -> void:
 		if item is CVarDirectory:
 			if not cvar_directories.has(item):
 				cvar_directories.append(item)
-				#print("indexed CvarDirectory: ", item.directory_name)
 				dir_count += 1
 		elif item is CVar:
 			if not cvars.has(item):
 				cvars.append(item)
-				#print("indexed CVar: ", item.cvar_name)
 				cvar_count += 1
 		else:
 			push_error("Invalid item found in CvarTree during indexing: UUID: ", uuid, " item: ", str(item))
 			error_count += 1
 
-
-	#print("Found %d new CVarDirectories and %d new CVars with %d errors" % [dir_count, cvar_count, error_count])
-
-	#print("populating path_map and hash_map with CVarDirectries")
+	# populating path_map and hash_map with CVarDirectries
 	dir_count = 0
 	for dir in cvar_directories:
 		var path = (dir.parent_path + '.' + dir.directory_name).lstrip('.')
@@ -166,7 +154,7 @@ func update_index() -> void:
 		dir_count += 1
 
 	cvar_count = 0
-	#print("populating path_map and hash_map with CVars")
+	# populating path_map and hash_map with CVars
 	for cvar in cvars:
 		var path = cvar.cvar_path
 		if not path:
@@ -248,8 +236,6 @@ func to_dict() -> Dictionary:
 	dict["uuid"] = str(uuid)
 
 	# TODO replace recursive serialization with iterative one
-	#dict["root_dir"] = root_dir.to_dict()
-	#return dict
 	var cvd_array = []
 	for i in cvar_directories:
 		cvd_array.append(i.to_dict())
@@ -258,7 +244,7 @@ func to_dict() -> Dictionary:
 	for i in cvars:
 		cv_array.append(i.to_dict())
 
-	#dict["cvar_directories"] = cvd_array
+	dict["cvar_directories"] = cvd_array
 	dict["cvars"] = cv_array
 
 	return dict

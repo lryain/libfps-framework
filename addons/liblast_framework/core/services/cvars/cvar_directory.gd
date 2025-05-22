@@ -1,10 +1,10 @@
 ## CVarDirectory - a container for CVars and other CVarDirectories, used to build a hierarchy
 @tool
 class_name CVarDirectory extends Resource
-var directory_name : StringName
-var description : String
-var parent_tree : CVarTree
-var parent_directory : CVarDirectory:
+var directory_name: StringName
+var description: String
+var parent_tree: CVarTree
+var parent_directory: CVarDirectory:
 	set(value):
 		if parent_directory == value:
 			return
@@ -20,11 +20,11 @@ var parent_directory : CVarDirectory:
 			contents[item].parent_tree = self.parent_tree
 			#Logger.log("New path: " + contents[item].parent_path, Logger.MessageType.INFO)
 
-var parent_path : String
-var contents : Dictionary
-var uuid : UUID
-var owner_uuid : UUID
-var owner_name : String
+var parent_path: String
+var contents: Dictionary
+var uuid: UUID
+var owner_uuid: UUID
+var owner_name: String
 
 
 func _init(parent_tree: CVarTree, directory_name: StringName, description: String = "",\

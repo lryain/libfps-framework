@@ -4,9 +4,9 @@ extends CharacterBody3D
 enum Medium {GROUND, AIR, WATER}
 
 @export_group("General")
-@export var camera: Camera3D = %Camera
-@export var head: Node3D = %Head
-@export var collision: CollisionShape3D = %Collision
+@export var camera: Camera3D
+@export var head: Node3D
+@export var collision: CollisionShape3D
 @export var height := 2.0 #m
 
 @export_range(0.0, 1.0) var mouse_sensitivity = 0.05
