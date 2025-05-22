@@ -26,6 +26,7 @@ var current_speed: float
 var input_dir: Vector2
 var direction: Vector3
 
+
 @export var medium_accel: Dictionary[Medium, float] = {
 	Medium.GROUND : 8.0,
 	Medium.AIR : 1.0,
