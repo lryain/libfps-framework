@@ -93,6 +93,7 @@ func _on_text_submitted(new_text: String):
 		return
 
 	Logger.log(new_text, Logger.MessageType.PROMPT)
+
 	var command_output = Commands.run_command_from_string(new_text)
 
 	if command_output != null:
@@ -126,8 +127,8 @@ func _on_text_submitted(new_text: String):
 						type_string(cvar.value_type),
 					], Logger.MessageType.ERROR)
 		elif new_value_str == null: # the user isn't trying to set a new value
-			Logger.log("[i][color=#b080f0]\t%s[/color][/i]" %\
-					[var_to_str(cvar.value)], Logger.MessageType.INFO)
+			Logger.log("[i][color=#b080f0]\t%s[/color] (%s)[/i]" %\
+					[var_to_str(cvar.value), type_string(cvar.value_type)], Logger.MessageType.INFO)
 	elif cvar is CVarDirectory:
 		Logger.log("CvarDir content is: [i][color=#b0f080]\t%s[/color][/i]"%\
 				[str(cvar.contents)], Logger.MessageType.INFO)

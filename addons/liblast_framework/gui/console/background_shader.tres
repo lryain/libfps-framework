@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=55 format=3 uid="uid://d1j565mmpw7yx"]
+[gd_resource type="VisualShader" load_steps=55 format=3 uid="uid://bmedj25gr61th"]
 
 [sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_ljj10"]
 default_input_values = [0, Vector2(0, 0), 1, Vector2(2, 1)]

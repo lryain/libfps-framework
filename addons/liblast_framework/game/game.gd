@@ -6,6 +6,29 @@ var services : Dictionary
 
 enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
 
+enum MapLoadingState {
+	NONE, # haven't started
+	LOADING, # loading the map data from disk
+	SPAWNING, # instantiating the map
+	INITIALIZING, # letting the ReflectionProbes in the map bake
+	INITIALIZED, # teh scene image is stable
+	READY, # the map is ready
+	}
+
+## Track the stage of the map preparation process
+var map_loading_state: MapLoadingState = MapLoadingState.NONE
+
+### variables related to initializing a map (ensuring it produces a stable image)
+var vp_texture: ViewportTexture
+var vp_prev_image: Image
+var vp_stable_frames: int = 0
+var vp_required_stable_frames: int = 15
+var maximum_vp_metrics_max: float = 150
+var maximum_vp_metrics_mean: float = 0.015
+
+var time_start_msec: int
+var time_ready_msec: int
+
 const DEFAULT_PORT = 30012 # unfa subs on YT at 2024-08-25 19:07 CET
 
 var multiplayer_peer : MultiplayerPeer # default should be OfflineMultiplayerPeer
@@ -19,52 +42,13 @@ var players : Dictionary
 
 var characters_root : Node
 
+@onready var loading_screen: Node = preload("res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn").instantiate()
 
-func load_and_spawn_map():
-
-	print("Loading a map from file %s" % map_path)
-
-	if map_path.is_empty():
-		push_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
-
-	var map_scene = load(map_path)
-
-	if map_scene is not PackedScene:
-		push_error("Map failed to load from file %s" % map_path)
-		return ERR_FILE_NOT_FOUND
-
-	map = map_scene.instantiate()
-	map.name = "Map"
-	add_child(map)
-
-
-func spawn_character(owner_pid: int = 1) -> Character:
-	if not is_node_ready():
-		await ready
-
-	var char = preload("res://addons/liblast_framework/entity/character/character.tscn").instantiate()
-	char.global_transform = map.get_spawn_transform()
-	char.services = services
-
-	return char
-
-
-func leave(reason: String):
-	match role:
-		Role.SINGLE: # TODO
-			print("Stopping single-player game")
-		Role.CLIENT: # TODO
-			print("Disconnecting from server")
-		Role.SERVER: # TODO
-			print("Disconnecting all clients and stopping server")
-		Role.DEDICATED_SERVER: # TODO
-			print("Disconnecting all clients and stopping dedicated server")
-
-	print("Reason given: ", reason)
-	queue_free()
+### LIFE CYCLE
 
 
 func _init(role: Role, params: Dictionary):
+	time_start_msec = Time.get_ticks_msec()
 	match role:
 		Role.SINGLE:
 			multiplayer_peer = OfflineMultiplayerPeer.new()
@@ -89,3 +73,148 @@ func _init(role: Role, params: Dictionary):
 	var characters_root = Node.new()
 	characters_root.name = "Characters"
 	add_child(characters_root)
+
+
+func _process(delta: float) -> void:
+	update_loading_screen()
+
+
+### METHODS
+
+
+func load_and_spawn_map():
+	await ready
+
+	if map_path.is_empty():
+		push_error("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
+
+
+	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
+
+	add_child(loading_screen)
+
+	if not loading_screen.is_node_ready():
+		await loading_screen.ready
+
+	var start_time = Time.get_ticks_msec()
+
+	# wait until we're part of the scene tree
+	#await loading_screen.ready
+
+	map_loading_state = MapLoadingState.LOADING
+	ResourceLoader.load_threaded_request(map_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
+	set_process(true) # stat updating the loading screen
+
+	await get_tree().process_frame
+
+	var load_status
+	while map_loading_state != MapLoadingState.SPAWNING:
+		await get_tree().process_frame
+		load_status = ResourceLoader.load_threaded_get_status(map_path)
+		if load_status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
+			map_loading_state = MapLoadingState.SPAWNING
+
+	var map_scene = ResourceLoader.load_threaded_get(map_path)
+	map_loading_state = MapLoadingState.SPAWNING
+
+	var end_time = Time.get_ticks_msec()
+
+	var time_elapsed = end_time - start_time
+
+	if map_scene is not PackedScene:
+		push_error("Map failed to load from file %s" % map_path)
+		return ERR_FILE_NOT_FOUND
+
+	Logger.log("Loaded map from file %s in %0.2f seconds" % [map_path, time_elapsed / 1000.0], Logger.MessageType.INFO)
+
+	map = map_scene.instantiate()
+	map.name = "Map"
+
+	map_loading_state = MapLoadingState.INITIALIZING
+	if not loading_screen.is_node_ready():
+		await loading_screen.ready
+	loading_screen.subviewport.add_child(map)
+
+	vp_texture = loading_screen.subviewport.get_texture()
+
+	var initalization_frames: int = 0
+	while map_loading_state != MapLoadingState.INITIALIZED:
+		await get_tree().process_frame
+		initalization_frames += 1
+
+	Logger.log("Map reached stable image in %d frames" % initalization_frames, Logger.MessageType.INFO)
+
+	loading_screen.subviewport.remove_child(map)
+	loading_screen.queue_free()
+	add_child(map)
+
+	map_loading_state = MapLoadingState.READY
+
+	time_ready_msec = Time.get_ticks_msec()
+
+	Logger.log("Total map preparation time: %0.3f seconds" % [
+		(time_ready_msec - time_start_msec) / 1000.0
+		], Logger.MessageType.SUCCESS)
+
+
+func update_loading_screen() -> void:
+	if map_loading_state == MapLoadingState.LOADING:
+		var progress: Array
+		ResourceLoader.load_threaded_get_status(map_path, progress)
+		loading_screen.progress = progress[0]
+		#print("Map loading progress: ", progress)
+	elif map_loading_state == MapLoadingState.INITIALIZING:
+		if not loading_screen.subviewport:
+			Logger.log("Subviewport unavailable", Logger.MessageType.ERROR)
+			return
+
+		loading_screen.progress = float(vp_stable_frames) / 15.0
+		var vp_img: Image = vp_texture.get_image()
+		var vp_metrics = vp_img.compute_image_metrics(vp_prev_image, true)
+		vp_prev_image = vp_img
+
+		if vp_metrics.max < maximum_vp_metrics_max:
+			if vp_metrics.mean < maximum_vp_metrics_mean:
+				vp_stable_frames += 1
+		else:
+			vp_stable_frames = 0
+
+		if vp_stable_frames >= vp_required_stable_frames:
+			map_loading_state = MapLoadingState.INITIALIZED
+
+		if false:
+			Logger.log("Map initialization: vp_max = [b]%01.2f[/b]; vp_mean_ = [b]%01.2f[/b]; vp_stable_frames = [b]%d[/b]" % [
+				#abs(vp_metrics.max - vp_metrics_max_avg),
+				#abs(vp_metrics.mean - vp_metrics_mean_avg),
+				vp_metrics.max,
+				vp_metrics.mean,
+				vp_stable_frames,
+				], Logger.MessageType.INFO)
+
+
+func spawn_character(owner_pid: int = 1) -> Character:
+	if not is_node_ready():
+		await ready
+	var res_path: String = "res://addons/liblast_framework/entity/character/character.tscn"
+	ResourceLoader.load_threaded_request(res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
+	var char = ResourceLoader.load_threaded_get(res_path).instantiate()
+	char.global_transform = map.get_spawn_transform()
+	char.services = services
+
+	return char
+
+
+func leave(reason: String):
+	match role:
+		Role.SINGLE: # TODO
+			Logger.log("Stopping single-player game", Logger.MessageType.INFO)
+		Role.CLIENT: # TODO
+			Logger.log("Disconnecting from server", Logger.MessageType.INFO)
+		Role.SERVER: # TODO
+			Logger.log("Disconnecting all clients and stopping server", Logger.MessageType.INFO)
+		Role.DEDICATED_SERVER: # TODO
+			Logger.log("Disconnecting all clients and stopping dedicated server", Logger.MessageType.INFO)
+
+	if not reason.is_empty():
+		Logger.log("Reason given: %s" % reason, Logger.MessageType.INFO)
+	queue_free()

@@ -1,15 +1,19 @@
 ## Class handling a console scene, that provides a text-based interface to the framework's
 ## (and by extension - game's) inner world. Indispensable as a development, debugging and modding tool
 class_name Console
-extends CanvasLayer
+extends CoreService
 
 @export var console_input: LineEdit ## Handles user input as well as processing it
 @export var console_output: RichTextLabel ## Handles printing text
 
 var visibility_parent: Node = null
 
+#var shell_current_path: String = "res://"
+
+var shell_dir_access: DirAccess
 
 func _init() -> void:
+
 	# if there are none, add the console actions
 	if InputMap.has_action(&"console_toggle"):
 		return
@@ -21,15 +25,56 @@ func _init() -> void:
 		InputMap.action_add_event(&"console_toggle", key)
 
 
+func console_toggle_visibility() -> void:
+	visibility_parent.visible = ! visibility_parent.visible
+
+
 func _input(event: InputEvent) -> void:
 	#FIXME this does not work in a global context if the parent is a window
 	if Input.is_action_just_pressed(&"console_toggle"):
-		visibility_parent.visible = ! visibility_parent.visible
+		console_toggle_visibility()
 		get_viewport().set_input_as_handled()
 
 
 func command_clear():
 	%ConsoleOutput.clear()
+	return true
+
+
+func command_ls(path: String = "") -> bool:
+	var ls_path = path
+	if ls_path.is_empty():
+		path = shell_dir_access.get_current_dir()
+
+	if not shell_dir_access.dir_exists(ls_path):
+		Logger.log("cd: invalid directory \"%s\"" % [path], Logger.MessageType.ERROR)
+		return false
+
+	var dirs = shell_dir_access.get_directories_at(path)
+	var files = DirAccess.get_files_at(path)
+	#var files = ResourceLoader.list_directory(path)
+	Logger.log(["[color=60FFFF]", dirs, "[/color]"], Logger.MessageType.PASSTHROUGH)
+	Logger.log(["[color=D0F040]", files, "[/color]"], Logger.MessageType.PASSTHROUGH)
+
+	return true
+
+
+func command_pwd() -> bool:
+	Logger.log(shell_dir_access.get_current_dir(), Logger.MessageType.INFO)
+	return true
+
+
+func command_cd(path: String = "") -> bool:
+	var err = shell_dir_access.change_dir(path)
+	if err == OK:
+		return true
+	else:
+		Logger.log("cd: invalid directory \"%s\" (%s)" % [path, error_string(err)], Logger.MessageType.ERROR)
+		return false
+
+
+func command_console() -> bool:
+	console_toggle_visibility()
 	return true
 
 
@@ -47,25 +92,42 @@ func _ready() -> void:
 		elif parent == null:
 			break
 
-	# if we failed to find anything suitable, last resort is using self
-	if not is_instance_valid(visibility_parent):
+	if not is_instance_valid(visibility_parent) or visibility_parent == get_tree().root:
 		visibility_parent = self
 
-	print("console visibility parent: ", str(visibility_parent))
+	# if we failed to find anything suitable, last resort is using self
+
+	#print("console visibility parent: ", str(visibility_parent))
 
 	visibility_parent.hide() # start the console hidden
 
 	Commands.add_command(&"clear", command_clear, [], 0, "clears the console log")
 
+	Commands.add_command(&"ls", command_ls, ["directory path"], 0, "lists directory contents")
+	Commands.add_command(&"cd", command_cd, ["directory path"], 1, "changes current directory")
+	Commands.add_command(&"pwd", command_pwd, 0, 0, "prints working directory path")
+	Commands.add_command(&"console", command_console, 0, 0, "toggles console visibility")
 
-func _process(_delta: float) -> void:
-	console_input.grab_focus()
-	console_input.grab_click_focus()
+	shell_dir_access = DirAccess.open("res://")
+
+	super()
 
 
 func _on_visibility_changed() -> void:
-	console_input.grab_focus()
-	console_input.grab_click_focus()
+	if visibility_parent:
+		if visibility_parent.visible:
+			console_input.grab_focus()
+			console_input.grab_click_focus()
+
+			get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+			get_viewport().scaling_3d_scale = 0.333
+
+			Engine.max_fps = 30
+
+
+		else:
+			get_viewport().scaling_3d_scale = 1.0
+			Engine.max_fps = 0
 
 
 func _on_console_output_draw() -> void:

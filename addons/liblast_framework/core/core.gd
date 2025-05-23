@@ -12,9 +12,10 @@ const LF_VERSION = {
 var services_path = "res://addons/liblast_framework/core/services/"
 
 
-var service_paths : Array = [
-	"cvars.gd",
+var service_paths: Array = [
 	"logger.gd",
+	"cvars.gd",
+	"map_discovery.gd",
 	"commands.gd",
 	#"pool.gd", # STUB
 	#"stats.gd", # STUB
@@ -22,7 +23,9 @@ var service_paths : Array = [
 	#"user.gd", # STUB
 ]
 
-var services : Dictionary
+var services: Dictionary
+
+var console: Console
 
 @export var entry_point_scene: PackedScene
 
@@ -43,6 +46,7 @@ func _init() -> void:
 		#Logger.log("%s" % [game_name])
 	#if game_ver:
 		#Logger.log("v. %s" % [game_ver])
+
 
 	Logger.log("loading core services...", Logger.MessageType.INFO)
 
@@ -68,17 +72,27 @@ func _init() -> void:
 	for i in services.keys():
 		services[i].services = services
 
+
 	await ready
 
 	process_commandline_arguments()
+
+	Logger.log("instantiating console...", Logger.MessageType.INFO)
+	spawn_console()
 
 	spawn_gui()
 
 
 ## instantiates the main scene of the game under core
-func spawn_gui():
+func spawn_gui() -> void:
 	var entry_point = entry_point_scene.instantiate()
 	add_child(entry_point)
+
+
+func spawn_console() -> void:
+	var console_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/console/console.tscn")
+	var console = console_scene.instantiate()
+	add_child(console)
 
 
 func process_commandline_arguments():

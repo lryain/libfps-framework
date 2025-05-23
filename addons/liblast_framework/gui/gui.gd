@@ -62,7 +62,7 @@ func _on_user_index_pressed(selection):
 
 func _on_tools_index_pressed(selection) -> void:
 	if selection == 0:
-		%Console.show()
+		Commands.run_command(&"console", [])
 	if selection == 1:
 		%CVarEditor.show()
 

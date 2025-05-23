@@ -5,6 +5,8 @@ class_name CVarTree extends Resource
 const FILE_EXTENSION = ".cvt" ## CVarTree
 const FILE_ACCESS_ENABLED = false ## TODO this is a temporary flag to
 
+static var disable_file_access = true ## temporary override
+
 ## Root directory of the tree. Analogous to a root directory in a Unix-like filesystem
 var root_dir : CVarDirectory
 
@@ -35,7 +37,7 @@ var save_timer : SceneTreeTimer
 
 ## Stores hashed cvar paths mapped to Cvars directly for fast access
 var uuid_map: Dictionary # maps uuids to CVars/CVarDirs
-var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
+#var hash_map: Dictionary # maps path hashes to CVars/CVarDirs
 var path_map: Dictionary # maps cvar_paths to CVars
 
 var cvar_directories : Array
@@ -54,10 +56,7 @@ func on_cvar_got_dirty(cvar: CVar) -> void:
 
 
 func get_from_path(path:String):
-	var path_hash: PackedByteArray = CVarTree.hash_path(path)
-	if hash_map.keys().has(path_hash):
-		return hash_map[path_hash]
-	elif path_map.keys().has(path):
+	if path_map.keys().has(path):
 		return path_map[path]
 
 
@@ -71,10 +70,6 @@ func get_from_uuid(uuid: UUID):
 
 
 func save_to_file(file_path : String = file_path):
-	if FILE_ACCESS_ENABLED == false:
-		push_warning("CVar Tree attempted to save to file, but file access is disabled")
-		return
-
 	if is_loading:
 		push_error("A CVarTree cannot be saved to file, while it has not finished loading yet!")
 		return
@@ -94,10 +89,15 @@ func save_to_file(file_path : String = file_path):
 		save_timer = Engine.get_main_loop().create_timer(save_interval)
 		save_timer.timeout.connect(save_to_file)
 
+	# temporary
+	if FILE_ACCESS_ENABLED == false:
+		push_warning("CVar Tree attempted to save to file, but file access is disabled")
+		return
+
 	var file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
 
 	if not file:
-		push_error("CVarTree can't save to file: opened file handle is %s" % [file_path + FILE_EXTENSION, file])
+		push_error("CVarTree can't save to file: opened file handle is %s" % [file_path + FILE_EXTENSION, str(file)])
 		return
 
 
@@ -116,7 +116,11 @@ func _init():
 ## Adds a CVar to the tree
 func add_cvar(cvar: CVar, parent_path : String = "") -> void:
 	if not parent_path.is_empty():
-		cvar.parent_path = parent_path
+		var parent_dir: CVarDirectory = get_from_path(parent_path)
+		if parent_dir:
+			parent_dir.add(cvar)
+		else:
+			cvar.parent_path = parent_path
 	uuid_map[cvar.uuid] = cvar
 	cvars.append(cvar)
 	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
@@ -150,7 +154,7 @@ func update_index() -> void:
 	for dir in cvar_directories:
 		var path = (dir.parent_path + '.' + dir.directory_name).lstrip('.')
 		path_map[path] = dir
-		hash_map[hash_path(path)] = dir
+		#hash_map[hash_path(path)] = dir
 		dir_count += 1
 
 	cvar_count = 0
@@ -160,17 +164,17 @@ func update_index() -> void:
 		if not path:
 			path = (cvar.parent_path + '.' + cvar.cvar_name).lstrip('.')
 		path_map[path] = cvar
-		hash_map[hash_path(path)] = cvar
+		#hash_map[hash_path(path)] = cvar
 		cvar_count += 1
 
-	print("CVars: indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count])
+	Logger.log("CVars: indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count], Logger.MessageType.INFO)
 
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
 func remove_cvar(cvar: CVar) -> void:
 	uuid_map.erase(cvar.uuid)
 	path_map.erase(cvar.cvar_path)
-	hash_map.erase(hash_path(cvar.cvar_path))
+	#hash_map.erase(hash_path(cvar.cvar_path))
 	cvar.got_dirty.disconnect(on_cvar_got_dirty.bind(cvar))
 	cvar.parent_directory.delete(cvar)
 	cvars.erase(cvar)
@@ -189,6 +193,9 @@ func override_cvar(original : CVar, override_value: Variant) -> void:
 
 
 static func load_from_file(file_path: String) -> CVarTree:
+	if disable_file_access:
+		return
+
 	var file : FileAccess
 	file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.READ)
 

@@ -18,6 +18,9 @@ enum Medium {GROUND, AIR, WATER}
 @export var gravity_factor := 2.0
 @export var joypad_look_sensitivity := 1.0
 @export var joypad_deadzone := 0.1
+@export var step_height := 0.4
+@export var step_depth := 0.3
+
 
 var seated := false # the character is sitting in a Seat
 var input_active := false
@@ -25,7 +28,7 @@ var input_active := false
 var current_speed: float
 var input_dir: Vector2
 var direction: Vector3
-
+var jump_active: bool = false
 
 @export var medium_accel: Dictionary[Medium, float] = {
 	Medium.GROUND : 8.0,
@@ -57,6 +60,8 @@ func _init():
 
 func _ready():
 	camera.set_current(true)
+	%WorldModel.hide()
+	%ViewModel.show()
 
 
 func _input(event):
@@ -80,7 +85,8 @@ func _physics_process(delta: float) -> void:
 
 	if input_active:
 		if Input.is_action_just_pressed("move_jump") and is_on_floor():
-			velocity.y = jump_velocity
+			jump_active = true
+			velocity.y += jump_velocity
 		current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	else:
@@ -97,8 +103,29 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, current_speed)
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 
-	if not seated:
-		move_and_slide()
+	if not jump_active:
+		pass#apply_floor_snap()
+
+	if direction.length() > Vector2(get_real_velocity().x, get_real_velocity().z).length():
+		print(Engine.get_physics_frames())
+		#print("Move blocked")
+		if not test_move(global_transform.translated(Vector3.UP * step_height), velocity * delta):
+			if not test_move(global_transform.translated(Vector3.UP * step_height), velocity.normalized() * step_depth):
+				#print("STEP HEIGHT REACHABLE")
+				var step_collision: KinematicCollision3D
+				if test_move(global_transform.translated(Vector3.UP * step_height + velocity.normalized() * step_depth), Vector3.DOWN, step_collision):
+					#print("STEPPING UP: ", inst_to_dict(step_collision))
+					move_and_collide(Vector3.UP * step_height)
+					move_and_collide(velocity * delta)
+					move_and_collide(Vector3.DOWN * step_height)
+					move_and_collide(- velocity * delta) # move back so move_and_slide can do it's job
+			else:
+				pass
+				#print("STEP TOO HIGH or TOO SHALLOW")
+	move_and_slide()
+
+	#if not seated:
+
 
 	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	look(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
