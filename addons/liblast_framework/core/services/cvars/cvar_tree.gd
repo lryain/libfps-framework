@@ -123,7 +123,8 @@ func add_cvar(cvar: CVar, parent_path : String = "") -> void:
 			cvar.parent_path = parent_path
 	uuid_map[cvar.uuid] = cvar
 	cvars.append(cvar)
-	cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
+	if not cvar.got_dirty.is_connected(on_cvar_got_dirty):
+		cvar.got_dirty.connect(on_cvar_got_dirty.bind(cvar))
 	is_dirty = true # data on disk is now out of date
 
 	if not is_loading:
