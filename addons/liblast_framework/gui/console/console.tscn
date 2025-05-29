@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ummrvbpvlqb0" path="res://addons/liblast_framework/gui/console/console_input.gd" id="1_n78m8"]
 [ext_resource type="Script" uid="uid://kaar05cqrsun" path="res://addons/liblast_framework/gui/console/console.gd" id="1_ueenm"]
 [ext_resource type="Script" uid="uid://b3lv7ymrh7uqj" path="res://addons/liblast_framework/gui/console/log.gd" id="2_vj5va"]
-[ext_resource type="Shader" uid="uid://d1j565mmpw7yx" path="res://addons/liblast_framework/gui/console/background_shader.tres" id="3_ark3m"]
+[ext_resource type="Shader" uid="uid://bmedj25gr61th" path="res://addons/liblast_framework/gui/console/background_shader.tres" id="3_ark3m"]
 [ext_resource type="Script" uid="uid://d1xbgimt8la2b" path="res://addons/liblast_framework/core/services/logger/native_log.gd" id="3_xhy57"]
 [ext_resource type="Script" uid="uid://cttgxavwfbnoy" path="res://addons/liblast_framework/gui/console/internal_log.gd" id="5_ark3m"]
 
@@ -29,8 +29,6 @@ shader = ExtResource("3_ark3m")
 shader_parameter/PixelSize = 3.0
 shader_parameter/scroll = 0.0
 shader_parameter/Density = 85
-shader_parameter/Background = Color(0.14, 0.14, 0.14, 0.356863)
-shader_parameter/BackgroundBlend = Color(0.14919, 0.210031, 0.214844, 1)
 
 [sub_resource type="Theme" id="Theme_ark3m"]
 
