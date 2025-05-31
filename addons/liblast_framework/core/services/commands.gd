@@ -91,6 +91,7 @@ func add_base_commands():
 	add_command("leave", command_leave, 1, 0, "Leave current game, optionally specifying a reason")
 	add_command("get_window_rect", command_get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
 	add_command("help", command_help, 1, 0, "Prints information about using the Console, it's commands etc.")
+	add_command("debug", command_debug, 1, 0, "Provides quick access to a slew of debugging tools. ")
 
 
 func _ready():
@@ -282,8 +283,25 @@ debugging and tweaking.\nYou can toggle the console by hitting "
 
 	return true
 
-
 #func command_commands() -> bool:
 	#for command: Command in commands:
 		#Logger.log(command, Logger.MessageType.INFO)
 	#return true
+
+
+func command_debug(param: String) -> bool:
+	print("debug command")
+	if param.is_empty():
+		Logger.log("Debug command expects an argument which can be one of the following:\n
+perf - toggles a performance monitor overlay" , Logger.MessageType.INFO)
+		return false
+	if param.to_lower().begins_with("perf"):
+		var perf_mon = get_tree().root.find_child("PerfMonitor")
+		if perf_mon:
+			perf_mon.enabled = ! perf_mon.enabled
+			return true
+		else:
+			var perf_mon_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/widgets/performance monitor/perf_monitor.tscn")
+			get_tree().root.add_child(perf_mon_scene.instantiate())
+			return true
+	return false

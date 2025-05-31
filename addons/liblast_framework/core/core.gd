@@ -11,7 +11,6 @@ const LF_VERSION = {
 
 var services_path = "res://addons/liblast_framework/core/services/"
 
-
 var service_paths: Array = [
 	"logger.gd",
 	"cvars.gd",
