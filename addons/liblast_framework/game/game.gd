@@ -7,24 +7,24 @@ var services : Dictionary
 enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
 
 enum MapLoadingState {
-	NONE, # haven't started
+	NONE, # haven't even started
 	LOADING, # loading the map data from disk
 	SPAWNING, # instantiating the map
-	INITIALIZING, # letting the ReflectionProbes in the map bake
-	INITIALIZED, # teh scene image is stable
+	FLICKER_SUPPRESSION, # waiting for the ReflectionProbes in the map to bake and stop flashing white
 	READY, # the map is ready
 	}
 
 ## Track the stage of the map preparation process
 var map_loading_state: MapLoadingState = MapLoadingState.NONE
 
-### variables related to initializing a map (ensuring it produces a stable image)
-var vp_texture: ViewportTexture
-var vp_prev_image: Image
-var vp_stable_frames: int = 0
-var vp_required_stable_frames: int = 15
-var maximum_vp_metrics_max: float = 150
-var maximum_vp_metrics_mean: float = 0.015
+var flicker_suppresion_vp_texture: ViewportTexture
+var fs_vp_prev_image: Image
+var fs_stable_frames: int = 0
+var fs_total_frames: int = 0
+var fs_maximum_total_frames: int = 1200 # the flicker suppression may not last longer than this no matter what
+var fs_required_stable_frames: int = 60
+var fs_maximum_vp_metrics_max: float = 2
+var fs_maximum_vp_metrics_mean: float = 0.015
 
 var time_start_msec: int
 var time_ready_msec: int
@@ -130,19 +130,17 @@ func load_and_spawn_map():
 	map = map_scene.instantiate()
 	map.name = "Map"
 
-	map_loading_state = MapLoadingState.INITIALIZING
+	map_loading_state = MapLoadingState.FLICKER_SUPPRESSION
 	if not loading_screen.is_node_ready():
 		await loading_screen.ready
 	loading_screen.subviewport.add_child(map)
 
-	vp_texture = loading_screen.subviewport.get_texture()
+	flicker_suppresion_vp_texture = loading_screen.subviewport.get_texture()
 
-	var initalization_frames: int = 0
-	while map_loading_state != MapLoadingState.INITIALIZED:
+	fs_total_frames = 0
+	while map_loading_state != MapLoadingState.READY:
 		await get_tree().process_frame
-		initalization_frames += 1
-
-	Logger.log("Map reached stable image in %d frames" % initalization_frames, Logger.MessageType.INFO)
+		fs_total_frames += 1
 
 	loading_screen.subviewport.remove_child(map)
 	loading_screen.queue_free()
@@ -163,32 +161,33 @@ func update_loading_screen() -> void:
 		ResourceLoader.load_threaded_get_status(map_path, progress)
 		loading_screen.progress = progress[0]
 		#print("Map loading progress: ", progress)
-	elif map_loading_state == MapLoadingState.INITIALIZING:
+	elif map_loading_state == MapLoadingState.FLICKER_SUPPRESSION:
 		if not loading_screen.subviewport:
 			Logger.log("Subviewport unavailable", Logger.MessageType.ERROR)
 			return
 
-		loading_screen.progress = float(vp_stable_frames) / 15.0
-		var vp_img: Image = vp_texture.get_image()
-		var vp_metrics = vp_img.compute_image_metrics(vp_prev_image, true)
-		vp_prev_image = vp_img
+		loading_screen.progress = float(fs_stable_frames) / float(fs_required_stable_frames)
+		var vp_img: Image = flicker_suppresion_vp_texture.get_image()
+		var vp_metrics = vp_img.compute_image_metrics(fs_vp_prev_image, true)
+		fs_vp_prev_image = vp_img
 
-		if vp_metrics.max < maximum_vp_metrics_max:
-			if vp_metrics.mean < maximum_vp_metrics_mean:
-				vp_stable_frames += 1
+		if vp_metrics.max < fs_maximum_vp_metrics_max:
+			if vp_metrics.mean < fs_maximum_vp_metrics_mean:
+				fs_stable_frames += 1
 		else:
-			vp_stable_frames = 0
+			fs_stable_frames -= 2
 
-		if vp_stable_frames >= vp_required_stable_frames:
-			map_loading_state = MapLoadingState.INITIALIZED
-
+		if fs_stable_frames >= fs_required_stable_frames:
+			Logger.log("Map loading Flicker Suppression finished in %d frames" % fs_stable_frames, Logger.MessageType.INFO)
+			map_loading_state = MapLoadingState.READY
+		elif fs_total_frames >= fs_maximum_total_frames:
+			push_warning("Map loading Flicker Suppression exceeded frame limit without satisfying requirements!")
+			map_loading_state = MapLoadingState.READY
 		if false:
 			Logger.log("Map initialization: vp_max = [b]%01.2f[/b]; vp_mean_ = [b]%01.2f[/b]; vp_stable_frames = [b]%d[/b]" % [
-				#abs(vp_metrics.max - vp_metrics_max_avg),
-				#abs(vp_metrics.mean - vp_metrics_mean_avg),
 				vp_metrics.max,
 				vp_metrics.mean,
-				vp_stable_frames,
+				fs_stable_frames,
 				], Logger.MessageType.INFO)
 
 
