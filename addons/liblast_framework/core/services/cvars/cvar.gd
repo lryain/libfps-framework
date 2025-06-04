@@ -34,6 +34,13 @@ var parent_tree : CVarTree: ## override CVars reference original trees in overri
 		self.value = type_convert(self.value, value_type)
 		got_dirty.emit()
 
+var enum_type = null:
+	set(value):
+		if value == enum_type:
+			return
+		enum_type = value
+		got_dirty.emit()
+
 @export var value_min : float
 @export var value_max : float
 @export var value_step : float
@@ -84,13 +91,17 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 
 
 func set_value(_value):
-	if false and typeof(_value) != value_type:
-		var value_converted = type_convert(_value, value_type)
-		if typeof(value_converted) == Variant.Type.TYPE_NIL:
-			push_error("Failed to set CVar %s (path: %s) value to %s as %s " % [cvar_name, cvar_path, var_to_str(_value), type_string(value_type)])
-			return false # failure to accept new value
-		else:
-			value = value_converted
+	#if typeof(_value) != value_type:
+		#var value_converted = type_convert(_value, value_type)
+		#if typeof(value_converted) == Variant.Type.TYPE_NIL:
+			#push_error("Failed to set CVar %s (path: %s) value to %s as %s " % [cvar_name, cvar_path, var_to_str(_value), type_string(value_type)])
+		#elif _value is String and value_type != Variant.Type.TYPE_STRING:
+			#value = str_to_var(_value)
+		#else:
+			#value = value_converted
+	#else:
+	if _value is String and value_type != Variant.Type.TYPE_STRING:
+		value = str_to_var(_value)
 	else:
 		value = _value
 

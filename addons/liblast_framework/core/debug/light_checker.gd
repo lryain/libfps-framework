@@ -1,32 +1,68 @@
+class_name LightChecker
 extends Node3D
-var light_checker_enabled: CVarRef
 
-
-## add config CVars
-func _init() -> void:
-	var cvar: CVar = CVar.new(&"light_checker", false, "enables a light checker placed in front of the main camera")
-	var tree: CVarTree = CVars.tree_stack.front()
-	tree.add_cvar(cvar, "client.debug")
-
-
-func aim_at_camera(node: Node) -> void:
-	var vp = get_viewport()
-	if not vp:
-		return
-	var cam = get_viewport().get_camera_3d()
-	if not cam:
-		return
-	node.look_at(cam.global_position)
-	node.rotate_object_local(Vector3.LEFT, PI/2.0)
+var enabled_cvr: CVarRef
+var enabled: bool:
+	set = _set_enabled
 
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	visibility_changed.connect(_on_visibility_changed)
-	light_checker_enabled = CVarRef.new("client.debug.light_checker", null, false)
-	light_checker_enabled.link_property(self, &"visible")
+func _init() -> void:
+	enabled_cvr = CVarRef.new("debug.light_checker", null, false)
+	enabled_cvr.link_property(self, &"enabled")
+
+	if not enabled_cvr.is_ready:
+		await enabled_cvr.ready
 
 
-func _on_visibility_changed() -> void:
-	aim_at_camera($Anisotropic)
-	aim_at_camera($Anisotropic2)
+func _process(delta: float) -> void:
+	if not enabled:
+		return
+
+	var vp = get_viewport()
+
+	if not vp:
+		return
+
+	var cam = vp.get_camera_3d()
+
+	if not cam:
+		return
+
+	if cam == get_parent_node_3d():
+		return
+
+	_attach_to_camera()
+
+
+
+func _set_enabled(value: bool):
+	enabled = value
+	self.visible = enabled
+	if enabled:
+		_attach_to_camera()
+
+
+func _attach_to_camera():
+	var vp = get_viewport()
+
+	if not vp:
+		return
+
+	var cam = vp.get_camera_3d()
+	if not cam:
+		return
+
+	self.reparent(cam)
+
+	set_identity()
+
+	_aim_at_camera($Anisotropic, cam)
+	_aim_at_camera($Anisotropic2, cam)
+
+	show()
+
+
+func _aim_at_camera(node: Node, cam: Camera3D) -> void:
+	node.look_at(cam.global_position)
+	node.rotate_object_local(Vector3.LEFT, PI/2.0)

@@ -3,7 +3,8 @@ class_name GUI
 
 #var services : Dictionary
 
-var game : Game : set = game_changed
+var game: Game:
+	set = _set_game
 var mouse_captured = false: ## TODO this logic should probably be moved higher up the framework (-u)
 ## In Liblast Legacy I had a global FOCUS enum that could be either GAME, MENU, CONSOLE, CHAT or AFK
 ## it was used to manage mouse capture state and also show info tags about player's head so that
@@ -21,10 +22,9 @@ func _input(event):
 		mouse_captured = ! mouse_captured
 
 
-func game_changed(new_game: Game):
+func _set_game(new_game: Game):
+	game = new_game
 	if new_game:
-		# TODO what?
-		print("hey")
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		var pop = PopupMenu.new()
 		pop.name = new_game.map.name

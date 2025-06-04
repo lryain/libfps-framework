@@ -29,6 +29,7 @@ color_ramp = SubResource("Gradient_yharc")
 noise = SubResource("FastNoiseLite_yharc")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k265d"]
+no_depth_test = true
 disable_fog = true
 metallic = 1.0
 roughness = 0.85
@@ -59,6 +60,7 @@ color_ramp = SubResource("Gradient_hh5s8")
 noise = SubResource("FastNoiseLite_44ex2")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bqm8"]
+no_depth_test = true
 disable_fog = true
 metallic = 1.0
 roughness_texture = SubResource("NoiseTexture2D_k265d")
@@ -71,6 +73,7 @@ radius = 0.2
 height = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hh5s8"]
+no_depth_test = true
 disable_fog = true
 albedo_color = Color(0.5, 0.5, 0.5, 1)
 roughness_texture = SubResource("NoiseTexture2D_k265d")
@@ -83,6 +86,7 @@ radius = 0.2
 height = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_or7tn"]
+no_depth_test = true
 disable_fog = true
 metallic = 1.0
 roughness = 0.55
@@ -93,6 +97,7 @@ radius = 0.2
 height = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d81bp"]
+no_depth_test = true
 disable_fog = true
 metallic = 1.0
 roughness = 0.01
@@ -103,6 +108,7 @@ radius = 0.2
 height = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cq0wq"]
+no_depth_test = true
 specular_mode = 2
 disable_fog = true
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -113,6 +119,7 @@ radius = 0.2
 height = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yharc"]
+no_depth_test = true
 disable_fog = true
 albedo_color = Color(0.5, 0.5, 0.5, 1)
 roughness = 0.01
@@ -123,6 +130,7 @@ radius = 0.2
 height = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_44ex2"]
+no_depth_test = true
 disable_fog = true
 albedo_color = Color(0.5, 0.5, 0.5, 1)
 roughness_texture = SubResource("NoiseTexture2D_44ex2")

@@ -69,7 +69,9 @@ func draw_graph(data: Array) -> void:
 		colors[i] = color
 
 	RenderingServer.canvas_item_clear(_canvas_item)
-	RenderingServer.canvas_item_add_polyline(_canvas_item, points, colors, line_width, true)
+
+	if points.size() >= 2:
+		RenderingServer.canvas_item_add_polyline(_canvas_item, points, colors, line_width, true)
 
 	# draw target value line
 	if min_val < target_value and max_val > target_value:

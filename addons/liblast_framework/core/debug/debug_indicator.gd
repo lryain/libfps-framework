@@ -7,6 +7,9 @@ extends Node3D
 @export var property_format_string: String = "%s"
 @export var update_frequency: int = 15
 
+var enabled: bool:
+	set = _set_enabled
+var enabled_cvr: CVarRef
 
 var dot_textures = [\
 		preload("res://addons/liblast_framework/core/debug/circle_01.tres"),
@@ -14,8 +17,8 @@ var dot_textures = [\
 		]
 
 
-var watcher_tween : Tween
-var dot_tween : Tween
+var watcher_tween: Tween
+var dot_tween: Tween
 var property_type: Variant.Type
 var entity_name: String
 
@@ -40,7 +43,7 @@ var label_text : String = "? : ?":
 		dot_tween.tween_property($Sprite3D, "texture", dot_textures[0], 0) # reset to base texture
 		dot_tween.play()
 
-var dot_color : Color = Color.WHITE:
+var dot_color: Color = Color.WHITE:
 	set(value):
 		if value == dot_color:
 			return
@@ -48,10 +51,34 @@ var dot_color : Color = Color.WHITE:
 		$Sprite3D.modulate = dot_color
 
 
+func _set_enabled(value: bool):
+	if enabled == value:
+		return
+
+	enabled = value
+	visible = enabled
+
+	if not watcher_tween:
+		return
+
+	if enabled:
+		watcher_tween.play()
+	else:
+		watcher_tween.pause()
+
 
 func _ready() -> void:
+	enabled_cvr = CVarRef.new("debug.indicators", null, false)
+	enabled_cvr.link_property(self, &"enabled")
+
+	if not enabled_cvr.is_ready:
+		await enabled_cvr.ready
+
+	self.visible = enabled
+
 	property_name = property_name # trigger the setter
 	$Sprite3D.texture = dot_textures[0] # set base texture
+
 
 
 func _set_property_name(value):
@@ -77,7 +104,10 @@ func _set_property_name(value):
 	watcher_tween.tween_interval(1.0 / update_frequency as float)
 	watcher_tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
 	watcher_tween.step_finished.connect(_poll_property)
-	watcher_tween.play()
+	if enabled:
+		watcher_tween.play()
+	else:
+		watcher_tween.pause()
 
 
 func _poll_property(_idx: int) -> void:
