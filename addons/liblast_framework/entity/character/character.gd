@@ -107,7 +107,7 @@ func _physics_process(delta: float) -> void:
 		pass#apply_floor_snap()
 
 	if direction.length() > Vector2(get_real_velocity().x, get_real_velocity().z).length():
-		print(Engine.get_physics_frames())
+		#print(Engine.get_physics_frames())
 		#print("Move blocked")
 		if not test_move(global_transform.translated(Vector3.UP * step_height), velocity * delta):
 			if not test_move(global_transform.translated(Vector3.UP * step_height), velocity.normalized() * step_depth):
@@ -118,7 +118,7 @@ func _physics_process(delta: float) -> void:
 					move_and_collide(Vector3.UP * step_height)
 					move_and_collide(velocity * delta)
 					move_and_collide(Vector3.DOWN * step_height)
-					move_and_collide(- velocity * delta) # move back so move_and_slide can do it's job
+					#move_and_collide(- velocity * delta) # move back so move_and_slide can do it's job
 			else:
 				pass
 				#print("STEP TOO HIGH or TOO SHALLOW")
