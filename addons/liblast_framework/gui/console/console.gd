@@ -12,8 +12,8 @@ var visibility_parent: Node = null
 
 var shell_dir_access: DirAccess
 
-func _init() -> void:
 
+func _init() -> void:
 	# if there are none, add the console actions
 	if InputMap.has_action(&"console_toggle"):
 		return
@@ -23,59 +23,6 @@ func _init() -> void:
 		key.keycode = KEY_QUOTELEFT
 
 		InputMap.action_add_event(&"console_toggle", key)
-
-
-func console_toggle_visibility() -> void:
-	visibility_parent.visible = ! visibility_parent.visible
-
-
-func _input(event: InputEvent) -> void:
-	#FIXME this does not work in a global context if the parent is a window
-	if Input.is_action_just_pressed(&"console_toggle"):
-		console_toggle_visibility()
-		get_viewport().set_input_as_handled()
-
-
-func command_clear():
-	%ConsoleOutput.clear()
-	return true
-
-
-func command_ls(path: String = "") -> bool:
-	var ls_path = path
-	if ls_path.is_empty():
-		path = shell_dir_access.get_current_dir()
-
-	if not shell_dir_access.dir_exists(ls_path):
-		Logger.log("cd: invalid directory \"%s\"" % [path], Logger.MessageType.ERROR)
-		return false
-
-	var dirs = shell_dir_access.get_directories_at(path)
-	var files = DirAccess.get_files_at(path)
-	#var files = ResourceLoader.list_directory(path)
-	Logger.log(["[color=60FFFF]", dirs, "[/color]"], Logger.MessageType.PASSTHROUGH)
-	Logger.log(["[color=D0F040]", files, "[/color]"], Logger.MessageType.PASSTHROUGH)
-
-	return true
-
-
-func command_pwd() -> bool:
-	Logger.log(shell_dir_access.get_current_dir(), Logger.MessageType.INFO)
-	return true
-
-
-func command_cd(path: String = "") -> bool:
-	var err = shell_dir_access.change_dir(path)
-	if err == OK:
-		return true
-	else:
-		Logger.log("cd: invalid directory \"%s\" (%s)" % [path, error_string(err)], Logger.MessageType.ERROR)
-		return false
-
-
-func command_console() -> bool:
-	console_toggle_visibility()
-	return true
 
 
 func _ready() -> void:
@@ -113,6 +60,13 @@ func _ready() -> void:
 	super()
 
 
+func _input(event: InputEvent) -> void:
+	#FIXME this does not work in a global context if the parent is a window
+	if Input.is_action_just_pressed(&"console_toggle"):
+		console_toggle_visibility()
+		get_viewport().set_input_as_handled()
+
+
 func _on_visibility_changed() -> void:
 	if visibility_parent:
 		if visibility_parent.visible:
@@ -124,7 +78,6 @@ func _on_visibility_changed() -> void:
 
 			Engine.max_fps = 30
 
-
 		else:
 			get_viewport().scaling_3d_scale = 1.0
 			Engine.max_fps = 0
@@ -134,3 +87,48 @@ func _on_console_output_draw() -> void:
 	# update the animated background to seem like it's scrolling together with the text
 	%Background.material.set("shader_parameter/scroll",\
 			%ConsoleOutput.get_v_scroll_bar().value / (-35000.0 + 1.0))
+
+
+func console_toggle_visibility() -> void:
+	visibility_parent.visible = ! visibility_parent.visible
+
+
+func command_clear():
+	%ConsoleOutput.clear()
+	return true
+
+
+func command_ls(path: String = "") -> bool:
+	var ls_path = path
+	if ls_path.is_empty():
+		path = shell_dir_access.get_current_dir()
+
+	if not shell_dir_access.dir_exists(ls_path):
+		Logger.log("cd: invalid directory \"%s\"" % [path], Logger.MessageType.ERROR)
+		return false
+
+	var dirs = shell_dir_access.get_directories_at(path)
+	var files = DirAccess.get_files_at(path)
+	#var files = ResourceLoader.list_directory(path)
+	Logger.log(["[color=60FFFF]", dirs, "[/color]"], Logger.MessageType.PASSTHROUGH)
+	Logger.log(["[color=D0F040]", files, "[/color]"], Logger.MessageType.PASSTHROUGH)
+	return true
+
+
+func command_pwd() -> bool:
+	Logger.log(shell_dir_access.get_current_dir(), Logger.MessageType.INFO)
+	return true
+
+
+func command_cd(path: String = "") -> bool:
+	var err = shell_dir_access.change_dir(path)
+	if err == OK:
+		return true
+	else:
+		Logger.log("cd: invalid directory \"%s\" (%s)" % [path, error_string(err)], Logger.MessageType.ERROR)
+		return false
+
+
+func command_console() -> bool:
+	console_toggle_visibility()
+	return true
