@@ -1,4 +1,4 @@
-## Cvar lightweight reference. Survives renaming and moving the source
+## CVar lightweight reference. Survives renaming and moving the source
 @tool
 class_name CVarRef extends Resource
 signal ready
@@ -44,21 +44,9 @@ var value: Variant:
 		else:
 			return value
 	set(_value):
-		value = _value # type_convert(_value, _value_type)
-
-		#if typeof(_value) == typeof(value):
-			#print_debug("CVarRef of CVar ", cvar.cvar_path ," is updating value: ", value, " of type ", type_string(typeof(value)), ". Expected type: ", type_string(_value_type))
-			#value = _value
-		#elif _value is String:
-			#print_debug("CVarRef of CVar ", cvar.cvar_path ," is updating value from String: ", value, " of type ", type_string(typeof(value)), ". Expected type: ", type_string(_value_type))
-			#value = type_convert(str_to_var(_value), _value_type)
-		#else:
-			#push_error("CVarRef: trying to update locally cached CVar value, but the recieved new value is ", _value)
-			#return
-
+		value = _value
 		update_linked_property()
 		if setter:
-			print_debug("CVarRef of CVar ", cvar.cvar_path ," calling a setter with value: ", value, " of type ", type_string(typeof(value)), ". Expected type: ", type_string(_value_type))
 			setter.callv([value])
 
 var _value_type: Variant.Type

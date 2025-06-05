@@ -87,11 +87,8 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 	else:
 		self.value_type = typeof(value_default)
 
-
 	self.value = value_default
 	self.value_default = value_default
-
-	#print_debug("INIT CVar %s value set to %s, (%s)" % [cvar_path, self.value, type_string(value_type)])
 
 	if not description.is_empty():
 		self.description = description
@@ -99,22 +96,12 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 	self.owner_name = owner_name
 	creation_time = Time.get_unix_time_from_system() as int
 
+
 func set_value(_value):
-	#if typeof(_value) != value_type:
-		#var value_converted = type_convert(_value, value_type)
-		#if typeof(value_converted) == Variant.Type.TYPE_NIL:
-			#push_error("Failed to set CVar %s (path: %s) value to %s as %s " % [cvar_name, cvar_path, var_to_str(_value), type_string(value_type)])
-		#elif _value is String and value_type != Variant.Type.TYPE_STRING:
-			#value = str_to_var(_value)
-		#else:
-			#value = value_converted
-	#else:
-	#print_debug("CVar %s value set to %s, (%s)" % [cvar_path, _value, type_string(value_type)])
 	if _value is String and value_type != Variant.Type.TYPE_STRING:
 		value = str_to_var(_value)
 	else:
 		value = _value
-
 
 	modification_time = Time.get_unix_time_from_system() as int
 
