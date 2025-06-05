@@ -53,7 +53,7 @@ func _ready() -> void:
 	Commands.add_command(&"ls", command_ls, ["directory path"], 0, "lists directory contents")
 	Commands.add_command(&"cd", command_cd, ["directory path"], 1, "changes current directory")
 	Commands.add_command(&"pwd", command_pwd, 0, 0, "prints working directory path")
-	Commands.add_command(&"console", command_console, 0, 0, "toggles console visibility")
+	Commands.add_command(&"console", command_console, ["visible"], 0, "toggles or sets console visibility")
 
 	shell_dir_access = DirAccess.open("res://")
 
@@ -65,6 +65,21 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed(&"console_toggle"):
 		console_toggle_visibility()
 		get_viewport().set_input_as_handled()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not visibility_parent.visible:
+		return
+	if %ConsoleInput.has_focus():
+		return
+	if event.is_action("ui_down") or event.is_action("ui_up"):
+		return
+
+	%ConsoleInput.grab_focus()
+	%ConsoleInput.grab_click_focus()
+
+	%ConsoleInput.edit()
+	Logger.log("Replaying unhandled key input to ConsoleInput")
 
 
 func _on_visibility_changed() -> void:
@@ -91,6 +106,10 @@ func _on_console_output_draw() -> void:
 
 func console_toggle_visibility() -> void:
 	visibility_parent.visible = ! visibility_parent.visible
+
+
+func console_set_visibility(visible: bool) -> void:
+	visibility_parent.visible = visible
 
 
 func command_clear():
@@ -129,6 +148,18 @@ func command_cd(path: String = "") -> bool:
 		return false
 
 
-func command_console() -> bool:
-	console_toggle_visibility()
-	return true
+func command_console(visible: Variant = null) -> bool:
+	if visible == null:
+		console_toggle_visibility()
+		return true
+	elif str_to_var(visible) is bool:
+		console_set_visibility(str_to_var(visible))
+		return true
+	else:
+		push_error("\"console\" Command can't process argument: ", visible)
+		return false
+
+
+func _on_console_suggestions_visibility_changed() -> void:
+	## Ensures the ConsoleSuggestions container always follows the visibility of the SuggestionsItemList
+	%SuggestionsContainer.visible = %ConsoleSuggestions.visible

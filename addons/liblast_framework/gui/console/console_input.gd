@@ -28,6 +28,9 @@ func _init() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# below variable is used to prevent a situation where the same key press opens and closes the suggestions at once
+	var suggestions_just_shown: bool = false
+
 	# is the user requesting a suggestion?
 	if event.is_action_pressed(&"console_suggest"):
 		get_tree().root.set_input_as_handled()
@@ -43,33 +46,43 @@ func _input(event: InputEvent) -> void:
 				%ConsoleSuggestions.set_item_metadata(item_index, suggestion)
 			%ConsoleSuggestions.show()
 			%ConsoleSuggestions.select(0)
+			suggestions_just_shown = true
+
 	# if there are no available suggestions, the rest is not relevant
 	if not %ConsoleSuggestions.visible:
 		return
 
-	if event.is_action_pressed("ui_cancel"):
+
+	if event.is_action_pressed(&"ui_cancel") or\
+		(event.is_action_pressed(&"console_suggest") and not suggestions_just_shown): # user can hide suggestions by hitting the same key again`
 		%ConsoleSuggestions.hide()
-		self.grab_focus()
+		grab_focus()
+		grab_click_focus()
 		return
 
-	if event.is_action_pressed("ui_text_caret_up") or\
-			event.is_action_pressed("ui_text_caret_down"):
+	if event.is_action_pressed(&"ui_text_caret_up") or\
+			event.is_action_pressed(&"ui_text_caret_down"):
 		%ConsoleSuggestions.grab_focus()
+		%ConsoleSuggestions.ensure_current_is_visible()
 		#Input.parse_input_event(event)
 		return
 
 	# is the user accepting a selected suggestion?
-	if event.is_action_pressed("ui_text_caret_right") or\
-			event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed(&"ui_text_caret_right") or\
+			event.is_action_pressed(&"ui_accept"):
 		get_tree().root.set_input_as_handled()
 		text = str(\
 				%ConsoleSuggestions.get_item_text(%ConsoleSuggestions.get_selected_items()[0]))
 		caret_column = text.length()
 		active_suggestion = %ConsoleSuggestions.get_item_metadata(%ConsoleSuggestions.get_selected_items()[0])
-		#%ConsoleSuggestion.text = ""
 		%ConsoleSuggestions.hide()
-		self.grab_focus()
-		return
+		grab_focus()
+		grab_click_focus()
+		#if %ConsoleInput.has_focus():
+			#Logger.log("Console Input: after suggestion box was closed, input has recovered focus", Logger.MessageType.SUCCESS)
+		#else:
+			#Logger.log("Console Input: after suggestion box was closed, input has not recovered focus", Logger.MessageType.ERROR)
+		#return
 
 
 func _ready() -> void:
@@ -77,7 +90,6 @@ func _ready() -> void:
 
 
 func suggest(prompt: String) -> Array:
-
 	var matches = []
 	matches.append_array(Commands.find_commands_from_string(prompt))
 	matches.append_array(CVars.find_cvar_paths_from_string(prompt))
@@ -90,6 +102,8 @@ func suggest(prompt: String) -> Array:
 func _on_text_submitted(new_text: String):
 	if new_text.strip_edges().is_empty():
 		clear()
+		grab_focus()
+		grab_click_focus()
 		return
 
 	Logger.log(new_text, Logger.MessageType.PROMPT)
@@ -149,4 +163,5 @@ func _on_console_suggestions_item_activated(index: int) -> void:
 	caret_column = text.length()
 	%ConsoleSuggestions.hide()
 	grab_focus()
+	grab_click_focus()
 	self.text_submitted.emit(text)
