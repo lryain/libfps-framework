@@ -6,21 +6,27 @@ static var commands: Dictionary = {}
 
 var current_game: Game
 
+## Inline class storing all information that defines a Command
 class Command:
-	var function : Callable
-	var arguments : PackedStringArray
-	var required : int
-	var description : String
+	var function: Callable
+	var arguments: PackedStringArray
+	var required: int
+	var description: String
 
-	func _init(in_function : Callable, in_arguments : PackedStringArray, in_required : int = 0, in_description : String = ""):
+	func _init(in_function: Callable, in_arguments: PackedStringArray, in_required: int = 0, in_description: String = ""):
 		function = in_function
 		arguments = in_arguments
 		required = in_required
 		description = in_description
 
 
+func _ready():
+	super()
+	add_base_commands()
+
+
 static func find_commands_from_string(search_term: String) -> Array:
-	var matches : Array[Dictionary]
+	var matches: Array[Dictionary]
 
 	for command in commands.keys():
 		# store all commands with their similarity score to the search term
@@ -31,16 +37,9 @@ static func find_commands_from_string(search_term: String) -> Array:
 				"type" : "command",
 				"name" : command,
 				})
-
-	#assert(not matches.is_empty(), "There are no commands available to search through")
 	if matches.is_empty():
 		return []
-
 	matches.sort_custom(func(a,b): return true if a.score > b.score else false)
-	#print("Command search matches (sorted): ")
-	#for m in matches:
-		#print(" · %.02f - %s" % [m[0], commands.find_key(m[1])])
-
 	return matches
 
 
@@ -49,7 +48,7 @@ static func run_command(command_name: StringName, args: Array = []):
 	if command_name not in commands:
 		return null
 
-	var command : Command = commands[command_name]
+	var command: Command = commands[command_name]
 
 	if args.size() < command.required:
 		# Handle the case where not enough arguments were provided
@@ -61,12 +60,12 @@ static func run_command(command_name: StringName, args: Array = []):
 
 
 ## Parses a string and executes command based on it
-static func run_command_from_string(input : String):
+static func run_command_from_string(input: String):
 
 	# Split the input string into command and arguments
-	var input_parts : Array = input.strip_edges().split(" ")
-	var command_name : StringName = input_parts[0]
-	var args : Array = input_parts.slice(1, input_parts.size())
+	var input_parts: Array = input.strip_edges().split(" ")
+	var command_name: StringName = input_parts[0]
+	var args: Array = input_parts.slice(1, input_parts.size())
 
 	# Check if the command exists in the commands dictionary
 	if not command_name in commands:
@@ -91,11 +90,6 @@ func add_base_commands():
 	add_command("leave", command_leave, 1, 0, "Leave current game, optionally specifying a reason")
 	add_command("get_window_rect", command_get_window_rect, 0, 0, "Prints game window's rectangle(position+size), pass thje result to --rect launch argument to apply at startup")
 	add_command("help", command_help, 1, 0, "Prints information about using the Console, it's commands etc.")
-
-
-func _ready():
-	super()
-	add_base_commands()
 
 
 static func add_command(command_name : StringName, function : Callable, arguments = [], required: int = 0, description : String = "") -> void:
@@ -135,6 +129,9 @@ func find_map_path_from_string(what: String) -> Variant:
 	return map_path
 
 
+### COMMANDS BELOW
+
+
 func command_quit(arg = "") -> bool:
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 
@@ -160,8 +157,8 @@ func command_join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> 
 		return false
 
 	var game = Game.new(Game.Role.CLIENT, {
-		"server_addr": addr,
-		"port": port,
+		"server_addr" : addr,
+		"port" : port,
 		})
 
 	game.name = "RemoteGame"
@@ -195,9 +192,9 @@ func command_host(what: String, port: int = Game.DEFAULT_PORT) -> Variant:
 		return false
 
 	var game = Game.new(Game.Role.SERVER, {
-		"map_path": find_map_path_from_string(what),
-		"server_name": "Liblast Framework Game Server",
-		"port": port,
+		"map_path" : find_map_path_from_string(what),
+		"server_name" : "Liblast Framework Game Server",
+		"port" : port,
 		})
 
 	game.name = "LocalGame"
@@ -235,7 +232,7 @@ func get_action_event_text(action_name: StringName) -> String:
 
 func command_help(topic: String = "") -> bool:
 	if topic.is_empty():
-		var help_text = "Welcome to Liblast Framework Console!\n\
+		var help_text = Logger.INVISIBLE_PREFIX + "Welcome to Liblast Framework Console!\n\
 This is a power tool that's mostly useful for development, \
 debugging and tweaking.\nYou can toggle the console by hitting "
 		help_text += get_action_event_text(&"console") + ". "
@@ -281,9 +278,3 @@ debugging and tweaking.\nYou can toggle the console by hitting "
 				return false
 
 	return true
-
-
-#func command_commands() -> bool:
-	#for command: Command in commands:
-		#Logger.log(command, Logger.MessageType.INFO)
-	#return true

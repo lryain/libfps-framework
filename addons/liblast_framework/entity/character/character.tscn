@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=8 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
-[ext_resource type="PackedScene" uid="uid://d2h2b80ordyvt" path="res://addons/liblast_framework/core/debug/light_checker.tscn" id="3_6vo1u"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
 
@@ -32,9 +31,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57453, 0)
 
 [node name="ViewModel" type="Node3D" parent="Head"]
 unique_name_in_owner = true
-
-[node name="LightChecker" parent="Head/ViewModel" instance=ExtResource("3_6vo1u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
 
 [node name="Camera" type="Camera3D" parent="Head"]
 unique_name_in_owner = true

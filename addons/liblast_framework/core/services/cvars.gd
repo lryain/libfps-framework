@@ -67,10 +67,21 @@ static func _get_default_cvar_tree() -> CVarTree:
 	var client = CVarDirectory.new(new_tree, &"client", "client cvars",UUID.new(PackedByteArray([4])))
 	var other = CVarDirectory.new(new_tree, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(new_tree, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
+	var debug = CVarDirectory.new(new_tree, &"debug", "debug cvars",UUID.new(PackedByteArray([7])))
 
-	var debug = CVarDirectory.new(new_tree, &"debug", "debug cvars",UUID.new(PackedByteArray([4,1])))
+	var perf_mon = CVar.new("performance_monitor", false, "performance monitor overlay",\
+			Variant.Type.TYPE_BOOL)
+	var indicators = CVar.new("indicators", false, "makes debug value indicators visible in-game",\
+			Variant.Type.TYPE_BOOL)
+	var light_checker = CVar.new("light_checker", false, "enables a lighting checker tool",\
+			Variant.Type.TYPE_BOOL)
+	var render_mode = CVar.new("render_mode", RenderingServer.VIEWPORT_DEBUG_DRAW_DISABLED,\
+			"controls special debugging render modes")
 
-	client.add(debug)
+	debug.add(perf_mon)
+	debug.add(indicators)
+	debug.add(light_checker)
+	debug.add(render_mode)
 
 	new_tree.root_dir.add(core)
 	new_tree.root_dir.add(user)
@@ -78,6 +89,7 @@ static func _get_default_cvar_tree() -> CVarTree:
 	new_tree.root_dir.add(client)
 	new_tree.root_dir.add(other)
 	new_tree.root_dir.add(runtime)
+	new_tree.root_dir.add(debug)
 
 
 	var display_name = CVar.new(&"display_name", "player")

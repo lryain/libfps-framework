@@ -82,6 +82,12 @@ func _process(delta: float) -> void:
 ### METHODS
 
 
+func spawn_light_checker(parent: Node3D) -> void:
+	var light_checker_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/core/debug/light_checker.tscn")
+	var light_checker = light_checker_scene.instantiate()
+	parent.add_child.call_deferred(light_checker)
+
+
 func load_and_spawn_map():
 	await ready
 
@@ -146,6 +152,10 @@ func load_and_spawn_map():
 	loading_screen.queue_free()
 	add_child(map)
 
+	#await get_tree().process_frame
+
+	spawn_light_checker(map)
+
 	map_loading_state = MapLoadingState.READY
 
 	time_ready_msec = Time.get_ticks_msec()
@@ -168,8 +178,14 @@ func update_loading_screen() -> void:
 
 		loading_screen.progress = float(fs_stable_frames) / float(fs_required_stable_frames)
 		var vp_img: Image = flicker_suppresion_vp_texture.get_image()
-		var vp_metrics = vp_img.compute_image_metrics(fs_vp_prev_image, true)
+		var vp_metrics: Dictionary
+
+		if fs_vp_prev_image:
+			vp_metrics = vp_img.compute_image_metrics(fs_vp_prev_image, true)
 		fs_vp_prev_image = vp_img
+
+		if vp_metrics.is_empty():
+			return
 
 		if vp_metrics.max < fs_maximum_vp_metrics_max:
 			if vp_metrics.mean < fs_maximum_vp_metrics_mean:

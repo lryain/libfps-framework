@@ -100,6 +100,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
+focus_mode = 2
 mouse_default_cursor_shape = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.52549)
@@ -117,6 +118,7 @@ theme_override_fonts/bold_font = SubResource("FontVariation_pilnf")
 bbcode_enabled = true
 scroll_following = true
 context_menu_enabled = true
+selection_enabled = true
 deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 script = ExtResource("2_vj5va")
@@ -131,15 +133,35 @@ script = ExtResource("5_ark3m")
 [node name="NativeLog" type="Node" parent="Console/Console/ConsoleOutput"]
 script = ExtResource("3_xhy57")
 
-[node name="Panel" type="PanelContainer" parent="Console/Console"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ConsoleSuggestions" type="ItemList" parent="Console/Console/Panel"]
+[node name="SuggestionsContainer" type="ScrollContainer" parent="Console/Console"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="ConsoleSuggestions" type="ItemList" parent="Console/Console/SuggestionsContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+theme_override_constants/outline_size = 0
 allow_search = false
 auto_height = true
+wraparound_items = false
+item_count = 11
+item_0/text = "gggggg"
+item_1/text = "gggg"
+item_2/text = "sss"
+item_3/text = "jjj"
+item_4/text = "ggg"
+item_5/text = "ggg"
+item_6/text = "ss"
+item_7/text = "gg"
+item_8/text = "ggg"
+item_9/text = "gsgg"
+item_10/text = "ggg"
 
 [node name="ConsoleInput" type="LineEdit" parent="Console/Console" node_paths=PackedStringArray("console_output")]
 unique_name_in_owner = true
@@ -156,6 +178,7 @@ console_output = NodePath("../ConsoleOutput")
 
 [connection signal="visibility_changed" from="Console" to="Console" method="_on_visibility_changed"]
 [connection signal="draw" from="Console/Console/ConsoleOutput" to="Console" method="_on_console_output_draw"]
-[connection signal="item_activated" from="Console/Console/Panel/ConsoleSuggestions" to="Console/Console/ConsoleInput" method="_on_console_suggestions_item_activated"]
-[connection signal="item_selected" from="Console/Console/Panel/ConsoleSuggestions" to="Console/Console/ConsoleInput" method="_on_console_suggestions_item_selected"]
+[connection signal="item_activated" from="Console/Console/SuggestionsContainer/ConsoleSuggestions" to="Console/Console/ConsoleInput" method="_on_console_suggestions_item_activated"]
+[connection signal="item_selected" from="Console/Console/SuggestionsContainer/ConsoleSuggestions" to="Console/Console/ConsoleInput" method="_on_console_suggestions_item_selected"]
+[connection signal="visibility_changed" from="Console/Console/SuggestionsContainer/ConsoleSuggestions" to="Console" method="_on_console_suggestions_visibility_changed"]
 [connection signal="text_submitted" from="Console/Console/ConsoleInput" to="Console/Console/ConsoleInput" method="_on_text_submitted"]

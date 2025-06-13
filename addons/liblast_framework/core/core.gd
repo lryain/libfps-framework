@@ -11,7 +11,6 @@ const LF_VERSION = {
 
 var services_path = "res://addons/liblast_framework/core/services/"
 
-
 var service_paths: Array = [
 	"logger.gd",
 	"cvars.gd",
@@ -79,6 +78,7 @@ func _init() -> void:
 
 	Logger.log("instantiating console...", Logger.MessageType.INFO)
 	spawn_console()
+	spawn_perf_monitor()
 
 	spawn_gui()
 
@@ -93,6 +93,12 @@ func spawn_console() -> void:
 	var console_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/console/console.tscn")
 	var console = console_scene.instantiate()
 	add_child(console)
+
+
+func spawn_perf_monitor() -> void:
+	var perf_monitor_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/widgets/performance monitor/perf_monitor.tscn")
+	var perf_monitor = perf_monitor_scene.instantiate()
+	add_child(perf_monitor)
 
 
 func process_commandline_arguments():

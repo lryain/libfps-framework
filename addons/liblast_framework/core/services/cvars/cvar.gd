@@ -9,7 +9,7 @@ signal value_changed(new_value: Variant)
 
 @export var cvar_name: StringName
 @export_custom(PROPERTY_HINT_TYPE_STRING, "Absolute path that this CVar can be accessed by", PROPERTY_USAGE_READ_ONLY)\
-var cvar_path : String:
+var cvar_path: String:
 	get():
 		return get_current_path()
 @export var uuid : UUID ## for an override this must match the original
@@ -17,9 +17,9 @@ var cvar_path : String:
 
 @export var is_override : bool = false ## is this CVar an override of another one?
 @export var override_source_tree_uuid : UUID ## UUID of the tree that the source CVar belongs to
-var parent_directory_uuid : UUID
+@export var parent_directory_uuid : UUID
 @export var parent_path : String
-var parent_tree : CVarTree: ## override CVars reference original trees in override_source_tree_uuid here mark their own
+@export var parent_tree : CVarTree: ## override CVars reference original trees in override_source_tree_uuid here mark their own
 	set = set_tree
 @export_storage var value: Variant:
 	get = get_value, set = set_value
@@ -30,8 +30,19 @@ var parent_tree : CVarTree: ## override CVars reference original trees in overri
 			return
 		value_type = value
 		# update the cvar value to match the new type
-		self.value_default = type_convert(self.value_default, value_type)
-		self.value = type_convert(self.value, value_type)
+		if self.value_default != null:
+			self.value_default = type_convert(self.value_default, value_type)
+		if self.value != null:
+			self.value = type_convert(self.value, value_type)
+		got_dirty.emit()
+
+@export var is_enum: bool
+
+@export var enum_dict: Dictionary [int, String]:
+	set(value):
+		if value == enum_dict:
+			return
+		enum_dict = value
 		got_dirty.emit()
 
 @export var value_min : float
@@ -70,11 +81,14 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "",) -> void:
 	self.cvar_name = cvar_name
 	self.uuid = uuid
-	self.value = value_default
+
 	if custom_type != Variant.Type.TYPE_NIL:
 		self.value_type = custom_type
 	else:
 		self.value_type = typeof(value_default)
+
+	self.value = value_default
+	self.value_default = value_default
 
 	if not description.is_empty():
 		self.description = description
@@ -84,13 +98,8 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 
 
 func set_value(_value):
-	if false and typeof(_value) != value_type:
-		var value_converted = type_convert(_value, value_type)
-		if typeof(value_converted) == Variant.Type.TYPE_NIL:
-			push_error("Failed to set CVar %s (path: %s) value to %s as %s " % [cvar_name, cvar_path, var_to_str(_value), type_string(value_type)])
-			return false # failure to accept new value
-		else:
-			value = value_converted
+	if _value is String and value_type != Variant.Type.TYPE_STRING:
+		value = str_to_var(_value)
 	else:
 		value = _value
 
