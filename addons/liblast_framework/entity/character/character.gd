@@ -6,7 +6,7 @@ enum Medium {GROUND, AIR, WATER}
 @export_group("General")
 @export var camera: Camera3D
 @export var head: Node3D
-@export var collision: CollisionShape3D
+@export var collision: Array [CollisionShape3D]
 @export var height := 2.0 #m
 
 @export_range(0.0, 1.0) var mouse_sensitivity = 0.05
@@ -60,7 +60,9 @@ func _init():
 
 func _ready():
 	camera.set_current(true)
-	%WorldModel.hide()
+	camera.set_cull_mask_value(10, 0) # Current World Model
+	camera.get_cull_mask_value(10) # Current World Model
+	#%WorldModel.hide()
 	%ViewModel.show()
 
 

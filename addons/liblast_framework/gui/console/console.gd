@@ -14,6 +14,7 @@ var shell_dir_access: DirAccess
 
 
 func _init() -> void:
+	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
 	# if there are none, add the console actions
 	if InputMap.has_action(&"console_toggle"):
 		return

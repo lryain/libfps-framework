@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=10 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
@@ -6,20 +6,25 @@
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
+[ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_8vqe5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
 height = 1.8
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d81bp"]
+height = 0.15
+radius = 0.25
+
 [node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "head", "collision")]
 physics_interpolation_mode = 1
-collision_layer = 6
-collision_mask = 7
+collision_layer = 256
+collision_mask = 69911
 floor_constant_speed = true
 script = ExtResource("1_ldby3")
 camera = NodePath("Head/Camera")
 head = NodePath("Head")
-collision = NodePath("Collision")
+collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
 jump_velocity = 7.0
 
 [node name="Radio" type="Node" parent="."]
@@ -109,11 +114,28 @@ bones/32/rotation = Quaternion(-0.469276, 0.00200937, -0.00382337, 0.883041)
 bones/33/rotation = Quaternion(-5.54756e-08, 0.940742, -0.339123, -2.95314e-07)
 
 [node name="Body" parent="WorldModel/bot01/bot_01/Skeleton3D" index="0"]
-layers = 2
+layers = 256
 
-[node name="Collision" type="CollisionShape3D" parent="."]
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_hqqxb")
+
+[node name="FeetCollision" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+shape = SubResource("CylinderShape3D_d81bp")
+
+[node name="DebugIndicator" parent="." instance=ExtResource("7_8vqe5")]
+transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, 1.23527, -2.41856)
+property_name = &"velocity"
+
+[node name="DebugIndicator3" parent="." instance=ExtResource("7_8vqe5")]
+transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0.00451875, 0.825219, -2.41856)
+property_name = &"position"
+
+[node name="DebugIndicator2" parent="." instance=ExtResource("7_8vqe5")]
+transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0.0119555, 1.04168, -2.41856)
+property_name = &"rotation"
 
 [editable path="WorldModel/bot01"]

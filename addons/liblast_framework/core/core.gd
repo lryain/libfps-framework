@@ -30,6 +30,7 @@ var console: Console
 
 
 func _init() -> void:
+	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
 	var lf_ver : String = "%d.%d.%d" % [
 		LF_VERSION.major,
 		LF_VERSION.minor,

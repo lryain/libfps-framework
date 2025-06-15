@@ -25,7 +25,7 @@ func _ready():
 	# FIXME - owner.owner is a really bad idea. Radio needs to use a reference it is passed down form above,
 	# doing stuff like this assumes the node tree structure will remain intact, and it's a silent trap for
 	# the future you (- unfa)
-	Logger.log("radio trying map: " + str(owner.owner.name), Logger.MessageType.RADIO)
+	#Logger.log("radio trying map: " + str(owner.owner.name), Logger.MessageType.RADIO)
 
 	# FIXME - again, we need to have a reference given from above!
 	if owner.owner is Map:

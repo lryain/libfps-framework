@@ -1,20 +1,16 @@
-[gd_scene load_steps=21 format=3 uid="uid://dw4uuuy6j0onr"]
+[gd_scene load_steps=14 format=3 uid="uid://dw4uuuy6j0onr"]
 
-[ext_resource type="Script" uid="uid://djgr7ppq1p6aa" path="res://addons/liblast_framework/map/map.gd" id="1_t5v0w"]
-[ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_tea3v"]
-[ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="3_wflhs"]
-[ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="4_jmyey"]
+[ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_ijmml"]
+[ext_resource type="LightmapGIData" uid="uid://c1jy3swpjsfje" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
 [ext_resource type="PackedScene" uid="uid://cwh10i633mhj4" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.glb" id="5_aa4du"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="6_46jbx"]
-[ext_resource type="LightmapGIData" uid="uid://vk2ewkyv1aej" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="6_tea3v"]
-[ext_resource type="ArrayOccluder3D" uid="uid://cr1wmd2f7nf1n" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.occ" id="6_wflhs"]
-[ext_resource type="Script" uid="uid://b6sjkijvyolw8" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
+[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
 
-[sub_resource type="Gradient" id="Gradient_tea3v"]
+[sub_resource type="Gradient" id="Gradient_toiac"]
 offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
 colors = PackedColorArray(0, 0, 0, 1, 0.101562, 0.101562, 0.101562, 1, 0.304688, 0.304688, 0.304688, 1, 1, 1, 1, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_wflhs"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_we5l4"]
 noise_type = 2
 frequency = 0.0274
 fractal_octaves = 3
@@ -34,10 +30,10 @@ width = 1280
 height = 720
 invert = true
 generate_mipmaps = false
-color_ramp = SubResource("Gradient_tea3v")
-noise = SubResource("FastNoiseLite_wflhs")
+color_ramp = SubResource("Gradient_toiac")
+noise = SubResource("FastNoiseLite_we5l4")
 
-[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_tea3v"]
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_3i18t"]
 rayleigh_coefficient = 4.16
 rayleigh_color = Color(0.414062, 0.558984, 0.828125, 1)
 mie_coefficient = 0.034
@@ -48,9 +44,9 @@ sun_disk_scale = 2.0
 ground_color = Color(0.15625, 0.12006, 0.0411862, 1)
 
 [sub_resource type="Sky" id="Sky_y031y"]
-sky_material = SubResource("PhysicalSkyMaterial_tea3v")
+sky_material = SubResource("PhysicalSkyMaterial_3i18t")
 
-[sub_resource type="Environment" id="Environment_f5t72"]
+[sub_resource type="Environment" id="Environment_ijmml"]
 background_mode = 2
 sky = SubResource("Sky_y031y")
 tonemap_mode = 4
@@ -77,1613 +73,1577 @@ adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_78g30"]
-data = PackedVector3Array(-8.00001, 3.65337, -1.17628, -8.00001, -1.30673, -3.17628, -8.00001, 3.65337, -3.17628, -8.00001, 3.65337, -1.17628, -8.00001, -1.30673, 4.73312, -8.00001, -1.30673, -3.17628, -8.00001, 3.65337, -3.17628, 7.99999, -1.30673, -3.17628, 7.99999, 3.65337, -3.17628, 7.99999, -1.30673, -3.17628, 5.71428, -2.34663, -3.17628, 7.99999, -2.34663, -3.17628, 7.99999, -1.30673, -3.17628, 5.71428, -1.30673, -3.17628, 5.71428, -2.34663, -3.17628, -5.71429, -2.34663, -3.17628, -8.00001, -1.30673, -3.17628, -8.00001, -2.34663, -3.17628, -5.71429, -1.30673, -3.17628, -8.00001, -1.30673, -3.17628, -5.71429, -2.34663, -3.17628, -8.00001, 3.65337, -3.17628, 5.71428, -1.30673, -3.17628, 7.99999, -1.30673, -3.17628, 3.42857, -1.30673, -3.17628, -3.42858, -2.34663, -3.17628, 3.42857, -2.34663, -3.17628, -8.00001, 3.65337, -3.17628, 3.42857, -1.30673, -3.17628, 5.71428, -1.30673, -3.17628, -5.71429, -1.30673, -3.17628, -8.00001, 3.65337, -3.17628, -8.00001, -1.30673, -3.17628, 3.42857, -1.30673, -3.17628, -3.42858, -1.30673, -3.17628, -3.42858, -2.34663, -3.17628, -3.42858, -1.30673, -3.17628, -8.00001, 3.65337, -3.17628, -5.71429, -1.30673, -3.17628, 3.42857, -1.30673, -3.17628, -8.00001, 3.65337, -3.17628, -3.42858, -1.30673, -3.17628, 7.99999, 3.65337, -3.17628, 7.99999, -1.30673, 4.73312, 7.99999, 3.65337, -1.17628, 7.99999, 3.65337, -3.17628, 7.99999, -1.30673, -3.17628, 7.99999, -1.30673, 4.73312, 7.99999, 3.65337, -1.17628, -8.00001, -1.30673, 4.73312, -8.00001, 3.65337, -1.17628, -8.00001, -1.30673, 4.73312, 7.99999, -2.34663, 5.97205, -8.00001, -2.34663, 5.97204, 7.99999, -2.34663, 5.97205, 7.99999, 3.65337, -1.17628, 7.99999, -1.30673, 4.73312, -8.00001, -1.30673, 4.73312, 7.99999, 3.65337, -1.17628, 7.99999, -2.34663, 5.97205, 7.99999, 3.65337, -1.17628, -8.00001, 3.65337, -3.17628, 7.99999, 3.65337, -3.17628, 7.99999, 3.65337, -1.17628, -8.00001, 3.65337, -1.17628, -8.00001, 3.65337, -3.17628, -8.00001, -1.30673, 4.73312, -8.00001, -2.34663, -3.17628, -8.00001, -1.30673, -3.17628, -8.00001, -1.30673, 4.73312, -8.00001, -2.34663, 5.97204, -8.00001, -2.34663, -3.17628, -5.71429, -2.34663, -3.17628, -3.42858, -1.30673, -3.17628, -5.71429, -1.30673, -3.17628, -5.71429, -2.34663, -3.17628, -3.42858, -2.34663, -3.17628, -3.42858, -1.30673, -3.17628, 3.42857, -2.34663, -3.17628, 5.71428, -1.30673, -3.17628, 3.42857, -1.30673, -3.17628, 3.42857, -2.34663, -3.17628, 5.71428, -2.34663, -3.17628, 5.71428, -1.30673, -3.17628, 7.99999, -1.30673, -3.17628, 7.99999, -2.34663, 5.97205, 7.99999, -1.30673, 4.73312, 7.99999, -1.30673, -3.17628, 7.99999, -2.34663, -3.17628, 7.99999, -2.34663, 5.97205)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uj6eb"]
-data = PackedVector3Array(-8, 2.32003, -1.00801, -8, -0.640065, -3.00801, -8, 2.32003, -3.00801, -8, 2.32003, -1.00801, -8, -0.640066, 4.11597, -8, -0.640065, -3.00801, 8, 2.32003, -1.008, -8, 2.32003, -3.00801, 8, 2.32003, -3.008, 8, 2.32003, -1.008, -8, 2.32003, -1.00801, -8, 2.32003, -3.00801, 8, -0.640066, 4.11597, -8, 2.32003, -1.00801, 8, 2.32003, -1.008, -8, -0.640066, 4.11597, 8, -1.67997, 5.91606, -8, -1.67997, 5.91605, 8, -0.640066, 4.11597, -8, -0.640066, 4.11597, -8, 2.32003, -1.00801, -8, -0.640066, 4.11597, 8, -0.640066, 4.11597, 8, -1.67997, 5.91606, 8, 2.32003, -3.008, 8, -0.640066, 4.11597, 8, 2.32003, -1.008, 8, 2.32003, -3.008, 8, -0.640065, -3.008, 8, -0.640066, 4.11597, -8, -0.640065, -3.00801, 8, 2.32003, -3.008, -8, 2.32003, -3.00801, 8, -0.640065, -3.008, 5.71429, -1.67997, -3.008, 8, -1.67997, -3.008, -8, -0.640065, -3.00801, 8, -0.640065, -3.008, 8, 2.32003, -3.008, -5.71429, -1.67997, -3.00801, -8, -0.640065, -3.00801, -8, -1.67997, -3.00801, -5.71429, -0.640065, -3.00801, -8, -0.640065, -3.00801, -5.71429, -1.67997, -3.00801, 8, -0.640065, -3.008, 5.71429, -0.640065, -3.008, 5.71429, -1.67997, -3.008, 3.42857, -0.640065, -3.008, -3.42857, -1.67997, -3.00801, 3.42857, -1.67997, -3.008, -8, -0.640065, -3.00801, 5.71429, -0.640065, -3.008, 8, -0.640065, -3.008, 3.42857, -0.640065, -3.008, -3.42857, -0.640065, -3.00801, -3.42857, -1.67997, -3.00801, -8, -0.640065, -3.00801, 3.42857, -0.640065, -3.008, 5.71429, -0.640065, -3.008, -3.42857, -0.640065, -3.00801, -8, -0.640065, -3.00801, -5.71429, -0.640065, -3.00801, 3.42857, -0.640065, -3.008, -8, -0.640065, -3.00801, -3.42857, -0.640065, -3.00801, -8, -0.640066, 4.11597, -8, -1.67997, -3.00801, -8, -0.640065, -3.00801, -8, -0.640066, 4.11597, -8, -1.67997, 5.91605, -8, -1.67997, -3.00801, 8, -0.640065, -3.008, 8, -1.67997, 5.91606, 8, -0.640066, 4.11597, 8, -0.640065, -3.008, 8, -1.67997, -3.008, 8, -1.67997, 5.91606, 3.42857, -1.67997, -3.008, 5.71429, -0.640065, -3.008, 3.42857, -0.640065, -3.008, 3.42857, -1.67997, -3.008, 5.71429, -1.67997, -3.008, 5.71429, -0.640065, -3.008, -5.71429, -1.67997, -3.00801, -3.42857, -0.640065, -3.00801, -5.71429, -0.640065, -3.00801, -5.71429, -1.67997, -3.00801, -3.42857, -1.67997, -3.00801, -3.42857, -0.640065, -3.00801)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ts5b0"]
-data = PackedVector3Array(-8, -0.973398, -3.13152, 8, 2.9867, -3.13152, -8, 2.9867, -3.13152, 8, -0.973398, -3.13152, 5.71429, -2.0133, -3.13152, 8, -2.0133, -3.13152, -5.71429, -2.0133, -3.13152, -8, -0.973398, -3.13152, -8, -2.0133, -3.13152, -5.71429, -0.973398, -3.13152, -8, -0.973398, -3.13152, -5.71429, -2.0133, -3.13152, 8, 2.9867, -3.13152, 5.71429, -2.0133, -3.13152, 8, -0.973398, -3.13152, 8, 2.9867, -3.13152, 5.71429, -0.973398, -3.13152, 5.71429, -2.0133, -3.13152, -5.71429, -0.973398, -3.13152, 8, 2.9867, -3.13152, -8, -0.973398, -3.13152, 3.42857, -2.0133, -3.13152, -3.42857, -0.973398, -3.13152, -3.42857, -2.0133, -3.13152, -3.42857, -0.973398, -3.13152, 8, 2.9867, -3.13152, -5.71429, -0.973398, -3.13152, 8, 2.9867, -3.13152, 3.42857, -0.973398, -3.13152, 5.71429, -0.973398, -3.13152, 3.42857, -0.973398, -3.13152, -3.42857, -0.973398, -3.13152, 3.42857, -2.0133, -3.13152, 8, 2.9867, -3.13152, -3.42857, -0.973398, -3.13152, 3.42857, -0.973398, -3.13152, -8, 2.9867, -1.13152, -8, -0.973398, -3.13152, -8, 2.9867, -3.13152, -8, 2.9867, -1.13152, -8, -0.973399, 4.52089, -8, -0.973398, -3.13152, 8, -2.0133, 6.00518, 8, 2.9867, -1.13152, 8, -0.973399, 4.52089, 8, 2.9867, -1.13152, -8, -0.973399, 4.52089, -8, 2.9867, -1.13152, -8, -0.973399, 4.52089, 8, -2.0133, 6.00518, -8, -2.0133, 6.00518, 8, 2.9867, -1.13152, 8, -2.0133, 6.00518, -8, -0.973399, 4.52089, 8, 2.9867, -3.13152, 8, -0.973399, 4.52089, 8, 2.9867, -1.13152, 8, 2.9867, -3.13152, 8, -0.973398, -3.13152, 8, -0.973399, 4.52089, -8, 2.9867, -3.13152, 8, 2.9867, -1.13152, -8, 2.9867, -1.13152, -8, 2.9867, -3.13152, 8, 2.9867, -3.13152, 8, 2.9867, -1.13152, -8, -0.973399, 4.52089, -8, -2.0133, -3.13152, -8, -0.973398, -3.13152, -8, -0.973399, 4.52089, -8, -2.0133, 6.00518, -8, -2.0133, -3.13152, 8, -0.973398, -3.13152, 8, -2.0133, 6.00518, 8, -0.973399, 4.52089, 8, -0.973398, -3.13152, 8, -2.0133, -3.13152, 8, -2.0133, 6.00518, 3.42857, -2.0133, -3.13152, 5.71429, -0.973398, -3.13152, 3.42857, -0.973398, -3.13152, 3.42857, -2.0133, -3.13152, 5.71429, -2.0133, -3.13152, 5.71429, -0.973398, -3.13152, -5.71429, -2.0133, -3.13152, -3.42857, -0.973398, -3.13152, -5.71429, -0.973398, -3.13152, -5.71429, -2.0133, -3.13152, -3.42857, -2.0133, -3.13152, -3.42857, -0.973398, -3.13152)
-
-[sub_resource type="Curve" id="Curve_t5v0w"]
+[sub_resource type="Curve" id="Curve_wo4ix"]
 _limits = [1200.0, 1600.0, 0.0, 1.0]
 _data = [Vector2(0, 1558.18), 0.0, -988.087, 0, 0, Vector2(0.5, 1360), -5.1346, -5.1346, 0, 0, Vector2(1, 1561.76), 483.553, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="FontVariation" id="FontVariation_ad5mo"]
+[sub_resource type="FontVariation" id="FontVariation_0rlu4"]
 base_font = ExtResource("6_46jbx")
 
-[node name="TestMap" type="Node3D" node_paths=PackedStringArray("preview_camera")]
-script = ExtResource("1_t5v0w")
-preview_camera = NodePath("PreviewCamera")
+[node name="MovementPark" instance=ExtResource("1_ijmml")]
 
-[node name="PreviewCamera" type="Camera3D" parent="."]
-transform = Transform3D(-0.578128, -0.496716, 0.647334, -1.38643e-08, 0.793353, 0.608761, -0.815946, 0.351942, -0.45866, 5.79751, 5.861, -5.28015)
-top_level = true
-script = ExtResource("2_tea3v")
+[node name="PreviewCamera" parent="." index="0"]
+transform = Transform3D(-3.78552e-08, 0.5, -0.866025, 2.18557e-08, 0.866025, 0.5, 1, 0, -4.37114e-08, -11.4633, 10.1472, 0)
 
-[node name="Environment" type="Node3D" parent="."]
+[node name="Spawnpoint" parent="Spawnpoints" index="0"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.1589, 0, 0)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
-environment = SubResource("Environment_f5t72")
+[node name="WorldEnvironment" parent="Environment" index="0"]
+environment = SubResource("Environment_ijmml")
 
-[node name="Character" parent="." instance=ExtResource("3_wflhs")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, 0)
-floor_snap_length = 0.3
+[node name="movement_test_map" parent="World" index="0" instance=ExtResource("5_aa4du")]
 
-[node name="DebugIndicator" parent="Character" instance=ExtResource("4_jmyey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0664388, -3.83842)
-property_name = &"velocity"
-
-[node name="DebugIndicator3" parent="Character" instance=ExtResource("4_jmyey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00451875, -1.14726, -3.83842)
-property_name = &"position"
-
-[node name="DebugIndicator2" parent="Character" instance=ExtResource("4_jmyey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0119555, -0.591882, -3.83842)
-property_name = &"rotation"
-
-[node name="movement_test_map" parent="." instance=ExtResource("5_aa4du")]
-
-[node name="SlopeBlock_001BodyShape2" type="CollisionShape3D" parent="movement_test_map/SlopeBlock_001Body" index="1"]
-shape = SubResource("ConcavePolygonShape3D_78g30")
-
-[node name="SlopeBlock_003BodyShape2" type="CollisionShape3D" parent="movement_test_map/SlopeBlock_003Body" index="1"]
-shape = SubResource("ConcavePolygonShape3D_uj6eb")
-
-[node name="SlopeBlock_004BodyShape2" type="CollisionShape3D" parent="movement_test_map/SlopeBlock_004Body" index="1"]
-shape = SubResource("ConcavePolygonShape3D_ts5b0")
-
-[node name="Sun" type="DirectionalLight3D" parent="movement_test_map"]
-transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 0, 0, 0)
-light_color = Color(1, 0.398235, 0.413157, 1)
-light_angular_distance = 2.0
-shadow_enabled = true
-directional_shadow_mode = 0
-directional_shadow_max_distance = 30.0
-
-[node name="OccluderInstance3D" type="OccluderInstance3D" parent="movement_test_map"]
-occluder = ExtResource("6_wflhs")
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="World/movement_test_map" index="38"]
+layers = 1048575
 bake_mask = 4293918721
 
-[node name="ReflectionProbe" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe" type="ReflectionProbe" parent="World/movement_test_map" index="39"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177263, 2.90398, -0.0883846)
 blend_distance = 0.5
 size = Vector3(24.7001, 5.76688, 23.1402)
 origin_offset = Vector3(-0.2, 0, 1.405)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe14" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe14" type="ReflectionProbe" parent="World/movement_test_map" index="40"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177263, 23.0454, -0.0883846)
 blend_distance = 15.0
 size = Vector3(505.4, 71.7346, 510)
 origin_offset = Vector3(0, 20.735, 0)
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe5" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="World/movement_test_map" index="41"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177263, 10.0205, -0.0883846)
 blend_distance = 5.0
 size = Vector3(38.0234, 20, 40.8691)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe6" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe6" type="ReflectionProbe" parent="World/movement_test_map" index="42"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.732, 6.63323, -0.470926)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe7" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe7" type="ReflectionProbe" parent="World/movement_test_map" index="43"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.268, 6.63323, -0.470926)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe8" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe8" type="ReflectionProbe" parent="World/movement_test_map" index="44"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.26796, 6.63323, -27.4709)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe9" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe9" type="ReflectionProbe" parent="World/movement_test_map" index="45"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.26796, 6.63323, 26.5291)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe10" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe10" type="ReflectionProbe" parent="World/movement_test_map" index="46"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.22691, 6.63323, 58.2019)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe11" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe11" type="ReflectionProbe" parent="World/movement_test_map" index="47"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.22691, 6.63323, -53.7981)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe12" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe12" type="ReflectionProbe" parent="World/movement_test_map" index="48"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -54.7731, 6.63323, 2.20192)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe13" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe13" type="ReflectionProbe" parent="World/movement_test_map" index="49"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 57.2269, 6.63323, 2.20193)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe2" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="World/movement_test_map" index="50"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.258989, 6.69486, -0.261667)
 blend_distance = 2.0
 size = Vector3(24.7001, 7.69267, 23.1402)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe3" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="World/movement_test_map" index="51"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.258989, 11.3619, -0.261667)
 blend_distance = 2.0
 size = Vector3(24.7001, 8.99471, 23.1402)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="ReflectionProbe4" type="ReflectionProbe" parent="movement_test_map"]
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="World/movement_test_map" index="52"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.258989, 16.6457, -0.261667)
 blend_distance = 2.0
 size = Vector3(24.7001, 8.99471, 23.1402)
 box_projection = true
 enable_shadows = true
-cull_mask = 1048573
+cull_mask = 981791
 
-[node name="LightmapGI" type="LightmapGI" parent="movement_test_map"]
+[node name="Sun" type="DirectionalLight3D" parent="World/movement_test_map" index="53"]
+transform = Transform3D(-0.15168, -0.428799, -0.890575, -0.941849, -0.210631, 0.261829, -0.299855, 0.878502, -0.371916, 0, 0, 0)
+light_color = Color(1, 0.398235, 0.413157, 1)
+light_angular_distance = 2.0
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 30.0
+
+[node name="LightmapGI" type="LightmapGI" parent="World/movement_test_map" index="54"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0107241, 0.0896453, -0.010561)
+layers = 1048575
 quality = 2
 supersampling = true
 bounce_indirect_energy = 2.0
 directional = true
 shadowmask_mode = 1
-light_data = ExtResource("6_tea3v")
+light_data = ExtResource("3_wo4ix")
 
-[node name="LightmapProbe" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="0"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 2.23557, 2.28249, 10.1489)
 
-[node name="LightmapProbe121" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe121" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="1"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.5324, 0.451711, -36.922)
 
-[node name="LightmapProbe122" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe122" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="2"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.56298, 0.451711, -36.922)
 
-[node name="LightmapProbe123" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe123" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="3"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00358, 0.451711, -36.922)
 
-[node name="LightmapProbe124" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe124" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="4"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.29976, 0.451711, -36.922)
 
-[node name="LightmapProbe125" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe125" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="5"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 1.17509, 0.451711, -36.922)
 
-[node name="LightmapProbe126" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe126" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="6"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -1.6761, 0.451711, -36.922)
 
-[node name="LightmapProbe127" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe127" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="7"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -4.36189, 0.451711, -36.922)
 
-[node name="LightmapProbe128" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe128" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="8"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -36.922)
 
-[node name="LightmapProbe129" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe129" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="9"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -32.4907)
 
-[node name="LightmapProbe137" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe137" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="10"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 3.69846, -34.1989)
 
-[node name="LightmapProbe130" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe130" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="11"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -27.2746)
 
-[node name="LightmapProbe131" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe131" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="12"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -23.0668)
 
-[node name="LightmapProbe160" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe160" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="13"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 2.84984, 0.451711, -23.0668)
 
-[node name="LightmapProbe132" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe132" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="14"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -23.0668)
 
-[node name="LightmapProbe133" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe133" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="15"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -26.8743)
 
-[node name="LightmapProbe134" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe134" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="16"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -31.8163)
 
-[node name="LightmapProbe135" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe135" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="17"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -31.8163)
 
-[node name="LightmapProbe136" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe136" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="18"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 5.01637, -34.2019)
 
-[node name="LightmapProbe155" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe155" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="19"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 3.11279, 6.34545, -34.2019)
 
-[node name="LightmapProbe165" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe165" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="20"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -18.1941, 0.451711, -23.0668)
 
-[node name="LightmapProbe181" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe181" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="21"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -17.9312, 6.34545, -34.2019)
 
-[node name="LightmapProbe138" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe138" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="22"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.5324, 0.451711, -36.922)
 
-[node name="LightmapProbe139" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe139" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="23"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.56298, 0.451711, -36.922)
 
-[node name="LightmapProbe140" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe140" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="24"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00358, 0.451711, -36.922)
 
-[node name="LightmapProbe141" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe141" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="25"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.29976, 0.451711, -36.922)
 
-[node name="LightmapProbe142" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe142" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="26"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 1.17509, 0.451711, -36.922)
 
-[node name="LightmapProbe143" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe143" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="27"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -1.6761, 0.451711, -36.922)
 
-[node name="LightmapProbe144" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe144" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="28"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -4.36189, 0.451711, -36.922)
 
-[node name="LightmapProbe145" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe145" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="29"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -36.922)
 
-[node name="LightmapProbe166" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe166" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="30"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -11.7211, 0.451711, -36.922)
 
-[node name="LightmapProbe167" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe167" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="31"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -14.2805, 0.451711, -36.922)
 
-[node name="LightmapProbe168" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe168" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="32"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -16.9843, 0.451711, -36.922)
 
-[node name="LightmapProbe169" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe169" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="33"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -20.109, 0.451711, -36.922)
 
-[node name="LightmapProbe170" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe170" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="34"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -22.9602, 0.451711, -36.922)
 
-[node name="LightmapProbe171" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe171" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="35"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -25.646, 0.451711, -36.922)
 
-[node name="LightmapProbe172" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe172" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="36"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -29.1051, 0.451711, -36.922)
 
-[node name="LightmapProbe173" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe173" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="37"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.7517, 0.451711, -36.922)
 
-[node name="LightmapProbe174" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe174" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="38"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -11.7211, 0.451711, -36.922)
 
-[node name="LightmapProbe175" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe175" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="39"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -14.2805, 0.451711, -36.922)
 
-[node name="LightmapProbe176" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe176" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="40"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -16.9843, 0.451711, -36.922)
 
-[node name="LightmapProbe177" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe177" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="41"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -20.109, 0.451711, -36.922)
 
-[node name="LightmapProbe178" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe178" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="42"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -22.9602, 0.451711, -36.922)
 
-[node name="LightmapProbe179" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe179" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="43"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -25.646, 0.451711, -36.922)
 
-[node name="LightmapProbe180" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe180" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="44"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -29.1051, 0.451711, -36.922)
 
-[node name="LightmapProbe146" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe146" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="45"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -32.4907)
 
-[node name="LightmapProbe147" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe147" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="46"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 3.69846, -34.1989)
 
-[node name="LightmapProbe148" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe148" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="47"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -27.2746)
 
-[node name="LightmapProbe149" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe149" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="48"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -7.82103, 0.451711, -23.0668)
 
-[node name="LightmapProbe156" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe156" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="49"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 0.451711, -32.4907)
 
-[node name="LightmapProbe157" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe157" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="50"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 3.69846, -34.1989)
 
-[node name="LightmapProbe158" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe158" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="51"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 0.451711, -27.2746)
 
-[node name="LightmapProbe159" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe159" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="52"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 0.451711, -23.0668)
 
-[node name="LightmapProbe161" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe161" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="53"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 0.451711, -32.4907)
 
-[node name="LightmapProbe162" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe162" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="54"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 3.69846, -34.1989)
 
-[node name="LightmapProbe163" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe163" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="55"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 0.451711, -27.2746)
 
-[node name="LightmapProbe164" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe164" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="56"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, -28.6649, 0.451711, -23.0668)
 
-[node name="LightmapProbe150" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe150" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="57"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -23.0668)
 
-[node name="LightmapProbe151" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe151" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="58"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -26.8743)
 
-[node name="LightmapProbe152" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe152" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="59"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -31.8163)
 
-[node name="LightmapProbe153" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe153" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="60"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 0.451711, -31.8163)
 
-[node name="LightmapProbe154" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe154" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="61"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 13.1128, 5.01637, -34.2019)
 
-[node name="LightmapProbe182" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe182" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="62"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.8057, 0.451711, -36.922)
 
-[node name="LightmapProbe183" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe183" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="63"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 31.8363, 0.451711, -36.922)
 
-[node name="LightmapProbe184" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe184" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="64"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 29.2769, 0.451711, -36.922)
 
-[node name="LightmapProbe185" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe185" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="65"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 26.5731, 0.451711, -36.922)
 
-[node name="LightmapProbe186" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe186" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="66"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 23.4484, 0.451711, -36.922)
 
-[node name="LightmapProbe187" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe187" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="67"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 20.5973, 0.451711, -36.922)
 
-[node name="LightmapProbe188" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe188" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="68"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 17.9115, 0.451711, -36.922)
 
-[node name="LightmapProbe189" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe189" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="69"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 25.1232, 0.451711, -23.0668)
 
-[node name="LightmapProbe190" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe190" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="70"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -23.0668)
 
-[node name="LightmapProbe191" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe191" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="71"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -26.8743)
 
-[node name="LightmapProbe192" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe192" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="72"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -31.8163)
 
-[node name="LightmapProbe193" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe193" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="73"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -31.8163)
 
-[node name="LightmapProbe194" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe194" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="74"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 5.01637, -34.2019)
 
-[node name="LightmapProbe195" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe195" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="75"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 25.3861, 6.34545, -34.2019)
 
-[node name="LightmapProbe196" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe196" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="76"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.8057, 0.451711, -36.922)
 
-[node name="LightmapProbe197" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe197" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="77"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 31.8363, 0.451711, -36.922)
 
-[node name="LightmapProbe198" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe198" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="78"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 29.2769, 0.451711, -36.922)
 
-[node name="LightmapProbe199" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe199" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="79"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 26.5731, 0.451711, -36.922)
 
-[node name="LightmapProbe200" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe200" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="80"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 23.4484, 0.451711, -36.922)
 
-[node name="LightmapProbe201" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe201" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="81"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 20.5973, 0.451711, -36.922)
 
-[node name="LightmapProbe202" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe202" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="82"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 17.9115, 0.451711, -36.922)
 
-[node name="LightmapProbe203" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe203" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="83"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -23.0668)
 
-[node name="LightmapProbe204" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe204" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="84"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -26.8743)
 
-[node name="LightmapProbe205" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe205" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="85"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -31.8163)
 
-[node name="LightmapProbe206" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe206" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="86"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 0.451711, -31.8163)
 
-[node name="LightmapProbe207" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe207" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="87"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 35.3862, 5.01637, -34.2019)
 
-[node name="LightmapProbe208" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe208" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="88"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -11.2019, 0.451711, 40.0077)
 
-[node name="LightmapProbe209" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe209" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="89"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.23254, 0.451711, 40.0077)
 
-[node name="LightmapProbe210" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe210" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="90"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -4.67315, 0.451711, 40.0077)
 
-[node name="LightmapProbe211" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe211" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="91"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -1.96933, 0.451711, 40.0077)
 
-[node name="LightmapProbe212" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe212" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="92"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 1.15534, 0.451711, 40.0077)
 
-[node name="LightmapProbe213" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe213" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="93"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 4.00654, 0.451711, 40.0077)
 
-[node name="LightmapProbe214" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe214" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="94"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 6.69232, 0.451711, 40.0077)
 
-[node name="LightmapProbe215" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe215" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="95"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 40.0077)
 
-[node name="LightmapProbe216" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe216" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="96"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 35.5764)
 
-[node name="LightmapProbe217" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe217" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="97"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 3.69846, 37.2845)
 
-[node name="LightmapProbe218" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe218" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="98"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 30.3603)
 
-[node name="LightmapProbe219" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe219" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="99"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 26.1525)
 
-[node name="LightmapProbe220" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe220" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="100"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -0.51941, 0.451711, 26.1525)
 
-[node name="LightmapProbe221" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe221" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="101"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 26.1525)
 
-[node name="LightmapProbe222" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe222" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="102"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 29.96)
 
-[node name="LightmapProbe223" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe223" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="103"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 34.902)
 
-[node name="LightmapProbe224" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe224" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="104"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 34.902)
 
-[node name="LightmapProbe225" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe225" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="105"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 5.01637, 37.2875)
 
-[node name="LightmapProbe226" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe226" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="106"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -0.782359, 6.34545, 37.2875)
 
-[node name="LightmapProbe227" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe227" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="107"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 20.5246, 0.451711, 26.1525)
 
-[node name="LightmapProbe228" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe228" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="108"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 18.6437, 11.4404, 37.2875)
 
-[node name="LightmapProbe229" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe229" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="109"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -11.2019, 0.451711, 40.0077)
 
-[node name="LightmapProbe230" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe230" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="110"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.23254, 0.451711, 40.0077)
 
-[node name="LightmapProbe231" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe231" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="111"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -4.67315, 0.451711, 40.0077)
 
-[node name="LightmapProbe232" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe232" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="112"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -1.96933, 0.451711, 40.0077)
 
-[node name="LightmapProbe233" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe233" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="113"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 1.15534, 0.451711, 40.0077)
 
-[node name="LightmapProbe234" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe234" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="114"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 4.00654, 0.451711, 40.0077)
 
-[node name="LightmapProbe235" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe235" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="115"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 6.69232, 0.451711, 40.0077)
 
-[node name="LightmapProbe236" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe236" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="116"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 40.0077)
 
-[node name="LightmapProbe237" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe237" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="117"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 14.0515, 0.451711, 40.0077)
 
-[node name="LightmapProbe238" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe238" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="118"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 16.6109, 0.451711, 40.0077)
 
-[node name="LightmapProbe239" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe239" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="119"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 19.3147, 0.451711, 40.0077)
 
-[node name="LightmapProbe240" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe240" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="120"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 22.4394, 0.451711, 40.0077)
 
-[node name="LightmapProbe241" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe241" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="121"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 25.2906, 0.451711, 40.0077)
 
-[node name="LightmapProbe242" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe242" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="122"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 27.9764, 0.451711, 40.0077)
 
-[node name="LightmapProbe243" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe243" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="123"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 31.4355, 0.451711, 40.0077)
 
-[node name="LightmapProbe244" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe244" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="124"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.0821, 0.451711, 40.0077)
 
-[node name="LightmapProbe245" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe245" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="125"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 14.0515, 0.451711, 40.0077)
 
-[node name="LightmapProbe246" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe246" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="126"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 16.6109, 0.451711, 40.0077)
 
-[node name="LightmapProbe247" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe247" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="127"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 19.3147, 0.451711, 40.0077)
 
-[node name="LightmapProbe248" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe248" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="128"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 22.4394, 0.451711, 40.0077)
 
-[node name="LightmapProbe249" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe249" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="129"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 25.2906, 0.451711, 40.0077)
 
-[node name="LightmapProbe250" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe250" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="130"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 27.9764, 0.451711, 40.0077)
 
-[node name="LightmapProbe251" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe251" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="131"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 31.4355, 0.451711, 40.0077)
 
-[node name="LightmapProbe252" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe252" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="132"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 35.5764)
 
-[node name="LightmapProbe253" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe253" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="133"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 3.69846, 37.2845)
 
-[node name="LightmapProbe254" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe254" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="134"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 30.3603)
 
-[node name="LightmapProbe255" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe255" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="135"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 10.1515, 0.451711, 26.1525)
 
-[node name="LightmapProbe256" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe256" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="136"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 0.451711, 35.5764)
 
-[node name="LightmapProbe257" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe257" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="137"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 3.69846, 37.2845)
 
-[node name="LightmapProbe258" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe258" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="138"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 0.451711, 30.3603)
 
-[node name="LightmapProbe259" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe259" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="139"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 0.451711, 26.1525)
 
-[node name="LightmapProbe260" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe260" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="140"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 0.451711, 35.5764)
 
-[node name="LightmapProbe261" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe261" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="141"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 3.69846, 37.2845)
 
-[node name="LightmapProbe262" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe262" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="142"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 0.451711, 30.3603)
 
-[node name="LightmapProbe263" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe263" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="143"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, 30.9953, 0.451711, 26.1525)
 
-[node name="LightmapProbe264" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe264" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="144"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 26.1525)
 
-[node name="LightmapProbe265" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe265" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="145"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 29.96)
 
-[node name="LightmapProbe266" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe266" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="146"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 34.902)
 
-[node name="LightmapProbe267" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe267" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="147"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 0.451711, 34.902)
 
-[node name="LightmapProbe268" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe268" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="148"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.7824, 5.01637, 37.2875)
 
-[node name="LightmapProbe269" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe269" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="149"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.4753, 0.451711, 40.0077)
 
-[node name="LightmapProbe270" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe270" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="150"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -29.5059, 0.451711, 40.0077)
 
-[node name="LightmapProbe271" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe271" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="151"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -26.9465, 0.451711, 40.0077)
 
-[node name="LightmapProbe272" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe272" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="152"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -24.2427, 0.451711, 40.0077)
 
-[node name="LightmapProbe273" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe273" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="153"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -21.118, 0.451711, 40.0077)
 
-[node name="LightmapProbe274" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe274" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="154"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -18.2668, 0.451711, 40.0077)
 
-[node name="LightmapProbe275" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe275" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="155"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -15.581, 0.451711, 40.0077)
 
-[node name="LightmapProbe276" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe276" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="156"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -22.7928, 0.451711, 26.1525)
 
-[node name="LightmapProbe277" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe277" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="157"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 20.9966)
 
-[node name="LightmapProbe278" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe278" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="158"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 29.96)
 
-[node name="LightmapProbe279" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe279" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="159"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 34.902)
 
-[node name="LightmapProbe280" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe280" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="160"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 34.902)
 
-[node name="LightmapProbe281" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe281" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="161"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 5.01637, 37.2875)
 
-[node name="LightmapProbe282" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe282" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="162"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -23.0557, 6.34545, 37.2875)
 
-[node name="LightmapProbe283" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe283" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="163"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.4753, 0.451711, 40.0077)
 
-[node name="LightmapProbe284" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe284" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="164"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -29.5059, 0.451711, 40.0077)
 
-[node name="LightmapProbe285" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe285" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="165"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -26.9465, 0.451711, 40.0077)
 
-[node name="LightmapProbe286" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe286" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="166"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -24.2427, 0.451711, 40.0077)
 
-[node name="LightmapProbe287" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe287" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="167"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -21.118, 0.451711, 40.0077)
 
-[node name="LightmapProbe288" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe288" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="168"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -18.2668, 0.451711, 40.0077)
 
-[node name="LightmapProbe289" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe289" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="169"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -15.581, 0.451711, 40.0077)
 
-[node name="LightmapProbe290" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe290" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="170"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 20.9966)
 
-[node name="LightmapProbe291" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe291" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="171"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 29.96)
 
-[node name="LightmapProbe292" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe292" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="172"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 34.902)
 
-[node name="LightmapProbe293" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe293" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="173"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 0.451711, 34.902)
 
-[node name="LightmapProbe294" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe294" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="174"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -33.0557, 5.01637, 37.2875)
 
-[node name="LightmapProbe295" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe295" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="175"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 16.4345)
 
-[node name="LightmapProbe296" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe296" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="176"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 12.4651)
 
-[node name="LightmapProbe297" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe297" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="177"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 9.90567)
 
-[node name="LightmapProbe298" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe298" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="178"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 7.20185)
 
-[node name="LightmapProbe299" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe299" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="179"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 4.07717)
 
-[node name="LightmapProbe300" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe300" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="180"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 1.22598)
 
-[node name="LightmapProbe301" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe301" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="181"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -1.4598)
 
-[node name="LightmapProbe302" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe302" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="182"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -4.91895)
 
-[node name="LightmapProbe303" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe303" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="183"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 38.4403, 0.451711, -4.91895)
 
-[node name="LightmapProbe304" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe304" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="184"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1485, 6.98032, -4.91895)
 
-[node name="LightmapProbe305" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe305" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="185"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 33.2242, 0.451711, -4.91895)
 
-[node name="LightmapProbe306" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe306" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="186"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, -4.91895)
 
-[node name="LightmapProbe307" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe307" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="187"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, 5.75193)
 
-[node name="LightmapProbe308" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe308" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="188"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, 16.0149)
 
-[node name="LightmapProbe309" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe309" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="189"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 32.8239, 0.451711, 16.0149)
 
-[node name="LightmapProbe310" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe310" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="190"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 16.0149)
 
-[node name="LightmapProbe311" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe311" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="191"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 16.0149)
 
-[node name="LightmapProbe312" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe312" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="192"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1515, 8.29823, 16.0149)
 
-[node name="LightmapProbe313" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe313" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="193"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1515, 8.71037, 6.01488)
 
-[node name="LightmapProbe314" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe314" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="194"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, -15.2921)
 
-[node name="LightmapProbe315" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe315" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="195"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1515, 8.18116, -15.0291)
 
-[node name="LightmapProbe316" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe316" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="196"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 16.4345)
 
-[node name="LightmapProbe317" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe317" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="197"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 12.4651)
 
-[node name="LightmapProbe318" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe318" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="198"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 9.90567)
 
-[node name="LightmapProbe319" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe319" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="199"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 7.20185)
 
-[node name="LightmapProbe320" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe320" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="200"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 4.07717)
 
-[node name="LightmapProbe321" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe321" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="201"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 1.22598)
 
-[node name="LightmapProbe322" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe322" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="202"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -1.4598)
 
-[node name="LightmapProbe323" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe323" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="203"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -4.91895)
 
-[node name="LightmapProbe324" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe324" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="204"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -8.81901)
 
-[node name="LightmapProbe325" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe325" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="205"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -11.3784)
 
-[node name="LightmapProbe326" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe326" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="206"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -14.0822)
 
-[node name="LightmapProbe327" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe327" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="207"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -17.2069)
 
-[node name="LightmapProbe328" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe328" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="208"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -20.0581)
 
-[node name="LightmapProbe329" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe329" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="209"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -22.7439)
 
-[node name="LightmapProbe330" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe330" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="210"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -26.203)
 
-[node name="LightmapProbe331" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe331" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="211"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -4.84962)
 
-[node name="LightmapProbe332" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe332" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="212"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -8.81901)
 
-[node name="LightmapProbe333" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe333" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="213"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -11.3784)
 
-[node name="LightmapProbe334" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe334" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="214"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -14.0822)
 
-[node name="LightmapProbe335" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe335" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="215"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -17.2069)
 
-[node name="LightmapProbe336" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe336" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="216"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -20.0581)
 
-[node name="LightmapProbe337" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe337" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="217"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -22.7439)
 
-[node name="LightmapProbe338" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe338" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="218"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, -26.203)
 
-[node name="LightmapProbe339" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe339" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="219"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 38.4403, 0.451711, -4.91895)
 
-[node name="LightmapProbe340" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe340" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="220"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1485, 3.69846, -4.91895)
 
-[node name="LightmapProbe341" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe341" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="221"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 33.2242, 0.451711, -4.91895)
 
-[node name="LightmapProbe342" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe342" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="222"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, -4.91895)
 
-[node name="LightmapProbe343" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe343" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="223"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 38.4403, 0.451711, -25.7628)
 
-[node name="LightmapProbe344" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe344" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="224"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1485, 3.69846, -25.7628)
 
-[node name="LightmapProbe345" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe345" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="225"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 33.2242, 0.451711, -25.7628)
 
-[node name="LightmapProbe346" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe346" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="226"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, -25.7628)
 
-[node name="LightmapProbe347" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe347" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="227"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 38.4403, 0.451711, -25.7628)
 
-[node name="LightmapProbe348" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe348" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="228"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1485, 3.69846, -25.7628)
 
-[node name="LightmapProbe349" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe349" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="229"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 33.2242, 0.451711, -25.7628)
 
-[node name="LightmapProbe350" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe350" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="230"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, -25.7628)
 
-[node name="LightmapProbe351" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe351" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="231"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, 16.0149)
 
-[node name="LightmapProbe352" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe352" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="232"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 32.8239, 0.451711, 16.0149)
 
-[node name="LightmapProbe353" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe353" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="233"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 16.0149)
 
-[node name="LightmapProbe354" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe354" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="234"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 16.0149)
 
-[node name="LightmapProbe355" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe355" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="235"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1515, 5.01637, 16.0149)
 
-[node name="LightmapProbe356" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe356" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="236"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 38.7078)
 
-[node name="LightmapProbe357" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe357" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="237"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 34.7384)
 
-[node name="LightmapProbe358" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe358" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="238"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 32.179)
 
-[node name="LightmapProbe359" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe359" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="239"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 29.4752)
 
-[node name="LightmapProbe360" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe360" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="240"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 26.3505)
 
-[node name="LightmapProbe361" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe361" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="241"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 23.4993)
 
-[node name="LightmapProbe362" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe362" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="242"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 20.8136)
 
-[node name="LightmapProbe363" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe363" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="243"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, 28.0253)
 
-[node name="LightmapProbe364" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe364" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="244"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, 38.2882)
 
-[node name="LightmapProbe365" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe365" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="245"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 32.8239, 0.451711, 38.2882)
 
-[node name="LightmapProbe366" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe366" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="246"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 38.2882)
 
-[node name="LightmapProbe367" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe367" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="247"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 38.2882)
 
-[node name="LightmapProbe368" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe368" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="248"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.681, 0.63541, 34.371)
 
-[node name="LightmapProbe369" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe369" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="249"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1515, 10.137, 26.1122)
 
-[node name="LightmapProbe370" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe370" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="250"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 38.7078)
 
-[node name="LightmapProbe371" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe371" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="251"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 34.7384)
 
-[node name="LightmapProbe372" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe372" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="252"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 32.179)
 
-[node name="LightmapProbe373" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe373" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="253"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 29.4752)
 
-[node name="LightmapProbe374" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe374" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="254"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 26.3505)
 
-[node name="LightmapProbe375" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe375" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="255"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 23.4993)
 
-[node name="LightmapProbe376" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe376" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="256"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 42.8716, 0.451711, 20.8136)
 
-[node name="LightmapProbe377" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe377" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="257"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 29.0164, 0.451711, 38.2882)
 
-[node name="LightmapProbe378" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe378" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="258"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 32.8239, 0.451711, 38.2882)
 
-[node name="LightmapProbe379" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe379" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="259"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 38.2882)
 
-[node name="LightmapProbe380" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe380" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="260"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 37.7659, 0.451711, 38.2882)
 
-[node name="LightmapProbe381" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe381" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="261"]
 transform = Transform3D(0.299855, -0.878502, 0.371916, -0.941849, -0.210631, 0.261828, -0.15168, -0.428799, -0.890576, 40.1515, 5.01637, 34.2142)
 
-[node name="LightmapProbe382" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe382" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="262"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -6.68262)
 
-[node name="LightmapProbe383" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe383" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="263"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -2.71323)
 
-[node name="LightmapProbe384" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe384" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="264"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -0.153834)
 
-[node name="LightmapProbe385" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe385" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="265"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 2.54999)
 
-[node name="LightmapProbe386" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe386" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="266"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 5.67466)
 
-[node name="LightmapProbe387" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe387" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="267"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 8.52586)
 
-[node name="LightmapProbe388" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe388" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="268"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 11.2116)
 
-[node name="LightmapProbe389" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe389" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="269"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 13.1044)
 
-[node name="LightmapProbe390" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe390" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="270"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -37.3067, 0.451711, 13.1044)
 
-[node name="LightmapProbe391" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe391" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="271"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0148, 3.69846, 13.1044)
 
-[node name="LightmapProbe392" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe392" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="272"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -32.0906, 0.451711, 13.1044)
 
-[node name="LightmapProbe393" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe393" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="273"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, 13.1044)
 
-[node name="LightmapProbe394" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe394" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="274"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, 3.99991)
 
-[node name="LightmapProbe395" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe395" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="275"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, -6.26304)
 
-[node name="LightmapProbe396" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe396" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="276"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -31.6903, 0.451711, -6.26304)
 
-[node name="LightmapProbe397" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe397" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="277"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -6.26304)
 
-[node name="LightmapProbe398" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe398" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="278"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -6.26304)
 
-[node name="LightmapProbe399" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe399" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="279"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0178, 5.01637, -6.26304)
 
-[node name="LightmapProbe400" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe400" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="280"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0178, 4.36816, 3.73696)
 
-[node name="LightmapProbe401" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe401" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="281"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, 25.0439)
 
-[node name="LightmapProbe402" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe402" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="282"]
 transform = Transform3D(-0.297798, 0.884163, -0.359961, -0.941849, -0.210631, 0.261828, 0.15568, 0.417001, 0.895475, -39.0178, 3.55026, 22.3009)
 
-[node name="LightmapProbe403" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe403" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="283"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -6.68262)
 
-[node name="LightmapProbe404" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe404" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="284"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -2.71323)
 
-[node name="LightmapProbe405" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe405" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="285"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -0.153834)
 
-[node name="LightmapProbe406" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe406" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="286"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 2.54999)
 
-[node name="LightmapProbe407" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe407" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="287"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 5.67466)
 
-[node name="LightmapProbe408" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe408" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="288"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 8.52586)
 
-[node name="LightmapProbe409" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe409" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="289"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 11.2116)
 
-[node name="LightmapProbe410" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe410" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="290"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 13.1044)
 
-[node name="LightmapProbe411" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe411" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="291"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.7379, 0.451711, 15.602)
 
-[node name="LightmapProbe412" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe412" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="292"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.7379, 0.451711, 18.1614)
 
-[node name="LightmapProbe413" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe413" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="293"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.7379, 0.451711, 20.8652)
 
-[node name="LightmapProbe414" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe414" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="294"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 23.9899)
 
-[node name="LightmapProbe415" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe415" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="295"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 26.8411)
 
-[node name="LightmapProbe416" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe416" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="296"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 29.5269)
 
-[node name="LightmapProbe417" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe417" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="297"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 31.8432)
 
-[node name="LightmapProbe418" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe418" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="298"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 13.0351)
 
-[node name="LightmapProbe419" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe419" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="299"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.7379, 0.451711, 15.602)
 
-[node name="LightmapProbe420" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe420" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="300"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.7379, 0.451711, 18.1614)
 
-[node name="LightmapProbe421" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe421" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="301"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.7379, 0.451711, 20.8652)
 
-[node name="LightmapProbe422" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe422" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="302"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 23.9899)
 
-[node name="LightmapProbe423" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe423" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="303"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 26.8411)
 
-[node name="LightmapProbe424" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe424" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="304"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 29.5269)
 
-[node name="LightmapProbe425" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe425" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="305"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, 31.8432)
 
-[node name="LightmapProbe426" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe426" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="306"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -37.3067, 0.451711, 13.1044)
 
-[node name="LightmapProbe427" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe427" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="307"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0148, 3.69846, 13.1044)
 
-[node name="LightmapProbe428" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe428" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="308"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -32.0906, 0.451711, 13.1044)
 
-[node name="LightmapProbe429" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe429" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="309"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, 13.1044)
 
-[node name="LightmapProbe430" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe430" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="310"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -37.3067, 0.451711, 31.403)
 
-[node name="LightmapProbe431" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe431" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="311"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0148, 3.69846, 31.403)
 
-[node name="LightmapProbe432" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe432" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="312"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -32.0906, 0.451711, 35.5146)
 
-[node name="LightmapProbe433" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe433" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="313"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, 35.5146)
 
-[node name="LightmapProbe434" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe434" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="314"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -37.3067, 0.451711, 31.403)
 
-[node name="LightmapProbe435" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe435" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="315"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0148, 3.69846, 31.403)
 
-[node name="LightmapProbe436" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe436" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="316"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -32.0906, 0.451711, 35.5146)
 
-[node name="LightmapProbe437" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe437" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="317"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, 35.5146)
 
-[node name="LightmapProbe438" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe438" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="318"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, -6.26304)
 
-[node name="LightmapProbe439" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe439" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="319"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -31.6903, 0.451711, -6.26304)
 
-[node name="LightmapProbe440" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe440" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="320"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -6.26304)
 
-[node name="LightmapProbe441" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe441" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="321"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -6.26304)
 
-[node name="LightmapProbe442" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe442" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="322"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0178, 5.01637, -6.26304)
 
-[node name="LightmapProbe443" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe443" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="323"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -26.0633)
 
-[node name="LightmapProbe444" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe444" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="324"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -24.9866)
 
-[node name="LightmapProbe445" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe445" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="325"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -22.4272)
 
-[node name="LightmapProbe446" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe446" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="326"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -19.7234)
 
-[node name="LightmapProbe447" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe447" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="327"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -16.5987)
 
-[node name="LightmapProbe448" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe448" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="328"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -13.7475)
 
-[node name="LightmapProbe449" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe449" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="329"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -11.0617)
 
-[node name="LightmapProbe450" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe450" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="330"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, -18.2734)
 
-[node name="LightmapProbe451" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe451" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="331"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, -28.5364)
 
-[node name="LightmapProbe452" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe452" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="332"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -31.6903, 0.451711, -25.6437)
 
-[node name="LightmapProbe453" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe453" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="333"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -25.6437)
 
-[node name="LightmapProbe454" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe454" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="334"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -25.6437)
 
-[node name="LightmapProbe455" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe455" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="335"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0178, 5.01637, -25.6437)
 
-[node name="LightmapProbe456" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe456" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="336"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -38.3356, 5.50878, -15.3409)
 
-[node name="LightmapProbe457" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe457" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="337"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -26.0633)
 
-[node name="LightmapProbe458" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe458" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="338"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -24.9866)
 
-[node name="LightmapProbe459" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe459" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="339"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -22.4272)
 
-[node name="LightmapProbe460" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe460" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="340"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -19.7234)
 
-[node name="LightmapProbe461" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe461" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="341"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -16.5987)
 
-[node name="LightmapProbe462" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe462" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="342"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -13.7475)
 
-[node name="LightmapProbe463" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe463" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="343"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -41.738, 0.451711, -11.0617)
 
-[node name="LightmapProbe464" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe464" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="344"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -27.8828, 0.451711, -28.5364)
 
-[node name="LightmapProbe465" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe465" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="345"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -31.6903, 0.451711, -25.6437)
 
-[node name="LightmapProbe466" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe466" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="346"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -25.6437)
 
-[node name="LightmapProbe467" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe467" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="347"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -36.6322, 0.451711, -25.6437)
 
-[node name="LightmapProbe468" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe468" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="348"]
 transform = Transform3D(-0.299855, 0.878502, -0.371916, -0.941849, -0.210631, 0.261828, 0.15168, 0.428799, 0.890576, -39.0178, 5.01637, -25.6437)
 
-[node name="LightmapProbe2" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe2" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="349"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.81302, 2.28249, 9.29204)
 
-[node name="LightmapProbe4" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe4" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="350"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00854, 2.28249, 7.69899)
 
-[node name="LightmapProbe3" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe3" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="351"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 8.78804, 2.28249, 5.65461)
 
-[node name="LightmapProbe5" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe5" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="352"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.86523, 2.28249, 3.14525)
 
-[node name="LightmapProbe6" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe6" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="353"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.3793, 2.28249, 0.476755)
 
-[node name="LightmapProbe7" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe7" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="354"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.2794, 2.28249, -2.15034)
 
-[node name="LightmapProbe8" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe8" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="355"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.30852, 2.28249, -4.86309)
 
-[node name="LightmapProbe9" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe9" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="356"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.82364, 2.28249, -7.14752)
 
-[node name="LightmapProbe10" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe10" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="357"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 5.56777, 2.28249, -8.90367)
 
-[node name="LightmapProbe11" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe11" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="358"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 3.11201, 2.28249, -10.0459)
 
-[node name="LightmapProbe12" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe12" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="359"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 0.484915, 2.28249, -10.4171)
 
-[node name="LightmapProbe13" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe13" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="360"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 2.23557, 0.785365, 10.1489)
 
-[node name="LightmapProbe14" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe14" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="361"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.81302, 0.785365, 9.29204)
 
-[node name="LightmapProbe15" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe15" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="362"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00854, 0.785365, 7.69899)
 
-[node name="LightmapProbe16" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe16" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="363"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 8.78804, 0.785364, 5.65461)
 
-[node name="LightmapProbe17" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe17" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="364"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.86523, 0.785364, 3.14525)
 
-[node name="LightmapProbe18" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe18" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="365"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.3793, 0.785364, 0.476755)
 
-[node name="LightmapProbe19" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe19" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="366"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.2794, 0.785364, -2.15034)
 
-[node name="LightmapProbe20" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe20" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="367"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.30852, 0.785364, -4.86309)
 
-[node name="LightmapProbe21" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe21" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="368"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.82364, 0.785364, -7.14752)
 
-[node name="LightmapProbe22" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe22" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="369"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 5.56777, 0.785364, -8.90367)
 
-[node name="LightmapProbe23" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe23" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="370"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 3.11201, 0.785364, -10.0459)
 
-[node name="LightmapProbe24" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe24" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="371"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 0.484915, 0.785364, -10.4171)
 
-[node name="LightmapProbe25" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe25" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="372"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 2.23557, 8.49489, 10.1489)
 
-[node name="LightmapProbe26" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe26" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="373"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.81302, 8.49489, 9.29204)
 
-[node name="LightmapProbe27" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe27" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="374"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00854, 8.49489, 7.69899)
 
-[node name="LightmapProbe28" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe28" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="375"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 8.78804, 8.49489, 5.65461)
 
-[node name="LightmapProbe29" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe29" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="376"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.86523, 8.49489, 3.14525)
 
-[node name="LightmapProbe30" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe30" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="377"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.3793, 8.49489, 0.476755)
 
-[node name="LightmapProbe31" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe31" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="378"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.2794, 8.49489, -2.15034)
 
-[node name="LightmapProbe32" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe32" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="379"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.30852, 8.49489, -4.86309)
 
-[node name="LightmapProbe33" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe33" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="380"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.82364, 8.49489, -7.14752)
 
-[node name="LightmapProbe34" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe34" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="381"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 5.56777, 8.49489, -8.90367)
 
-[node name="LightmapProbe35" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe35" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="382"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 3.11201, 8.49489, -10.0459)
 
-[node name="LightmapProbe36" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe36" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="383"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 0.484915, 8.49489, -10.4171)
 
-[node name="LightmapProbe37" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe37" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="384"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 2.23557, 6.6148, 10.1489)
 
-[node name="LightmapProbe38" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe38" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="385"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.81302, 6.6148, 9.29204)
 
-[node name="LightmapProbe39" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe39" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="386"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00854, 6.6148, 7.69899)
 
-[node name="LightmapProbe40" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe40" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="387"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 8.78804, 6.6148, 5.65461)
 
-[node name="LightmapProbe41" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe41" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="388"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.86523, 6.6148, 3.14525)
 
-[node name="LightmapProbe42" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe42" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="389"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.3793, 6.6148, 0.476755)
 
-[node name="LightmapProbe43" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe43" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="390"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.2794, 6.6148, -2.15034)
 
-[node name="LightmapProbe44" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe44" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="391"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.30852, 6.6148, -4.86309)
 
-[node name="LightmapProbe45" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe45" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="392"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.82364, 6.6148, -7.14752)
 
-[node name="LightmapProbe46" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe46" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="393"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 5.56777, 6.6148, -8.90367)
 
-[node name="LightmapProbe47" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe47" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="394"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 3.11201, 6.6148, -10.0459)
 
-[node name="LightmapProbe48" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe48" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="395"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 0.484915, 6.6148, -10.4171)
 
-[node name="LightmapProbe49" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe49" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="396"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 2.23557, 14.0725, 10.1489)
 
-[node name="LightmapProbe50" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe50" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="397"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.81302, 14.0725, 9.29204)
 
-[node name="LightmapProbe51" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe51" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="398"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00854, 14.0725, 7.69899)
 
-[node name="LightmapProbe52" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe52" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="399"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 8.78804, 14.0725, 5.65461)
 
-[node name="LightmapProbe53" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe53" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="400"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.86523, 14.0725, 3.14525)
 
-[node name="LightmapProbe54" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe54" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="401"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.3793, 14.0725, 0.476755)
 
-[node name="LightmapProbe55" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe55" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="402"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.2794, 14.0725, -2.15034)
 
-[node name="LightmapProbe56" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe56" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="403"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.30852, 14.0725, -4.86309)
 
-[node name="LightmapProbe57" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe57" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="404"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.82364, 14.0725, -7.14752)
 
-[node name="LightmapProbe58" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe58" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="405"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 5.56777, 14.0725, -8.90367)
 
-[node name="LightmapProbe59" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe59" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="406"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 3.11201, 14.0725, -10.0459)
 
-[node name="LightmapProbe60" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe60" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="407"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 0.484915, 14.0725, -10.4171)
 
-[node name="LightmapProbe61" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe61" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="408"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 2.23557, 12.4992, 10.1489)
 
-[node name="LightmapProbe62" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe62" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="409"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 4.81302, 12.4992, 9.29204)
 
-[node name="LightmapProbe63" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe63" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="410"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.00854, 12.4992, 7.69899)
 
-[node name="LightmapProbe64" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe64" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="411"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 8.78804, 12.4992, 5.65461)
 
-[node name="LightmapProbe65" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe65" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="412"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.86523, 12.4992, 3.14525)
 
-[node name="LightmapProbe66" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe66" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="413"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.3793, 12.4992, 0.476755)
 
-[node name="LightmapProbe67" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe67" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="414"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 10.2794, 12.4992, -2.15034)
 
-[node name="LightmapProbe68" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe68" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="415"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 9.30852, 12.4992, -4.86309)
 
-[node name="LightmapProbe69" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe69" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="416"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 7.82364, 12.4992, -7.14752)
 
-[node name="LightmapProbe70" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe70" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="417"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 5.56777, 12.4992, -8.90367)
 
-[node name="LightmapProbe71" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe71" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="418"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 3.11201, 12.4992, -10.0459)
 
-[node name="LightmapProbe72" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe72" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="419"]
 transform = Transform3D(-0.15168, -0.428799, -0.890576, -0.941849, -0.210631, 0.261828, -0.299855, 0.878502, -0.371916, 0.484915, 12.4992, -10.4171)
 
-[node name="LightmapProbe73" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe73" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="420"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -2.35636, 11.0936, -10.2466)
 
-[node name="LightmapProbe74" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe74" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="421"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -4.93382, 11.0936, -9.38968)
 
-[node name="LightmapProbe75" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe75" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="422"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.12934, 11.0936, -7.79663)
 
-[node name="LightmapProbe76" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe76" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="423"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -8.90883, 11.0936, -5.75225)
 
-[node name="LightmapProbe77" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe77" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="424"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.98602, 11.0936, -3.24289)
 
-[node name="LightmapProbe78" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe78" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="425"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.5001, 11.0936, -0.574395)
 
-[node name="LightmapProbe79" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe79" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="426"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.4002, 11.0936, 2.0527)
 
-[node name="LightmapProbe80" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe80" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="427"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.42931, 11.0936, 4.76545)
 
-[node name="LightmapProbe81" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe81" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="428"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.94443, 11.0936, 7.04988)
 
-[node name="LightmapProbe82" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe82" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="429"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -5.68856, 11.0936, 8.80603)
 
-[node name="LightmapProbe83" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe83" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="430"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -3.2328, 11.0936, 9.94825)
 
-[node name="LightmapProbe84" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe84" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="431"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -0.605712, 11.0936, 10.3195)
 
-[node name="LightmapProbe85" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe85" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="432"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -2.35636, 9.58664, -10.2466)
 
-[node name="LightmapProbe86" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe86" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="433"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -4.93382, 9.58664, -9.38968)
 
-[node name="LightmapProbe87" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe87" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="434"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.12934, 9.58664, -7.79663)
 
-[node name="LightmapProbe88" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe88" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="435"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -8.90883, 9.58664, -5.75225)
 
-[node name="LightmapProbe89" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe89" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="436"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.98602, 9.58664, -3.24289)
 
-[node name="LightmapProbe90" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe90" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="437"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.5001, 9.58664, -0.574395)
 
-[node name="LightmapProbe91" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe91" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="438"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.4002, 9.58664, 2.0527)
 
-[node name="LightmapProbe92" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe92" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="439"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.42931, 9.58664, 4.76545)
 
-[node name="LightmapProbe93" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe93" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="440"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.94443, 9.58664, 7.04988)
 
-[node name="LightmapProbe94" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe94" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="441"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -5.68856, 9.58664, 8.80603)
 
-[node name="LightmapProbe95" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe95" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="442"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -3.2328, 9.58664, 9.94825)
 
-[node name="LightmapProbe96" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe96" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="443"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -0.605712, 9.58664, 10.3195)
 
-[node name="LightmapProbe97" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe97" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="444"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -2.35636, 5.29271, -10.2466)
 
-[node name="LightmapProbe98" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe98" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="445"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -4.93382, 5.29271, -9.38968)
 
-[node name="LightmapProbe99" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe99" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="446"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.12934, 5.29271, -7.79663)
 
-[node name="LightmapProbe100" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe100" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="447"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -8.90883, 5.2927, -5.75225)
 
-[node name="LightmapProbe101" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe101" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="448"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.98602, 5.2927, -3.24289)
 
-[node name="LightmapProbe102" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe102" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="449"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.5001, 5.2927, -0.574395)
 
-[node name="LightmapProbe103" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe103" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="450"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.4002, 5.2927, 2.0527)
 
-[node name="LightmapProbe104" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe104" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="451"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.42931, 5.2927, 4.76545)
 
-[node name="LightmapProbe105" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe105" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="452"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.94443, 5.2927, 7.04988)
 
-[node name="LightmapProbe106" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe106" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="453"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -5.68856, 5.2927, 8.80603)
 
-[node name="LightmapProbe107" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe107" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="454"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -3.2328, 5.2927, 9.94825)
 
-[node name="LightmapProbe108" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe108" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="455"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -0.605712, 5.2927, 10.3195)
 
-[node name="LightmapProbe109" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe109" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="456"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -2.35636, 3.29271, -10.2466)
 
-[node name="LightmapProbe110" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe110" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="457"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -4.93382, 3.29271, -9.38968)
 
-[node name="LightmapProbe111" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe111" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="458"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.12934, 3.29271, -7.79663)
 
-[node name="LightmapProbe112" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe112" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="459"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -8.90883, 3.2927, -5.75225)
 
-[node name="LightmapProbe113" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe113" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="460"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.98602, 3.2927, -3.24289)
 
-[node name="LightmapProbe114" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe114" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="461"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.5001, 3.2927, -0.574395)
 
-[node name="LightmapProbe115" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe115" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="462"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -10.4002, 3.2927, 2.0527)
 
-[node name="LightmapProbe116" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe116" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="463"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -9.42931, 3.2927, 4.76545)
 
-[node name="LightmapProbe117" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe117" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="464"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -7.94443, 3.2927, 7.04988)
 
-[node name="LightmapProbe118" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe118" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="465"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -5.68856, 3.2927, 8.80603)
 
-[node name="LightmapProbe119" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe119" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="466"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -3.2328, 3.2927, 9.94825)
 
-[node name="LightmapProbe120" type="LightmapProbe" parent="movement_test_map/LightmapGI"]
+[node name="LightmapProbe120" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="467"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -0.605712, 3.2927, 10.3195)
 
-[node name="StepLabelSpawner" type="Node3D" parent="movement_test_map" node_paths=PackedStringArray("source_label")]
+[node name="StepLabelSpawner" type="Node3D" parent="World/movement_test_map" index="55" node_paths=PackedStringArray("source_label")]
 script = ExtResource("7_b0a23")
 source_label = NodePath("../Label3D")
 label_count = 12
 rotation_increment = 15.0
 height_increment = 0.25
 angle_increment = 5
-inner_ring_y_offset = SubResource("Curve_t5v0w")
+inner_ring_y_offset = SubResource("Curve_wo4ix")
 metadata/_edit_lock_ = true
 
-[node name="Label3D" type="Label3D" parent="movement_test_map"]
+[node name="Label3D" type="Label3D" parent="World/movement_test_map" index="56"]
 transform = Transform3D(-0.998666, -0.0516265, -0.000448277, -0.000449178, 5.85741e-06, 1, -0.0516265, 0.998666, -2.90345e-05, -1.16815e-08, 0.267243, 0)
 visible = false
 offset = Vector2(0, 2100)
@@ -1696,12 +1656,12 @@ modulate = Color(0.804688, 0.673181, 0, 1)
 outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
 text = "%2.2fm
 %d°"
-font = SubResource("FontVariation_ad5mo")
+font = SubResource("FontVariation_0rlu4")
 font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel01" type="Label3D" parent="movement_test_map"]
+[node name="StaircaseLabel01" type="Label3D" parent="World/movement_test_map" index="57"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, 6)
 shaded = true
 double_sided = false
@@ -1711,12 +1671,12 @@ alpha_antialiasing_edge = 0.25
 modulate = Color(0, 0.8, 0.32, 1)
 outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
 text = "10cm"
-font = SubResource("FontVariation_ad5mo")
+font = SubResource("FontVariation_0rlu4")
 font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel02" type="Label3D" parent="movement_test_map"]
+[node name="StaircaseLabel02" type="Label3D" parent="World/movement_test_map" index="58"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, 3)
 shaded = true
 double_sided = false
@@ -1726,12 +1686,12 @@ alpha_antialiasing_edge = 0.25
 modulate = Color(0, 0.8, 0.32, 1)
 outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
 text = "15cm"
-font = SubResource("FontVariation_ad5mo")
+font = SubResource("FontVariation_0rlu4")
 font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel03" type="Label3D" parent="movement_test_map"]
+[node name="StaircaseLabel03" type="Label3D" parent="World/movement_test_map" index="59"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -1.90735e-06)
 shaded = true
 double_sided = false
@@ -1741,12 +1701,12 @@ alpha_antialiasing_edge = 0.25
 modulate = Color(0, 0.8, 0.32, 1)
 outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
 text = "20cm"
-font = SubResource("FontVariation_ad5mo")
+font = SubResource("FontVariation_0rlu4")
 font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel04" type="Label3D" parent="movement_test_map"]
+[node name="StaircaseLabel04" type="Label3D" parent="World/movement_test_map" index="60"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -3)
 shaded = true
 double_sided = false
@@ -1756,12 +1716,12 @@ alpha_antialiasing_edge = 0.25
 modulate = Color(0, 0.8, 0.32, 1)
 outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
 text = "25cm"
-font = SubResource("FontVariation_ad5mo")
+font = SubResource("FontVariation_0rlu4")
 font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel05" type="Label3D" parent="movement_test_map"]
+[node name="StaircaseLabel05" type="Label3D" parent="World/movement_test_map" index="61"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -6)
 shaded = true
 double_sided = false
@@ -1771,12 +1731,12 @@ alpha_antialiasing_edge = 0.25
 modulate = Color(0, 0.8, 0.32, 1)
 outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
 text = "30cm"
-font = SubResource("FontVariation_ad5mo")
+font = SubResource("FontVariation_0rlu4")
 font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="SpotLight3D" type="SpotLight3D" parent="movement_test_map"]
+[node name="SpotLight3D" type="SpotLight3D" parent="World/movement_test_map" index="62"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 7.21312, 3.11853)
 light_color = Color(0.757309, 0.865798, 1, 1)
 light_energy = 15.0
@@ -1790,7 +1750,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="movement_test_map"]
+[node name="SpotLight3D2" type="SpotLight3D" parent="World/movement_test_map" index="63"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 7.21312, -4.38566)
 light_color = Color(0.66625, 1, 0.680568, 1)
 light_energy = 15.0
@@ -1804,7 +1764,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="movement_test_map"]
+[node name="SpotLight3D3" type="SpotLight3D" parent="World/movement_test_map" index="64"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -1.2985, 17.6265, 0.123503)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -1818,7 +1778,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="movement_test_map"]
+[node name="SpotLight3D4" type="SpotLight3D" parent="World/movement_test_map" index="65"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 11.1026)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -1832,7 +1792,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="movement_test_map"]
+[node name="SpotLight3D5" type="SpotLight3D" parent="World/movement_test_map" index="66"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 17.9118)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -1846,7 +1806,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D6" type="SpotLight3D" parent="movement_test_map"]
+[node name="SpotLight3D6" type="SpotLight3D" parent="World/movement_test_map" index="67"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 17.9118)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
@@ -1860,7 +1820,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D7" type="SpotLight3D" parent="movement_test_map"]
+[node name="SpotLight3D7" type="SpotLight3D" parent="World/movement_test_map" index="68"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 11.1026)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
@@ -1874,4 +1834,4 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[editable path="movement_test_map"]
+[editable path="World/movement_test_map"]

@@ -42,6 +42,7 @@ folder_colors={
 "res://addons/liblast_framework/gui/replays/": "yellow",
 "res://addons/liblast_framework/lore/worldbuilding/corporations/": "yellow",
 "res://addons/liblast_framework/networking/": "blue",
+"res://addons/liblast_framework/tests/": "teal",
 "res://addons/utilities/": "gray",
 "res://addons/utilities/bless/gltf_extension_library/": "green",
 "res://addons/utilities/bless/gltf_extension_library/extensions/": "yellow",
@@ -51,6 +52,10 @@ folder_colors={
 [filesystem]
 
 import/blender/enabled=false
+
+[global_group]
+
+spawnpoints="locations where player characters can spawn"
 
 [importer_defaults]
 
@@ -182,11 +187,22 @@ console_suggest={
 
 [layer_names]
 
-3d_render/layer_1="static"
-3d_render/layer_2="dynamic"
-3d_physics/layer_1="Layer 1"
-3d_physics/layer_2="Layer 2"
-3d_physics/layer_3="Layer 3"
+3d_render/layer_1="World Solid"
+3d_render/layer_2="World Semi-Solid"
+3d_render/layer_6="Actors"
+3d_render/layer_7="Current World Model"
+3d_render/layer_8="Current View Model"
+3d_render/layer_11="Projectiles"
+3d_render/layer_16="Decoratives"
+3d_render/layer_17="Particles"
+3d_physics/layer_1="World Solid"
+3d_physics/layer_2="World Semi-Solid"
+3d_physics/layer_3="Zones"
+3d_physics/layer_5="Triggers"
+3d_physics/layer_9="Actors"
+3d_physics/layer_13="Interactables"
+3d_physics/layer_17="Projectiles"
+3d_physics/layer_21="Decoratives"
 
 [rendering]
 

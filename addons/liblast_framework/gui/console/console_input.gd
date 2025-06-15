@@ -17,6 +17,7 @@ var active_suggestion: Dictionary
 
 
 func _init() -> void:
+	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
 	if InputMap.has_action(&"console_suggest"):
 		return
 	else:

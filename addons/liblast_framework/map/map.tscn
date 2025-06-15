@@ -1,0 +1,92 @@
+[gd_scene load_steps=10 format=3 uid="uid://cl2dt3qtcrhb7"]
+
+[ext_resource type="Script" uid="uid://djgr7ppq1p6aa" path="res://addons/liblast_framework/map/map.gd" id="1_72h08"]
+[ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_toiac"]
+[ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="3_we5l4"]
+
+[sub_resource type="Gradient" id="Gradient_toiac"]
+offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
+colors = PackedColorArray(0, 0, 0, 1, 0.101562, 0.101562, 0.101562, 1, 0.304688, 0.304688, 0.304688, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_we5l4"]
+noise_type = 2
+frequency = 0.0274
+fractal_octaves = 3
+fractal_gain = 1.38
+fractal_weighted_strength = 0.5
+cellular_distance_function = 1
+cellular_jitter = 1.32
+domain_warp_enabled = true
+domain_warp_amplitude = 20.0
+domain_warp_frequency = 0.001
+domain_warp_fractal_type = 2
+domain_warp_fractal_octaves = 3
+domain_warp_fractal_gain = -0.33
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jmyey"]
+width = 1280
+height = 720
+invert = true
+generate_mipmaps = false
+color_ramp = SubResource("Gradient_toiac")
+noise = SubResource("FastNoiseLite_we5l4")
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_toiac"]
+rayleigh_coefficient = 4.38
+rayleigh_color = Color(0.414062, 0.558984, 0.828125, 1)
+mie_coefficient = 0.003
+mie_eccentricity = 0.87
+mie_color = Color(0.812, 0.556174, 0.470379, 1)
+turbidity = 41.09
+sun_disk_scale = 2.0
+ground_color = Color(0.15625, 0.12006, 0.0411862, 1)
+
+[sub_resource type="Sky" id="Sky_we5l4"]
+sky_material = SubResource("PhysicalSkyMaterial_toiac")
+
+[sub_resource type="Environment" id="Environment_tce03"]
+background_mode = 2
+sky = SubResource("Sky_we5l4")
+tonemap_mode = 4
+ssr_max_steps = 512
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_levels/1 = 16.0
+glow_levels/2 = 12.0
+glow_levels/3 = 10.0
+glow_levels/4 = 6.0
+glow_levels/5 = 0.0
+glow_normalized = true
+glow_intensity = 0.06
+glow_mix = 0.239
+glow_blend_mode = 0
+glow_hdr_threshold = 2.0
+glow_hdr_luminance_cap = 64.0
+glow_map_strength = 0.14
+glow_map = SubResource("NoiseTexture2D_jmyey")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.005
+volumetric_fog_detail_spread = 4.0
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.15
+
+[node name="Map" type="Node3D"]
+script = ExtResource("1_72h08")
+metadata/_edit_lock_ = true
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+script = ExtResource("2_toiac")
+metadata/_custom_type_script = "uid://bfi4365a5a8rm"
+
+[node name="Spawnpoints" type="Node3D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Spawnpoint" parent="Spawnpoints" instance=ExtResource("3_we5l4")]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_tce03")
+
+[node name="World" type="Node3D" parent="."]

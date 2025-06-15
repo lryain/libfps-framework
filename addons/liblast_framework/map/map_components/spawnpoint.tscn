@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://ue4idqh0g4n7"]
+
+[ext_resource type="Script" uid="uid://bne1nikwh32gs" path="res://addons/liblast_framework/map/map_components/spawnpoint.gd" id="1_8uk8s"]
+[ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="2_5u1gn"]
+[ext_resource type="Material" uid="uid://dx7hje5x28pl" path="res://addons/liblast_framework/map/map_components/spwanpoint_material.tres" id="2_vl2li"]
+[ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="3_5u1gn"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gue6c"]
+material = ExtResource("2_vl2li")
+radius = 0.6
+radial_segments = 16
+rings = 3
+
+[sub_resource type="TextMesh" id="TextMesh_s6d3x"]
+material = ExtResource("2_vl2li")
+text = "→"
+font = ExtResource("3_5u1gn")
+font_size = 32
+horizontal_alignment = 0
+pixel_size = 0.072
+curve_step = 6.0
+depth = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vl2li"]
+radius = 1.0
+
+[node name="Spawnpoint" type="Marker3D" groups=["spawnpoints"]]
+script = ExtResource("1_8uk8s")
+
+[node name="Gimzo" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Capsule" type="MeshInstance3D" parent="Gimzo"]
+mesh = SubResource("CapsuleMesh_gue6c")
+skeleton = NodePath("../..")
+metadata/_edit_lock_ = true
+
+[node name="Arrow" type="MeshInstance3D" parent="Gimzo"]
+transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, -0.00283432, -0.863297, 0.0663898)
+mesh = SubResource("TextMesh_s6d3x")
+skeleton = NodePath("../..")
+metadata/_edit_lock_ = true
+
+[node name="DebugIndicator" parent="." instance=ExtResource("2_5u1gn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.799254, 0)
+property_name = &"is_available"
+
+[node name="DebugIndicator2" parent="." instance=ExtResource("2_5u1gn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32586, 0)
+property_name = &"is_available"
+
+[node name="Perimeter" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Perimeter"]
+shape = SubResource("CylinderShape3D_vl2li")
+
+[connection signal="body_entered" from="Perimeter" to="." method="_on_perimeter_body_entered"]
+[connection signal="body_exited" from="Perimeter" to="." method="_on_perimeter_body_exited"]

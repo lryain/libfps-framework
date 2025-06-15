@@ -112,19 +112,8 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor"]
 shape = SubResource("ConvexPolygonShape3D_gjnum")
 
-[node name="Character" parent="." instance=ExtResource("4_81sll")]
-
-[node name="DebugIndicator" parent="Character" instance=ExtResource("7_g2a1u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0664388, -3.83842)
-property_name = &"velocity"
-
-[node name="DebugIndicator3" parent="Character" instance=ExtResource("7_g2a1u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00451875, -1.14726, -3.83842)
-property_name = &"position"
-
-[node name="DebugIndicator2" parent="Character" instance=ExtResource("7_g2a1u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0119555, -0.591882, -3.83842)
-property_name = &"rotation"
+[node name="Character" parent="." node_paths=PackedStringArray("collision") instance=ExtResource("4_81sll")]
+collision = []
 
 [node name="Computer" type="StaticBody3D" parent="." node_paths=PackedStringArray("device_list", "video_signal", "connection")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.4525)
