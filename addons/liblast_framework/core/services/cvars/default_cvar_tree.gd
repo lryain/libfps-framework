@@ -1,0 +1,83 @@
+class_name DefaultCVarTree
+extends CVarTree
+
+
+func _init():
+	self.tree_name = "base"
+	self.file_path = CVars.config_paths[0].path_join("base")
+	self.uuid = UUID.from_string(CVars.BASE_TREE_RESERVED_UUID) # reserved UUID
+	self.priority = 0 # reserved priority
+	self.description = "hard-coded framework defaults"
+	self.root_path = "" ##  mount path
+	self.root_dir = CVarDirectory.new(self, "", "root of the built-in default config tree", UUID.new(PackedByteArray([0]))) ## override the default
+	self.root_dir.parent_tree = self
+
+	# ROOT LEVEL DIRECTORIES
+
+	var core = CVarDirectory.new(self, &"core", "core cvars",UUID.new(PackedByteArray([1])))
+	var user = CVarDirectory.new(self, &"user", "user cvars",UUID.new(PackedByteArray([2])))
+	var server = CVarDirectory.new(self, &"server", "server cvars",UUID.new(PackedByteArray([3])))
+	var client = CVarDirectory.new(self, &"client", "client cvars",UUID.new(PackedByteArray([4])))
+	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
+	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
+	var debug = CVarDirectory.new(self, &"debug", "debug cvars",UUID.new(PackedByteArray([7])))
+
+	var perf_mon = CVar.new("performance_monitor", false, "performance monitor overlay",\
+			Variant.Type.TYPE_BOOL)
+	var indicators = CVar.new("indicators", false, "makes debug value indicators visible in-game",\
+			Variant.Type.TYPE_BOOL)
+	var light_checker = CVar.new("light_checker", false, "enables a lighting checker tool",\
+			Variant.Type.TYPE_BOOL)
+	var render_mode = CVar.new("render_mode", RenderingServer.VIEWPORT_DEBUG_DRAW_DISABLED,\
+			"controls special debugging render modes")
+
+	debug.add(perf_mon)
+	debug.add(indicators)
+	debug.add(light_checker)
+	debug.add(render_mode)
+
+	self.root_dir.add(core)
+	self.root_dir.add(user)
+	self.root_dir.add(server)
+	self.root_dir.add(client)
+	self.root_dir.add(other)
+	self.root_dir.add(runtime)
+	self.root_dir.add(debug)
+
+
+	var display_name = CVar.new(&"display_name", "player")
+
+	user.add(display_name)
+
+	var mods = CVarDirectory.new(self, &"mods", "mod-specific cvars", UUID.new(PackedByteArray([5, 1])))
+	var maps = CVarDirectory.new(self, &"maps", "map-specific cvars", UUID.new(PackedByteArray([5, 2])))
+	var mutators = CVarDirectory.new(self, &"mutators", "mutator-specific cvars", UUID.new(PackedByteArray([5, 3])))
+
+	other.add(mods)
+	other.add(maps)
+	other.add(mutators)
+
+	var balance = CVarDirectory.new(self, &"balance", "game balance configuration")
+	var weapons = CVarDirectory.new(self, &"weapons", "weapons balancing")
+	server.add(balance)
+	balance.add(weapons)
+
+	var rl = CVarDirectory.new(self, &"rocket_launcher", "rocket launcher balance")
+	var ar = CVarDirectory.new(self, &"assault_rifle", "assault rifle balancing")
+
+	weapons.add(rl)
+	weapons.add(ar)
+
+	var bd = CVar.new("base_damage", 40, "rocket launcher base damage")
+	var ms = CVar.new("magazine_size", 1, "how many rockets in a mag")
+	var rt = CVar.new("reload_time_seconds", 0.6, "magazine reload time in seconds")
+	rl.add([bd, ms, rt])
+
+	var ar_bd = CVar.new("base_damage", 15, "assault rifle base damage")
+	var ar_ms = CVar.new("magazine_size", 28, "assault rifle magazine size")
+	var ar_rpm = CVar.new("rounds_per_minute", 450, "assault rifle RPM  (1/RPM = time per round)")
+	var ar_rt = CVar.new("reload_time_seconds", 1.5, "magazine reload time in seconds")
+	ar.add([ar_bd, ar_ms, ar_rpm, ar_rt])
+
+	# make sure the tree is ready to answer queries
+	self.update_index()
