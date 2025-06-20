@@ -27,17 +27,19 @@ radius = 1.0
 [node name="Spawnpoint" type="Marker3D" groups=["spawnpoints"]]
 script = ExtResource("1_8uk8s")
 
-[node name="Gimzo" type="Node3D" parent="."]
+[node name="Gizmo" type="Node3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Capsule" type="MeshInstance3D" parent="Gimzo"]
+[node name="Capsule" type="MeshInstance3D" parent="Gizmo"]
+layers = 524288
 mesh = SubResource("CapsuleMesh_gue6c")
 skeleton = NodePath("../..")
 metadata/_edit_lock_ = true
 
-[node name="Arrow" type="MeshInstance3D" parent="Gimzo"]
+[node name="Arrow" type="MeshInstance3D" parent="Gizmo"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, -0.00283432, -0.863297, 0.0663898)
+layers = 524288
 mesh = SubResource("TextMesh_s6d3x")
 skeleton = NodePath("../..")
 metadata/_edit_lock_ = true
@@ -48,7 +50,7 @@ property_name = &"is_available"
 
 [node name="DebugIndicator2" parent="." instance=ExtResource("2_5u1gn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32586, 0)
-property_name = &"is_available"
+property_name = &"number_of_bodies_in_perimeter"
 
 [node name="Perimeter" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

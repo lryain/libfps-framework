@@ -12,9 +12,9 @@ var global_radio = RadioChannel.new()
 var debug_render_mode: CVarRef
 
 
-func get_spawn_transform() -> Transform3D:
+func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 	var available_spawnpoints: Array
-	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").filter(func(x): return x.is_available)
+	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").filter(func(x): return x.can_spawn(requirements))
 	assert(available_spawnpoints.is_empty() == false, "Map tried to get availabel spawnpoints but there were none found")
 	return available_spawnpoints.pick_random().get_global_transform()
 
@@ -30,7 +30,7 @@ func _ready():
 	debug_render_mode.setter = _set_debug_render_mode
 
 	for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
-		spawnpoint.map = self
+		Logger.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Logger.MessageType.INFO)
 
 
 func _init():

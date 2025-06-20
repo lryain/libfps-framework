@@ -8,12 +8,14 @@ script = ExtResource("1_2duct")
 property_name = &"name"
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
+layers = 524288
 offset = Vector2(0, 23.355)
 billboard = 1
 no_depth_test = true
 texture = ExtResource("2_j4giv")
 
 [node name="Label3D" type="Label3D" parent="."]
+layers = 524288
 billboard = 1
 no_depth_test = true
 text = "DebugIndicator"

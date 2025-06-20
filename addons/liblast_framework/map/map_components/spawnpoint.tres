@@ -101,6 +101,7 @@ void fragment() {
 
 }
 "
+graph_offset = Vector2(-749, -70)
 modes/cull = 2
 flags/depth_test_disabled = true
 flags/unshaded = true
