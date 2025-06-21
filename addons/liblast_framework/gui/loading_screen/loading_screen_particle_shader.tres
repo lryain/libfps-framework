@@ -1,0 +1,212 @@
+[gd_resource type="VisualShader" load_steps=15 format=3 uid="uid://dw6r3gk6w37r8"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_o8xmd"]
+input_name = "active"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_ihpri"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_5wxn0"]
+default_input_values = [0, 0.0, 1, 0.9, 2, 1e-05]
+function = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_oy8ww"]
+default_input_values = [0, 0.0, 1, 1.0]
+operator = 4
+
+[sub_resource type="VisualShaderNodeParticleRandomness" id="VisualShaderNodeParticleRandomness_mcmuh"]
+default_input_values = [1, Vector3(-1, -1, -1), 2, Vector3(1, 1, 1)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeParticleBoxEmitter" id="VisualShaderNodeParticleBoxEmitter_bs388"]
+default_input_values = [0, Vector2(1, 1)]
+mode_2d = true
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_5qrku"]
+input_name = "active"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_o8xmd"]
+source = 5
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_o8xmd"]
+parameter_name = "Mask"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_8fti3"]
+input_name = "emission_transform"
+
+[sub_resource type="VisualShaderNodeTransformDecompose" id="VisualShaderNodeTransformDecompose_v02fg"]
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_vm3wg"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_3hyl1"]
+constant = 1.0
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_pxdiw"]
+
+[resource]
+code = "shader_type particles;
+
+
+float __rand_from_seed(inout uint seed) {
+	int k;
+	int s = int(seed);
+	if (s == 0)
+	s = 305420679;
+	k = s / 127773;
+	s = 16807 * (s - k * 127773) - 2836 * k;
+	if (s < 0)
+		s += 2147483647;
+	seed = uint(s);
+	return float(seed % uint(65536)) / 65535.0;
+}
+
+float __rand_from_seed_m1_p1(inout uint seed) {
+	return __rand_from_seed(seed) * 2.0 - 1.0;
+}
+
+float __randf_range(inout uint seed, float from, float to) {
+	return __rand_from_seed(seed) * (to - from) + from;
+}
+
+uint __hash(uint x) {
+	x = ((x >> uint(16)) ^ x) * uint(73244475);
+	x = ((x >> uint(16)) ^ x) * uint(73244475);
+	x = (x >> uint(16)) ^ x;
+	return x;
+}
+
+mat3 __build_rotation_mat3(vec3 axis, float angle) {
+	axis = normalize(axis);
+	float s = sin(angle);
+	float c = cos(angle);
+	float oc = 1.0 - c;
+	return mat3(vec3(oc * axis.x * axis.x + c, oc * axis.x * axis.y - axis.z * s, oc * axis.z * axis.x + axis.y * s), vec3(oc * axis.x * axis.y + axis.z * s, oc * axis.y * axis.y + c, oc * axis.y * axis.z - axis.x * s), vec3(oc * axis.z * axis.x - axis.y * s, oc * axis.y * axis.z + axis.x * s, oc * axis.z * axis.z + c));
+}
+
+mat4 __build_rotation_mat4(vec3 axis, float angle) {
+	axis = normalize(axis);
+	float s = sin(angle);
+	float c = cos(angle);
+	float oc = 1.0 - c;
+	return mat4(vec4(oc * axis.x * axis.x + c, oc * axis.x * axis.y - axis.z * s, oc * axis.z * axis.x + axis.y * s, 0), vec4(oc * axis.x * axis.y + axis.z * s, oc * axis.y * axis.y + c, oc * axis.y * axis.z - axis.x * s, 0), vec4(oc * axis.z * axis.x - axis.y * s, oc * axis.y * axis.z + axis.x * s, oc * axis.z * axis.z + c, 0), vec4(0, 0, 0, 1));
+}
+
+vec2 __get_random_unit_vec2(inout uint seed) {
+	return normalize(vec2(__rand_from_seed_m1_p1(seed), __rand_from_seed_m1_p1(seed)));
+}
+
+vec3 __get_random_unit_vec3(inout uint seed) {
+	return normalize(vec3(__rand_from_seed_m1_p1(seed), __rand_from_seed_m1_p1(seed), __rand_from_seed_m1_p1(seed)));
+}
+
+vec2 __get_random_point_in_box2d(inout uint seed, vec2 extents) {
+	vec2 half_extents = extents / 2.0;
+	return vec2(__randf_range(seed, -half_extents.x, half_extents.x), __randf_range(seed, -half_extents.y, half_extents.y));
+}
+
+vec3 __get_random_point_in_box3d(inout uint seed, vec3 extents) {
+	vec3 half_extents = extents / 2.0;
+	return vec3(__randf_range(seed, -half_extents.x, half_extents.x), __randf_range(seed, -half_extents.y, half_extents.y), __randf_range(seed, -half_extents.z, half_extents.z));
+}
+
+void start() {
+	uint __seed = __hash(NUMBER + uint(1) + RANDOM_SEED);
+
+	{
+// Input:16
+		bool n_out16p0 = ACTIVE;
+
+
+// ColorConstant:7
+		vec4 n_out7p0 = vec4(1.000000, 1.000000, 1.000000, 1.000000);
+
+
+// FloatConstant:8
+		float n_out8p0 = 1.000000;
+
+
+// BoxEmitter:15
+		vec2 n_in15p0 = vec2(1.00000, 1.00000);
+		vec2 n_out15p0 = __get_random_point_in_box2d(__seed, n_in15p0);
+
+
+// FloatConstant:9
+		float n_out9p0 = 0.000000;
+
+
+// StartOutput:0
+		ACTIVE = n_out16p0;
+		if(ACTIVE) {
+			COLOR.rgb = vec3(n_out7p0.xyz);
+			COLOR.a = n_out8p0;
+			if (RESTART_POSITION) {
+				TRANSFORM = mat4(vec4(1.0, 0.0, 0.0, 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec4(0.0, 0.0, 1.0, 0.0), vec4(vec3(n_out15p0, 0.0), 1.0));
+				if (RESTART_VELOCITY) {
+					VELOCITY = (EMISSION_TRANSFORM * vec4(VELOCITY, 0.0)).xyz;
+				}
+				TRANSFORM = EMISSION_TRANSFORM * TRANSFORM;
+			}
+			TRANSFORM *= __build_rotation_mat4(vec3(0, 1, 0), n_out9p0);
+			TRANSFORM *= mat4(vec4(n_out8p0, 0, 0, 0), vec4(0, n_out8p0, 0, 0), vec4(0, 0, n_out8p0, 0), vec4(0, 0, 0, 1));
+		}
+
+
+	}
+}
+
+void process() {
+	uint __seed = __hash(NUMBER + uint(1) + RANDOM_SEED);
+
+	{
+// Input:2
+		bool n_out2p0 = ACTIVE;
+
+
+// ProcessOutput:0
+		ACTIVE = n_out2p0;
+		if(ACTIVE) {
+		}
+
+
+	}
+}
+
+"
+graph_offset = Vector2(-202, -231)
+mode = 2
+flags/collision_use_scale = false
+flags/disable_force = false
+flags/disable_velocity = false
+flags/keep_data = false
+nodes/start/0/position = Vector2(700, -140)
+nodes/start/3/node = SubResource("VisualShaderNodeTexture_o8xmd")
+nodes/start/3/position = Vector2(-160, 440)
+nodes/start/4/node = SubResource("VisualShaderNodeTexture2DParameter_o8xmd")
+nodes/start/4/position = Vector2(-900, 200)
+nodes/start/5/node = SubResource("VisualShaderNodeInput_8fti3")
+nodes/start/5/position = Vector2(-1240, -220)
+nodes/start/6/node = SubResource("VisualShaderNodeTransformDecompose_v02fg")
+nodes/start/6/position = Vector2(-960, -100)
+nodes/start/7/node = SubResource("VisualShaderNodeColorConstant_vm3wg")
+nodes/start/7/position = Vector2(-160, 80)
+nodes/start/8/node = SubResource("VisualShaderNodeFloatConstant_3hyl1")
+nodes/start/8/position = Vector2(-160, 200)
+nodes/start/9/node = SubResource("VisualShaderNodeFloatConstant_pxdiw")
+nodes/start/9/position = Vector2(-180, 300)
+nodes/start/10/node = SubResource("VisualShaderNodeInput_ihpri")
+nodes/start/10/position = Vector2(-640, -360)
+nodes/start/12/node = SubResource("VisualShaderNodeCompare_5wxn0")
+nodes/start/12/position = Vector2(80, -400)
+nodes/start/13/node = SubResource("VisualShaderNodeFloatOp_oy8ww")
+nodes/start/13/position = Vector2(-260, -380)
+nodes/start/14/node = SubResource("VisualShaderNodeParticleRandomness_mcmuh")
+nodes/start/14/position = Vector2(-580, -140)
+nodes/start/15/node = SubResource("VisualShaderNodeParticleBoxEmitter_bs388")
+nodes/start/15/position = Vector2(-180, -100)
+nodes/start/16/node = SubResource("VisualShaderNodeInput_5qrku")
+nodes/start/16/position = Vector2(280, -540)
+nodes/start/connections = PackedInt32Array(4, 0, 3, 2, 5, 0, 6, 0, 7, 0, 0, 2, 8, 0, 0, 3, 8, 0, 0, 5, 9, 0, 0, 7, 10, 0, 13, 0, 13, 0, 12, 0, 6, 0, 14, 1, 15, 0, 0, 4, 16, 0, 0, 0)
+nodes/process/0/position = Vector2(440, 40)
+nodes/process/2/node = SubResource("VisualShaderNodeInput_o8xmd")
+nodes/process/2/position = Vector2(-140, 40)
+nodes/process/connections = PackedInt32Array(2, 0, 0, 0)

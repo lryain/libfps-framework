@@ -2,26 +2,36 @@ extends CanvasLayer
 
 @export var progress: float = -1:
 	set = _set_progress
+@onready var subviewport = $SubViewportContainer/SubViewport
+@export var loading_stages_colors: Array[Color]
+@export var animation_target_framerate: int = 24 # prevents the animation from using too much GPU time
 
 var _max_progress_since_last_stage_change: float = 0
-
-@onready var subviewport = $SubViewportContainer/SubViewport
-
 var loading_stage: int = 0:
 	set = _set_loading_stage
 
-@export var loading_stages_colors: Array[Color]
-
+var _animation_last_frame_update_time: float = 0
 
 func _set_progress(value):
 	progress = value
 	_max_progress_since_last_stage_change = max(_max_progress_since_last_stage_change, value)
 
 	if value >= 0:
-		$ProgressBar.value = _max_progress_since_last_stage_change
-		$ProgressBar.indeterminate = false
+		%ProgressBar.value = _max_progress_since_last_stage_change
+		%ProgressBar.indeterminate = false
+		%Particles.emitting = true
+		%Particles.process_material.set_shader_parameter(&"emission_box_extents",\
+				Vector3(%ProgressBar.size.x * _max_progress_since_last_stage_change / 2.0, %ProgressBar.size.y, 0))
+		%Particles.amount_ratio = _max_progress_since_last_stage_change
+		%Particles.process_material.set_shader_parameter(&"emission_shape_offset",\
+				Vector3(%ProgressBar.position.x - (%ProgressBar.size.x * (1 - _max_progress_since_last_stage_change)) / 2.0, 0, 0))
+		#%Particles.set_instance_shader_parameter(&"initial_color_pos") = loading_stage
+		%Particles.process_material.set_shader_parameter(&"initial_color", loading_stages_colors[loading_stage])
 	else:
-		$ProgressBar.indeterminate = true
+		%ProgressBar.indeterminate = true
+		%Particles.emitting = false
+
+	%ProgressBar2.value = %ProgressBar.value
 
 
 func _set_loading_stage(value):
@@ -35,7 +45,7 @@ func increment_loading_stage():
 
 
 func _set_progress_bar_color_from_stage():
-	$ProgressBar.modulate = loading_stages_colors[loading_stage]
+	%ProgressBar.modulate = loading_stages_colors[loading_stage]
 
 
 ## Called when the node enters the scene tree for the first time.
@@ -44,5 +54,9 @@ func _set_progress_bar_color_from_stage():
 #
 #
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-	#pass
+func _process(delta: float) -> void:
+	%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_animation_last_frame_update_time += delta
+	if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
+		_animation_last_frame_update_time -= 1.0 / animation_target_framerate
+		%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE

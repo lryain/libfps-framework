@@ -1,0 +1,37 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://c8qe0qgcv8uf3"]
+
+[ext_resource type="Shader" uid="uid://dvn7qryo5moyw" path="res://addons/liblast_framework/gui/loading_screen/warped_glow_effect_shader.tres" id="1_v4w0f"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yckfs"]
+noise_type = 0
+seed = 1
+frequency = 0.0315
+fractal_octaves = 7
+fractal_lacunarity = 1.25
+fractal_gain = 0.79
+fractal_weighted_strength = 0.35
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gdvky"]
+width = 256
+height = 128
+invert = true
+in_3d_space = true
+seamless = true
+seamless_blend_skirt = 0.206
+bump_strength = 1.0
+noise = SubResource("FastNoiseLite_yckfs")
+
+[sub_resource type="Gradient" id="Gradient_d4wuj"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.344743, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3nh2o"]
+gradient = SubResource("Gradient_d4wuj")
+fill_from = Vector2(0.478632, 0)
+fill_to = Vector2(0.5, 1)
+
+[resource]
+shader = ExtResource("1_v4w0f")
+shader_parameter/DistortionNoise = SubResource("NoiseTexture2D_gdvky")
+shader_parameter/Vignette = SubResource("GradientTexture2D_3nh2o")
