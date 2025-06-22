@@ -12,6 +12,7 @@ const LF_VERSION = {
 var services_path = "res://addons/liblast_framework/core/services/"
 
 var service_paths: Array = [
+	"screen_fade.tscn",
 	"logger.gd",
 	"cvars.gd",
 	"map_discovery.gd",
@@ -53,11 +54,19 @@ func _init() -> void:
 	var errors : int = 0
 
 	for i in service_paths:
-		var component = load(services_path.path_join(i)) as Script
-		if component:
-			var component_name = component.get_global_name()
-			var node = Node.new()
+		var component = load(services_path.path_join(i))
+		var component_name: String
+		var node: Node
+		if component is Script:
+			component_name = component.get_global_name()
+			node = Node.new()
 			node.set_script(component)
+			node.name = component_name
+			add_child(node)
+			services[component_name] = node
+		elif component is PackedScene:
+			component_name = component.get_state().get_node_name(0)
+			node = component.instantiate()
 			node.name = component_name
 			add_child(node)
 			services[component_name] = node
@@ -66,7 +75,7 @@ func _init() -> void:
 					Logger.MessageType.ERROR)
 			errors += 1
 
-	assert(errors == 0, "%d errors occured while loading core services" % [errors])
+	assert(errors == 0, "%d error%s occured while loading core services" % [errors, 's' if errors > 1 else ''])
 
 	# pass service references to other services
 	for i in services.keys():

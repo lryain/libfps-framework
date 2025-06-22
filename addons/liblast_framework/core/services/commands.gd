@@ -139,16 +139,17 @@ func command_quit(arg = "") -> bool:
 		Logger.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
 				Logger.MessageType.WARNING)
 		return false # command unsucessful
-	elif current_game and force:
+
+	if current_game and force:
 		command_leave("force quitting game")
+		ScreenFade.fade_out(1, Color.BLACK, get_tree().quit)
 		get_tree().quit()
 		return true
 	elif current_game == null:
-		get_tree().quit()
+		ScreenFade.fade_out(1, Color.BLACK, get_tree().quit)
 		return true
-
-	return false
-
+	else:
+		return false
 
 func command_join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Variant:
 	if current_game:
