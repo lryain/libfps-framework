@@ -4,6 +4,7 @@
 
 [node name="ScreenFade" type="CanvasLayer"]
 layer = 8
+follow_viewport_enabled = true
 script = ExtResource("1_2de1w")
 
 [node name="Card" type="ColorRect" parent="."]

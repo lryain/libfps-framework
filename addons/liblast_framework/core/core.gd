@@ -88,9 +88,23 @@ func _init() -> void:
 
 	Logger.log("instantiating console...", Logger.MessageType.INFO)
 	spawn_console()
+	Logger.log("instantiating performance monitor...", Logger.MessageType.INFO)
 	spawn_perf_monitor()
+	Logger.log("instantiating intro sequence...", Logger.MessageType.INFO)
+	await spawn_intro_sequence()
+	Logger.log("intro sequence finished...", Logger.MessageType.INFO)
 
-	spawn_gui()
+	await ScreenFade.fade_out(1, Color.DARK_GOLDENROD, spawn_gui)
+	ScreenFade.fade_in(1, Color.BLACK)
+
+
+func spawn_intro_sequence() -> void:
+	var intro_sequence = ResourceLoader.load("res://addons/liblast_framework/gui/intro_sequence/intro_sequence.tscn").instantiate()
+	add_child(intro_sequence)
+	if not intro_sequence.is_node_ready():
+		await intro_sequence.ready
+	intro_sequence.start()
+	await intro_sequence.finished
 
 
 ## instantiates the main scene of the game under core
@@ -100,12 +114,14 @@ func spawn_gui() -> void:
 
 
 func spawn_console() -> void:
+	# TODO - mergin into the list of core servies spawned by core in a loop?
 	var console_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/console/console.tscn")
 	var console = console_scene.instantiate()
 	add_child(console)
 
 
 func spawn_perf_monitor() -> void:
+	# TODO - mergin into the list of core servies spawned by core in a loop?
 	var perf_monitor_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/widgets/performance monitor/perf_monitor.tscn")
 	var perf_monitor = perf_monitor_scene.instantiate()
 	add_child(perf_monitor)

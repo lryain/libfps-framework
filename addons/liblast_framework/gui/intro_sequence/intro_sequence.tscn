@@ -1,0 +1,402 @@
+[gd_scene load_steps=21 format=3 uid="uid://cen6mftr8o84b"]
+
+[ext_resource type="Script" uid="uid://rgqtmamnpc1e" path="res://addons/liblast_framework/gui/intro_sequence/intro_sequence.gd" id="1_36cvf"]
+[ext_resource type="Texture2D" uid="uid://0umnoni5csqa" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor_icons.svg" id="2_bkw5v"]
+[ext_resource type="Texture2D" uid="uid://bjfid0l3gkxac" path="res://icon.svg" id="2_n6mrv"]
+
+[sub_resource type="Environment" id="Environment_ex6t0"]
+background_mode = 3
+ambient_light_source = 1
+reflected_light_source = 1
+tonemap_mode = 4
+glow_enabled = true
+glow_levels/1 = 1.47
+glow_levels/2 = 1.29
+glow_levels/4 = 0.83
+glow_levels/5 = 0.82
+glow_levels/6 = 0.37
+glow_normalized = true
+glow_strength = 0.51
+glow_blend_mode = 1
+glow_hdr_threshold = 2.0
+adjustment_enabled = true
+
+[sub_resource type="World3D" id="World3D_4rup8"]
+environment = SubResource("Environment_ex6t0")
+
+[sub_resource type="Animation" id="Animation_n6mrv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Label:label_settings:font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.452289, 0.130984, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Icon:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(576, 328)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Icon:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Icon:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.0763614, 0.0763614)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/ColorRect:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:emitting")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:one_shot")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_36cvf"]
+resource_name = "intro"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Label:label_settings:font_color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3.03333, 4.03433, 4.99133, 5.65133),
+"transitions": PackedFloat32Array(3.36358, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Label:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3.01133, 4.03433, 4.15367, 4.56233, 4.74514, 5.65133),
+"transitions": PackedFloat32Array(0.34151, 1, 1, 1, 1, 0.111906),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(8.495, 8.495)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Icon:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.13333, 2.23333, 2.66667, 3.02506),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(576, 718), Vector2(576, 328), Vector2(576, 328), Vector2(576, 328), Vector2(576, 328), Vector2(576, 674)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Icon:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.13333, 1.8, 2.23333, 2.66667),
+"transitions": PackedFloat32Array(1, 1, 3.4822, 0.287175, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 3.14159, 6.28319, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Icon:scale")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.715654, 1.13451, 1.63333, 2.1, 2.43333, 2.66667, 3.00314),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0763614, 0.0763614), Vector2(1, 1), Vector2(1, 1), Vector2(5, 0.25), Vector2(15, 0.027), Vector2(5, 0.25), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/ColorRect:color")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.489563, 1.0595, 2.36667, 2.51357, 2.79124, 3.15658, 4.03341, 5.00523, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0.0945663, 0.23754, 0.292969, 1), Color(0.163332, 0.189557, 0.292969, 1), Color(0.16625, 0.17675, 0.21875, 1), Color(0.722656, 0.581512, 0.668245, 1), Color(0.722656, 0.285212, 0.252836, 1), Color(1, 0.0757293, 0, 1), Color(0.126, 0.1611, 0.18, 1), Color(0.126, 0.1611, 0.18, 1), Color(0, 0.447938, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:emitting")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.63333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:one_shot")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0333333, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n6mrv"]
+_data = {
+&"RESET": SubResource("Animation_n6mrv"),
+&"intro": SubResource("Animation_36cvf")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q10hj"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 4
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_rbobh"]
+_data = [Vector2(0.706667, 1), 0.0, 0.0328379, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ex6t0"]
+texture_mode = 1
+curve = SubResource("Curve_rbobh")
+
+[sub_resource type="Gradient" id="Gradient_q10hj"]
+interpolation_mode = 2
+colors = PackedColorArray(8, 8, 8, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rbobh"]
+gradient = SubResource("Gradient_q10hj")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_4rup8"]
+_data = [Vector2(0, 0), 0.0, 2.50412, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_omx1o"]
+curve = SubResource("Curve_4rup8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vem61"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 27.04
+spread = 180.0
+initial_velocity_min = 89.59
+initial_velocity_max = 288.14
+angular_velocity_min = -310.32
+angular_velocity_max = 258.02
+gravity = Vector3(0, 98, 0)
+color = Color(1, 0.861356, 0.769167, 1)
+color_ramp = SubResource("GradientTexture1D_rbobh")
+alpha_curve = SubResource("CurveTexture_ex6t0")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.1
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.03
+turbulence_initial_displacement_min = 7.6
+turbulence_initial_displacement_max = 7.6
+turbulence_influence_over_life = SubResource("CurveTexture_omx1o")
+
+[sub_resource type="LabelSettings" id="LabelSettings_bkw5v"]
+font_size = 76
+font_color = Color(1, 0.452289, 0.130984, 1)
+
+[sub_resource type="Gradient" id="Gradient_ex6t0"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.0254453, 0.0814249, 0.206107, 0.361323, 0.506361, 0.618321, 0.735369, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.735036, 1, 1, 1, 0.562902, 1, 1, 1, 0.463447, 1, 1, 1, 0.224297, 1, 1, 1, 0.104553, 1, 1, 1, 0.0528152, 1, 1, 1, 0.017253, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4rup8"]
+gradient = SubResource("Gradient_ex6t0")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_omx1o"]
+polygon = PackedVector2Array(-60.6776, -48.429, -49.9845, -60.7954, 50.7139, -61.8318, 61.4079, -52.5581, 61.4125, 51.5204, 50.7192, 60.7953, -53.5437, 60.8015, -63.3466, 50.4973)
+
+[node name="IntroSequence" type="CanvasLayer"]
+layer = 6
+script = ExtResource("1_36cvf")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.00108, 1)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+disable_3d = true
+own_world_3d = true
+world_3d = SubResource("World3D_4rup8")
+transparent_bg = true
+handle_input_locally = false
+msaa_2d = 1
+use_hdr_2d = true
+gui_disable_input = true
+size = Vector2i(1152, 648)
+render_target_clear_mode = 2
+render_target_update_mode = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport"]
+unique_name_in_owner = true
+root_node = NodePath("../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_n6mrv")
+}
+
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewportContainer/SubViewport"]
+material = SubResource("CanvasItemMaterial_q10hj")
+position = Vector2(561, 296)
+scale = Vector2(0.99668, 1)
+emitting = false
+amount = 512
+texture = ExtResource("2_bkw5v")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 1
+process_material = SubResource("ParticleProcessMaterial_vem61")
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -52.5
+offset_right = 340.0
+offset_bottom = 52.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(352.522, 53.5246)
+text = "Liblast Framework"
+label_settings = SubResource("LabelSettings_bkw5v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
+position = Vector2(576, 328)
+scale = Vector2(0.0763614, 0.0763614)
+texture = ExtResource("2_n6mrv")
+
+[node name="PointLight2D" type="PointLight2D" parent="SubViewportContainer/SubViewport/Icon"]
+position = Vector2(3.70968, -1.4427)
+rotation = -0.0171717
+scale = Vector2(0.870106, 1.01298)
+skew = 0.00450349
+energy = 16.0
+shadow_filter = 2
+shadow_filter_smooth = 4.0
+texture = SubResource("GradientTexture2D_4rup8")
+texture_scale = 8.0
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="SubViewportContainer/SubViewport/Icon"]
+visible = false
+scale = Vector2(0.992091, 1)
+occluder = SubResource("OccluderPolygon2D_omx1o")
