@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cx2fqp3nk2wjb" path="res://addons/liblast_framework/core/services/screen_fade.gd" id="1_2de1w"]
 
-[node name="ScreenFade" type="CanvasLayer"]
+[node name="ScreenFade" type="CanvasLayer" node_paths=PackedStringArray("debug_label")]
 layer = 8
 follow_viewport_enabled = true
 script = ExtResource("1_2de1w")
+debug_label = NodePath("DebugLabel")
 
 [node name="Card" type="ColorRect" parent="."]
 unique_name_in_owner = true
@@ -16,3 +17,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 color = Color(0, 0, 0, 1)
+
+[node name="DebugLabel" type="RichTextLabel" parent="."]
+offset_right = 411.0
+offset_bottom = 226.0
+bbcode_enabled = true
+text = "[b]ScreenFade[/b]"

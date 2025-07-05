@@ -1,4 +1,4 @@
-## Core service that
+## Core service that provides asynchronous full-screen transition animations
 class_name ScreenFade
 extends CoreService
 
@@ -12,26 +12,29 @@ enum Action {FADE_IN, FADE_OUT}
 
 static var order_queue: Array[Order]
 
+@export var debug_label: RichTextLabel
 
-class Order:
-	var action: Action
-	var duration: float
-	var change_color: bool
-	var color: Color
-	var call_on_finished: Callable
+var debug_cvr: CVarRef
+var debug: bool:
+	set = _set_debug
 
-	func _init(_action: Action, _duration: float, _color: Color, _call_on_finished: Callable):
-		action = _action
-		duration = _duration
-		color = _color
-		if color:
-			change_color = true
-		if _call_on_finished:
-			call_on_finished = _call_on_finished
 
+func _set_debug(value: bool):
+	debug = value
+	debug_label.visible = debug
+	if is_instance_valid(card):
+		card.self_modulate.a = 0.5 if debug else 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	debug_cvr = CVarRef.new("debug.screen_fade", null, false)
+	debug_cvr.link_property(self, &"debug")
+
+	if not debug_cvr.is_ready:
+		await debug_cvr.ready
+
+	debug_label.visible = debug
+
 	card = get_node_or_null("Card")
 	assert(is_instance_valid(card), "ScreenFade: ready - Card is " + str(card))
 	card.color = Color.BLACK
@@ -47,8 +50,36 @@ func _ready() -> void:
 	# initial fade in
 	#_fade_in()
 
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if debug:
+		_update_debug_label()
+	#Logger.log("Screen Fade: process")
+	if not is_node_ready():
+		#Logger.log("Screen Fade: NOT READY")
+		return
+	if not order_queue.is_empty():
+		if debug:
+			Logger.log("Screen Fade: PROCESSING QUEUE (%s)" % str(order_queue))
+		set_process(false) # stop process
+		_process_queue()
+
 #func _exit_tree() -> void:
 	#pass
+
+func _update_debug_label() -> void:
+	debug_label.clear()
+	debug_label.push_bold()
+	debug_label.add_text("ScreenFade debug")
+	debug_label.pop_context()
+	debug_label.newline()
+	debug_label.add_text("Tween: " +\
+			"[color=40ff40]running" if tween.is_running() else "[color=ff4040]dead")
+	debug_label.pop_context()
+	debug_label.newline()
+	debug_label.push_italics()
+	debug_label.add_text("queue (%d items):")
+	debug_label.pop_context()
 
 
 func _init_tween() -> void:
@@ -95,20 +126,25 @@ static func _set_color(color: Color):
 
 
 func _process_order(order: Order):
-	Logger.log("Screen Fade: processing order")
+	if debug:
+		Logger.log("Screen Fade: processing order")
 	if order.change_color:
-		Logger.log("Screen Fade: setting card color")
+		if debug:
+			Logger.log("Screen Fade: setting card color")
 		_set_color(order.color)
 	match order.action:
 		Action.FADE_IN:
-			Logger.log("Screen Fade: applying fade IN")
+			if debug:
+				Logger.log("Screen Fade: applying fade IN")
 			await _fade_in(order.duration)
 		Action.FADE_OUT:
-			Logger.log("Screen Fade: applying fade OUT")
+			if debug:
+				Logger.log("Screen Fade: applying fade OUT")
 			await _fade_out(order.duration)
 
 	if is_instance_valid(order.call_on_finished):
-		Logger.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
+		if debug:
+			Logger.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
 		order.call_on_finished.call()
 
 
@@ -116,15 +152,19 @@ func _process_queue():
 	for order in order_queue:
 		if tween is Tween:
 			if tween.is_running():
-				Logger.log("Screen Fade: TWEEn IS RUNNING - waiting for it to finish")
+				if debug:
+					Logger.log("Screen Fade: TWEEn IS RUNNING - waiting for it to finish")
 				await tween.finished
 			else:
-				Logger.log("Screen Fade: TWEEn IS IDLE - carrying on")
+				if debug:
+					Logger.log("Screen Fade: TWEEn IS IDLE - carrying on")
 
 		else:
-			Logger.log("Screen Fade: TWEEn IS NULL - carrying on")
+			if debug:
+				Logger.log("Screen Fade: TWEEn IS NULL - carrying on")
 
-		Logger.log("Screen Fade: starting to process an order from the queue, and removing it ")
+		if debug:
+			Logger.log("Screen Fade: starting to process an order from the queue, and removing it ")
 		order_queue.erase(order)
 		await _process_order(order)
 		#Logger.log("Screen Fade: removing completed order form the queue")
@@ -132,13 +172,22 @@ func _process_queue():
 	set_process(true)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	#Logger.log("Screen Fade: process")
-	if not is_node_ready():
-		#Logger.log("Screen Fade: NOT READY")
-		return
-	if not order_queue.is_empty():
-		Logger.log("Screen Fade: PROCESSING QUEUE (%s)" % str(order_queue))
-		set_process(false) # stop process
-		_process_queue()
+
+## IN-Line classes
+
+
+class Order:
+	var action: Action
+	var duration: float
+	var change_color: bool
+	var color: Color
+	var call_on_finished: Callable
+
+	func _init(_action: Action, _duration: float, _color: Color, _call_on_finished: Callable):
+		action = _action
+		duration = _duration
+		color = _color
+		if color:
+			change_color = true
+		if _call_on_finished:
+			call_on_finished = _call_on_finished

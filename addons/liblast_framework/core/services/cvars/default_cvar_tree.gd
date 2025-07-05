@@ -22,6 +22,8 @@ func _init():
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
 	var debug = CVarDirectory.new(self, &"debug", "debug cvars",UUID.new(PackedByteArray([7])))
 
+	# DEBUG SWITCHES
+
 	var perf_mon = CVar.new("performance_monitor", false, "performance monitor overlay",\
 			Variant.Type.TYPE_BOOL)
 	var indicators = CVar.new("indicators", false, "makes debug value indicators visible in-game",\
@@ -30,11 +32,14 @@ func _init():
 			Variant.Type.TYPE_BOOL)
 	var render_mode = CVar.new("render_mode", RenderingServer.VIEWPORT_DEBUG_DRAW_DISABLED,\
 			"controls special debugging render modes")
+	var screen_fade = CVar.new("screen_fade", false,\
+			"enables Screen Fade debug information overlay, 50% opacity and verbose logging")
 
 	debug.add(perf_mon)
 	debug.add(indicators)
 	debug.add(light_checker)
 	debug.add(render_mode)
+	debug.add(screen_fade)
 
 	self.root_dir.add(core)
 	self.root_dir.add(user)
@@ -43,7 +48,6 @@ func _init():
 	self.root_dir.add(other)
 	self.root_dir.add(runtime)
 	self.root_dir.add(debug)
-
 
 	var display_name = CVar.new(&"display_name", "player")
 
