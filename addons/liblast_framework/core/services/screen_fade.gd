@@ -2,13 +2,18 @@
 class_name ScreenFade
 extends CoreService
 
+signal queue_cleared
+var _queue_cleared_emitted: bool = false
+
 static var card: ColorRect
 
 static var transition: Tween.TransitionType = Tween.TransitionType.TRANS_SINE
 
 static var tween: Tween
 
-enum Action {FADE_IN, FADE_OUT}
+enum Action {FADE_IN, FADE_OUT, FADE_COLOR, SET_COLOR, PAUSE}
+
+var past_orders: Array[Order]
 
 static var order_queue: Array[Order]
 
@@ -23,7 +28,9 @@ func _set_debug(value: bool):
 	debug = value
 	debug_label.visible = debug
 	if is_instance_valid(card):
+		# debug mode changes transparency
 		card.self_modulate.a = 0.5 if debug else 1
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,26 +53,43 @@ func _ready() -> void:
 
 	set_process(true)
 
-	#await get_tree().process_frame
-	# initial fade in
-	#_fade_in()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if debug:
 		_update_debug_label()
-	#Logger.log("Screen Fade: process")
 	if not is_node_ready():
-		#Logger.log("Screen Fade: NOT READY")
 		return
 	if not order_queue.is_empty():
+		_queue_cleared_emitted = false
 		if debug:
 			Logger.log("Screen Fade: PROCESSING QUEUE (%s)" % str(order_queue))
 		set_process(false) # stop process
 		_process_queue()
+	elif not _queue_cleared_emitted:
+		_queue_cleared_emitted = true
+		queue_cleared.emit()
 
-#func _exit_tree() -> void:
-	#pass
+
+func _debug_push_order(order: Order, bold: bool = false):
+	if bold:
+		debug_label.push_bold()
+	debug_label.add_text(str(Action.keys()[order.action]))
+	if bold:
+		debug_label.pop()
+	if order.change_color:
+		debug_label.push_color(order.color)
+		debug_label.add_text(" █ ")
+		debug_label.pop()
+	debug_label.add_text("(%0.2f seconds)" % order.duration)
+	if not str(order.call_on_finished).contains("anonymous lambda"):
+		debug_label.add_text(" → %s" % str(order.call_on_finished))
+	if order.description:
+		debug_label.push_italics()
+		debug_label.add_text(" \"%s\"" % order.description)
+		debug_label.pop()
+	debug_label.newline()
+
 
 func _update_debug_label() -> void:
 	debug_label.clear()
@@ -84,22 +108,29 @@ func _update_debug_label() -> void:
 
 	debug_label.newline()
 	debug_label.push_italics()
+
+	if past_orders.is_empty():
+		debug_label.add_text("no past orders")
+		debug_label.newline()
+	else:
+		debug_label.add_text("past orders (%d item%s):" % [past_orders.size(), "" if past_orders.size() == 1 else "s"] )
+		debug_label.pop_context()
+		debug_label.push_list(0,RichTextLabel.LIST_NUMBERS, false)
+		for order in past_orders:
+			_debug_push_order(order)
+		debug_label.pop_all()
+
 	if order_queue.is_empty():
 		debug_label.add_text("queue is empty")
 		return
 
-	debug_label.add_text("queue (%d item%s):" % [order_queue.size(), "" if order_queue.size() == 1 else "s"] )
-	debug_label.pop_context()
+
+	debug_label.add_text("QUEUE (%d item%s):" % [order_queue.size(), "" if order_queue.size() == 1 else "s"] )
+	#debug_label.pop_context()
 	debug_label.push_list(0,RichTextLabel.LIST_NUMBERS, false)
 	for order in order_queue:
-		debug_label.add_text(str(Action.keys()[order.action]))
-		if order.change_color:
-			debug_label.push_color(order.color)
-			debug_label.add_text(" █ ")
-			debug_label.pop()
-		debug_label.add_text("(%0.2f seconds)" % order.duration)
-		#debug_label.push_cell()
-		debug_label.newline()
+		_debug_push_order(order, order_queue.find(order) == 0)
+	debug_label.pop_all()
 
 
 func _init_tween() -> void:
@@ -113,13 +144,28 @@ static func clear_queue():
 	order_queue.clear()
 
 
-static func fade_in(duration: float = 1, color: Color = Color.BLACK, call_on_finished: Callable = func(): pass):
-	var order = Order.new(Action.FADE_IN, duration, color, call_on_finished)
+static func fade_in(duration: float = 1, color: Color = Color.BLACK, call_on_finished: Callable = func(): pass, description: String = ""):
+	var order = Order.new(Action.FADE_IN, duration, color, call_on_finished, description)
 	order_queue.append(order)
 
 
-static func fade_out(duration: float = 1, color: Color = Color.BLACK, call_on_finished: Callable = func(): pass):
-	var order = Order.new(Action.FADE_OUT, duration, color, call_on_finished)
+static func fade_out(duration: float = 1, color: Color = Color.BLACK, call_on_finished: Callable = func(): pass,  description: String = ""):
+	var order = Order.new(Action.FADE_OUT, duration, color, call_on_finished, description)
+	order_queue.append(order)
+
+
+static func fade_color(color: Color, duration: float = 1, call_on_finished: Callable = func(): pass, description: String = ""):
+	var order = Order.new(Action.FADE_COLOR, duration, color, call_on_finished, description)
+	order_queue.append(order)
+
+
+static func set_color(color: Color, description: String = ""):
+	var order = Order.new(Action.SET_COLOR, 0, color, func(): pass,  description)
+	order_queue.append(order)
+
+
+static func pause(duration: float, description: String = ""):
+	var order = Order.new(Action.PAUSE, duration, Color.TRANSPARENT, func(): pass,  description)
 	order_queue.append(order)
 
 
@@ -141,8 +187,24 @@ func _fade_out(duration: float = 1):
 	await tween.finished
 
 
-static func _set_color(color: Color):
+func _fade_color(to_color: Color, duration: float = 1):
+	card.show()
+	_init_tween()
+	tween.tween_property(card, "color", Color(to_color), duration).\
+			set_ease(Tween.EASE_IN_OUT).set_trans(transition).from_current()
+	tween.play()
+	await tween.finished
+
+
+func _set_color(color: Color):
 	card.color = color
+
+
+func _pause(duration: float):
+	_init_tween()
+	tween.tween_interval(duration)
+	tween.play()
+	await tween.finished
 
 
 func _process_order(order: Order):
@@ -161,11 +223,21 @@ func _process_order(order: Order):
 			if debug:
 				Logger.log("Screen Fade: applying fade OUT")
 			await _fade_out(order.duration)
-
-	if is_instance_valid(order.call_on_finished):
-		if debug:
-			Logger.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
-		order.call_on_finished.call()
+		Action.FADE_COLOR:
+			if debug:
+				Logger.log("Screen Fade: applying fade COLOR")
+			await _fade_color(order.color, order.duration)
+		Action.SET_COLOR:
+			if debug:
+				Logger.log("Screen Fade: applying SET color")
+			_set_color(order.color)
+		Action.PAUSE:
+			if debug:
+				Logger.log("Screen Fade: applying PAUSE")
+			_pause(order.duration)
+	if debug:
+		Logger.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
+	order.call_on_finished.call()
 
 
 func _process_queue():
@@ -173,24 +245,23 @@ func _process_queue():
 		if tween is Tween:
 			if tween.is_running():
 				if debug:
-					Logger.log("Screen Fade: TWEEn IS RUNNING - waiting for it to finish")
+					Logger.log("Screen Fade: TWEEN IS RUNNING - waiting for it to finish")
 				await tween.finished
 			else:
 				if debug:
-					Logger.log("Screen Fade: TWEEn IS IDLE - carrying on")
+					Logger.log("Screen Fade: TWEEN IS IDLE - carrying on")
 
 		else:
 			if debug:
-				Logger.log("Screen Fade: TWEEn IS NULL - carrying on")
+				Logger.log("Screen Fade: TWEEN IS NULL - carrying on")
 
 		if debug:
 			Logger.log("Screen Fade: starting to process an order from the queue, and removing it ")
 		order_queue.erase(order)
+		past_orders.append(order)
 		await _process_order(order)
-		#Logger.log("Screen Fade: removing completed order form the queue")
 	# resume process
 	set_process(true)
-
 
 
 ## IN-Line classes
@@ -202,8 +273,9 @@ class Order:
 	var change_color: bool
 	var color: Color
 	var call_on_finished: Callable
+	var description: String
 
-	func _init(_action: Action, _duration: float, _color: Color, _call_on_finished: Callable):
+	func _init(_action: Action, _duration: float, _color: Color, _call_on_finished: Callable, _description: String):
 		action = _action
 		duration = _duration
 		color = _color
@@ -211,3 +283,5 @@ class Order:
 			change_color = true
 		if _call_on_finished:
 			call_on_finished = _call_on_finished
+		if _description:
+			description = _description

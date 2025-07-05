@@ -33,8 +33,12 @@ expand_mode = 1
 stretch_mode = 3
 
 [node name="DebugLabel" type="RichTextLabel" parent="."]
-offset_right = 411.0
-offset_bottom = 226.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.94)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.551)
 theme_override_constants/outline_size = 1
@@ -43,3 +47,5 @@ theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_outline_size = 2
 bbcode_enabled = true
 text = "[b]ScreenFade[/b]"
+fit_content = true
+vertical_alignment = 2

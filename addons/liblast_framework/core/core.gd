@@ -44,13 +44,6 @@ func _init() -> void:
 	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
 
 	print_rich("[b]Liblast Framework[/b] v. %s" % [lf_ver])
-	#Logger.log("[b]initializing...[/b]", Logger.MessageType.INFO)
-	#if game_name:
-		#Logger.log("%s" % [game_name])
-	#if game_ver:
-		#Logger.log("v. %s" % [game_ver])
-
-
 	Logger.log("loading core services...", Logger.MessageType.INFO)
 
 	var errors : int = 0
@@ -83,7 +76,6 @@ func _init() -> void:
 	for i in services.keys():
 		services[i].services = services
 
-
 	await ready
 
 	process_commandline_arguments()
@@ -97,11 +89,12 @@ func _init() -> void:
 	Logger.log("instantiating performance monitor...", Logger.MessageType.INFO)
 	spawn_perf_monitor()
 	Logger.log("instantiating intro sequence...", Logger.MessageType.INFO)
+
 	await spawn_intro_sequence()
 	Logger.log("intro sequence finished...", Logger.MessageType.INFO)
 
-	await ScreenFade.fade_out(1, Color.DARK_GOLDENROD, spawn_gui)
-	ScreenFade.fade_in(1, Color.BLACK)
+	spawn_gui()
+	ScreenFade.fade_in(1, Color.BLACK, func(): pass, "core fade from black after intro is over")
 
 
 func spawn_intro_sequence() -> void:
@@ -135,7 +128,6 @@ func spawn_perf_monitor() -> void:
 
 func process_commandline_arguments():
 	var args = OS.get_cmdline_args()
-	#print("CMD ARGS: ", args)
 
 	var pos: Vector2i
 	var size: Vector2i
