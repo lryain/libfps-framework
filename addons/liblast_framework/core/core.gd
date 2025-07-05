@@ -29,6 +29,8 @@ var console: Console
 
 @export var entry_point_scene: PackedScene
 
+var cvar_overrides: Dictionary[String, Variant]
+
 
 func _init() -> void:
 	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
@@ -85,6 +87,10 @@ func _init() -> void:
 	await ready
 
 	process_commandline_arguments()
+
+	if not cvar_overrides.is_empty():
+		Logger.log("applying CVar overrides...", Logger.MessageType.INFO)
+		services.CVars.apply_cvar_overrides(cvar_overrides)
 
 	Logger.log("instantiating console...", Logger.MessageType.INFO)
 	spawn_console()
@@ -175,10 +181,15 @@ func process_commandline_arguments():
 				command_arg = args[args.find(arg) + 1]
 				Logger.instance_identifier = command_arg
 				Logger.log("Setting instance identifier to [b]%s[/b] " % [command_arg], Logger.MessageType.INFO)
+			"--cvar":
+				command_arg = args[args.find(arg) + 1] + " = " + args[args.find(arg) + 2] +\
+						"(%s)" % type_string(typeof(str_to_var(args[(args.find(arg) + 2)])))
+				cvar_overrides[args[args.find(arg) + 1]] = str_to_var(args[args.find(arg) + 2])
+				Logger.log("Registered CVar override: [b]%s[/b] " % [command_arg], Logger.MessageType.INFO)
 			_:
 				pass
 
-	# HACK trying to avoid the changes to be reverted by Godot...
+	# HACK trying to avoid the changes to Window position and size be reverted by Godot...
 	await get_tree().process_frame
 
 	if size != Vector2i.ZERO:

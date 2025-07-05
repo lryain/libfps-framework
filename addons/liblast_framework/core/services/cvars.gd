@@ -112,3 +112,14 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 		#push_error("CVarRef with uuid: \"%s\" and path \"%s\" does not exist!" % [cvar_ref.uuid, cvar_ref.cvar_path])
 		#return null
 	return cvar
+
+
+func apply_cvar_overrides(overrides: Dictionary[String, Variant]) -> void:
+	var tree: CVarTree = CVars.tree_stack.front()
+	for cvar_path in overrides.keys():
+		var cvar = get_cvar_from_path(cvar_path)
+		if cvar is CVar:
+			Logger.log("CVars: creating override: [b]%s = %s[/b]" % [cvar_path, overrides[cvar_path]])
+			tree.override_cvar(cvar, overrides[cvar_path])
+
+	tree.update_index()

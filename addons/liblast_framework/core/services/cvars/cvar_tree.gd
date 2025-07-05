@@ -135,6 +135,7 @@ func update_index() -> void:
 	var dir_count := 0
 	var cvar_count := 0
 	var error_count := 0
+	var override_count := 0
 
 	for uuid in uuid_map:
 		var item = uuid_map[uuid]
@@ -146,8 +147,10 @@ func update_index() -> void:
 			if not cvars.has(item):
 				cvars.append(item)
 				cvar_count += 1
+			if item.is_override:
+				override_count += 1
 		else:
-			push_error("Invalid item found in CvarTree during indexing: UUID: ", uuid, " item: ", str(item))
+			push_error("Invalid item found in CVarTree during indexing: UUID: ", uuid, " item: ", str(item))
 			error_count += 1
 
 	# populating path_map and hash_map with CVarDirectries
@@ -168,7 +171,7 @@ func update_index() -> void:
 		#hash_map[hash_path(path)] = cvar
 		cvar_count += 1
 
-	Logger.log("CVars: indexing finished. added %d CVarDirectories and %d CVars" % [dir_count, cvar_count], Logger.MessageType.INFO)
+	Logger.log("CVars: indexing finished. added %d CVarDirectories and %d CVars (overrides: %d)" % [dir_count, cvar_count, override_count], Logger.MessageType.INFO)
 
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)
@@ -183,14 +186,16 @@ func remove_cvar(cvar: CVar) -> void:
 	if not is_loading:
 		save_to_file()
 
+
 ## Crates an override to a selected CVar and adds it to the tree
-func override_cvar(original : CVar, override_value: Variant) -> void:
+func override_cvar(original: CVar, override_value: Variant) -> void:
 	if original == null:
 		push_error("Attempting to override a CVar but original is ", original)
 		return
 	var override: CVar = original.get_override()
-	override.value = override_value
+	original._link_override(override)
 	add_cvar(override)
+	override.value = override_value
 
 
 static func load_from_file(file_path: String) -> CVarTree:

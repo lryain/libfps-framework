@@ -12,18 +12,18 @@ signal value_changed(new_value: Variant)
 var cvar_path: String:
 	get():
 		return get_current_path()
-@export var uuid : UUID ## for an override this must match the original
-@export var parent_directory : CVarDirectory ## for an override this must link to the original's parent
+@export var uuid: UUID ## for an override this must match the original
+@export var parent_directory: CVarDirectory ## for an override this must link to the original's parent
 
-@export var is_override : bool = false ## is this CVar an override of another one?
-@export var override_source_tree_uuid : UUID ## UUID of the tree that the source CVar belongs to
-@export var parent_directory_uuid : UUID
-@export var parent_path : String
-@export var parent_tree : CVarTree: ## override CVars reference original trees in override_source_tree_uuid here mark their own
+@export var is_override: bool = false ## is this CVar an override of another one?
+@export var override_source_tree_uuid: UUID ## UUID of the tree that the source CVar belongs to
+@export var parent_directory_uuid: UUID
+@export var parent_path: String
+@export var parent_tree: CVarTree: ## override CVars reference original trees in override_source_tree_uuid here mark their own
 	set = set_tree
 @export_storage var value: Variant:
 	get = get_value, set = set_value
-@export_storage  var value_default : Variant
+@export_storage  var value_default: Variant
 @export var value_type: Variant.Type:
 	set(value):
 		if value == value_type:
@@ -45,20 +45,22 @@ var cvar_path: String:
 		enum_dict = value
 		got_dirty.emit()
 
-@export var value_min : float
-@export var value_max : float
-@export var value_step : float
-@export var description : String:
+@export var value_min: float
+@export var value_max: float
+@export var value_step: float
+@export var description: String:
 	set(value):
 		if description == value:
 			return
 		description = value
 		got_dirty.emit()
 
-@export var owner_uuid : UUID ## Unique identifier of the owner of this CVar
-@export var owner_name : String ## Name
-@export var creation_time : int
-@export var modification_time : int ## tracks the value changes only
+@export var owner_uuid: UUID ## Unique identifier of the owner of this CVar
+@export var owner_name: String ## Name
+@export var creation_time: int
+@export var modification_time: int ## tracks the value changes only
+
+@export var linked_override: CVar
 
 
 func set_parent_path(new_parent_path : String) -> CVar:
@@ -111,16 +113,30 @@ func set_value(_value):
 
 
 func get_value() -> Variant:
+	if linked_override:
+		return linked_override.get_value()
 	if value != null:
 		return value
 	else:
 		return value_default
 
 
+func _link_override(override: CVar) -> void:
+	if linked_override == override:
+		return
+	if linked_override is CVar:
+		linked_override.value_changed.disconnect(_on_override_value_changed)
+
+	linked_override = override
+	override.value_changed.connect(_on_override_value_changed)
+
+
+## creates and returns an override
 func get_override() -> CVar:
 	var override = self.duplicate()
 	override.is_override = true
 	override.override_source_tree_uuid = parent_tree.uuid
+	_link_override(override)
 	return override
 
 
@@ -224,3 +240,7 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 	cvar.modification_time = dict.modification_time
 
 	return cvar
+
+
+func _on_override_value_changed(value: Variant):
+	value_changed.emit(value)

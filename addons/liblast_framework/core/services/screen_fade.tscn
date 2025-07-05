@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://j72fudr8h6df"]
+[gd_scene load_steps=3 format=3 uid="uid://j72fudr8h6df"]
 
 [ext_resource type="Script" uid="uid://cx2fqp3nk2wjb" path="res://addons/liblast_framework/core/services/screen_fade.gd" id="1_2de1w"]
+[ext_resource type="Texture2D" uid="uid://bjfid0l3gkxac" path="res://icon.svg" id="2_kpkp6"]
 
 [node name="ScreenFade" type="CanvasLayer" node_paths=PackedStringArray("debug_label")]
 layer = 8
@@ -16,10 +17,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
-color = Color(0, 0, 0, 1)
+color = Color(0.0754383, 0.671875, 0, 1)
+
+[node name="Logo" type="TextureRect" parent="Card"]
+visible = false
+modulate = Color(1, 1, 1, 0.135)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kpkp6")
+expand_mode = 1
+stretch_mode = 3
 
 [node name="DebugLabel" type="RichTextLabel" parent="."]
 offset_right = 411.0
 offset_bottom = 226.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.94)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.551)
+theme_override_constants/outline_size = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 2
 bbcode_enabled = true
 text = "[b]ScreenFade[/b]"
