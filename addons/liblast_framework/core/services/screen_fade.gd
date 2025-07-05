@@ -73,13 +73,33 @@ func _update_debug_label() -> void:
 	debug_label.add_text("ScreenFade debug")
 	debug_label.pop_context()
 	debug_label.newline()
-	debug_label.add_text("Tween: " +\
-			"[color=40ff40]running" if tween.is_running() else "[color=ff4040]dead")
-	debug_label.pop_context()
+	var is_running
+	if is_instance_valid(tween):
+		is_running = tween.is_valid()
+	else:
+		is_running = false
+	debug_label.append_text("Tween: " +\
+			"[color=" + ("40ff40]running" if is_running else "ff4040]dead") +\
+			"[/color]")
+
 	debug_label.newline()
 	debug_label.push_italics()
-	debug_label.add_text("queue (%d items):")
+	if order_queue.is_empty():
+		debug_label.add_text("queue is empty")
+		return
+
+	debug_label.add_text("queue (%d item%s):" % [order_queue.size(), "" if order_queue.size() == 1 else "s"] )
 	debug_label.pop_context()
+	debug_label.push_list(0,RichTextLabel.LIST_NUMBERS, false)
+	for order in order_queue:
+		debug_label.add_text(str(Action.keys()[order.action]))
+		if order.change_color:
+			debug_label.push_color(order.color)
+			debug_label.add_text(" █ ")
+			debug_label.pop()
+		debug_label.add_text("(%0.2f seconds)" % order.duration)
+		#debug_label.push_cell()
+		debug_label.newline()
 
 
 func _init_tween() -> void:
