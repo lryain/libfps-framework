@@ -235,9 +235,10 @@ func _process_order(order: Order):
 			if debug:
 				Logger.log("Screen Fade: applying PAUSE")
 			_pause(order.duration)
-	if debug:
-		Logger.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
-	order.call_on_finished.call()
+	if order.call_on_finished.is_valid():
+		if debug:
+			Logger.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
+		order.call_on_finished.call()
 
 
 func _process_queue():
