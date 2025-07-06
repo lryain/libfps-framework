@@ -11,14 +11,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func start() -> void:
 	Logger.log("IntroSequence: start")
-	%AnimationPlayer.animation_finished.connect(finish)
+
+	# the animation itself now has a track to call finish() early
+	# the line below would be required if that wasn't the case
+	# otherwise, the intro screen would never give way
+	#%AnimationPlayer.animation_finished.connect(finish)
 	ScreenFade.fade_in(0) # necessary to prepare for an incoming fade out
 	%AnimationPlayer.play(&"intro")
 
 
 func finish(arg) -> void:
 	Logger.log("IntroSequence: finished animation (%s)" % [str(arg)], Logger.MessageType.INFO)
-	await ScreenFade.fade_out(1.0, Color.BLACK, self.queue_free)#, %AnimationPlayer.stop)
+	await ScreenFade.fade_out(1.0, Color.BLACK, self.queue_free, "IntroAnimation: finish(%s)" % str(arg))#, %AnimationPlayer.stop)
 	finished.emit()
 
 

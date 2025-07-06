@@ -136,7 +136,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(3.03333, 4.03433, 4.99133, 5.65133),
 "transitions": PackedFloat32Array(3.36358, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0, 0, 0)]
+"values": [Color(1, 0, 0, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0, 0, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -193,10 +193,10 @@ tracks/5/path = NodePath("SubViewportContainer/SubViewport/ColorRect:color")
 tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.489563, 1.0595, 2.36667, 2.51357, 2.79124, 3.15658, 4.03341, 5.00523, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.489563, 1.0595, 2.36667, 2.51357, 2.79124, 3.15658, 4.03341),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0.0945663, 0.23754, 0.292969, 1), Color(0.163332, 0.189557, 0.292969, 1), Color(0.16625, 0.17675, 0.21875, 1), Color(0.722656, 0.581512, 0.668245, 1), Color(0.722656, 0.285212, 0.252836, 1), Color(1, 0.0757293, 0, 1), Color(0.126, 0.1611, 0.18, 1), Color(0.126, 0.1611, 0.18, 1), Color(0, 0.447938, 1, 1)]
+"values": [Color(0, 0, 0, 1), Color(0.0945663, 0.23754, 0.292969, 1), Color(0.163332, 0.189557, 0.292969, 1), Color(0.16625, 0.17675, 0.21875, 1), Color(0.722656, 0.581512, 0.668245, 1), Color(0.722656, 0.285212, 0.252836, 1), Color(1, 0.0757293, 0, 1), Color(0.126, 0.1611, 0.18, 1)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -221,6 +221,20 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(4.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"intro"],
+"method": &"finish"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_n6mrv"]

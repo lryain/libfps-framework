@@ -94,7 +94,8 @@ func _init() -> void:
 	Logger.log("intro sequence finished...", Logger.MessageType.INFO)
 
 	spawn_gui()
-	ScreenFade.fade_in(1, Color.BLACK, func(): pass, "core fade from black after intro is over")
+	# the color of this fade is not going to be applied anyway
+	ScreenFade.fade_in(1, Color.BLACK, func(): pass, "core fade IN after intro is over")
 
 
 func spawn_intro_sequence() -> void:

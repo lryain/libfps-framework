@@ -29,7 +29,7 @@ func _set_debug(value: bool):
 	debug_label.visible = debug
 	if is_instance_valid(card):
 		# debug mode changes transparency
-		card.self_modulate.a = 0.5 if debug else 1
+		card.self_modulate.a = 0.85 if debug else 1
 
 
 # Called when the node enters the scene tree for the first time.
