@@ -49,10 +49,10 @@ func _set_progress_bar_color_from_stage():
 
 
 ## Called when the node enters the scene tree for the first time.
-#func _ready() -> void:
-	#pass # Replace with function body.
-#
-#
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -60,3 +60,8 @@ func _process(delta: float) -> void:
 	if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
 		_animation_last_frame_update_time -= 1.0 / animation_target_framerate
 		%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func finish():
+	ScreenFade.fade_out(0.1, Color.BLACK, self.queue_free, "loading screen fade OUT")
+	ScreenFade.fade_in(0.1, Color.BLACK, func(): pass, "post-loading screen game fade IN")

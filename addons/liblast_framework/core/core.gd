@@ -31,6 +31,8 @@ var console: Console
 
 var cvar_overrides: Dictionary[String, Variant]
 
+var skip_intro_sequence: bool = false
+
 
 func _init() -> void:
 	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
@@ -88,10 +90,11 @@ func _init() -> void:
 	spawn_console()
 	Logger.log("instantiating performance monitor...", Logger.MessageType.INFO)
 	spawn_perf_monitor()
-	Logger.log("instantiating intro sequence...", Logger.MessageType.INFO)
 
-	await spawn_intro_sequence()
-	Logger.log("intro sequence finished...", Logger.MessageType.INFO)
+	if not skip_intro_sequence:
+		Logger.log("instantiating intro sequence...", Logger.MessageType.INFO)
+		await spawn_intro_sequence()
+		Logger.log("intro sequence finished...", Logger.MessageType.INFO)
 
 	spawn_gui()
 	# the color of this fade is not going to be applied anyway
@@ -151,21 +154,25 @@ func process_commandline_arguments():
 				size = Vector2i(coords[2] as int, coords[3] as int)
 			## GAME COMMANDS
 			"--dedicated-host":
+				skip_intro_sequence = true
 				command = "dedicated_host"
 				command_arg = args[args.find(arg) + 1]
 				if Logger.instance_identifier.is_empty():
 					Logger.instance_identifier = "DSV"
 			"--host":
+				skip_intro_sequence = true
 				command = "host"
 				command_arg = args[args.find(arg) + 1]
 				if Logger.instance_identifier.is_empty():
 					Logger.instance_identifier = "SRV"
 			"--join":
+				skip_intro_sequence = true
 				command = "join"
 				command_arg = args[args.find(arg) + 1]
 				if Logger.instance_identifier.is_empty():
 					Logger.instance_identifier = "CLN"
 			"--play":
+				skip_intro_sequence = true
 				command = "play"
 				command_arg = args[args.find(arg) + 1]
 				if Logger.instance_identifier.is_empty():
@@ -179,6 +186,8 @@ func process_commandline_arguments():
 						"(%s)" % type_string(typeof(str_to_var(args[(args.find(arg) + 2)])))
 				cvar_overrides[args[args.find(arg) + 1]] = str_to_var(args[args.find(arg) + 2])
 				Logger.log("Registered CVar override: [b]%s[/b] " % [command_arg], Logger.MessageType.INFO)
+			"--skip_intro":
+				skip_intro_sequence = true
 			_:
 				pass
 

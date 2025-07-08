@@ -51,6 +51,8 @@ func _ready() -> void:
 	card.visible = false
 	super()
 
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 	set_process(true)
 
 
@@ -138,6 +140,8 @@ func _init_tween() -> void:
 	if tween.is_running():
 		tween.kill()
 	tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 
 
 static func clear_queue():

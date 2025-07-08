@@ -13,9 +13,10 @@ enum MapLoadingState {
 	READY, # the map is ready
 	}
 
-var map_path
-
+#var map_path: String
 var map: Map
+
+var _map_path: String
 
 var loading_screen_scene_path: String = "res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn"
 var loading_screen: Node
@@ -49,6 +50,7 @@ func _init() -> void:
 	time_start_msec = Time.get_ticks_msec()
 	loading_screen = ResourceLoader.load("res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn").instantiate()
 	add_child(loading_screen)
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _process(delta: float) -> void:
@@ -64,6 +66,7 @@ func spawn_light_checker(parent: Node3D) -> void:
 
 
 func start(map_path: String):
+	_map_path = map_path
 	assert("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
 	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
 
@@ -170,7 +173,7 @@ func start(map_path: String):
 func update_loading_screen() -> void:
 	if map_loading_state == MapLoadingState.LOADING:
 		var progress: Array
-		ResourceLoader.load_threaded_get_status(map_path, progress)
+		ResourceLoader.load_threaded_get_status(_map_path, progress)
 		loading_screen.progress = progress[0]
 		#print("Map loading progress: ", progress)
 	elif map_loading_state in [
