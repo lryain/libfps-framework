@@ -26,11 +26,13 @@ var characters_root: Node3D
 ### LIFE CYCLE
 
 
-func _init(role: Role, params: Dictionary):
+func _init(_role: Role, params: Dictionary):
+	role = _role
 	time_start_msec = Time.get_ticks_msec()
-	match role:
+	match _role:
 		Role.SINGLE:
 			multiplayer_peer = OfflineMultiplayerPeer.new()
+			assert(params.map_path is String, "Can't start a Single game: no map path provided")
 			map_path = params.map_path as String
 			load_and_spawn_map()
 		Role.CLIENT:
@@ -38,11 +40,13 @@ func _init(role: Role, params: Dictionary):
 			multiplayer_peer.create_client(params.server_addr, params.port)
 		Role.SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
+			assert(params.map_path is String, "Can't start a game Server: no map path provided")
 			map_path = params.map_path  as String
 			multiplayer_peer.create_server(params.port)
 			load_and_spawn_map()
 		Role.DEDICATED_SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
+			assert(params.map_path is String, "Can't start a dedicated game Server: no map path provided")
 			map_path = params.map_path  as String
 			load_and_spawn_map()
 		_:
@@ -63,7 +67,9 @@ func load_and_spawn_map():
 	Logger.log("Game: load_and_spawn_map ", Logger.MessageType.INFO)
 	var map_loader_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/map/map_loader.tscn")
 	var map_loader = map_loader_scene.instantiate()
+	map_loader.role = role
 	add_child(map_loader)
+	#ScreenFade.set_color(Color.BLACK)
 	await map_loader.ready
 	map_loader.start(map_path)
 	await map_loader.finished

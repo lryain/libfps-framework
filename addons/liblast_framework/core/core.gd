@@ -97,8 +97,10 @@ func _init() -> void:
 		Logger.log("intro sequence finished...", Logger.MessageType.INFO)
 
 	spawn_gui()
-	# the color of this fade is not going to be applied anyway
-	ScreenFade.fade_in(1, Color.BLACK, func(): pass, "core fade IN after intro is over")
+
+	if not skip_intro_sequence:
+		# the color of this fade is not going to be applied anyway
+		ScreenFade.fade_in(1, Color.BLACK, func(): pass, "core fade IN after intro is over")
 
 
 func spawn_intro_sequence() -> void:
@@ -138,6 +140,7 @@ func process_commandline_arguments():
 
 	var command: String
 	var command_arg: String
+	var id: String
 
 	for arg in args:
 		match arg:
@@ -178,15 +181,15 @@ func process_commandline_arguments():
 				if Logger.instance_identifier.is_empty():
 					Logger.instance_identifier = "LCL"
 			"--id":
-				command_arg = args[args.find(arg) + 1]
-				Logger.instance_identifier = command_arg
-				Logger.log("Setting instance identifier to [b]%s[/b] " % [command_arg], Logger.MessageType.INFO)
+				id = args[args.find(arg) + 1]
+				Logger.instance_identifier = id
+				Logger.log("Setting instance identifier to [b]%s[/b] " % [id], Logger.MessageType.INFO)
 			"--cvar":
-				command_arg = args[args.find(arg) + 1] + " = " + args[args.find(arg) + 2] +\
+				var cvar_override = args[args.find(arg) + 1] + " = " + args[args.find(arg) + 2] +\
 						"(%s)" % type_string(typeof(str_to_var(args[(args.find(arg) + 2)])))
 				cvar_overrides[args[args.find(arg) + 1]] = str_to_var(args[args.find(arg) + 2])
-				Logger.log("Registered CVar override: [b]%s[/b] " % [command_arg], Logger.MessageType.INFO)
-			"--skip_intro":
+				Logger.log("Registered CVar override: [b]%s[/b] " % [cvar_override], Logger.MessageType.INFO)
+			"--skip-intro":
 				skip_intro_sequence = true
 			_:
 				pass

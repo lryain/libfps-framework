@@ -31,5 +31,6 @@ func abort() -> void:
 	$SubViewportContainer/SubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	Logger.log("IntroSequence: aborting", Logger.MessageType.INFO)
 	await ScreenFade.fade_out(0.25, Color.WHITE, func(): %AnimationPlayer.stop(); self.queue_free())
+	ScreenFade.set_color(Color.BLACK)
 	Logger.log("IntroSequence: aborted", Logger.MessageType.INFO)
 	finished.emit()

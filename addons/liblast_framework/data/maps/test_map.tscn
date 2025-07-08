@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://djgr7ppq1p6aa" path="res://addons/liblast_framework/map/map.gd" id="1_f8pe1"]
 [ext_resource type="Script" uid="uid://dik8n2eq2yul3" path="res://addons/liblast_framework/data/maps/welcome_message.gd" id="3_olhde"]
 [ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="4_2hybl"]
-[ext_resource type="PackedScene" uid="uid://6a8agta4he3o" path="res://addons/liblast_framework/entity/character/character.tscn" id="4_81sll"]
 [ext_resource type="Script" uid="uid://crohw1pfgyp06" path="res://addons/liblast_framework/device/led/led.gd" id="4_cqn6b"]
 [ext_resource type="Script" uid="uid://bh8incurx280j" path="res://addons/liblast_framework/device/computer/computer.gd" id="4_nku6c"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="6_eg46t"]
 [ext_resource type="PackedScene" uid="uid://bwulmjtmvmvya" path="res://addons/liblast_framework/device/computer/bios/bios.tscn" id="7_81sll"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_g2a1u"]
 [ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="8_1cfq5"]
+[ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="10_2hybl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bp88h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -112,9 +112,6 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor"]
 shape = SubResource("ConvexPolygonShape3D_gjnum")
 
-[node name="Character" parent="." node_paths=PackedStringArray("collision") instance=ExtResource("4_81sll")]
-collision = []
-
 [node name="Computer" type="StaticBody3D" parent="." node_paths=PackedStringArray("device_list", "video_signal", "connection")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189345, 0.1, -13.4525)
 collision_layer = 7
@@ -190,3 +187,6 @@ connection = NodePath("..")
 [node name="Display" parent="Computer" node_paths=PackedStringArray("connection") instance=ExtResource("6_eg46t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000811994, 2.54654, 0.140901)
 connection = NodePath("..")
+
+[node name="Spawnpoint" parent="." instance=ExtResource("10_2hybl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.171344, 0, -9.16486)

@@ -12,6 +12,7 @@ var loading_stage: int = 0:
 
 var _animation_last_frame_update_time: float = 0
 
+
 func _set_progress(value):
 	progress = value
 	_max_progress_since_last_stage_change = max(_max_progress_since_last_stage_change, value)
@@ -39,6 +40,14 @@ func _set_loading_stage(value):
 	_set_progress_bar_color_from_stage()
 
 
+func set_destination_string(destination: String):
+	%DestinationLabel.text = destination
+
+
+func set_loading_description_string(description: String):
+	%LoadingDescriptionLabel.text = description
+
+
 func increment_loading_stage():
 	loading_stage += 1
 	_max_progress_since_last_stage_change = -1
@@ -48,8 +57,15 @@ func _set_progress_bar_color_from_stage():
 	%ProgressBar.modulate = loading_stages_colors[loading_stage]
 
 
+#func _init() -> void:
+	#visible = false
+	#await ScreenFade.fade_out(0.1, Color.BLUE)
+
+
 ## Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+#func _ready() -> void:
+	#visible = true
+	#ScreenFade.fade_in(0.1, Color.RED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 

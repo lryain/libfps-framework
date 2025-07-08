@@ -17,6 +17,7 @@ enum MapLoadingState {
 var map: Map
 
 var _map_path: String
+var role: Game.Role
 
 var loading_screen_scene_path: String = "res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn"
 var loading_screen: Node
@@ -41,7 +42,7 @@ var fs_vp_metrics_mean_history_max_size: int = 100
 var time_start_msec: int
 var time_ready_msec: int
 
-var debug_map_loading: bool = true
+var debug_map_loading: bool = false
 
 ## LIFECYCLE
 
@@ -49,7 +50,9 @@ var debug_map_loading: bool = true
 func _init() -> void:
 	time_start_msec = Time.get_ticks_msec()
 	loading_screen = ResourceLoader.load("res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn").instantiate()
+	loading_screen.visible = false
 	add_child(loading_screen)
+	await loading_screen.ready
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
@@ -65,8 +68,21 @@ func spawn_light_checker(parent: Node3D) -> void:
 	get_tree().root.add_child.call_deferred(light_checker)
 
 
+func map_name_from_path(path: String) -> String:
+	return (path.rsplit("/", false, 1)[1]).trim_suffix(".tscn").capitalize()
+
+
 func start(map_path: String):
 	_map_path = map_path
+	var role_str = str(Game.Role.keys()[role]).capitalize()
+	loading_screen.set_destination_string(role_str + " · " + map_name_from_path(map_path))
+	loading_screen.set_loading_description_string("initializing")
+
+
+	await ScreenFade.fade_out(0.1, Color.BLACK, func(): loading_screen.visible = true, "fade out before loading starts")
+	await ScreenFade.set_color(Color.BLACK)
+	ScreenFade.fade_in(0.5, Color.BLACK, func(): pass, "fade in after loading starts")
+
 	assert("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
 	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
 
@@ -81,6 +97,7 @@ func start(map_path: String):
 
 	map_loading_state = MapLoadingState.LOADING
 	loading_screen.increment_loading_stage()
+	loading_screen.set_loading_description_string("loading map scene")
 	ResourceLoader.load_threaded_request(map_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
 	set_process(true) # stat updating the loading screen
 
@@ -112,6 +129,7 @@ func start(map_path: String):
 
 	map_loading_state = MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS
 	loading_screen.increment_loading_stage()
+	loading_screen.set_loading_description_string("initializing rendering")
 	if not loading_screen.is_node_ready():
 		await loading_screen.ready
 	loading_screen.subviewport.add_child(map)
@@ -125,6 +143,7 @@ func start(map_path: String):
 		fs_1st_pass_total_frames += 1
 
 	loading_screen.increment_loading_stage()
+	loading_screen.set_loading_description_string("initializing lighting")
 
 	loading_screen.subviewport.size = get_viewport().size
 	loading_screen.subviewport.scaling_3d_scale = 0.15
@@ -144,6 +163,7 @@ func start(map_path: String):
 	get_viewport().scaling_3d_scale = 1
 
 	#loading_screen.increment_loading_stage()
+	loading_screen.set_loading_description_string("finished")
 	loading_screen.progress = 1
 
 	spawn_light_checker(map)
@@ -175,6 +195,7 @@ func update_loading_screen() -> void:
 		var progress: Array
 		ResourceLoader.load_threaded_get_status(_map_path, progress)
 		loading_screen.progress = progress[0]
+		loading_screen.set_loading_description_string("loading map")
 		#print("Map loading progress: ", progress)
 	elif map_loading_state in [
 		MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS,
@@ -221,6 +242,7 @@ func update_loading_screen() -> void:
 
 		match map_loading_state:
 			MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS:
+				loading_screen.set_loading_description_string("initializing rendering")
 				if fs_stable_frames >= fs_required_stable_frames:
 					Logger.log("Map loading Flicker Suppression 1st Pass finished in %d frames" % fs_1st_pass_total_frames, Logger.MessageType.INFO)
 					fs_stable_frames = 0
@@ -228,6 +250,7 @@ func update_loading_screen() -> void:
 					fs_vp_metrics_mean_history.clear()
 					map_loading_state = MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS
 			MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS:
+				loading_screen.set_loading_description_string("initializing lighting")
 				if fs_stable_frames >= fs_2nd_pass_required_stable_frames:
 					Logger.log("Map loading Flicker Suppression 2nd Pass finished in %d frames" % fs_2nd_pass_total_frames, Logger.MessageType.INFO)
 					fs_stable_frames = 0

@@ -683,7 +683,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.94)
+color = Color(0, 0, 0, 0.95)
 
 [node name="AnimationSubViewportContainer" type="SubViewportContainer" parent="."]
 visible = false
@@ -877,7 +877,7 @@ step = 0.0
 value = 1.0
 show_percentage = false
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+[node name="LoadingLabel" type="RichTextLabel" parent="."]
 modulate = Color(1, 1, 1, 0.497)
 anchors_preset = 10
 anchor_right = 1.0
@@ -888,4 +888,40 @@ bbcode_enabled = true
 text = "[center][b][i]LOADING..."
 fit_content = true
 scroll_active = false
+vertical_alignment = 2
+
+[node name="DestinationLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.497)
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 198.0
+offset_bottom = 258.0
+grow_horizontal = 2
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "map name here"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="LoadingDescriptionLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.497)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -145.0
+offset_bottom = -85.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/bold_italics_font_size = 24
+bbcode_enabled = true
+text = "loading progress description here"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
 vertical_alignment = 2
