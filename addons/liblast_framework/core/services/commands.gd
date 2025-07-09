@@ -186,24 +186,23 @@ func command_play(what: String) -> Variant:
 	return game
 
 
-func command_host(what: String, port: int = Game.DEFAULT_PORT) -> Variant:
+func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
 	if current_game is Game:
 		Logger.log("Cannot host a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
 		return false
 
-	var game = Game.new(Game.Role.SERVER, {
-		"map_path" : find_map_path_from_string(what),
-		"server_name" : "Liblast Framework Game Server",
-		"port" : port,
-		})
+	var game_config = GameConfig.new()
+	game_config.map_path = find_map_path_from_string(what)
+	game_config.game_name = "Local Game"
+	game_config.server_name = "Liblast Framework Game Server"
 
-	game.name = "LocalGame"
-	game.services = services
-	get_tree().root.add_child(game)
+	var server = Server.new(address, port, game_config)
+	server.services = services
+	get_tree().root.add_child(server)
+	#var game = Game.new(Game.Role.SERVER, game_config)
 
-	current_game = game
-	return game
+	return server
 
 
 func command_leave(reason: String = "") -> bool:

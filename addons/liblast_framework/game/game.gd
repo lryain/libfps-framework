@@ -2,21 +2,24 @@
 class_name Game # session? game is underneath?
 extends Node
 
-var services : Dictionary
+#var services : Dictionary
+#
+#enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
+var role: GamePeer.Role
 
-enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
+#var is_server: bool
 
 var time_start_msec: int
 var time_ready_msec: int
 
-const DEFAULT_PORT = 30012 # unfa subs on YT at 2024-08-25 19:07 CET
+#const DEFAULT_PORT = 30012 # unfa subs on YT at 2024-08-25 19:07 CET
 
-var multiplayer_peer: MultiplayerPeer # default should be OfflineMultiplayerPeer
-var role: Role
+#var multiplayer_peer: MultiplayerPeer # default should be OfflineMultiplayerPeer
 
 var map_path: String = ""
 var map: Map
 
+var game_config: GameConfig
 var game_state: Dictionary
 var players: Dictionary
 
@@ -26,33 +29,42 @@ var characters_root: Node3D
 ### LIFE CYCLE
 
 
-func _init(_role: Role, params: Dictionary):
-	role = _role
-	time_start_msec = Time.get_ticks_msec()
-	match _role:
-		Role.SINGLE:
-			multiplayer_peer = OfflineMultiplayerPeer.new()
-			assert(params.map_path is String, "Can't start a Single game: no map path provided")
-			map_path = params.map_path as String
-			load_and_spawn_map()
-		Role.CLIENT:
-			multiplayer_peer = ENetMultiplayerPeer.new()
-			multiplayer_peer.create_client(params.server_addr, params.port)
-		Role.SERVER:
-			multiplayer_peer = ENetMultiplayerPeer.new()
-			assert(params.map_path is String, "Can't start a game Server: no map path provided")
-			map_path = params.map_path  as String
-			multiplayer_peer.create_server(params.port)
-			load_and_spawn_map()
-		Role.DEDICATED_SERVER:
-			multiplayer_peer = ENetMultiplayerPeer.new()
-			assert(params.map_path is String, "Can't start a dedicated game Server: no map path provided")
-			map_path = params.map_path  as String
-			load_and_spawn_map()
-		_:
-			assert(false, "Game created with unknown role")
+func _init(game_config: GameConfig):
+	self.game_config = game_config
 
-	process_mode = Node.PROCESS_MODE_ALWAYS
+
+#func _init(_role: Role, game_config: GameConfig):
+	#self.game_config = game_config
+	#role = _role
+	#time_start_msec = Time.get_ticks_msec()
+	#match _role:
+		#Role.SINGLE:
+			#is_server = true
+			#multiplayer_peer = OfflineMultiplayerPeer.new()
+			#assert(params.map_path is String, "Can't start a Single game: no map path provided")
+			#map_path = params.map_path as String
+			#load_and_spawn_map()
+		#Role.CLIENT:
+			#is_server = false
+			#multiplayer_peer = ENetMultiplayerPeer.new()
+			#multiplayer_peer.create_client(params.server_addr, params.port)
+		#Role.SERVER:
+			#is_server = true
+			#multiplayer_peer = ENetMultiplayerPeer.new()
+			#assert(params.map_path is String, "Can't start a game Server: no map path provided")
+			#map_path = params.map_path  as String
+			#multiplayer_peer.create_server(params.port)
+			#load_and_spawn_map()
+		#Role.DEDICATED_SERVER:
+			#is_server = true
+			#multiplayer_peer = ENetMultiplayerPeer.new()
+			#assert(params.map_path is String, "Can't start a dedicated game Server: no map path provided")
+			#map_path = params.map_path  as String
+			#load_and_spawn_map()
+		#_:
+			#assert(false, "Game created with unknown role")
+#
+	#process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 ### METHODS

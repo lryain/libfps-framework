@@ -1,6 +1,8 @@
 [gd_scene load_steps=2 format=3 uid="uid://mrvlpxyv4t4i"]
 
-[ext_resource type="Script" path="res://system/networking/server/server.gd" id="1_ed8ut"]
+[ext_resource type="Script" uid="uid://bisn7bd572xj" path="res://addons/liblast_framework/network/server/server.gd" id="1_ed8ut"]
 
 [node name="Server" type="SubViewport"]
 script = ExtResource("1_ed8ut")
+port = null
+server_name = null

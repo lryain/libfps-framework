@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ccma0h434t544"]
 
-[ext_resource type="Script" path="res://system/networking/client/client.gd" id="1_nr8d8"]
+[ext_resource type="Script" uid="uid://djc0xj80b864g" path="res://addons/liblast_framework/network/client/client.gd" id="1_nr8d8"]
 
 [node name="Client" type="SubViewport"]
 own_world_3d = true

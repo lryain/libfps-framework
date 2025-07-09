@@ -1,4 +1,4 @@
-class_name Client extends Node
+class_name Client extends GamePeer
 
 const SUPPORTED_PROTOCOL_VERSION : int = 1
 
@@ -6,15 +6,15 @@ const SUPPORTED_PROTOCOL_VERSION : int = 1
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
 @export var client_name : String = "default"
 
-@export var spatial_origin_position : Vector3
+#@export var spatial_origin_position : Vector3
 
 var game_state_scene_path := "res://system/game/game_state.tscn"
-var game_state_scene : PackedScene
-var game_state : Node
+var game_state_scene: PackedScene
+var game_state: Node
 #var game_config : GameConfig
 
-var custom_multiplayer : MultiplayerAPI
-var peer : ENetMultiplayerPeer
+var custom_multiplayer: MultiplayerAPI
+var peer: ENetMultiplayerPeer
 
 
 # lower FPS to save resources when a game client is not actively viewed
@@ -31,11 +31,15 @@ var peer : ENetMultiplayerPeer
 			#Engine.max_fps  = 60
 
 
+func _init(host_address: String, port: int):
+	pass
+
+
 func spawn_client_game_state() -> void:
 	game_state_scene = load(game_state_scene_path)
 	game_state = game_state_scene.instantiate()
-	game_state.is_server = false # we're the client
-	game_state.spatial_origin_position = spatial_origin_position
+	#game_state.is_server = false # we're the client
+	#game_state.spatial_origin_position = spatial_origin_position
 	self.add_child(game_state)
 
 

@@ -1,7 +1,7 @@
 class_name Trigger
 extends Node
 
-@onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
+@onready var debug_indicator: DebugIndicator = get_node_or_null("DebugIndicator")
 
 var parent_zone : Zone
 
@@ -10,10 +10,10 @@ var parent_zone : Zone
 	set(value):
 		active = value
 		#print("Trigger state ", active)
-		
+
 		for i in target_entities:
 			i.set(&"active", active)
-		
+
 		if not debug_indicator:
 			return
 		debug_indicator.label_text = "Trigger active: %s" % str(active)
@@ -43,10 +43,10 @@ func _ready():
 		return
 	debug_indicator.global_position = get_parent().global_position + Vector3.DOWN * 1.0
 	debug_indicator.label_text = "Trigger"
-	
+
 	parent_zone = get_parent() as Zone
 	if not parent_zone:
 		return
-	
+
 	parent_zone.body_entered.connect(activate)
 	parent_zone.body_exited.connect(deactivate)
