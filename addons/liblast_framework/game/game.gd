@@ -2,6 +2,8 @@
 class_name Game # session? game is underneath?
 extends Node
 
+signal game_ready
+
 #var services : Dictionary
 #
 #enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
@@ -16,7 +18,7 @@ var time_ready_msec: int
 
 #var multiplayer_peer: MultiplayerPeer # default should be OfflineMultiplayerPeer
 
-var map_path: String = ""
+#var map_path: String = ""
 var map: Map
 
 var game_config: GameConfig
@@ -29,8 +31,9 @@ var characters_root: Node3D
 ### LIFE CYCLE
 
 
-func _init(game_config: GameConfig):
+func _init(game_config: GameConfig, role: GamePeer.Role):
 	self.game_config = game_config
+	self.role = role
 
 
 #func _init(_role: Role, game_config: GameConfig):
@@ -82,12 +85,14 @@ func load_and_spawn_map():
 	map_loader.role = role
 	add_child(map_loader)
 	#ScreenFade.set_color(Color.BLACK)
-	await map_loader.ready
-	map_loader.start(map_path)
+	if not map_loader.is_node_ready():
+		await map_loader.ready
+	map_loader.start(game_config.map_path)
 	await map_loader.finished
 
 	await prepare_characters_root()
 
+	game_ready.emit()
 	var character = await spawn_character()
 	Logger.log("Game: spawned player character: %s" % str(character), Logger.MessageType.INFO)
 
@@ -121,13 +126,13 @@ func spawn_character(owner_pid: int = 1) -> Character:
 
 func leave(reason: String):
 	match role:
-		Role.SINGLE: # TODO
+		GamePeer.Role.SINGLE: # TODO
 			Logger.log("Stopping single-player game", Logger.MessageType.INFO)
-		Role.CLIENT: # TODO
+		GamePeer.Role.CLIENT: # TODO
 			Logger.log("Disconnecting from server", Logger.MessageType.INFO)
-		Role.SERVER: # TODO
+		GamePeer.Role.SERVER: # TODO
 			Logger.log("Disconnecting all clients and stopping server", Logger.MessageType.INFO)
-		Role.DEDICATED_SERVER: # TODO
+		GamePeer.Role.DEDICATED_SERVER: # TODO
 			Logger.log("Disconnecting all clients and stopping dedicated server", Logger.MessageType.INFO)
 
 	if not reason.is_empty():

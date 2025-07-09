@@ -151,22 +151,24 @@ func command_quit(arg = "") -> bool:
 	else:
 		return false
 
-func command_join(addr: String = "localhost", port: int = Game.DEFAULT_PORT) -> Variant:
+func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT) -> Variant:
 	if current_game:
 		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
 		return false
 
-	var game = Game.new(Game.Role.CLIENT, {
-		"server_addr" : addr,
-		"port" : port,
-		})
+	return false # TODO temporary
 
-	game.name = "RemoteGame"
-	game.services = services
-	get_tree().root.add_child(game)
-	current_game = game
-	return game
+	#var game = Game.new(Game.Role.CLIENT, {
+		#"server_addr" : addr,
+		#"port" : port,
+		#})
+#
+	#game.name = "RemoteGame"
+	#game.services = services
+	#get_tree().root.add_child(game)
+	#current_game = game
+	#return game
 
 
 func command_play(what: String) -> Variant:
@@ -175,15 +177,17 @@ func command_play(what: String) -> Variant:
 				Logger.MessageType.WARNING)
 		return false
 
-	var game = Game.new(Game.Role.SINGLE, {
-		"map_path" : find_map_path_from_string(what),
-		})
+	return false # TODO temporary
 
-	game.name = "SinglePlayerGame"
-	game.services = services
-	get_tree().root.add_child(game)
-	current_game = game
-	return game
+	#var game = Game.new(Game.Role.SINGLE, {
+		#"map_path" : find_map_path_from_string(what),
+		#})
+#
+	#game.name = "SinglePlayerGame"
+	#game.services = services
+	#get_tree().root.add_child(game)
+	#current_game = game
+	#return game
 
 
 func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
@@ -195,13 +199,11 @@ func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
 	var game_config = GameConfig.new()
 	game_config.map_path = find_map_path_from_string(what)
 	game_config.game_name = "Local Game"
-	game_config.server_name = "Liblast Framework Game Server"
 
-	var server = Server.new(address, port, game_config)
+	var server = Server.new(port, game_config, "Liblast Framework Game Server", GamePeer.Role.SERVER)
+	server.name = "Server"
 	server.services = services
 	get_tree().root.add_child(server)
-	#var game = Game.new(Game.Role.SERVER, game_config)
-
 	return server
 
 

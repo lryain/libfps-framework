@@ -17,7 +17,7 @@ enum MapLoadingState {
 var map: Map
 
 var _map_path: String
-var role: Game.Role
+var role: GamePeer.Role
 
 var loading_screen_scene_path: String = "res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn"
 var loading_screen: Node
@@ -74,7 +74,7 @@ func map_name_from_path(path: String) -> String:
 
 func start(map_path: String):
 	_map_path = map_path
-	var role_str = str(Game.Role.keys()[role]).capitalize()
+	var role_str = str(GamePeer.Role.keys()[role]).capitalize()
 	loading_screen.set_destination_string(role_str + " · " + map_name_from_path(map_path))
 	loading_screen.set_loading_description_string("initializing")
 

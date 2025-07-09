@@ -2,12 +2,16 @@ class_name Server extends GamePeer
 
 var server_name: String = "Default Liblast Framework Server"
 
-func _init(port, game_config: GameConfig):
+func _init(port, game_config: GameConfig, server_name: String, role: Role):
 	self.port = port
 	self.game_config = game_config
 	is_server = true
+	self.server_name = server_name
+	self.role = role
+
+
+func _ready() -> void:
 	_create_server()
-	#server_name = game_config.game_name
 
 
 func _create_server(network_peer := ENetMultiplayerPeer.new()):
@@ -28,7 +32,7 @@ func _create_server(network_peer := ENetMultiplayerPeer.new()):
 		_spawn_server_game()
 	else:
 		push_warning("No valid game config provided. Cannot spawn game_state. Unless this is a test, this is incorrect behavior.")
-	Logger.log("Spawned GameState", Logger.MessageType.SUCCESS)
+	Logger.log("Spawned Game", Logger.MessageType.SUCCESS)
 	#print("OK")
 
 
@@ -46,13 +50,15 @@ func _destroy_server():
 func _spawn_server_game() -> void:
 	#game_scene = load(game_state_scene_path)
 	#game = game_state_scene.instantiate()
-	game = Game.new(game_config)
+	game = Game.new(game_config, role)
+	game.name = "Game"
 	services.Commands.current_game = game
 	#game.is_server = true # we're the server
 	game.game_config = game_config
-	game.map_ready.connect(func(): game_ready = true)
+	game.game_ready.connect(func(): game_ready = true)
 	self.add_child(game)
-	#game.load_map()
+	#await game.ready
+	game.load_and_spawn_map()
 
 
 ## peers use this to request joing the game
