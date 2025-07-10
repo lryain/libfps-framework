@@ -1,8 +1,9 @@
-[gd_scene load_steps=31 format=3 uid="uid://xbk02oadpiia"]
+[gd_scene load_steps=32 format=3 uid="uid://xbk02oadpiia"]
 
 [ext_resource type="Script" uid="uid://do0hvp3t1e2sw" path="res://addons/liblast_framework/gui/loading_screen/loading_screen.gd" id="1_04xxe"]
 [ext_resource type="Material" uid="uid://c8qe0qgcv8uf3" path="res://addons/liblast_framework/gui/loading_screen/warped_glow_effect_material.tres" id="2_lw0dq"]
 [ext_resource type="Shader" uid="uid://pmonffh8vrui" path="res://addons/liblast_framework/gui/loading_screen/loading_screen_animation_postprocess_shader.tres" id="2_ybijp"]
+[ext_resource type="Theme" uid="uid://day466d6yrv6o" path="res://addons/liblast_framework/gui/console/console_theme.tres" id="4_ywmkb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ywmkb"]
 shader = ExtResource("2_ybijp")
@@ -656,6 +657,8 @@ process_mode = 3
 layer = 5
 script = ExtResource("1_04xxe")
 loading_stages_colors = Array[Color]([Color(0.148438, 0.148438, 0.148438, 1), Color(0.609375, 0.0693353, 0, 1), Color(1, 0.462068, 0, 1), Color(1, 0.601418, 0, 1), Color(0.890625, 0.748125, 0, 1), Color(0.660461, 0.90625, 0, 1), Color(0.0351332, 0.902344, 0.642281, 1), Color(0.16551, 0.578391, 0.875, 1), Color(0.84375, 0.84375, 0.84375, 1)])
+metadata/_edit_vertical_guides_ = [576.0]
+metadata/_edit_horizontal_guides_ = [320.0]
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 8
@@ -858,17 +861,17 @@ unique_name_in_owner = true
 modulate = Color(1, 0.6, 0, 1)
 self_modulate = Color(1, 1, 1, 0.6)
 material = SubResource("CanvasItemMaterial_lw0dq")
-anchors_preset = 12
-anchor_top = 1.0
+custom_minimum_size = Vector2(64, 8)
+anchors_preset = -1
+anchor_top = 0.753
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 287.0
-offset_top = -180.0
-offset_right = -241.0
-offset_bottom = -144.0
+anchor_bottom = 0.79
+offset_left = 128.0
+offset_top = 0.0559998
+offset_right = -128.0
+offset_bottom = -15.92
 grow_horizontal = 2
 grow_vertical = 0
-pivot_offset = Vector2(200, 6)
 size_flags_horizontal = 4
 theme_override_styles/background = SubResource("StyleBoxFlat_lw0dq")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ybijp")
@@ -879,24 +882,27 @@ show_percentage = false
 
 [node name="LoadingLabel" type="RichTextLabel" parent="."]
 modulate = Color(1, 1, 1, 0.497)
-anchors_preset = 10
+anchors_preset = -1
 anchor_right = 1.0
-offset_bottom = 198.0
+anchor_bottom = 0.321
+offset_bottom = -0.00801086
 grow_horizontal = 2
+grow_vertical = 0
 theme_override_font_sizes/bold_italics_font_size = 48
 bbcode_enabled = true
 text = "[center][b][i]LOADING..."
 fit_content = true
 scroll_active = false
+shortcut_keys_enabled = false
 vertical_alignment = 2
 
 [node name="DestinationLabel" type="RichTextLabel" parent="."]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.497)
-anchors_preset = 10
+anchors_preset = -1
 anchor_right = 1.0
-offset_top = 198.0
-offset_bottom = 258.0
+anchor_bottom = 0.395
+offset_bottom = 2.03999
 grow_horizontal = 2
 theme_override_font_sizes/bold_italics_font_size = 24
 theme_override_font_sizes/normal_font_size = 22
@@ -904,18 +910,18 @@ bbcode_enabled = true
 text = "map name here"
 fit_content = true
 scroll_active = false
+shortcut_keys_enabled = false
 horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="LoadingDescriptionLabel" type="RichTextLabel" parent="."]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.497)
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = -1
+anchor_top = 0.84
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -145.0
-offset_bottom = -85.0
+offset_top = -4.32001
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -923,5 +929,31 @@ bbcode_enabled = true
 text = "loading progress description here"
 fit_content = true
 scroll_active = false
+shortcut_keys_enabled = false
 horizontal_alignment = 1
-vertical_alignment = 2
+
+[node name="ConsoleLogLastLine" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.497)
+anchors_preset = -1
+anchor_top = 0.84
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 31.68
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_ywmkb")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/mono_font_size = 12
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+bbcode_enabled = true
+text = "very verbose progress text here"
+fit_content = true
+scroll_active = false
+shortcut_keys_enabled = false
+horizontal_alignment = 1

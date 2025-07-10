@@ -71,11 +71,15 @@ func _set_progress_bar_color_from_stage():
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_animation_last_frame_update_time += delta
-	if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
-		_animation_last_frame_update_time -= 1.0 / animation_target_framerate
-		%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	#%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	#_animation_last_frame_update_time += delta
+	#if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
+		#_animation_last_frame_update_time -= 1.0 / animation_target_framerate
+		#%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+	%ConsoleLogLastLine.clear()
+	%ConsoleLogLastLine.push_mono()
+	%ConsoleLogLastLine.append_text(Logger._log_history.back()['styled_message'])
 
 
 func finish():

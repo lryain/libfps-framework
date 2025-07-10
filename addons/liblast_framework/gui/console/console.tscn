@@ -1,8 +1,9 @@
-[gd_scene load_steps=17 format=3 uid="uid://ci48gsgaoaikq"]
+[gd_scene load_steps=14 format=3 uid="uid://ci48gsgaoaikq"]
 
 [ext_resource type="Script" uid="uid://ummrvbpvlqb0" path="res://addons/liblast_framework/gui/console/console_input.gd" id="1_n78m8"]
 [ext_resource type="Script" uid="uid://kaar05cqrsun" path="res://addons/liblast_framework/gui/console/console.gd" id="1_ueenm"]
 [ext_resource type="Script" uid="uid://b3lv7ymrh7uqj" path="res://addons/liblast_framework/gui/console/log.gd" id="2_vj5va"]
+[ext_resource type="Theme" uid="uid://day466d6yrv6o" path="res://addons/liblast_framework/gui/console/console_theme.tres" id="3_1oaha"]
 [ext_resource type="Shader" uid="uid://bmedj25gr61th" path="res://addons/liblast_framework/gui/console/background_shader.tres" id="3_ark3m"]
 [ext_resource type="Script" uid="uid://d1xbgimt8la2b" path="res://addons/liblast_framework/core/services/logger/native_log.gd" id="3_xhy57"]
 [ext_resource type="Script" uid="uid://cttgxavwfbnoy" path="res://addons/liblast_framework/gui/console/internal_log.gd" id="5_ark3m"]
@@ -39,24 +40,6 @@ frequency = 0.627
 width = 128
 height = 128
 noise = SubResource("FastNoiseLite_ark3m")
-
-[sub_resource type="SystemFont" id="SystemFont_jawl8"]
-font_names = PackedStringArray("Monospace")
-subpixel_positioning = 0
-
-[sub_resource type="FontVariation" id="FontVariation_ark3m"]
-base_font = SubResource("SystemFont_jawl8")
-variation_embolden = 0.28
-variation_transform = Transform2D(1, 0.25, 0, 1, 0, 0)
-
-[sub_resource type="FontVariation" id="FontVariation_1oaha"]
-base_font = SubResource("SystemFont_jawl8")
-variation_embolden = 0.75
-variation_transform = Transform2D(1, 0.25, 0, 1, 0, 0)
-
-[sub_resource type="FontVariation" id="FontVariation_pilnf"]
-base_font = SubResource("SystemFont_jawl8")
-variation_embolden = 0.75
 
 [sub_resource type="SystemFont" id="SystemFont_ark3m"]
 font_names = PackedStringArray("Monospace")
@@ -102,19 +85,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 focus_mode = 2
 mouse_default_cursor_shape = 1
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.52549)
-theme_override_constants/text_highlight_v_padding = 0
-theme_override_constants/text_highlight_h_padding = 0
-theme_override_constants/outline_size = 1
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_outline_size = 1
-theme_override_constants/line_separation = 0
-theme_override_fonts/normal_font = SubResource("SystemFont_jawl8")
-theme_override_fonts/italics_font = SubResource("FontVariation_ark3m")
-theme_override_fonts/bold_italics_font = SubResource("FontVariation_1oaha")
-theme_override_fonts/bold_font = SubResource("FontVariation_pilnf")
+theme = ExtResource("3_1oaha")
 bbcode_enabled = true
 scroll_following = true
 context_menu_enabled = true
