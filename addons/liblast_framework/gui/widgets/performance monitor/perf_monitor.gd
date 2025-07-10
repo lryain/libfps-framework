@@ -22,6 +22,7 @@ func _ready() -> void:
 	enabled_cvr = CVarRef.new("debug.performance_monitor", null, false)
 	enabled_cvr.link_property(self, &"enabled")
 	self.visible = enabled
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _set_enabled(value: bool):

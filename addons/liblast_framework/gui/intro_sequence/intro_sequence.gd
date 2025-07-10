@@ -16,7 +16,6 @@ func start() -> void:
 	# the line below would be required if that wasn't the case
 	# otherwise, the intro screen would never give way
 	#%AnimationPlayer.animation_finished.connect(finish)
-	ScreenFade.fade_in(0) # necessary to prepare for an incoming fade out
 	%AnimationPlayer.play(&"intro")
 
 

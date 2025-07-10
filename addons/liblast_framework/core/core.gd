@@ -33,6 +33,8 @@ var cvar_overrides: Dictionary[String, Variant]
 
 var skip_intro_sequence: bool = false
 
+var command_text: String
+
 
 func _init() -> void:
 	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
@@ -80,7 +82,7 @@ func _init() -> void:
 
 	await ready
 
-	process_commandline_arguments()
+	command_text = await process_commandline_arguments()
 
 	if not cvar_overrides.is_empty():
 		Logger.log("applying CVar overrides...", Logger.MessageType.INFO)
@@ -93,15 +95,21 @@ func _init() -> void:
 
 	if not skip_intro_sequence:
 		Logger.log("instantiating intro sequence...", Logger.MessageType.INFO)
+		ScreenFade.fade_in(0) # intro needs to start from an "open" state
 		await spawn_intro_sequence()
 		Logger.log("intro sequence finished...", Logger.MessageType.INFO)
+	else:
+		ScreenFade.fade_out(0) # necessary to prepare for an incoming fade out
 
 	spawn_gui()
 
-	if not skip_intro_sequence:
+	#if not skip_intro_sequence:
 		# the color of this fade is not going to be applied anyway
-		ScreenFade.fade_in(1, Color.BLACK, func(): pass, "core fade IN after intro is over")
-
+	
+	if not command_text.is_empty():
+		Commands.run_command_from_string(command_text)
+	else:
+		ScreenFade.fade_in(0.25, Color.BLACK, func(): pass, "core fade IN after intro is over")
 
 func spawn_intro_sequence() -> void:
 	var intro_sequence = ResourceLoader.load("res://addons/liblast_framework/gui/intro_sequence/intro_sequence.tscn").instantiate()
@@ -213,4 +221,5 @@ func process_commandline_arguments():
 		await get_tree().process_frame
 		get_window().title = window_title
 
-	Commands.run_command_from_string(command + " " + command_arg)
+	
+	return (command + " " + command_arg).strip_edges()

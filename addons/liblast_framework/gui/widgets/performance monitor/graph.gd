@@ -16,6 +16,7 @@ var _canvas_item: RID
 func _init() -> void:
 	_canvas_item = RenderingServer.canvas_item_create()
 	RenderingServer.canvas_item_set_parent(_canvas_item, self.get_canvas_item())
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func val_to_color(value: float) -> Color:
