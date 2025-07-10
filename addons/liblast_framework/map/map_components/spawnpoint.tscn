@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://ue4idqh0g4n7"]
+[gd_scene load_steps=9 format=3 uid="uid://ue4idqh0g4n7"]
 
 [ext_resource type="Script" uid="uid://bne1nikwh32gs" path="res://addons/liblast_framework/map/map_components/spawnpoint.gd" id="1_8uk8s"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="2_5u1gn"]
-[ext_resource type="Material" uid="uid://dx7hje5x28pl" path="res://addons/liblast_framework/map/map_components/spwanpoint_material.tres" id="2_vl2li"]
+[ext_resource type="Material" uid="uid://dv1w0rc5c8imw" path="res://addons/liblast_framework/map/map_components/spawnpoint_pass2_material.tres" id="2_gue6c"]
+[ext_resource type="Material" uid="uid://dx7hje5x28pl" path="res://addons/liblast_framework/map/map_components/spawnpoint_material.tres" id="2_vl2li"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="3_5u1gn"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_gue6c"]
@@ -33,6 +34,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Capsule" type="MeshInstance3D" parent="Gizmo"]
 layers = 524288
+material_overlay = ExtResource("2_gue6c")
+cast_shadow = 0
 mesh = SubResource("CapsuleMesh_gue6c")
 skeleton = NodePath("../..")
 metadata/_edit_lock_ = true
@@ -40,12 +43,19 @@ metadata/_edit_lock_ = true
 [node name="Arrow" type="MeshInstance3D" parent="Gizmo"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, -0.00283432, -0.863297, 0.0663898)
 layers = 524288
+material_overlay = ExtResource("2_gue6c")
+cast_shadow = 0
 mesh = SubResource("TextMesh_s6d3x")
 skeleton = NodePath("../..")
 metadata/_edit_lock_ = true
 
 [node name="DebugIndicator" parent="." instance=ExtResource("2_5u1gn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.799254, 0)
+property_name = &"label"
+update_frequency = 1
+
+[node name="DebugIndicator3" parent="." instance=ExtResource("2_5u1gn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74925, 0)
 property_name = &"is_available"
 
 [node name="DebugIndicator2" parent="." instance=ExtResource("2_5u1gn")]

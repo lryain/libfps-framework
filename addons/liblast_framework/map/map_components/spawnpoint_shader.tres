@@ -39,7 +39,7 @@ default_input_values = [0, 0.5, 1, 0.0]
 
 [resource]
 code = "shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_lambert, specular_schlick_ggx, depth_test_disabled, unshaded, shadows_disabled, fog_disabled;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_lambert, specular_disabled, unshaded, shadows_disabled, ambient_light_disabled, alpha_to_coverage, fog_disabled;
 
 
 
@@ -101,11 +101,13 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-749, -70)
+graph_offset = Vector2(-769.484, -267.599)
 modes/cull = 2
-flags/depth_test_disabled = true
+modes/specular = 2
 flags/unshaded = true
 flags/shadows_disabled = true
+flags/ambient_light_disabled = true
+flags/alpha_to_coverage = true
 flags/fog_disabled = true
 nodes/fragment/0/position = Vector2(80, 60)
 nodes/fragment/2/node = SubResource("VisualShaderNodeFresnel_xs8oo")

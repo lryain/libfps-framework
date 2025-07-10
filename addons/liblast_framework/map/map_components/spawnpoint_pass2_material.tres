@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dv1w0rc5c8imw"]
+
+[ext_resource type="Shader" uid="uid://dybrc41rpnkih" path="res://addons/liblast_framework/map/map_components/spawnpoint_pass2_shader.tres" id="1_qss71"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qss71")
+shader_parameter/Fresnel_Power = 8.0

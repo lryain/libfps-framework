@@ -1,0 +1,215 @@
+[gd_resource type="VisualShader" load_steps=23 format=3 uid="uid://dybrc41rpnkih"]
+
+[sub_resource type="VisualShaderNodeDotProduct" id="VisualShaderNodeDotProduct_vfjnu"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0, 1, 0)]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_815yu"]
+input_name = "normal"
+
+[sub_resource type="VisualShaderNodeTransformVecMult" id="VisualShaderNodeTransformVecMult_wuv7p"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_nclgg"]
+input_name = "inv_view_matrix"
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_vfjnu"]
+function = 12
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_bif5a"]
+parameter_name = "Fresnel_Power"
+hint = 1
+min = 1.0
+max = 32.0
+default_value_enabled = true
+default_value = 4.0
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_bif5a"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeFresnel" id="VisualShaderNodeFresnel_xs8oo"]
+default_input_values = [2, false, 3, 3.0]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_eccdc"]
+constant = 1.0
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_823oi"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(1, 1), 2, Vector2(0, 0)]
+op_type = 1
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_iuso1"]
+constant = 0.5
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_2ngop"]
+operator = 6
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_3pn6j"]
+default_input_values = [0, 0.0, 1, 0.25]
+operator = 2
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_bif5a"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(0, 0, 0)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_eccdc"]
+constant = Color(1, 0.823701, 0, 1)
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_823oi"]
+default_input_values = [0, 0.0, 1, 0.0, 2, 0.5]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_7u2ac"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_i46wy"]
+output_port_for_preview = 0
+constant = 1.0
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_8n4xa"]
+default_input_values = [0, 0.0, 1, 3.0, 2, 0.05]
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_4p2ku"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_4nq4f"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 3
+
+[sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_i3oq3"]
+default_input_values = [0, 0.5, 1, 0.0]
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_lambert, specular_disabled, depth_test_disabled, unshaded, shadows_disabled, ambient_light_disabled, alpha_to_coverage, fog_disabled;
+
+uniform float Fresnel_Power : hint_range(1.0, 32.0) = 4.0;
+
+
+
+void fragment() {
+// Input:13
+	mat4 n_out13p0 = INV_VIEW_MATRIX;
+
+
+// Input:11
+	vec3 n_out11p0 = NORMAL;
+
+
+// TransformVectorMult:12
+	vec3 n_out12p0 = (n_out13p0 * vec4(n_out11p0, 0.0)).xyz;
+
+
+// DotProduct:10
+	vec3 n_in10p1 = vec3(0.00000, 1.00000, 0.00000);
+	float n_out10p0 = dot(n_out12p0, n_in10p1);
+
+
+// FloatFunc:17
+	float n_out17p0 = abs(n_out10p0);
+
+
+// Step:9
+	float n_in9p0 = 0.50000;
+	float n_out9p0 = step(n_in9p0, n_out17p0);
+
+
+// Mix:8
+	vec3 n_in8p0 = vec3(0.00000, 0.00000, 0.00000);
+	vec3 n_in8p1 = vec3(1.00000, 1.00000, 1.00000);
+	vec3 n_out8p0 = mix(n_in8p0, n_in8p1, vec3(n_out9p0));
+
+
+// FloatOp:24
+	float n_in24p1 = 0.25000;
+	float n_out24p0 = n_out9p0 * n_in24p1;
+
+
+// FloatParameter:18
+	float n_out18p0 = Fresnel_Power;
+
+
+// Fresnel:2
+	float n_out2p0 = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), n_out18p0);
+
+
+// MultiplyAdd:6
+	float n_in6p1 = 3.00000;
+	float n_in6p2 = 0.05000;
+	float n_out6p0 = fma(n_out2p0, n_in6p1, n_in6p2);
+
+
+// Clamp:7
+	float n_in7p1 = 0.00000;
+	float n_in7p2 = 1.00000;
+	float n_out7p0 = clamp(n_out6p0, n_in7p1, n_in7p2);
+
+
+// FloatOp:23
+	float n_out23p0 = max(n_out24p0, n_out7p0);
+
+
+// Clamp:27
+	float n_in27p1 = 0.00000;
+	float n_in27p2 = 0.50000;
+	float n_out27p0 = clamp(n_out23p0, n_in27p1, n_in27p2);
+
+
+// Output:0
+	ALBEDO = n_out8p0;
+	ALPHA = n_out27p0;
+
+
+}
+"
+graph_offset = Vector2(-544.65, -135.873)
+modes/cull = 2
+modes/specular = 2
+flags/depth_test_disabled = true
+flags/unshaded = true
+flags/shadows_disabled = true
+flags/ambient_light_disabled = true
+flags/alpha_to_coverage = true
+flags/fog_disabled = true
+nodes/fragment/0/position = Vector2(240, -20)
+nodes/fragment/2/node = SubResource("VisualShaderNodeFresnel_xs8oo")
+nodes/fragment/2/position = Vector2(-1280, 200)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_7u2ac")
+nodes/fragment/3/position = Vector2(-800, 500)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatConstant_i46wy")
+nodes/fragment/4/position = Vector2(-860, 880)
+nodes/fragment/6/node = SubResource("VisualShaderNodeMultiplyAdd_8n4xa")
+nodes/fragment/6/position = Vector2(-900, 180)
+nodes/fragment/7/node = SubResource("VisualShaderNodeClamp_4p2ku")
+nodes/fragment/7/position = Vector2(-640, 180)
+nodes/fragment/8/node = SubResource("VisualShaderNodeMix_4nq4f")
+nodes/fragment/8/position = Vector2(-440, -300)
+nodes/fragment/9/node = SubResource("VisualShaderNodeStep_i3oq3")
+nodes/fragment/9/position = Vector2(-780, -340)
+nodes/fragment/10/node = SubResource("VisualShaderNodeDotProduct_vfjnu")
+nodes/fragment/10/position = Vector2(-1200, -360)
+nodes/fragment/11/node = SubResource("VisualShaderNodeInput_815yu")
+nodes/fragment/11/position = Vector2(-1820, -200)
+nodes/fragment/12/node = SubResource("VisualShaderNodeTransformVecMult_wuv7p")
+nodes/fragment/12/position = Vector2(-1440, -380)
+nodes/fragment/13/node = SubResource("VisualShaderNodeInput_nclgg")
+nodes/fragment/13/position = Vector2(-1840, -380)
+nodes/fragment/17/node = SubResource("VisualShaderNodeFloatFunc_vfjnu")
+nodes/fragment/17/position = Vector2(-980, -340)
+nodes/fragment/18/node = SubResource("VisualShaderNodeFloatParameter_bif5a")
+nodes/fragment/18/position = Vector2(-1762.65, 171.367)
+nodes/fragment/19/node = SubResource("VisualShaderNodeInput_bif5a")
+nodes/fragment/19/position = Vector2(-660, 700)
+nodes/fragment/20/node = SubResource("VisualShaderNodeFloatConstant_eccdc")
+nodes/fragment/20/position = Vector2(-360, 520)
+nodes/fragment/21/node = SubResource("VisualShaderNodeMultiplyAdd_823oi")
+nodes/fragment/21/position = Vector2(-375.056, 885.562)
+nodes/fragment/22/node = SubResource("VisualShaderNodeFloatConstant_iuso1")
+nodes/fragment/22/position = Vector2(-320, 740)
+nodes/fragment/23/node = SubResource("VisualShaderNodeFloatOp_2ngop")
+nodes/fragment/23/position = Vector2(-320, 60)
+nodes/fragment/24/node = SubResource("VisualShaderNodeFloatOp_3pn6j")
+nodes/fragment/24/position = Vector2(-580, -80)
+nodes/fragment/25/node = SubResource("VisualShaderNodeMultiplyAdd_bif5a")
+nodes/fragment/25/position = Vector2(-20, -380)
+nodes/fragment/26/node = SubResource("VisualShaderNodeColorConstant_eccdc")
+nodes/fragment/26/position = Vector2(-300, -460)
+nodes/fragment/27/node = SubResource("VisualShaderNodeClamp_823oi")
+nodes/fragment/27/position = Vector2(-80, 60)
+nodes/fragment/connections = PackedInt32Array(2, 0, 6, 0, 6, 0, 7, 0, 13, 0, 12, 0, 11, 0, 12, 1, 12, 0, 10, 0, 10, 0, 17, 0, 17, 0, 9, 1, 9, 0, 8, 2, 18, 0, 2, 3, 19, 0, 21, 2, 3, 0, 21, 0, 7, 0, 23, 1, 9, 0, 24, 0, 24, 0, 23, 0, 8, 0, 25, 0, 26, 0, 25, 1, 8, 0, 0, 0, 23, 0, 27, 0, 27, 0, 0, 1)
