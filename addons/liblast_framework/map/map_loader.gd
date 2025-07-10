@@ -176,7 +176,7 @@ func start(map_path: String):
 
 	#await get_tree().process_frame
 
-	#map_loading_state = MapLoadingState.READY
+	map_loading_state = MapLoadingState.READY
 
 	time_ready_msec = Time.get_ticks_msec()
 

@@ -59,6 +59,10 @@ func _spawn_server_game() -> void:
 	self.add_child(game)
 	#await game.ready
 	game.load_and_spawn_map()
+	await game.game_ready
+	
+	if role != GamePeer.Role.DEDICATED_SERVER:
+		game.spawn_character(0)
 
 
 ## peers use this to request joing the game

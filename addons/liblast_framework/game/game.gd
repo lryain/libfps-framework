@@ -88,13 +88,13 @@ func load_and_spawn_map():
 	if not map_loader.is_node_ready():
 		await map_loader.ready
 	map_loader.start(game_config.map_path)
-	await map_loader.finished
+	map = await map_loader.finished
 
 	await prepare_characters_root()
 
 	game_ready.emit()
-	var character = await spawn_character()
-	Logger.log("Game: spawned player character: %s" % str(character), Logger.MessageType.INFO)
+	#var character = await spawn_character()
+	#Logger.log("Game: spawned player character: %s" % str(character), Logger.MessageType.INFO)
 
 
 func prepare_characters_root():
@@ -118,7 +118,7 @@ func spawn_character(owner_pid: int = 1) -> Character:
 	ResourceLoader.load_threaded_request(res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
 	var char = ResourceLoader.load_threaded_get(res_path).instantiate()
 	characters_root.add_child(char)
-	await char.ready
+	#await char.ready
 	char.global_transform = map.get_spawn_transform()
 	#char.services = services
 	return char
