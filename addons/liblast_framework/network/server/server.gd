@@ -61,7 +61,7 @@ func _spawn_server_game() -> void:
 	randomize()
 
 	if role != GamePeer.Role.DEDICATED_SERVER:
-		game.spawn_character(0)
+		spawn_client_character()
 
 
 ## peers use this to request joing the game
@@ -69,7 +69,11 @@ func _spawn_server_game() -> void:
 func spawn_client_character() -> void:
 	if not multiplayer.is_server():
 		return
-	game.spawn_character(multiplayer.get_remote_sender_id())
+	var data = {
+		"owner_pid" = multiplayer.get_remote_sender_id(),
+		"spawn_transform" = game.map.get_spawn_transform(),
+	}
+	game.spawn_character(data)
 
 
 ## Simplest possible remote function.

@@ -58,12 +58,23 @@ func _init():
 	setup_control_signals()
 
 
+func set_current(current: bool):
+	if current:
+		camera.set_current(true)
+		camera.set_cull_mask_value(10, true) # Current World Model
+		#camera.get_cull_mask_value(10) # Current World Model
+		#%WorldModel.hide()
+		%ViewModel.show()
+	else:
+		camera.set_current(false)
+		camera.set_cull_mask_value(10, false) # Current World Model
+		#camera.get_cull_mask_value(10) # Current World Model
+		#%WorldModel.hide()
+		%ViewModel.hide()
+
+
 func _ready():
-	camera.set_current(true)
-	camera.set_cull_mask_value(10, 0) # Current World Model
-	camera.get_cull_mask_value(10) # Current World Model
-	#%WorldModel.hide()
-	%ViewModel.show()
+	pass
 
 
 func _input(event):
