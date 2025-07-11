@@ -48,19 +48,18 @@ func _destroy_server():
 
 
 func _spawn_server_game() -> void:
-	#game_scene = load(game_state_scene_path)
-	#game = game_state_scene.instantiate()
 	game = Game.new(game_config, role)
 	game.name = "Game"
 	services.Commands.current_game = game
-	#game.is_server = true # we're the server
 	game.game_config = game_config
 	game.game_ready.connect(func(): game_ready = true)
 	self.add_child(game)
-	#await game.ready
 	game.load_and_spawn_map()
 	await game.game_ready
-	
+
+	# ensure random seed is unique (will have impact on the character spawns)
+	randomize()
+
 	if role != GamePeer.Role.DEDICATED_SERVER:
 		game.spawn_character(0)
 
@@ -83,11 +82,11 @@ func send_message(message):
 
 
 ## SERVER SENDS AUTH QUERY
-func _on_client_authenticating(client_id : int):
+func _on_client_authenticating(client_id: int):
 	Logger.log(["Client %d authenticating!" % [client_id]], Logger.MessageType.QUESTION)
 
 	var dict : Dictionary = {
-		'protocol_name' = PROTOCOL_NAME,
+		'protocol' = PROTOCOL_NAME,
 		'protocol_version' = PROTOCOL_VERSION,
 		'server_name' = server_name,
 		'host_token' = "bruh im legit",
@@ -100,7 +99,7 @@ func _on_client_authenticating(client_id : int):
 	multiplayer.send_auth(client_id, buf)
 
 
-func _on_client_connected(client_id : int):
+func _on_client_connected(client_id: int):
 	Logger.log(["Client %d connected!" % [client_id]], Logger.MessageType.INFO)
 	send_message.rpc_id(client_id, "Welcome! Your client ID is " + str(client_id))
 	if is_instance_valid(game_config):
@@ -110,23 +109,23 @@ func _on_client_connected(client_id : int):
 		push_warning("Server spawned with no game_config. Skipping update to clients")
 
 
-func _on_client_auth_failed(client_id : int):
+func _on_client_auth_failed(client_id: int):
 	Logger.log(["Client %d auth failed!" % [client_id]], Logger.MessageType.ERROR)
 
 
 ## Server uses this to update clients
 @rpc("authority", "reliable", "call_remote")
-func update_game_config(_update : Dictionary):
+func update_game_config(update: Dictionary):
 	pass # on servers this is a placeholder
 
 
-func _on_client_disconnected(client_id : int):
+func _on_client_disconnected(client_id: int):
 	Logger.log(["Client %d disconnected!" % [client_id]], Logger.MessageType.INFO)
 	game.destroy_character(client_id)
 
 
 ## CIENT's REPLY RECIEVED
-func _auth_callback(client_id: int, buf : PackedByteArray):
+func _auth_callback(client_id: int, buf: PackedByteArray):
 	var dict: Dictionary = bytes_to_var(buf)
 	Logger.log(["_auth_callback recieved data ", str(dict), "from PID", client_id, "or", multiplayer.get_remote_sender_id()], Logger.MessageType.QUESTION)
 	if multiplayer is SceneMultiplayer:

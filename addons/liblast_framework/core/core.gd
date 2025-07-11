@@ -105,7 +105,7 @@ func _init() -> void:
 
 	#if not skip_intro_sequence:
 		# the color of this fade is not going to be applied anyway
-	
+
 	if not command_text.is_empty():
 		Commands.run_command_from_string(command_text)
 	else:
@@ -221,5 +221,5 @@ func process_commandline_arguments():
 		await get_tree().process_frame
 		get_window().title = window_title
 
-	
+
 	return (command + " " + command_arg).strip_edges()

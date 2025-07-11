@@ -29,8 +29,8 @@ func _ready():
 	debug_render_mode = CVarRef.new("debug.render_mode", null, RenderingServer.ViewportDebugDraw.VIEWPORT_DEBUG_DRAW_DISABLED)
 	debug_render_mode.setter = _set_debug_render_mode
 
-	for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
-		Logger.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Logger.MessageType.INFO)
+	#for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
+		#Logger.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Logger.MessageType.INFO)
 
 
 func _init():

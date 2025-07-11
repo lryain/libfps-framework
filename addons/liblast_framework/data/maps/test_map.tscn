@@ -190,3 +190,9 @@ connection = NodePath("..")
 
 [node name="Spawnpoint" parent="." instance=ExtResource("10_2hybl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.171344, 0, -9.16486)
+
+[node name="Spawnpoint2" parent="." instance=ExtResource("10_2hybl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28269, 0, -9.16486)
+
+[node name="Spawnpoint3" parent="." instance=ExtResource("10_2hybl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.87562, 0, -9.16486)

@@ -21,3 +21,10 @@ var game: Game
 var custom_multiplayer: MultiplayerAPI
 var peer: ENetMultiplayerPeer
 var game_ready := false
+
+var local_player_name: String
+var local_character: Character
+
+
+func _init() -> void:
+	pass

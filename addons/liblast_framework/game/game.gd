@@ -118,10 +118,19 @@ func spawn_character(owner_pid: int = 1) -> Character:
 	ResourceLoader.load_threaded_request(res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
 	var char = ResourceLoader.load_threaded_get(res_path).instantiate()
 	characters_root.add_child(char)
+	char.name = str(owner_pid)
+	char.set_multiplayer_authority(owner_pid)
 	#await char.ready
 	char.global_transform = map.get_spawn_transform()
 	#char.services = services
 	return char
+
+
+func destroy_character(owner_pid: int):
+	var char = characters_root.get_node_or_null(str(owner_pid))
+	if char is not Character:
+		return
+	char.queue_free()
 
 
 func leave(reason: String):

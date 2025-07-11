@@ -151,24 +151,20 @@ func command_quit(arg = "") -> bool:
 	else:
 		return false
 
+
 func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT) -> Variant:
 	if current_game:
 		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
 		return false
+	Logger.log("Creating a client and attempting connection to %s:%d" % [addr, port], Logger.MessageType.INFO)
 
-	return false # TODO temporary
-
-	#var game = Game.new(Game.Role.CLIENT, {
-		#"server_addr" : addr,
-		#"port" : port,
-		#})
-#
-	#game.name = "RemoteGame"
-	#game.services = services
-	#get_tree().root.add_child(game)
-	#current_game = game
-	#return game
+	var client = Client.new(addr, port)
+	client.name = "Server"
+	client.services = services
+	client.role = GamePeer.Role.CLIENT
+	get_tree().root.add_child(client)
+	return client
 
 
 func command_play(what: String) -> Variant:
@@ -195,6 +191,8 @@ func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
 		Logger.log("Cannot host a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
 		return false
+
+	Logger.log("Creating a server on map %s (port %d)" % [what, port], Logger.MessageType.INFO)
 
 	var game_config = GameConfig.new()
 	game_config.map_path = find_map_path_from_string(what)
