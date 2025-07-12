@@ -160,7 +160,7 @@ func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT)
 	Logger.log("Creating a client and attempting connection to %s:%d" % [addr, port], Logger.MessageType.INFO)
 
 	var client = Client.new(addr, port)
-	client.name = "Client"
+	client.name = "GamePeer"
 	client.services = services
 	client.role = GamePeer.Role.CLIENT
 	get_tree().root.add_child(client)
@@ -199,7 +199,7 @@ func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
 	game_config.game_name = "Local Game"
 
 	var server = Server.new(port, game_config, "Liblast Framework Game Server", GamePeer.Role.SERVER)
-	server.name = "Server"
+	server.name = "GamePeer"
 	server.services = services
 	get_tree().root.add_child(server)
 	return server
