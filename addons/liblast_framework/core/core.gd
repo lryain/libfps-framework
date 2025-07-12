@@ -150,6 +150,8 @@ func process_commandline_arguments():
 	var command_arg: String
 	var id: String
 
+	var last_cvar_override_idx: int
+
 	for arg in args:
 		match arg:
 			## WINDOW COMMANDS
@@ -193,9 +195,11 @@ func process_commandline_arguments():
 				Logger.instance_identifier = id
 				Logger.log("Setting instance identifier to [b]%s[/b] " % [id], Logger.MessageType.INFO)
 			"--cvar":
-				var cvar_override = args[args.find(arg) + 1] + " = " + args[args.find(arg) + 2] +\
-						"(%s)" % type_string(typeof(str_to_var(args[(args.find(arg) + 2)])))
-				cvar_overrides[args[args.find(arg) + 1]] = str_to_var(args[args.find(arg) + 2])
+				var arg_idx = args.find(arg, last_cvar_override_idx + 1) # keep track of how many overrides were defined
+				last_cvar_override_idx = arg_idx # we need this otherwise we'll just get stuck on the 1st --cvar argument
+				var cvar_override = args[arg_idx + 1] + " = " + args[arg_idx + 2] +\
+						" (%s)" % type_string(typeof(str_to_var(args[arg_idx + 2])))
+				cvar_overrides[args[arg_idx + 1]] = str_to_var(args[arg_idx + 2])
 				Logger.log("Registered CVar override: [b]%s[/b] " % [cvar_override], Logger.MessageType.INFO)
 			"--skip-intro":
 				skip_intro_sequence = true
