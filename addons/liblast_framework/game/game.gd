@@ -102,20 +102,20 @@ func load_and_spawn_map():
 
 func prepare_characters_root():
 	characters_root = Node3D.new()
+	self.add_child(characters_root)
 	characters_root.name = "Characters"
 	characters_root.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	character_spawner = MultiplayerSpawner.new()
+	self.add_child(character_spawner)
 	character_spawner.name = "CharacterSpawner"
 	character_spawner.add_spawnable_scene(character_res_path)
 	character_spawner.set_multiplayer_authority(1)
-	character_spawner.spawn_path = "Characters"
+	character_spawner.spawn_path = characters_root.get_path()
 	character_spawner.spawn_limit = game_config.player_limit
-	character_spawner.spawn_function = _spawn_character
+	#character_spawner.spawn_function = _spawn_character
 	character_spawner.process_mode = Node.PROCESS_MODE_ALWAYS
 
-	self.add_child(characters_root)
-	self.add_child(character_spawner)
 #
 	#spawn_light_checker(map)
 #
@@ -126,14 +126,10 @@ func prepare_characters_root():
 		await get_tree().process_frame
 
 
+#@rpc("authority", "call_remote", "reliable")
 func spawn_character(data: Dictionary):
-	character_spawner.spawn(data)
-
-
-func _spawn_character(data: Dictionary) -> Node:
+	#character_spawner.spawn(data)
 	Logger.log("_spawn_character called with data: " + var_to_str(data) + " on peer %d" % multiplayer.get_unique_id(), Logger.MessageType.INFO)
-	#if not is_node_ready():
-		#await ready
 	ResourceLoader.load_threaded_request(character_res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
 	var char_scene = ResourceLoader.load_threaded_get(character_res_path)
 	var char = char_scene.instantiate()
@@ -141,7 +137,19 @@ func _spawn_character(data: Dictionary) -> Node:
 	char.set_multiplayer_authority(data.owner_pid)
 	char.global_transform = data.spawn_transform
 	char.set_current(multiplayer.get_unique_id() == data.owner_pid)
-	return char
+	characters_root.add_child(char)
+
+
+#func _spawn_character(data: Dictionary) -> Node:
+	#Logger.log("_spawn_character called with data: " + var_to_str(data) + " on peer %d" % multiplayer.get_unique_id(), Logger.MessageType.INFO)
+	#ResourceLoader.load_threaded_request(character_res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
+	#var char_scene = ResourceLoader.load_threaded_get(character_res_path)
+	#var char = char_scene.instantiate()
+	#char.name = str(data.owner_pid)
+	#char.set_multiplayer_authority(data.owner_pid)
+	#char.global_transform = data.spawn_transform
+	#char.set_current(multiplayer.get_unique_id() == data.owner_pid)
+	#return char
 
 
 func destroy_character(owner_pid: int):
