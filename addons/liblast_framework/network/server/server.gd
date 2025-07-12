@@ -69,6 +69,10 @@ func _spawn_server_game() -> void:
 func spawn_client_character() -> void:
 	if not multiplayer.is_server():
 		return
+
+	if not is_instance_valid(game.map):
+		await game.game_ready
+
 	var data = {
 		"owner_pid" = multiplayer.get_remote_sender_id(),
 		"spawn_transform" = game.map.get_spawn_transform(),

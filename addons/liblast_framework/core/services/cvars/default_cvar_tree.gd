@@ -18,6 +18,12 @@ func _init():
 	var user = CVarDirectory.new(self, &"user", "user cvars",UUID.new(PackedByteArray([2])))
 	var server = CVarDirectory.new(self, &"server", "server cvars",UUID.new(PackedByteArray([3])))
 	var client = CVarDirectory.new(self, &"client", "client cvars",UUID.new(PackedByteArray([4])))
+
+	var flicker_suppression = CVarDirectory.new(self, &"flicker_suppression", "configuration of map loading process", UUID.new(PackedByteArray([4,1])))\
+	.with(CVar.new(&"enabled", true, "should the game use mitigations to remove flickering after a new game starts?", Variant.Type.TYPE_BOOL))
+
+	client.add(flicker_suppression)
+
 	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
 	var debug = CVarDirectory.new(self, &"debug", "debug cvars",UUID.new(PackedByteArray([7])))

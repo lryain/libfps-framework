@@ -93,6 +93,9 @@ func load_and_spawn_map():
 	map_loader.start(game_config.map_path)
 	map = await map_loader.finished
 
+	map.reparent(self)
+	map_loader.queue_free()
+
 	await prepare_characters_root()
 
 	game_ready.emit()

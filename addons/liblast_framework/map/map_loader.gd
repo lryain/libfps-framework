@@ -78,7 +78,6 @@ func start(map_path: String):
 	loading_screen.set_destination_string(role_str + " · " + map_name_from_path(map_path))
 	loading_screen.set_loading_description_string("initializing")
 
-
 	await ScreenFade.fade_out(0.1, Color.BLACK, func(): loading_screen.visible = true, "fade out before loading starts")
 	await ScreenFade.set_color(Color.BLACK)
 	ScreenFade.fade_in(0.5, Color.BLACK, func(): pass, "fade in after loading starts")
@@ -127,42 +126,48 @@ func start(map_path: String):
 	map.name = "Map"
 	get_tree().paused = true
 
-	map_loading_state = MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS
-	loading_screen.increment_loading_stage()
-	loading_screen.set_loading_description_string("initializing rendering")
-	if not loading_screen.is_node_ready():
-		await loading_screen.ready
-	loading_screen.subviewport.add_child(map)
+	if CVars.get_cvar_from_path("client.flicker_suppression.enabled").value == false:
+		add_child(map)
+	else:
+		if not loading_screen.is_node_ready():
+			await loading_screen.ready
 
-	flicker_suppresion_vp_texture = loading_screen.subviewport.get_texture()
+		loading_screen.increment_loading_stage()
 
-	fs_1st_pass_total_frames = 0
+		map_loading_state = MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS
+		loading_screen.set_loading_description_string("initializing rendering")
+		loading_screen.subviewport.add_child(map)
 
-	while map_loading_state != MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS:
-		await get_tree().process_frame
-		fs_1st_pass_total_frames += 1
+		flicker_suppresion_vp_texture = loading_screen.subviewport.get_texture()
 
-	loading_screen.increment_loading_stage()
-	loading_screen.set_loading_description_string("initializing lighting")
+		fs_1st_pass_total_frames = 0
 
-	loading_screen.subviewport.size = get_viewport().size
-	loading_screen.subviewport.scaling_3d_scale = 0.15
+		while map_loading_state != MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS:
+			await get_tree().process_frame
+			fs_1st_pass_total_frames += 1
 
-	flicker_suppresion_vp_texture = get_viewport().get_texture()
+		loading_screen.increment_loading_stage()
+		loading_screen.set_loading_description_string("initializing lighting")
 
-	fs_2nd_pass_total_frames = 0
+		loading_screen.subviewport.size = get_viewport().size
+		loading_screen.subviewport.scaling_3d_scale = 0.15
 
-	while map_loading_state != MapLoadingState.READY:
-		await get_tree().process_frame
-		fs_2nd_pass_total_frames += 1
+		flicker_suppresion_vp_texture = get_viewport().get_texture()
 
-	loading_screen.subviewport.remove_child(map)
-	loading_screen.subviewport.get_parent().hide()
-	add_child(map)
+		fs_2nd_pass_total_frames = 0
 
-	get_viewport().scaling_3d_scale = 1
+		while map_loading_state != MapLoadingState.READY:
+			await get_tree().process_frame
+			fs_2nd_pass_total_frames += 1
+
+		loading_screen.subviewport.remove_child(map)
+		loading_screen.subviewport.get_parent().hide()
+		add_child(map)
+
+		get_viewport().scaling_3d_scale = 1
 
 	#loading_screen.increment_loading_stage()
+	map_loading_state = MapLoadingState.READY
 	loading_screen.set_loading_description_string("finished")
 	loading_screen.progress = 1
 
@@ -176,7 +181,6 @@ func start(map_path: String):
 
 	#await get_tree().process_frame
 
-	map_loading_state = MapLoadingState.READY
 
 	time_ready_msec = Time.get_ticks_msec()
 
