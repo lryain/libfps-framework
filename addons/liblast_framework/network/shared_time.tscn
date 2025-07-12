@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://ca3odjx1t5deb"]
+
+[ext_resource type="Script" uid="uid://c08ecvjpjg515" path="res://addons/liblast_framework/network/shared_time.gd" id="1_q2s7e"]
+
+[sub_resource type="SystemFont" id="SystemFont_q2s7e"]
+font_names = PackedStringArray("Monospace")
+
+[sub_resource type="LabelSettings" id="LabelSettings_cfqoo"]
+font = SubResource("SystemFont_q2s7e")
+font_size = 48
+
+[node name="SharedTime" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q2s7e")
+
+[node name="SyncFlash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PingDisplay" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -519.0
+offset_top = -194.0
+offset_bottom = -127.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "0"
+label_settings = SubResource("LabelSettings_cfqoo")
+horizontal_alignment = 2
+
+[node name="TimeDisplay" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -519.0
+offset_top = -67.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "0"
+label_settings = SubResource("LabelSettings_cfqoo")
+horizontal_alignment = 2
+
+[node name="OffsetDisplay" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -519.0
+offset_top = -130.0
+offset_bottom = -63.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "0"
+label_settings = SubResource("LabelSettings_cfqoo")
+horizontal_alignment = 2

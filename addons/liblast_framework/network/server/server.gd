@@ -9,6 +9,8 @@ func _init(port, game_config: GameConfig, server_name: String, role: Role):
 	self.server_name = server_name
 	self.role = role
 
+	super()
+
 
 func _ready() -> void:
 	_create_server()

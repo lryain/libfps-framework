@@ -78,6 +78,9 @@ func _ready():
 
 
 func _input(event):
+	if get_multiplayer_authority() != multiplayer.get_unique_id():
+		return
+
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
 		look(-event.screen_relative.x * mouse_sensitivity, -event.screen_relative.y * mouse_sensitivity)
 
@@ -86,7 +89,8 @@ func _input(event):
 
 func _physics_process(delta: float) -> void:
 	# if the mouse is not in captured mode, the character should not react to any inputs (like key strokes)
-	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and\
+			get_multiplayer_authority() != multiplayer.get_unique_id()
 
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_factor * delta

@@ -25,6 +25,8 @@ var game_ready := false
 var local_player_name: String
 var local_character: Character
 
+var shared_time: Node
 
 func _init() -> void:
-	pass
+	shared_time = preload("res://addons/liblast_framework/network/shared_time.tscn").instantiate()
+	add_child(shared_time)

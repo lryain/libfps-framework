@@ -40,12 +40,15 @@ func _init():
 			"controls special debugging render modes")
 	var screen_fade = CVar.new("screen_fade", false,\
 			"enables Screen Fade debug information overlay, 50% opacity and verbose logging")
+	var shared_time = CVar.new("shared_time", false, "controls the debug display for the Shared Time module",\
+			Variant.Type.TYPE_BOOL)
 
 	debug.add(perf_mon)
 	debug.add(indicators)
 	debug.add(light_checker)
 	debug.add(render_mode)
 	debug.add(screen_fade)
+	debug.add(shared_time)
 
 	self.root_dir.add(core)
 	self.root_dir.add(user)

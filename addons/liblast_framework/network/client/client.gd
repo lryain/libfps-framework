@@ -23,6 +23,8 @@ func _init(host_address: String, port: int):
 	self.host_address = host_address
 	self.port = port
 
+	super()
+
 
 func _ready() -> void:
 	_connect_to_server()
