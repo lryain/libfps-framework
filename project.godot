@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 
 project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
+[editor]
+
+run/main_run_args="--host entity_prototype_map --cvar debug.debug_indicators true --cvar client.flicker_suppression.enabled false"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg")
