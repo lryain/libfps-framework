@@ -21,6 +21,16 @@ enum Medium {GROUND, AIR, WATER}
 @export var step_height := 0.4
 @export var step_depth := 0.3
 
+var aim: Vector2:
+	set(value):
+		aim = value
+		rotation.y = aim.x
+		head.rotation.x = aim.y
+	get():
+		return Vector2(
+			rotation.y,
+			head.rotation.x,
+		)
 
 var seated := false # the character is sitting in a Seat
 var input_active := false
@@ -58,28 +68,46 @@ func _init():
 	setup_control_signals()
 
 
+#func _ready():
+	#if multiplayer.has_multiplayer_peer():
+		#if self.name == str(get_multiplayer_authority()):
+			#set_current(true)
+		#else:
+			#set_current(false)
+
+
+# switch the character from being viewed from 1st of 3rd person perspective
 func set_current(current: bool):
-	if current:
+	Logger.log("Character: set_current - %s" % str(current))
+	if not is_node_ready():
+		await ready
+
+	if current: # 1st person view
 		camera.set_current(true)
-		camera.set_cull_mask_value(10, true) # Current World Model
+		input_active = true
+		#camera.set_cull_mask_value(10, true) # Current World Model
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
 		%ViewModel.show()
-	else:
+		for model in %WorldModel.find_children("", "MeshInstance3D"):
+			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	else: # 3rd person view
 		camera.set_current(false)
-		camera.set_cull_mask_value(10, false) # Current World Model
+		input_active = false
+		#camera.set_cull_mask_value(10, false) # Current World Model
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
 		%ViewModel.hide()
+		for model in %WorldModel.find_children("", "MeshInstance3D"):
+			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
 
-
-func _ready():
-	pass
+#func _ready():
+	#pass
 
 
 func _input(event):
-	if get_multiplayer_authority() != multiplayer.get_unique_id():
-		return
+	#if not is_multiplayer_authority():
+		#return
 
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
 		look(-event.screen_relative.x * mouse_sensitivity, -event.screen_relative.y * mouse_sensitivity)
@@ -89,8 +117,7 @@ func _input(event):
 
 func _physics_process(delta: float) -> void:
 	# if the mouse is not in captured mode, the character should not react to any inputs (like key strokes)
-	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and\
-			get_multiplayer_authority() != multiplayer.get_unique_id()
+	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and is_multiplayer_authority()
 
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_factor * delta

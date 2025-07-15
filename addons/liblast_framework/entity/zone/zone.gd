@@ -9,16 +9,16 @@ extends Area3D
 var bodies_count : int = 0:
 	set(value):
 		bodies_count = value
-		
+
 		if not debug_indicator:
 			return
 		debug_indicator.label_text = "Zone bodies: %d" % [bodies_count]
 		if value > 0:
-			
+
 			debug_indicator.dot_color = Color.GREEN
 		else:
 			debug_indicator.dot_color = Color.RED
-		
+
 var bodies : Array[PhysicsBody3D]
 
 
