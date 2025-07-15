@@ -31,15 +31,7 @@ func _ready() -> void:
 
 
 func _spawn_client_game() -> void:
-	game = Game.new(game_config, role)
-	game.name = "Game"
-	services.Commands.current_game = game
-	#game.game_config = game_config
-	game.game_ready.connect(func(): game_ready = true)
-	self.add_child(game)
-	game.load_and_spawn_map()
-	await game.game_ready
-
+	await _spawn_game_scene()
 	spawn_client_character.rpc_id(1)
 
 

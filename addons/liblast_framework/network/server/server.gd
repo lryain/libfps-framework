@@ -50,14 +50,7 @@ func _destroy_server():
 
 
 func _spawn_server_game() -> void:
-	game = Game.new(game_config, role)
-	game.name = "Game"
-	services.Commands.current_game = game
-	game.game_config = game_config
-	game.game_ready.connect(func(): game_ready = true)
-	self.add_child(game)
-	game.load_and_spawn_map()
-	await game.game_ready
+	await _spawn_game_scene()
 
 	# ensure random seed is unique (will have impact on the character spawns)
 	randomize()
@@ -69,6 +62,7 @@ func _spawn_server_game() -> void:
 ## peers use this to request joing the game
 @rpc("any_peer", "reliable", "call_remote")
 func spawn_client_character() -> void:
+	Logger.log("spawn_client_character")
 	if not multiplayer.is_server():
 		return
 
@@ -79,8 +73,11 @@ func spawn_client_character() -> void:
 		"owner_pid" = multiplayer.get_remote_sender_id(),
 		"spawn_transform" = game.map.get_spawn_transform(),
 	}
-	game.spawn_character(data)
 
+	# local RPC call = special case (server calls for a local character spawn)
+	if data.owner_pid == 0:
+		data["owner_pid"] = 1
+	game.spawn_character(data)
 
 ## Simplest possible remote function.
 @rpc("any_peer", "reliable", "call_local")
