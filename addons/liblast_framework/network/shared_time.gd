@@ -1,3 +1,5 @@
+## Synchronizes game server's time to all clients for a comon time reference
+class_name SharedTime
 extends Control
 
 @export var server_tick_msec: int:
@@ -37,6 +39,8 @@ func set_server_tick_msec(tick: int):
 
 
 func _process(delta: float) -> void:
+	if not multiplayer:
+		return
 	if multiplayer.is_server():
 		if Engine.get_frames_drawn() % 20 == 0:
 			set_server_tick_msec.rpc(server_tick_msec)
@@ -58,6 +62,10 @@ func _process(delta: float) -> void:
 
 
 func _get_server_tick_msec() -> int:
+	if not multiplayer:
+		return 0
+	if not multiplayer.has_multiplayer_peer():
+		return 0
 	if multiplayer.is_server():
 		return Time.get_ticks_msec()
 	else:
