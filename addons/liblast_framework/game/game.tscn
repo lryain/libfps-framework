@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://4gntnn53whe5"]
+
+[ext_resource type="Script" uid="uid://bglarkibom1bu" path="res://addons/liblast_framework/game/game.gd" id="1_vlxbu"]
+[ext_resource type="PackedScene" uid="uid://dtxb18jj42nct" path="res://addons/liblast_framework/map/map_loader.tscn" id="2_vmniv"]
+
+[node name="Game" type="Node3D" node_paths=PackedStringArray("characters_root", "character_spawner", "map_loader")]
+process_mode = 3
+script = ExtResource("1_vlxbu")
+characters_root = NodePath("Characters")
+character_spawner = NodePath("CharacterSpawner")
+map_loader = NodePath("MapLoader")
+
+[node name="Characters" type="Node3D" parent="."]
+
+[node name="CharacterSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://6a8agta4he3o")
+spawn_path = NodePath("../Characters")
+
+[node name="Debug" type="RichTextLabel" parent="."]
+offset_left = 15.0
+offset_top = 448.0
+offset_right = 328.0
+offset_bottom = 634.0
+
+[node name="MapLoader" parent="." instance=ExtResource("2_vmniv")]

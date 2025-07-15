@@ -22,21 +22,24 @@ var time_ready_msec: int
 var map: Map
 
 var game_config: GameConfig
-var game_state: Dictionary
-var players: Dictionary
+var game_state: GameState
 
-var characters_root: Node3D
-var character_spawner: MultiplayerSpawner
+var shared_time: SharedTime
 
+@export var characters_root: Node3D
+@export var character_spawner: MultiplayerSpawner
+@export var map_loader: MapLoader
 
 var character_res_path: String = "res://addons/liblast_framework/entity/character/character.tscn"
+
+var debug: bool = true
 
 ### LIFE CYCLE
 
 
-func _init(game_config: GameConfig, role: GamePeer.Role):
-	self.game_config = game_config
-	self.role = role
+#func _init(game_config: GameConfig, role: GamePeer.Role):
+	#self.game_config = game_config
+	#self.role = role
 
 
 #func _init(_role: Role, game_config: GameConfig):
@@ -83,10 +86,10 @@ func spawn_light_checker(parent: Node3D) -> void:
 
 func load_and_spawn_map():
 	Logger.log("Game: load_and_spawn_map ", Logger.MessageType.INFO)
-	var map_loader_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/map/map_loader.tscn")
-	var map_loader = map_loader_scene.instantiate()
+	#var map_loader_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/map/map_loader.tscn")
+	#var map_loader = map_loader_scene.instantiate()
 	map_loader.role = role
-	add_child(map_loader)
+	#add_child(map_loader)
 	#ScreenFade.set_color(Color.BLACK)
 	if not map_loader.is_node_ready():
 		await map_loader.ready
@@ -96,28 +99,33 @@ func load_and_spawn_map():
 	map.reparent(self)
 	map_loader.queue_free()
 
-	await prepare_characters_root()
-
+	#await prepare_characters_root()
+	game_state.map_ready = true
+	game_state.ready_to_spawn_characters = true
+	game_state.is_ready_to_spawn_characters.emit()
 	game_ready.emit()
 	#var character = await spawn_character()
 	#Logger.log("Game: spawned player character: %s" % str(character), Logger.MessageType.INFO)
 
 
-func prepare_characters_root():
-	characters_root = Node3D.new()
-	self.add_child(characters_root)
-	characters_root.name = "Characters"
-	characters_root.process_mode = Node.PROCESS_MODE_ALWAYS
+func _ready():
+	game_state = GameState.new(self)
 
-	character_spawner = MultiplayerSpawner.new()
-	self.add_child(character_spawner)
-	character_spawner.name = "CharacterSpawner"
-	character_spawner.add_spawnable_scene(character_res_path)
+	#characters_root = Node3D.new()
+	#self.add_child(characters_root)
+	#characters_root.name = "Characters"
+	characters_root.set_multiplayer_authority(1)
+	#characters_root.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	#character_spawner = MultiplayerSpawner.new()
+	#self.add_child(character_spawner)
+	#character_spawner.name = "CharacterSpawner"
+	#character_spawner.add_spawnable_scene(character_res_path)
 	character_spawner.set_multiplayer_authority(1)
-	character_spawner.spawn_path = characters_root.get_path()
+	#character_spawner.spawn_path = characters_root.get_path()
 	character_spawner.spawn_limit = game_config.player_limit
 	character_spawner.spawn_function = _spawn_character
-	character_spawner.process_mode = Node.PROCESS_MODE_ALWAYS
+	#character_spawner.process_mode = Node.PROCESS_MODE_ALWAYS
 
 #
 	#spawn_light_checker(map)
@@ -129,21 +137,17 @@ func prepare_characters_root():
 		await get_tree().process_frame
 
 
-#@rpc("authority", "call_remote", "reliable")
 func spawn_character(data: Dictionary):
+	if not multiplayer.is_server():
+		push_error("Attempted to spawn character from a client %d" % multiplayer.get_unique_id())
+		return
 	character_spawner.spawn(data)
-	#Logger.log("_spawn_character called with data: " + var_to_str(data) + " on peer %d" % multiplayer.get_unique_id(), Logger.MessageType.INFO)
-	#ResourceLoader.load_threaded_request(character_res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
-	#var char_scene = ResourceLoader.load_threaded_get(character_res_path)
-	#var char = char_scene.instantiate()
-	#char.name = str(data.owner_pid)
-	#char.set_multiplayer_authority(data.owner_pid)
-	#char.global_transform = data.spawn_transform
-	#char.set_current(multiplayer.get_unique_id() == data.owner_pid)
-	#characters_root.add_child(char)
 
 
 func _spawn_character(data: Dictionary) -> Node:
+	if not game_state.ready_to_spawn_characters:
+		await game_state.is_ready_to_spawn_characters
+
 	Logger.log("_spawn_character called with data: " + var_to_str(data) + " on peer %d" % multiplayer.get_unique_id(), Logger.MessageType.INFO)
 	ResourceLoader.load_threaded_request(character_res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
 	var char_scene = ResourceLoader.load_threaded_get(character_res_path)
@@ -176,3 +180,8 @@ func leave(reason: String):
 	if not reason.is_empty():
 		Logger.log("Reason given: %s" % reason, Logger.MessageType.INFO)
 	queue_free()
+
+
+func _process(delta: float) -> void:
+	if not debug:
+		return
