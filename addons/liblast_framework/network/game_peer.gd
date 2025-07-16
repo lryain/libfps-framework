@@ -16,8 +16,31 @@ var is_server: bool
 
 var port: int
 var game_config: GameConfig
-var game: Game
+var game: Node3D
 
 var custom_multiplayer: MultiplayerAPI
 var peer: ENetMultiplayerPeer
 var game_ready := false
+
+#var local_player_name: String
+var local_character: Character
+
+var shared_time: Node
+
+func _init() -> void:
+	shared_time = preload("res://addons/liblast_framework/network/shared_time.tscn").instantiate()
+	add_child(shared_time)
+
+
+func _spawn_game_scene():
+	var game_scene = load("res://addons/liblast_framework/game/game.tscn")
+	game = game_scene.instantiate()
+	game.shared_time = shared_time
+	game.name = "Game"
+	services.Commands.current_game = game
+	game.game_config = game_config
+	game.role = role
+	game.game_ready.connect(func(): game_ready = true)
+	self.add_child(game)
+	game.load_and_spawn_map()
+	await game.game_ready

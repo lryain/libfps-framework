@@ -1,0 +1,257 @@
+[gd_scene load_steps=5 format=3 uid="uid://cx1gdco5p0r20"]
+
+[ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_v5tb5"]
+[ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_bi0k6"]
+[ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="2_r1oae"]
+[ext_resource type="PackedScene" uid="uid://dprmf2vof32tj" path="res://addons/liblast_framework/data/maps/antenna_array/parts/dish.tscn" id="3_bi0k6"]
+
+[node name="Map" instance=ExtResource("1_v5tb5")]
+
+[node name="PreviewCamera" parent="." index="0"]
+transform = Transform3D(0.865781, -0.265258, 0.424337, 7.45058e-09, 0.847956, 0.530067, -0.500423, -0.458922, 0.734144, -6.28798, 20.0468, 14.9311)
+
+[node name="Spawnpoint" parent="Spawnpoints" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.90952, -4.58027, 24.93)
+label = "SMS"
+
+[node name="Spawnpoint2" parent="Spawnpoints" index="1" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.93969, -4.58027, 24.93)
+
+[node name="Spawnpoint3" parent="Spawnpoints" index="2" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85262, -4.58027, 24.93)
+
+[node name="Spawnpoint4" parent="Spawnpoints" index="3" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4782e-05, -4.58027, 24.93)
+
+[node name="Spawnpoint5" parent="Spawnpoints" index="4" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.90952, -4.58027, 28.1684)
+
+[node name="Spawnpoint6" parent="Spawnpoints" index="5" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.93969, -4.58027, 28.1684)
+
+[node name="Spawnpoint7" parent="Spawnpoints" index="6" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85262, -4.58027, 28.1684)
+
+[node name="Spawnpoint8" parent="Spawnpoints" index="7" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4782e-05, -4.58027, 28.1684)
+
+[node name="Spawnpoint9" parent="Spawnpoints" index="8" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.90952, -4.58027, 31.5135)
+
+[node name="Spawnpoint10" parent="Spawnpoints" index="9" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.93969, -4.58027, 31.5135)
+
+[node name="Spawnpoint11" parent="Spawnpoints" index="10" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85262, -4.58027, 31.5135)
+
+[node name="Spawnpoint12" parent="Spawnpoints" index="11" instance=ExtResource("2_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4782e-05, -4.58027, 31.5135)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" index="1"]
+transform = Transform3D(0.867939, 0.106018, 0.485224, -0.240177, -0.76554, 0.596878, 0.434738, -0.634593, -0.638979, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_mode = 1
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -201.971, -16.9522, -162.773)
+material_override = ExtResource("2_r1oae")
+use_collision = true
+size = Vector3(556.825, 1, 482.83)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.73796, -11.052, 33.788)
+material_override = ExtResource("2_r1oae")
+use_collision = true
+size = Vector3(36.1113, 12.8003, 27.3632)
+
+[node name="Dish" parent="World" index="2" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -44.0294)
+
+[node name="Dish2" parent="World" index="3" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -2.08025)
+
+[node name="Dish3" parent="World" index="4" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -44.0294)
+
+[node name="Dish4" parent="World" index="5" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -2.08025)
+
+[node name="Dish5" parent="World" index="6" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -142.311)
+
+[node name="Dish6" parent="World" index="7" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -100.362)
+
+[node name="Dish7" parent="World" index="8" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -142.311)
+
+[node name="Dish8" parent="World" index="9" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -100.362)
+
+[node name="Dish9" parent="World" index="10" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -44.0294)
+
+[node name="Dish10" parent="World" index="11" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -2.08025)
+
+[node name="Dish11" parent="World" index="12" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -44.0294)
+
+[node name="Dish12" parent="World" index="13" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -2.08025)
+
+[node name="Dish13" parent="World" index="14" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -142.311)
+
+[node name="Dish14" parent="World" index="15" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -100.362)
+
+[node name="Dish15" parent="World" index="16" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -142.311)
+
+[node name="Dish16" parent="World" index="17" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -100.362)
+
+[node name="Dish17" parent="World" index="18" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -239.409)
+
+[node name="Dish18" parent="World" index="19" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -197.46)
+
+[node name="Dish19" parent="World" index="20" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -239.409)
+
+[node name="Dish20" parent="World" index="21" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -197.46)
+
+[node name="Dish21" parent="World" index="22" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -337.69)
+
+[node name="Dish22" parent="World" index="23" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4892, -12.7112, -295.741)
+
+[node name="Dish23" parent="World" index="24" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -337.69)
+
+[node name="Dish24" parent="World" index="25" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4017, -12.7112, -295.741)
+
+[node name="Dish25" parent="World" index="26" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -239.409)
+
+[node name="Dish26" parent="World" index="27" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -197.46)
+
+[node name="Dish27" parent="World" index="28" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -239.409)
+
+[node name="Dish28" parent="World" index="29" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -197.46)
+
+[node name="Dish29" parent="World" index="30" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -337.69)
+
+[node name="Dish30" parent="World" index="31" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.352, -12.7112, -295.741)
+
+[node name="Dish31" parent="World" index="32" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -337.69)
+
+[node name="Dish32" parent="World" index="33" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.243, -12.7112, -295.741)
+
+[node name="Dish33" parent="World" index="34" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -44.0294)
+
+[node name="Dish34" parent="World" index="35" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -2.08025)
+
+[node name="Dish35" parent="World" index="36" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -44.0294)
+
+[node name="Dish36" parent="World" index="37" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -2.08025)
+
+[node name="Dish37" parent="World" index="38" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -142.311)
+
+[node name="Dish38" parent="World" index="39" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -100.362)
+
+[node name="Dish39" parent="World" index="40" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -142.311)
+
+[node name="Dish40" parent="World" index="41" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -100.362)
+
+[node name="Dish41" parent="World" index="42" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -44.0294)
+
+[node name="Dish42" parent="World" index="43" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -2.08025)
+
+[node name="Dish43" parent="World" index="44" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -44.0294)
+
+[node name="Dish44" parent="World" index="45" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -2.08025)
+
+[node name="Dish45" parent="World" index="46" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -142.311)
+
+[node name="Dish46" parent="World" index="47" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -100.362)
+
+[node name="Dish47" parent="World" index="48" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -142.311)
+
+[node name="Dish48" parent="World" index="49" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -100.362)
+
+[node name="Dish49" parent="World" index="50" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -239.409)
+
+[node name="Dish50" parent="World" index="51" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -197.46)
+
+[node name="Dish51" parent="World" index="52" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -239.409)
+
+[node name="Dish52" parent="World" index="53" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -197.46)
+
+[node name="Dish53" parent="World" index="54" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -337.69)
+
+[node name="Dish54" parent="World" index="55" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.205, -12.7112, -295.741)
+
+[node name="Dish55" parent="World" index="56" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -337.69)
+
+[node name="Dish56" parent="World" index="57" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268.096, -12.7112, -295.741)
+
+[node name="Dish57" parent="World" index="58" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -239.409)
+
+[node name="Dish58" parent="World" index="59" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -197.46)
+
+[node name="Dish59" parent="World" index="60" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -239.409)
+
+[node name="Dish60" parent="World" index="61" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -197.46)
+
+[node name="Dish61" parent="World" index="62" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -337.69)
+
+[node name="Dish62" parent="World" index="63" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.046, -12.7112, -295.741)
+
+[node name="Dish63" parent="World" index="64" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -337.69)
+
+[node name="Dish64" parent="World" index="65" instance=ExtResource("3_bi0k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384.937, -12.7112, -295.741)

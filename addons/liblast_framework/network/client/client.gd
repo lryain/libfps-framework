@@ -1,21 +1,9 @@
 class_name Client extends GamePeer
 
-const SUPPORTED_PROTOCOL_VERSION : int = 1
+@export var host_address: String = "localhost"
+@export var client_name: String = "default"
 
-@export var address : String = "localhost"
-@export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
-@export var client_name : String = "default"
-
-#@export var spatial_origin_position : Vector3
-
-var game_state_scene_path := "res://system/game/game_state.tscn"
-var game_state_scene: PackedScene
-var game_state: Node
-#var game_config : GameConfig
-
-var custom_multiplayer: MultiplayerAPI
-var peer: ENetMultiplayerPeer
-
+signal _game_config_updated
 
 # lower FPS to save resources when a game client is not actively viewed
 #func _notification(what: int) -> void:
@@ -32,60 +20,62 @@ var peer: ENetMultiplayerPeer
 
 
 func _init(host_address: String, port: int):
-	pass
+	self.host_address = host_address
+	self.port = port
+
+	super()
 
 
-func spawn_client_game_state() -> void:
-	game_state_scene = load(game_state_scene_path)
-	game_state = game_state_scene.instantiate()
-	#game_state.is_server = false # we're the client
-	#game_state.spatial_origin_position = spatial_origin_position
-	self.add_child(game_state)
+func _ready() -> void:
+	_connect_to_server()
+
+
+func _spawn_client_game() -> void:
+	await _spawn_game_scene()
+	spawn_client_character.rpc_id(1)
 
 
 func on_connected():
-	print("Connected to server!")
+	Logger.log("Connected to server!", Logger.MessageType.SUCCESS)
 	print("Spawning GameState... ")
-	spawn_client_game_state()
+	if not game_config:
+		await _game_config_updated
+	_spawn_client_game()
 	print("OK")
-	DisplayServer.window_set_title("CLIENT ID " + str(multiplayer.get_unique_id()))
+	#DisplayServer.window_set_title("CLIENT ID " + str(multiplayer.get_unique_id()))
 
 
 func on_connection_failed():
-	print("Connection to server failed")
+	Logger.log("Connection to server failed", Logger.MessageType.ERROR)
 
 
 func on_server_disconnected():
-	print("Disconnected from server!")
+	Logger.log("Disconnected from server!", Logger.MessageType.INFO)
 
 
 @rpc("any_peer", "reliable", "call_local")
 func send_message(message):
 	if multiplayer.get_remote_sender_id() == multiplayer.get_unique_id():
-		print("Sending a message to peers: ", message)
+		Logger.log("Sending a message to peers: " + str(message))
 	elif multiplayer.get_remote_sender_id() == 1:
-		print("Message from the server: ", message)
+		Logger.log("Message from the server: " + str(message))
 	else:
-		print("Message from a peer: ", message)
+		Logger.log("Message from a peer: " + str(message))
 		#create_tween().tween_interval(1)\
 		#.finished.connect(func(): send_message.rpc("I got your message, what's up"))
 
 
 @rpc("authority", "reliable", "call_remote")
-func update_game_config(update : Dictionary):
-	print("Recieved server's game config update")
-	game_state.game_config = dict_to_inst(update)
-	game_state.load_map()
-	spawn_client_character.rpc_id(1)
+func update_game_config(update: Dictionary):
+	Logger.log("Recieved server's game config update", Logger.MessageType.SUCCESS)
+	game_config = dict_to_inst(update)
+	_game_config_updated.emit()
 
 
 ## peers use this to request joing the game
 @rpc("any_peer", "reliable", "call_local")
 func spawn_client_character() -> void:
-	print("Client %d requests spawning a character" % [multiplayer.get_unique_id()])
-	#if not multiplayer.is_server():
-		#return
-	#game_state.spawn_character(multiplayer.get_remote_sender_id())
+	Logger.log("Client %d requests spawning a character" % [multiplayer.get_unique_id()], Logger.MessageType.INFO)
 
 
 ## CLIENT GETS SERVER's QUERY and SENDS REPLY
@@ -97,16 +87,16 @@ func _auth_callback(client_id: int, buf : PackedByteArray):
 		Logger.log(["Server protocol mismatch"], Logger.MessageType.ERROR)
 		peer.disconnect_peer(1)
 
-	if dict.protocol_version > SUPPORTED_PROTOCOL_VERSION:
+	if dict.protocol_version > PROTOCOL_VERSION:
 		Logger.log(["Server protocol version too new"], Logger.MessageType.ERROR)
 		peer.disconnect_peer(1)
 
-	if dict.protocol_version < SUPPORTED_PROTOCOL_VERSION:
+	if dict.protocol_version < PROTOCOL_VERSION:
 		Logger.log(["Server protocol version too old"], Logger.MessageType.ERROR)
 		peer.disconnect_peer(1)
 
 	if dict.host_token != 'bruh im legit':
-		Logger.log(["Server untrustworthy"], Logger.MessageType.PANIC)
+		Logger.log(["Server SUS"], Logger.MessageType.PANIC)
 		peer.disconnect_peer(1)
 
 	dict = {
@@ -119,7 +109,7 @@ func _auth_callback(client_id: int, buf : PackedByteArray):
 	multiplayer.complete_auth(1)
 
 
-func connect_to_server(network_peer := ENetMultiplayerPeer.new()):
+func _connect_to_server(network_peer := ENetMultiplayerPeer.new()):
 	# creating network client
 	self.peer = network_peer
 	custom_multiplayer = SceneMultiplayer.new()
@@ -129,9 +119,9 @@ func connect_to_server(network_peer := ENetMultiplayerPeer.new()):
 	multiplayer.connection_failed.connect(on_connection_failed)
 	multiplayer.server_disconnected.connect(on_server_disconnected)
 	multiplayer.auth_callback = _auth_callback
-	var err = peer.create_client(address, port)
+	var err = peer.create_client(host_address, port)
 	multiplayer.multiplayer_peer = peer # custom high-level multiplayer
 	if err != OK:
-		print("Failed to create network client: ", error_string(err))
+		push_error("Failed to create network client: ", error_string(err))
 		return
-	print("Created client!")
+	Logger.log("Created client!", Logger.MessageType.SUCCESS)

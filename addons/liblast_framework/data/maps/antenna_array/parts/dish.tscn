@@ -1,0 +1,52 @@
+[gd_scene load_steps=2 format=3 uid="uid://dprmf2vof32tj"]
+
+[ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="1_u1i0x"]
+
+[node name="Dish" type="CSGBox3D"]
+material_override = ExtResource("1_u1i0x")
+use_collision = true
+size = Vector3(16.6088, 6.64337, 20.0532)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.41582, 0)
+radius = 2.73438
+height = 6.68457
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="."]
+transform = Transform3D(-0.197418, 0.980319, 0, -0.980319, -0.197418, 0, 0, 0, 1, 15.0609, 18.1927, 0)
+radius = 2.73438
+height = 3.6333
+cone = true
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.883455, -0.468516, 0, 0.468516, 0.883455, 0, 0, 0, 1, -2.89617, 14.7016, 0)
+radius = 1.5918
+height = 14.2657
+sides = 6
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.223897, 0.974613, 0, -0.974613, 0.223897, 0, 0, 0, 1, 8.80178, 7.46223, 0)
+radius = 0.578613
+height = 13.3736
+sides = 6
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.984019, 0.178064, 0, -0.178064, 0.984019, 0, 0, 0, 1, 15.8762, 13.6738, 0)
+radius = 0.578613
+height = 10.2405
+sides = 6
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(-0.522841, -0.85243, 0, 0.85243, -0.522841, 0, 0, 0, 1, -1.07072, 20.1825, 0)
+radius = 14.332
+height = 6.69238
+sides = 24
+cone = true
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="."]
+transform = Transform3D(-0.522841, -0.85243, 0, 0.85243, -0.522841, 0, 0, 0, 1, -0.43907, 20.57, 0)
+operation = 2
+radius = 14.332
+height = 6.69238
+sides = 24
+cone = true

@@ -1,32 +1,47 @@
-## Entity is an object that exists in the Game World and posesses a variable state
+## Entity is an object that exists in the game world and posesses a variable state
 class_name Entity
 extends Node
 
-@onready var parent : Node = get_parent()
+## Entities exist in a shared multiplayer space but their state can vary across realms
+## Local realm is for example player's local game instance and ho0w they see their own character in the game
+## A local Player's Character has it's state in LOCAL Realm. Local client sends player inputs to the server
+## so that SERVER state can replicate LOCAL state
+## then if anything on the SERVER disagrees with LOCAL state, we reconcile the LOCAL state to match SERVER state
+## and then re-apply locally performed actions on top of that to arrive in the present
+## For a player seeing someone else's character, what they see is a REMOTE state of a remotelly controlled character.
+## That character's LOCAL state exists on the game instance where the playter controlling that character is.
+## Our client then reconstructs a REMOTE state of that character based on whatever the SERVER's state is + local prediction
+## All three states
+enum Realm {LOCAL, REMOTE, SERVER}
 
-@export var is_static : bool = false
-@export var is_networked : bool = true
+@export var parent: Node
+
+#@export var is_static: bool = false
 @export_category("Networking")
+@export var is_networked: bool = true
 @export_range(0, 64) var networking_priority : int
 
-
 ## current state of the Entity
-var state : Dictionary
 
+var realm: Realm
 
-func _init():
-	add_to_group("state_component", true)
+var state: Dictionary
+var realm_state: Dictionary [ Realm, Dictionary ]
 
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
 @export var state_definition : Dictionary = {
 	"pos" : &"position",
 	"rot" : &"rotation",
-	"scl" : &"scale",
+	#"scl" : &"scale",
 }
 
-@export_node_path("AcceptDialog") var test
 
+#func _init():
+	#add_to_group("state_component", true)
+
+
+@export_node_path("AcceptDialog") var test
 
 
 func get_state() -> Dictionary:

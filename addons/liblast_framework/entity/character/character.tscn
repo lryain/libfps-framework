@@ -1,12 +1,50 @@
-[gd_scene load_steps=10 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=16 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
+[ext_resource type="PackedScene" uid="uid://bcvhekblj1a32" path="res://addons/liblast_framework/experiments/entity_state_networking/enitity.tscn" id="2_6vo1u"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_8vqe5"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8vqe5"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Head:rotation:z")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head:rotation:x")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Head:rotation:y")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:rotation:y")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6vo1u"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kwwdl"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6fb7k"]
+top_radius = 0.02
+bottom_radius = 0.07
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8na68"]
+top_radius = 0.02
+bottom_radius = 0.03
+height = 0.1
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
@@ -27,6 +65,16 @@ head = NodePath("Head")
 collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
 jump_velocity = 7.0
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_8vqe5")
+
+[node name="Enitity" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("2_6vo1u")]
+parent = NodePath("..")
+state_definition = {
+"aim": &"aim",
+"pos": &"position"
+}
+
 [node name="Radio" type="Node" parent="."]
 script = ExtResource("2_170a7")
 
@@ -37,9 +85,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57453, 0)
 [node name="ViewModel" type="Node3D" parent="Head"]
 unique_name_in_owner = true
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/ViewModel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.135, -0.0599999, -0.541762)
+layers = 128
+mesh = SubResource("CylinderMesh_6vo1u")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Head/ViewModel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.135, -0.0446397, -0.853399)
+layers = 128
+mesh = SubResource("CylinderMesh_kwwdl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/ViewModel"]
+transform = Transform3D(0.341936, 0, 0, 0, 0.330696, 0.943738, 0, -0.943738, 0.330696, 0.135, -0.120059, -0.334049)
+layers = 128
+mesh = SubResource("CylinderMesh_6fb7k")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Head/ViewModel"]
+transform = Transform3D(0.341936, 0, 0, 0, 0.999989, 0.00474721, 0, -0.00474721, 0.999989, 0.135, -0.132866, -0.554692)
+layers = 128
+mesh = SubResource("CylinderMesh_8na68")
+
 [node name="Camera" type="Camera3D" parent="Head"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
+cull_mask = 623843
 
 [node name="Interaction" type="RayCast3D" parent="Head" node_paths=PackedStringArray("character")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
@@ -83,25 +152,27 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0, 
 [node name="Skeleton3D" parent="WorldModel/bot01/bot_01" index="0"]
 bones/0/position = Vector3(0, 1.0099, -0.0552)
 bones/0/rotation = Quaternion(0.12582, 0, 0, 0.992053)
-bones/1/rotation = Quaternion(-0.0674285, 0.00015221, 0.000800996, 0.997724)
-bones/2/rotation = Quaternion(-0.079372, 2.41069e-05, 0.000526859, 0.996845)
-bones/3/rotation = Quaternion(-0.0126376, 1.19132e-07, -1.57274e-09, 0.99992)
-bones/4/rotation = Quaternion(-0.0241089, 0.140602, 0.0103573, 0.989718)
+bones/1/rotation = Quaternion(-0.221587, 0.00814493, 0.0428622, 0.974164)
+bones/2/rotation = Quaternion(-0.179401, 0.00129349, 0.0282693, 0.983369)
+bones/3/rotation = Quaternion(-0.0126377, 1.15428e-07, -5.18444e-09, 0.99992)
+bones/4/rotation = Quaternion(-0.172542, 0.1373, 0.0292266, 0.974948)
+bones/4/scale = Vector3(1, 1, 1)
 bones/5/position = Vector3(1.76951e-08, 0.0532324, -6.7331e-08)
-bones/5/rotation = Quaternion(-0.0145229, -2.76284e-06, -6.95459e-05, 0.999895)
+bones/5/rotation = Quaternion(-0.272815, -0.000155025, -0.00373011, 0.962059)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/position = Vector3(1.11759e-08, 0.0791487, 1.92014e-07)
 bones/6/rotation = Quaternion(-0.0103561, -7.1262e-10, -1.36057e-09, 0.999946)
+bones/6/scale = Vector3(1, 1, 1)
 bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428508, 0.601834)
-bones/8/rotation = Quaternion(-0.264974, 0.515639, -0.581576, 0.57068)
-bones/9/rotation = Quaternion(0.319028, -0.517923, -0.623881, 0.490663)
+bones/8/rotation = Quaternion(0.278853, 0.128149, -0.508274, 0.804659)
+bones/9/rotation = Quaternion(0.319027, -0.517923, -0.623881, 0.490662)
 bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127266, 0.999239)
 bones/11/rotation = Quaternion(-0.0429756, -0.00389136, -0.114312, 0.992507)
 bones/12/rotation = Quaternion(0.28209, 0.00380143, -0.0861259, 0.955507)
 bones/13/rotation = Quaternion(-0.0753675, 1.77094e-08, -0.0158437, 0.99703)
 bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
-bones/15/rotation = Quaternion(-0.183616, -0.774599, 0.424871, 0.431005)
-bones/16/rotation = Quaternion(0.813468, 0.101353, 0.303737, 0.485532)
+bones/15/rotation = Quaternion(-0.132166, -0.483949, 0.623996, 0.599128)
+bones/16/rotation = Quaternion(0.81447, 0.101381, 0.303215, 0.48417)
 bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
 bones/19/rotation = Quaternion(0.28209, -0.00380146, 0.0861259, 0.955507)
 bones/25/rotation = Quaternion(0.98801, 0.0148764, -0.00231485, 0.153657)
@@ -114,7 +185,7 @@ bones/32/rotation = Quaternion(-0.469276, 0.00200937, -0.00382337, 0.883041)
 bones/33/rotation = Quaternion(-5.54756e-08, 0.940742, -0.339123, -2.95314e-07)
 
 [node name="Body" parent="WorldModel/bot01/bot_01/Skeleton3D" index="0"]
-layers = 256
+layers = 64
 
 [node name="BodyCollision" type="CollisionShape3D" parent="."]
 unique_name_in_owner = true

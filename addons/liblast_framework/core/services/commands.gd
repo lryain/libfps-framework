@@ -4,7 +4,7 @@ class_name Commands
 
 static var commands: Dictionary = {}
 
-var current_game: Game
+var current_game: Node3D
 
 ## Inline class storing all information that defines a Command
 class Command:
@@ -135,44 +135,40 @@ func find_map_path_from_string(what: String) -> Variant:
 func command_quit(arg = "") -> bool:
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 
-	if current_game and not force:
+	if is_instance_valid(current_game) and not force:
 		Logger.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
 				Logger.MessageType.WARNING)
 		return false # command unsucessful
 
-	if current_game and force:
+	if is_instance_valid(current_game) and force:
 		command_leave("force quitting game")
 		ScreenFade.fade_out(1, Color.BLACK, get_tree().quit)
 		get_tree().quit()
 		return true
-	elif current_game == null:
+	elif not is_instance_valid(current_game):
 		ScreenFade.fade_out(1, Color.BLACK, get_tree().quit)
 		return true
 	else:
 		return false
 
+
 func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT) -> Variant:
-	if current_game:
+	if is_instance_valid(current_game):
 		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
 		return false
+	Logger.log("Creating a client and attempting connection to %s:%d" % [addr, port], Logger.MessageType.INFO)
 
-	return false # TODO temporary
-
-	#var game = Game.new(Game.Role.CLIENT, {
-		#"server_addr" : addr,
-		#"port" : port,
-		#})
-#
-	#game.name = "RemoteGame"
-	#game.services = services
-	#get_tree().root.add_child(game)
-	#current_game = game
-	#return game
+	var client = Client.new(addr, port)
+	client.name = "GamePeer"
+	client.services = services
+	client.role = GamePeer.Role.CLIENT
+	get_tree().root.add_child(client)
+	return client
 
 
 func command_play(what: String) -> Variant:
-	if current_game is Game:
+	if is_instance_valid(current_game):
 		Logger.log("Cannot play a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
 		return false
@@ -191,24 +187,26 @@ func command_play(what: String) -> Variant:
 
 
 func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
-	if current_game is Game:
+	if is_instance_valid(current_game):
 		Logger.log("Cannot host a new game, another game is in progress! Leave game first.",\
 				Logger.MessageType.WARNING)
 		return false
+
+	Logger.log("Creating a server on map %s (port %d)" % [what, port], Logger.MessageType.INFO)
 
 	var game_config = GameConfig.new()
 	game_config.map_path = find_map_path_from_string(what)
 	game_config.game_name = "Local Game"
 
 	var server = Server.new(port, game_config, "Liblast Framework Game Server", GamePeer.Role.SERVER)
-	server.name = "Server"
+	server.name = "GamePeer"
 	server.services = services
 	get_tree().root.add_child(server)
 	return server
 
 
 func command_leave(reason: String = "") -> bool:
-	if current_game == null:
+	if not is_instance_valid(current_game):
 		Logger.log("No game in progress, cannot leave!",\
 				Logger.MessageType.WARNING)
 		return false

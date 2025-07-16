@@ -1,10 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://ue4idqh0g4n7"]
+[gd_scene load_steps=10 format=3 uid="uid://ue4idqh0g4n7"]
 
 [ext_resource type="Script" uid="uid://bne1nikwh32gs" path="res://addons/liblast_framework/map/map_components/spawnpoint.gd" id="1_8uk8s"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="2_5u1gn"]
 [ext_resource type="Material" uid="uid://dv1w0rc5c8imw" path="res://addons/liblast_framework/map/map_components/spawnpoint_pass2_material.tres" id="2_gue6c"]
 [ext_resource type="Material" uid="uid://dx7hje5x28pl" path="res://addons/liblast_framework/map/map_components/spawnpoint_material.tres" id="2_vl2li"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="3_5u1gn"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gue6c"]
+viewport_path = NodePath("CameraPreview/PreviewViewport")
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_gue6c"]
 material = ExtResource("2_vl2li")
@@ -25,8 +28,26 @@ depth = 0.2
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_vl2li"]
 radius = 1.0
 
-[node name="Spawnpoint" type="Marker3D" groups=["spawnpoints"]]
+[node name="Spawnpoint" type="Marker3D" node_paths=PackedStringArray("preview_camera") groups=["spawnpoints"]]
 script = ExtResource("1_8uk8s")
+preview_camera = NodePath("CameraPreview/PreviewViewport/PreviewCamera")
+
+[node name="CameraPreview" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00877953, 2.82307, -0.00797415)
+pixel_size = 0.004
+billboard = 1
+double_sided = false
+texture = SubResource("ViewportTexture_gue6c")
+
+[node name="PreviewViewport" type="SubViewport" parent="CameraPreview"]
+unique_name_in_owner = true
+size = Vector2i(640, 380)
+
+[node name="PreviewCamera" type="Camera3D" parent="CameraPreview/PreviewViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+fov = 90.0
+near = 0.5
 
 [node name="Gizmo" type="Node3D" parent="."]
 unique_name_in_owner = true

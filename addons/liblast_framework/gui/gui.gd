@@ -3,7 +3,7 @@ class_name GUI
 
 #var services : Dictionary
 
-var game: Game:
+var game: Node3D:
 	set = _set_game
 var mouse_captured = false: ## TODO this logic should probably be moved higher up the framework (-u)
 ## In Liblast Legacy I had a global FOCUS enum that could be either GAME, MENU, CONSOLE, CHAT or AFK
@@ -22,7 +22,7 @@ func _input(event):
 		mouse_captured = ! mouse_captured
 
 
-func _set_game(new_game: Game):
+func _set_game(new_game: Node3D):
 	game = new_game
 	if new_game:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

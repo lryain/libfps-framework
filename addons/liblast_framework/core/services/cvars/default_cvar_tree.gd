@@ -18,6 +18,12 @@ func _init():
 	var user = CVarDirectory.new(self, &"user", "user cvars",UUID.new(PackedByteArray([2])))
 	var server = CVarDirectory.new(self, &"server", "server cvars",UUID.new(PackedByteArray([3])))
 	var client = CVarDirectory.new(self, &"client", "client cvars",UUID.new(PackedByteArray([4])))
+
+	var flicker_suppression = CVarDirectory.new(self, &"flicker_suppression", "configuration of map loading process", UUID.new(PackedByteArray([4,1])))\
+	.with(CVar.new(&"enabled", true, "should the game use mitigations to remove flickering after a new game starts?", Variant.Type.TYPE_BOOL))
+
+	client.add(flicker_suppression)
+
 	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
 	var debug = CVarDirectory.new(self, &"debug", "debug cvars",UUID.new(PackedByteArray([7])))
@@ -34,12 +40,15 @@ func _init():
 			"controls special debugging render modes")
 	var screen_fade = CVar.new("screen_fade", false,\
 			"enables Screen Fade debug information overlay, 50% opacity and verbose logging")
+	var shared_time = CVar.new("shared_time", false, "controls the debug display for the Shared Time module",\
+			Variant.Type.TYPE_BOOL)
 
 	debug.add(perf_mon)
 	debug.add(indicators)
 	debug.add(light_checker)
 	debug.add(render_mode)
 	debug.add(screen_fade)
+	debug.add(shared_time)
 
 	self.root_dir.add(core)
 	self.root_dir.add(user)

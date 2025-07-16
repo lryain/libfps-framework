@@ -80,17 +80,16 @@ func _ready() -> void:
 	$Sprite3D.texture = dot_textures[0] # set base texture
 
 
-
 func _set_property_name(value):
 	property_name = value
 
-	var entity = get_parent_node_3d()
+	var entity: Node3D = get_parent_node_3d()
 	if not is_instance_valid(entity):
 		return
 
 	entity_name = entity.get(&"name")
 
-	property_type = typeof(get_parent_node_3d().get(property_name))
+	property_type = typeof(entity.get(property_name))
 
 	if not property_type:
 		return
