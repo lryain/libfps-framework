@@ -4,9 +4,7 @@ extends Resource
 
 signal is_ready_to_spawn_characters
 
-var game: Game
-
-var phase
+var game: Game # reference up to game that is described with this state object
 
 @export var map_ready: bool = false
 @export var ready_to_spawn_characters: bool = false

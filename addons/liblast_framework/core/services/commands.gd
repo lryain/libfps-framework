@@ -130,8 +130,6 @@ func find_map_path_from_string(what: String) -> Variant:
 
 
 ### COMMANDS BELOW
-
-
 func command_quit(arg = "") -> bool:
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 

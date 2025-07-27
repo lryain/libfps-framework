@@ -1,6 +1,9 @@
 [gd_scene load_steps=2 format=3 uid="uid://bcvhekblj1a32"]
 
-[ext_resource type="Script" uid="uid://b0rgvcer34820" path="res://addons/liblast_framework/entity/entity.gd" id="1_rswar"]
+[ext_resource type="Script" uid="uid://b0rgvcer34820" path="res://addons/liblast_framework/entity/_entity.gd" id="1_rswar"]
 
 [node name="Enitity" type="Node"]
 script = ExtResource("1_rswar")
+is_networked = null
+networking_priority = null
+state_definition = null

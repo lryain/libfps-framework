@@ -4,6 +4,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_q2s7e"]
 font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_cfqoo"]
 font = SubResource("SystemFont_q2s7e")
@@ -27,6 +28,7 @@ anchor_bottom = 1.0
 offset_top = -200.0
 grow_horizontal = 2
 grow_vertical = 0
+color = Color(1, 1, 1, 0.135)
 
 [node name="PingDisplay" type="Label" parent="."]
 layout_mode = 1

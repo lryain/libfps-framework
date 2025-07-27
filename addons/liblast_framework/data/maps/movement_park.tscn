@@ -89,18 +89,23 @@ transform = Transform3D(-3.78552e-08, 0.5, -0.866025, 2.18557e-08, 0.866025, 0.5
 
 [node name="Spawnpoint2" parent="Spawnpoints" index="0" instance=ExtResource("2_0rlu4")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.03615, 5.02653, -34.9104)
+label = "ZSS"
 
 [node name="Spawnpoint3" parent="Spawnpoints" index="1" instance=ExtResource("2_0rlu4")]
 transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, -34.6151, -0.0012278, -30.5993)
+label = "UJQ"
 
 [node name="Spawnpoint4" parent="Spawnpoints" index="2" instance=ExtResource("2_0rlu4")]
 transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 40.1849, -0.0012278, -30.5993)
+label = "ZED"
 
 [node name="Spawnpoint5" parent="Spawnpoints" index="3" instance=ExtResource("2_0rlu4")]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 40.1849, -0.0012278, 38.7007)
+label = "YRL"
 
 [node name="Spawnpoint6" parent="Spawnpoints" index="4" instance=ExtResource("2_0rlu4")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -34.6151, -0.0012278, 38.7007)
+label = "QQX"
 
 [node name="Spawnpoint" parent="Spawnpoints" index="5"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.1589, 0, 0)
