@@ -18,3 +18,4 @@ addons/liblast_framework/data/materials/.material_lib
 
 # Project-specific ignores
 docs/classes
+builds

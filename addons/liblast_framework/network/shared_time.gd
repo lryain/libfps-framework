@@ -15,9 +15,9 @@ var tick_rate : int = 60
 
 
 var _server_tick_msec_offset : int
-var _server_tick_offset : int
+var _server_tick_offset : float
 var _ping : int = -1 # special value lets us check if the ping has not yet been updated
-var _ping_ticks : int = -1 # special value lets us check if the ping has not yet been updated
+var _ping_ticks : float = -1 # special value lets us check if the ping has not yet been updated
 
 var debug : bool:
 	set(value):
@@ -46,9 +46,9 @@ func set_server_tick_msec(tick_msec: int):
 				_server_tick_msec_offset = tick_msec - Time.get_ticks_msec()
 			_ping = (multiplayer.multiplayer_peer.get_peer(1).\
 				get_statistic(ENetPacketPeer.PeerStatistic.PEER_ROUND_TRIP_TIME))
-			_ping_ticks = _ping / (1000 / tick_rate)
+			_ping_ticks = float(_ping) / (1000.0 / tick_rate)
 			# hone on the difference between remote game instance clocks
-			_server_tick_msec_offset = lerp(_server_tick_msec_offset, tick_msec - Time.get_ticks_msec(), time_sync_lerp_factor)
+			_server_tick_msec_offset = lerp(_server_tick_msec_offset, tick_msec - Time.get_ticks_msec() - _ping / 2 , time_sync_lerp_factor)
 			server_tick_msec = tick_msec
 
 
@@ -59,7 +59,7 @@ func set_server_tick(tick: int):
 			_ping = (multiplayer.multiplayer_peer.get_peer(1).\
 				get_statistic(ENetPacketPeer.PeerStatistic.PEER_ROUND_TRIP_TIME))
 			# hone on the difference between remote game instance clocks
-			_server_tick_offset = lerp(_server_tick_offset, tick - Engine.get_physics_frames(), time_sync_lerp_factor)
+			_server_tick_offset = lerpf(_server_tick_offset, float(tick - Engine.get_physics_frames()) - (float(_ping) / (1000.0 / float(tick_rate))) / 2.0, time_sync_lerp_factor)
 			server_tick_msec = tick
 
 
@@ -78,16 +78,16 @@ func _physics_process(delta: float) -> void:
 
 	if Engine.get_frames_drawn() % 60 == 0:
 		if not multiplayer.is_server():
-			Logger.log("Server time\t%d msec,\t %d tick,\t offset %d msec\t ping %d msec" % [server_tick_msec, server_tick, _server_tick_msec_offset, _ping], Logger.MessageType.INFO)
+			Logger.log("Sv \t%d msec,\t %d tick,\t offset %d msec\t ping %d msec" % [server_tick_msec, server_tick, _server_tick_msec_offset, _ping], Logger.MessageType.INFO)
 		else:
-			Logger.log("Server time\t%d msec,\t %d tick" % [server_tick_msec, server_tick], Logger.MessageType.INFO)
+			Logger.log("Sv \t%d msec,\t %d tick" % [server_tick_msec, server_tick], Logger.MessageType.INFO)
 	$SyncFlash.color = Color.from_hsv(float(time) / 10000.0, 1, 1)
 	$SyncFlash.color.a = smoothstep(0.99, 1.0, sin(float(time) / 200.0))
 
-	$TimeDisplay.text = "Server Tick: %3d\t msec: %3d" % [server_tick, server_tick_msec]
+	$TimeDisplay.text = "Sv: %3d tick,\t msec: %3d" % [server_tick, server_tick_msec]
 	if not multiplayer.is_server():
-		$OffsetDisplay.text = "Offset: %3d ticks\t msec: %3d" % [_server_tick_offset, _server_tick_msec_offset]
-		$PingDisplay.text = "Ping: %3d tics\t msec: %3d" % [_ping_ticks, _ping]
+		$OffsetDisplay.text = "Offset: %2.2f ticks,\t msec: %3d" % [_server_tick_offset, _server_tick_msec_offset]
+		$PingDisplay.text = "Ping: %2.2f tics,\t msec: %3d" % [_ping_ticks, _ping]
 
 
 func _get_server_tick_msec() -> int:
@@ -109,5 +109,5 @@ func _get_server_tick() -> int:
 	if multiplayer.is_server():
 		return Engine.get_physics_frames()
 	else:
-		return (Time.get_ticks_msec() + _server_tick_msec_offset + (_ping / 2)) / (1000 / tick_rate)
+		return round(Engine.get_physics_frames() + _server_tick_offset + (_ping_ticks / 2.0))
 		#return Engine.get_physics_frames() + _server_tick_offset + (_ping_ticks / 2)
