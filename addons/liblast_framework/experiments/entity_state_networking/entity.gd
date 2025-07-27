@@ -67,7 +67,19 @@ var state_history: Dictionary[int, Array] # entity state history by server tick 
 	#set_state(_state)
 
 
-func _process_tick():
+func _ready() -> void:
+	entity_id = GamePeer.enlist_entity(self)
+
+	if not multiplayer.has_multiplayer_peer():
+		return
+	set_multiplayer_authority(1) # server always has authority over all entities
+
+
+func _physics_process(delta : float) -> void:
+	pass
+
+
+func _process_tick(tick : int):
 	pass
 
 
@@ -77,7 +89,7 @@ func _process_tick():
 class Property:
 	var property_id : StringName # exactly 3 characters long
 	var linked_property : StringName # for example &"position"
-	var default_value : Variant # what value should the property be initialized with?
+	var value : Variant # what value should the property be initialized with?
 	var type : Variant.Type # bool, int, vector3
 	var transient : bool # for weapon triggers, reload, interaction, jump etc.
 
@@ -89,12 +101,13 @@ class Property:
 		self.property_id = property_id.left(3)
 
 		self.linked_property = linked_property
-		self.default_value = default_value
+		self.value = default_value
 		self.type = type
 		self.transient = transient
 
-	func get_snapshot(entity_id : int) -> PropertySnapshot:
-		var snap = PropertySnapshot.new(self, entity_id, component_id, GamePeer.server_tick)
+
+	func get_snapshot(entity_id : int, component_id : int = 0) -> PropertySnapshot:
+		return PropertySnapshot.new(self, entity_id, component_id, GamePeer.server_tick, value)
 
 
 class PropertySnapshot:
@@ -103,7 +116,7 @@ class PropertySnapshot:
 	var component_id : int
 	var tick : int
 	var value : Variant
-	var hash : int # both a unique identifier and a checksum
+
 
 	func _init(property: Entity.Property, entity_id : int, component_id : int, tick : int, value : Variant):
 		self.property = property
@@ -111,6 +124,7 @@ class PropertySnapshot:
 		self.component_id = component_id
 		self.tick = tick
 		self.value = value
+
 
 	func to_dict() -> Dictionary:
 		var buf = {
@@ -126,8 +140,6 @@ class PropertySnapshot:
 	func to_bytes() -> PackedByteArray:
 		var buf : PackedByteArray
 		var pos : int = 0
-		buf.encode_u32(pos, hash)
-		pos += 32 / 8
 		buf.encode_u16(entity_id, pos)
 		pos += 16 / 8
 		buf.encode_u8(component_id, pos)
@@ -142,5 +154,6 @@ class PropertySnapshot:
 		buf.append(val_buf)
 		pos += val_buf.size()
 		var hash = hash(buf)
-		buf.append(PackedByteArray[0])
+		buf.encode_u32(pos, hash)
+		pos += 32 / 8
 		return buf

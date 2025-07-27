@@ -6,17 +6,21 @@ enum Role {INVALID, SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
 const DEFAULT_PORT = 31191 # unfa's YT channel subscribtions as of 2025-07-09 when I'm writing this ( -unfa)
 
 const PROTOCOL_NAME = "liblast"
-const PROTOCOL_VERSION: int = 0
+const PROTOCOL_VERSION : int = 0
 
 var services : Dictionary
 
-var role: Role
+var role : Role
 
-var is_server: bool
+var is_server : bool
 
-var port: int
-var game_config: GameConfig
-var game: Node3D
+var port : int
+var game_config : GameConfig
+var game : Node3D
+
+static var entities : Dictionary[int, Entity]
+static var _next_entity_id : int = 0
+static var enlist_lock : Mutex
 
 var custom_multiplayer: MultiplayerAPI
 var peer: ENetMultiplayerPeer
@@ -34,6 +38,24 @@ static var server_tick : int:
 static var server_tick_msec : int:
 	get:
 		return shared_time.server_tick_msec
+
+
+static func enlist_entity(entity : Entity) -> int:
+	enlist_lock.lock()
+	var id = _next_entity_id
+	entities[id] = entity
+	_next_entity_id += 1
+	enlist_lock.unlock()
+	return id
+
+
+static func delist_entity(entity : Entity):
+	pass
+
+
+static func _static_init() -> void:
+	enlist_lock = Mutex.new()
+
 
 func _init() -> void:
 	shared_time = preload("res://addons/liblast_framework/network/shared_time.tscn").instantiate()
