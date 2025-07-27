@@ -1,7 +1,6 @@
-[gd_scene load_steps=16 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=15 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
-[ext_resource type="PackedScene" uid="uid://bcvhekblj1a32" path="res://addons/liblast_framework/experiments/entity_state_networking/enitity.tscn" id="2_6vo1u"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
@@ -67,13 +66,6 @@ jump_velocity = 7.0
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_8vqe5")
-
-[node name="Enitity" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("2_6vo1u")]
-parent = NodePath("..")
-state_definition = {
-"aim": &"aim",
-"pos": &"position"
-}
 
 [node name="Radio" type="Node" parent="."]
 script = ExtResource("2_170a7")
@@ -156,13 +148,11 @@ bones/1/rotation = Quaternion(-0.221587, 0.00814493, 0.0428622, 0.974164)
 bones/2/rotation = Quaternion(-0.179401, 0.00129349, 0.0282693, 0.983369)
 bones/3/rotation = Quaternion(-0.0126377, 1.15428e-07, -5.18444e-09, 0.99992)
 bones/4/rotation = Quaternion(-0.172542, 0.1373, 0.0292266, 0.974948)
-bones/4/scale = Vector3(1, 1, 1)
 bones/5/position = Vector3(1.76951e-08, 0.0532324, -6.7331e-08)
 bones/5/rotation = Quaternion(-0.272815, -0.000155025, -0.00373011, 0.962059)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/position = Vector3(1.11759e-08, 0.0791487, 1.92014e-07)
 bones/6/rotation = Quaternion(-0.0103561, -7.1262e-10, -1.36057e-09, 0.999946)
-bones/6/scale = Vector3(1, 1, 1)
 bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428508, 0.601834)
 bones/8/rotation = Quaternion(0.278853, 0.128149, -0.508274, 0.804659)
 bones/9/rotation = Quaternion(0.319027, -0.517923, -0.623881, 0.490662)
