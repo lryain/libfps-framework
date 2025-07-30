@@ -1,4 +1,4 @@
-## An Entity Comnponent is a reusable piece of functionality that can be attached to any entity
+## An Entity Component is a reusable piece of functionality that can be attached to any Entity
 ## to extend it's capabilities and behaviors
 class_name EntityComponent
-extends Entity
+extends RefCounted

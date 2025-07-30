@@ -7,20 +7,20 @@ extends Entity
 
 
 var input_definition : Dictionary = {
-	'ml' : 'move_left',
-	'mr' : 'move_right',
-	'mf' : 'move_forward',
-	'mb' : 'move_back',
-	'mu' : 'move_up',
-	'md' : 'move_down',
+	'mlt' : 'move_left',
+	'mrt' : 'move_right',
+	'mfd' : 'move_forward',
+	'mbk' : 'move_back',
+	'mup' : 'move_up',
+	'mdn' : 'move_down',
 }
 
 
 # INLINE CLASSES
 
-class ActorInput extends Entity.Property:
+class ActorInput extends Entity.Attribute:
 	pass
 
 
-class ActorInputSnapshot extends Entity.PropertySnapshot:
+class ActorInputSnapshot extends Entity.AttributeSnapshot:
 	pass

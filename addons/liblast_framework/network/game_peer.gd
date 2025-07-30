@@ -18,9 +18,11 @@ var port : int
 var game_config : GameConfig
 var game : Node3D
 
-static var entities : Dictionary[int, Entity]
+var world_state_history : Dictionary[int, Dictionary]
+
+static var entities_by_id : Dictionary[int, Entity]
 static var _next_entity_id : int = 0
-static var enlist_lock : Mutex
+static var enlist_lock : Semaphore
 
 var custom_multiplayer: MultiplayerAPI
 var peer: ENetMultiplayerPeer
@@ -41,11 +43,12 @@ static var server_tick_msec : int:
 
 
 static func enlist_entity(entity : Entity) -> int:
-	enlist_lock.lock()
+	enlist_lock.wait()
 	var id = _next_entity_id
-	entities[id] = entity
 	_next_entity_id += 1
-	enlist_lock.unlock()
+	entities_by_id[id] = entity
+	Logger.log("GamePeer: Enlisted Entity #%d, name \"%s\"" % [id, entity.name], Logger.MessageType.INFO)
+	enlist_lock.post(1)
 	return id
 
 
@@ -54,12 +57,29 @@ static func delist_entity(entity : Entity):
 
 
 static func _static_init() -> void:
-	enlist_lock = Mutex.new()
+	enlist_lock = Semaphore.new()
+	enlist_lock.post(1)
+
 
 
 func _init() -> void:
 	shared_time = preload("res://addons/liblast_framework/network/shared_time.tscn").instantiate()
 	add_child(shared_time)
+
+
+func get_world_state() -> Dictionary:
+	var buf = {}
+	buf["tick"] = server_tick
+	buf["tick_msec"] = server_tick_msec
+	buf["peer_id"] = peer.get_unique_id()
+	buf["peer_role"] = role
+	buf["entity_states_by_id"] = {}
+
+
+	for id in entities_by_id.keys():
+		buf["entity_states_by_id"][id] = entities_by_id[id].get_state_snapshot()
+
+	return buf
 
 
 func _spawn_game_scene():
@@ -74,3 +94,9 @@ func _spawn_game_scene():
 	self.add_child(game)
 	game.load_and_spawn_map()
 	await game.game_ready
+
+
+func _physics_process(delta: float) -> void:
+	var world_state_snapshot = get_world_state()
+	world_state_history[server_tick] = world_state_snapshot
+	print(world_state_snapshot)

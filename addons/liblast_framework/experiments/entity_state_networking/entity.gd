@@ -1,17 +1,8 @@
-## Entity is an object that exists in the game world and posesses a variable state
+## Entity is an object that exists in the game world and posesses a variable state comprised of properties
+
 class_name Entity
 extends Node
 
-## Entities exist in a shared multiplayer space but their state can vary across realms
-## Local realm is for example player's local game instance and ho0w they see their own character in the game
-## A local Player's Character has it's state in LOCAL Realm. Local client sends player inputs to the server
-## so that SERVER state can replicate LOCAL state
-## then if anything on the SERVER disagrees with LOCAL state, we reconcile the LOCAL state to match SERVER state
-## and then re-apply locally performed actions on top of that to arrive in the present
-## For a player seeing someone else's character, what they see is a REMOTE state of a remotelly controlled character.
-## That character's LOCAL state exists on the game instance where the playter controlling that character is.
-## Our client then reconstructs a REMOTE state of that character based on whatever the SERVER's state is + local prediction
-## All three states
 #enum Realm {LOCAL, REMOTE, SERVER}
 @export var base_node: Node
 
@@ -26,49 +17,28 @@ var components : Array [EntityComponent]
 @export var is_networked: bool = true
 @export_range(0, 64) var networking_priority : int
 
-var state: Array # state of the entity at the present tick
 var state_history_length: int = 128
 var state_history: Dictionary[int, Array] # entity state history by server tick number
 
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
-@export var state_definition : Array = [
-	Entity.Property.new("pos", &"position", Vector3.ZERO, Variant.Type.TYPE_VECTOR3),
-	Entity.Property.new("rot", &"rotation", Quaternion.IDENTITY, Variant.Type.TYPE_QUATERNION),
-	Entity.Property.new("hp", &"hit_points", 25, Variant.Type.TYPE_INT),
-	Entity.Property.new("act", &"active", false, Variant.Type.TYPE_BOOL, true)
+@export var state : Array = [
+	Entity.Attribute.new("pos", &"position", Vector3.ZERO, Variant.Type.TYPE_VECTOR3),
+	Entity.Attribute.new("rot", &"rotation", Quaternion.IDENTITY, Variant.Type.TYPE_QUATERNION),
+	Entity.Attribute.new("hp", &"hit_points", 25, Variant.Type.TYPE_INT),
+	Entity.Attribute.new("act", &"active", false, Variant.Type.TYPE_BOOL, true)
 ]
 
-#func _init():
-	#add_to_group("state_component", true)
-#
-#func get_state() -> Dictionary:
-	#for i in state_definition.keys():
-		#state[i] = base_node.get(state_definition[i] as StringName)
-	#return state
 
-
-#func set_state(_state: Dictionary):
-	##await get_tree().physics_frame
-	#print("Entity under %s recieved state update %s" % [base_node.name, _state])
-	#for i in state_definition.keys():
-		#state[i] = _state[i]
-		#base_node[state_definition[i]] = _state[i]
-#
-#
-#func get_state_packed() -> PackedByteArray:
-	#var _state = get_state()
-	#var buf: PackedByteArray = var_to_bytes(_state)
-	#return buf
-
-
-#func set_state_packed(buf: PackedByteArray):
-	#var _state : Dictionary = bytes_to_var(buf)
-	#set_state(_state)
+func get_state_snapshot() -> Array:
+	var buf = []
+	for attribute in state:
+		buf.append(attribute.get_snapshot().to_dict())
+	return buf
 
 
 func _ready() -> void:
-	entity_id = GamePeer.enlist_entity(self)
+	entity_id = await GamePeer.enlist_entity(self)
 
 	if not multiplayer.has_multiplayer_peer():
 		return
@@ -76,50 +46,63 @@ func _ready() -> void:
 
 
 func _physics_process(delta : float) -> void:
-	pass
+	#_entity_apply_state()
+	_process_tick(GamePeer.server_tick)
+	#_entity_pull_properties()
 
 
+## Overload in child classes
 func _process_tick(tick : int):
 	pass
+
+
+## Update the entity state to what the source properties are
+func _entity_pull_properties():
+	for attribute in state:
+		attribute.value = get(attribute.linked_attribute)
+
+## Apply entity state to the target properties
+func _entity_push_properties():
+	for attribute in state:
+		set(attribute.linked_attribute, attribute.value)
 
 
 
 ### INLINE CLASSES
 
-class Property:
-	var property_id : StringName # exactly 3 characters long
+class Attribute:
+	var attribute_id : StringName # exactly 3 characters long
 	var linked_property : StringName # for example &"position"
-	var value : Variant # what value should the property be initialized with?
+	var value : Variant # what value should the attribute be initialized with?
 	var type : Variant.Type # bool, int, vector3
 	var transient : bool # for weapon triggers, reload, interaction, jump etc.
 
-	func _init(property_id : String, linked_property : StringName, default_value : Variant, type : Variant.Type, transient : bool = false):
-		if property_id.length() > 3:
-			push_error("Entity.Property.new: property_id can be no longer than 3 characters. The id will be truncated, this might cause name collisions")
-		if not property_id.is_valid_ascii_identifier():
-			push_error("Entity.Property.new: property_id contains disallowed characters or starts with a digit. The id should be a valid ASCII identifier")
-		self.property_id = property_id.left(3)
+	func _init(attribute_id : String, linked_attribute : StringName, default_value : Variant, type : Variant.Type, transient : bool = false):
+		if attribute_id.length() > 3:
+			push_error("Entity.Attribute.new: attribute_id can be no longer than 3 characters. The id will be truncated, this might cause name collisions")
+		if not attribute_id.is_valid_ascii_identifier():
+			push_error("Entity.Attribute.new: attribute_id contains disallowed characters or starts with a digit. The id should be a valid ASCII identifier")
+		self.attribute_id = attribute_id.left(3)
 
-		self.linked_property = linked_property
+		self.linked_attribute = linked_attribute
 		self.value = default_value
 		self.type = type
 		self.transient = transient
 
+	func get_snapshot() -> AttributeSnapshot:
+		return AttributeSnapshot.new(self, 0, 0, GamePeer.server_tick, value)
 
-	func get_snapshot(entity_id : int, component_id : int = 0) -> PropertySnapshot:
-		return PropertySnapshot.new(self, entity_id, component_id, GamePeer.server_tick, value)
 
-
-class PropertySnapshot:
-	var property : Entity.Property
+class AttributeSnapshot:
+	var attribute : Entity.Attribute
 	var entity_id : int
 	var component_id : int
 	var tick : int
 	var value : Variant
 
 
-	func _init(property: Entity.Property, entity_id : int, component_id : int, tick : int, value : Variant):
-		self.property = property
+	func _init(attribute: Entity.Attribute, entity_id : int, component_id : int, tick : int, value : Variant):
+		self.attribute = attribute
 		self.entity_id = entity_id
 		self.component_id = component_id
 		self.tick = tick
@@ -130,7 +113,7 @@ class PropertySnapshot:
 		var buf = {
 			"eid" = entity_id,
 			"cid" = component_id,
-			"pid" = property.property_id,
+			"pid" = attribute.attribute_id,
 			"tck" = tick,
 			"val" = value,
 			}
@@ -144,7 +127,7 @@ class PropertySnapshot:
 		pos += 16 / 8
 		buf.encode_u8(component_id, pos)
 		pos += 8 / 8
-		buf.encode_var(pos, property.property_id.left(3).to_ascii_buffer())
+		buf.encode_var(pos, attribute.attribute_id.left(3).to_ascii_buffer())
 		pos += 3 # ASCII string, 3 characters long, not terminated
 		buf.encode_u16(pos, tick) # server tick timestamp
 		pos += 16 / 2

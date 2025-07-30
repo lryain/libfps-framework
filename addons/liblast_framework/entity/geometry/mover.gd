@@ -38,13 +38,12 @@ signal target_reached
 
 
 func _init():
-	state_definition = [
+	state = [
 		Entity.Property.new("pos", &"position", Vector3.ZERO, Variant.Type.TYPE_VECTOR3),
 		#Entity.Property.new("rot", &"rotation", Quaternion.IDENTITY, Variant.Type.TYPE_QUATERNION),
 		Entity.Property.new("act", &"active", false, Variant.Type.TYPE_BOOL, true),
 		Entity.Property.new("mps", &"move_progress", 0.0, Variant.Type.TYPE_FLOAT),
 	]
-
 
 
 func update_debug_indicator_text():

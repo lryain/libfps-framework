@@ -6,6 +6,8 @@
 
 [node name="Actor" type="CharacterBody3D"]
 script = ExtResource("1_1mfkq")
+is_networked = null
+networking_priority = null
 
 [node name="WorldModel" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
