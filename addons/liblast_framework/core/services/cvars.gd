@@ -92,7 +92,8 @@ static func get_cvar_from_path(cvar_path: String):
 # TODO: make sure this works with the tree stack
 static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 	#print("Resolving a CVar Ref")
-	assert(is_tree_ready, "Attempted to resove a CVarRef but the tree is not ready")
+	if not is_tree_ready:
+		push_warning("Attempted to resove a CVarRef but the tree is not ready")
 
 	var cvar = null
 

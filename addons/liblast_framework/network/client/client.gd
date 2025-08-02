@@ -119,7 +119,12 @@ func _connect_to_server(network_peer := ENetMultiplayerPeer.new()):
 	multiplayer.connection_failed.connect(on_connection_failed)
 	multiplayer.server_disconnected.connect(on_server_disconnected)
 	multiplayer.auth_callback = _auth_callback
+
+	peer.set_bind_ip(bind_ip)
+	bind_ip_cvr.setter = peer.set_bind_ip
+
 	var err = peer.create_client(host_address, port)
+
 	multiplayer.multiplayer_peer = peer # custom high-level multiplayer
 	if err != OK:
 		push_error("Failed to create network client: ", error_string(err))

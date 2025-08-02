@@ -225,5 +225,4 @@ func process_commandline_arguments():
 		await get_tree().process_frame
 		get_window().title = window_title
 
-
 	return (command + " " + command_arg).strip_edges()

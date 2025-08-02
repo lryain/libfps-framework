@@ -1,9 +1,18 @@
+## Spawns and manages a Game, state and networking
+
 extends Node
 class_name GamePeer
 
-enum Role {INVALID, SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
+## GamePeer Multiplayer Role
+enum Role {
+	NONE,
+	SINGLE,
+	CLIENT,
+	SERVER,
+	DEDICATED_SERVER,
+	}
 
-const DEFAULT_PORT = 31191 # unfa's YT channel subscribtions as of 2025-07-09 when I'm writing this ( -unfa)
+const DEFAULT_PORT = 31191 # unfa's YT channel subscriptions as of 2025-07-09 when I'm writing this ( -unfa)
 
 const PROTOCOL_NAME = "liblast"
 const PROTOCOL_VERSION : int = 0
@@ -15,6 +24,8 @@ var role : Role
 var is_server : bool
 
 var port : int
+var bind_ip : String
+var bind_ip_cvr : CVarRef
 var game_config : GameConfig
 var game : Node3D
 
@@ -63,6 +74,9 @@ static func _static_init() -> void:
 
 
 func _init() -> void:
+	bind_ip_cvr = CVarRef.new("core.net.bind_ip", null, "*")
+	bind_ip_cvr.link_property(self, &"bind_ip")
+
 	shared_time = preload("res://addons/liblast_framework/network/shared_time.tscn").instantiate()
 	add_child(shared_time)
 

@@ -18,3 +18,6 @@ class_name GameMode
 ## FFA or not
 @export var use_teams = false
 @export var teams : Array[Team]
+
+@export var loose_condition : String
+@export var win_condition : String

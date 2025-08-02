@@ -16,7 +16,7 @@ func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 	var available_spawnpoints: Array
 	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").filter(func(x): return x.can_spawn(requirements))
 	if available_spawnpoints.is_empty():
-		push_error("No available spawnpoints found. Are all spots occupied? Ignoring...")
+		push_warning("No available spawnpoints found. Are all spots occupied? Ignoring...")
 		return get_tree().get_nodes_in_group(&"spawnpoints").pick_random().get_global_transform()
 	return available_spawnpoints.pick_random().get_global_transform()
 
@@ -36,6 +36,7 @@ func _ready():
 
 
 func _init():
-	global_radio.channel_id = 0
-	global_radio.channel_name = str(name) + "global chat"
-	global_radio.welcome_message = "welcome!"
+	pass
+	#global_radio.channel_id = 0
+	#global_radio.channel_name = str(name) + "global chat"
+	#global_radio.welcome_message = "welcome!"

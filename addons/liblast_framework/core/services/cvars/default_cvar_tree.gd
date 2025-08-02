@@ -70,7 +70,15 @@ func _init():
 	other.add(maps)
 	other.add(mutators)
 
-	var balance = CVarDirectory.new(self, &"balance", "game balance configuration")
+	var net = CVarDirectory.new(self, &"net", "common network configuration", UUID.new(PackedByteArray([1, 1]))).with(
+		CVar.new(&"bind_ip", "*", "IP address all network peers should bind to", Variant.Type.TYPE_STRING),
+		#CVar.new(&"bind_ip", "*", "IP address all network peers should bind to", Variant.Type.TYPE_STRING)
+	)
+
+	core.add(net)
+
+
+	var balance = CVarDirectory.new(self, &"balance", "game balance configuration", UUID.new(PackedByteArray([3, 1])))
 	var weapons = CVarDirectory.new(self, &"weapons", "weapons balancing")
 	server.add(balance)
 	balance.add(weapons)
