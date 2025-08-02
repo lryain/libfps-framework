@@ -1,16 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://7wxearqf6kvw"]
+[gd_scene load_steps=4 format=3 uid="uid://7wxearqf6kvw"]
 
 [ext_resource type="Script" uid="uid://ror6mldk545" path="res://addons/liblast_framework/experiments/entity_state_networking/actor.gd" id="1_1mfkq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1mfkq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1mfkq"]
 
 [node name="Actor" type="CharacterBody3D"]
 script = ExtResource("1_1mfkq")
-is_networked = null
-networking_priority = null
 
 [node name="WorldModel" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldModel"]
+mesh = SubResource("CapsuleMesh_1mfkq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
