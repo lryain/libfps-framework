@@ -75,7 +75,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	var world_state_snapshot = get_world_state()
 	world_state_history[server_tick] = world_state_snapshot
-	#print(world_state_snapshot)
+	print(world_state_snapshot.size())
 
 
 func _ready():
@@ -121,7 +121,7 @@ func get_world_state() -> Dictionary:
 	buf["entity_states_by_id"] = {}
 
 	for id in _entities_by_id.keys():
-		buf["entity_states_by_id"][id] = _entities_by_id[id].get_state_snapshot()
+		buf["entity_states_by_id"][id] = _entities_by_id[id].create_snapshot()
 
 	return buf
 
@@ -139,7 +139,7 @@ func set_world_state(buf : Dictionary) -> void:
 	buf["entity_states_by_id"] = {}
 
 	for id in buf.entity_states_by_id.keys():
-		_entities_by_id[id].set_state(buf.entity_states_by_id[id])
+		_entities_by_id[id].apply_snapshot(buf.entity_states_by_id[id])
 
 #endregion
 

@@ -6,6 +6,8 @@ extends Entity
 var move_progress : float = 0.0:
 	set(value):
 		move_progress = value
+		if not is_node_ready():
+			await ready
 		update_debug_indicator_text()
 		debug_indicator.dot_color.b = clamp(move_progress, 0, 1)
 		set(&"position", lerp(start_position, target_position, move_progress))
@@ -37,13 +39,11 @@ signal target_reached
 @export var move_duration_seconds : float = 5.0
 
 
-func _init():
-	state = [
-		Entity.Property.new("pos", &"position", Vector3.ZERO, Variant.Type.TYPE_VECTOR3),
-		#Entity.Property.new("rot", &"rotation", Quaternion.IDENTITY, Variant.Type.TYPE_QUATERNION),
-		Entity.Property.new("act", &"active", false, Variant.Type.TYPE_BOOL, true),
-		Entity.Property.new("mps", &"move_progress", 0.0, Variant.Type.TYPE_FLOAT),
-	]
+func _init_state(state : Entity.State) -> void:
+	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
+	#Entity.Property.new("rot", &"rotation", Variant.Type.TYPE_QUATERNION),
+	state.add_attribute("act", &"active", Entity.Attribute.Type.BOOL)
+	state.add_attribute("mps", &"move_progress", Entity.Attribute.Type.FLOAT)
 
 
 func update_debug_indicator_text():
@@ -51,7 +51,6 @@ func update_debug_indicator_text():
 
 
 func _ready() -> void:
-	super()
 	start_position = get(&"position")
 	target_position = get(&"position") + target_offset
 

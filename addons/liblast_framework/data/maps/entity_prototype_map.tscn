@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dvuosioqndy75"]
+[gd_scene load_steps=17 format=3 uid="uid://dvuosioqndy75"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_6x200"]
 [ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="2_axj15"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="5_2bh26"]
 [ext_resource type="Script" uid="uid://chi1hofjkw7am" path="res://addons/liblast_framework/entity/zone/zone.gd" id="6_g452m"]
 [ext_resource type="Script" uid="uid://gnljnl0clrov" path="res://addons/liblast_framework/components/trigger_component.gd" id="7_h66qv"]
+[ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body.tscn" id="10_2bh26"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i8jqe"]
 frequency = 0.2
@@ -112,3 +113,75 @@ target_entities = [NodePath("../..")]
 [node name="DebugIndicator" parent="Lift/Area3D/TriggerComponent" index="0" instance=ExtResource("4_u7jo5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.887387, -10.55)
 property_name = &"active"
+
+[node name="RigidBody" parent="." index="5" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 0.248824, -5.54518)
+
+[node name="RigidBody2" parent="." index="6" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 0.890855, -5.54518)
+
+[node name="RigidBody3" parent="." index="7" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 1.52337, -5.54518)
+
+[node name="RigidBody4" parent="." index="8" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 2.14959, -5.54518)
+
+[node name="RigidBody5" parent="." index="9" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 2.76955, -5.54518)
+
+[node name="RigidBody6" parent="." index="10" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 3.34751, -5.54518)
+
+[node name="RigidBody7" parent="." index="11" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 3.96118, -5.54518)
+
+[node name="RigidBody8" parent="." index="12" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26784, 4.58322, -5.54518)
+
+[node name="RigidBody9" parent="." index="13" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 0.248824, -5.54518)
+
+[node name="RigidBody10" parent="." index="14" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 0.890855, -5.54518)
+
+[node name="RigidBody11" parent="." index="15" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 1.52337, -5.54518)
+
+[node name="RigidBody12" parent="." index="16" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 2.14959, -5.54518)
+
+[node name="RigidBody13" parent="." index="17" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 2.76955, -5.54518)
+
+[node name="RigidBody14" parent="." index="18" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 3.34751, -5.54518)
+
+[node name="RigidBody15" parent="." index="19" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 3.96118, -5.54518)
+
+[node name="RigidBody16" parent="." index="20" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3184, 4.58322, -5.54518)
+
+[node name="RigidBody17" parent="." index="21" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 0.517039, -10.4718)
+
+[node name="RigidBody18" parent="." index="22" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 1.15907, -10.4718)
+
+[node name="RigidBody19" parent="." index="23" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 1.79158, -10.4718)
+
+[node name="RigidBody20" parent="." index="24" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 2.4178, -10.4718)
+
+[node name="RigidBody21" parent="." index="25" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 3.03777, -10.4718)
+
+[node name="RigidBody22" parent="." index="26" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 3.61573, -10.4718)
+
+[node name="RigidBody23" parent="." index="27" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 4.22939, -10.4718)
+
+[node name="RigidBody24" parent="." index="28" instance=ExtResource("10_2bh26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00570226, 4.85143, -10.4718)

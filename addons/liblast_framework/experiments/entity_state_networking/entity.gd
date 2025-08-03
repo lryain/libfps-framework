@@ -18,7 +18,7 @@ extends Node
 signal state_changed(new_state: Entity.State)
 
 var entity_id : int # unique ID of every instance of the Entity class, consistent across network peers
-var game : Game # game that this entity belongs to
+#var game : Game # game that this entity belongs to
 
 #var components : Array [EntityComponent]
 
@@ -35,22 +35,23 @@ var game : Game # game that this entity belongs to
 ## Concrete Entity classes must initialize their state in _init()
 var state : Entity.State
 
+
 ## Define what attributes this entity class posesses
 func _init_state(state : Entity.State):
-	state.add_attribute("pos", &"position", Vector3.ZERO, Entity.Attribute.Type.VECTOR3)
+	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
 
 
 func _init():
-	entity_id = await game.enlist_entity(self)
+	entity_id = await Game.enlist_entity(self)
 	state = Entity.State.new(self)
 	_init_state(state)
 
 
-func create_state_snapshot() -> Dictionary:
+func create_snapshot() -> Dictionary:
 	return state.create_snapshot()
 
 
-func apply_state_snapshot(entity_state_snapshot : Dictionary):
+func apply_snapshot(entity_state_snapshot : Dictionary):
 	state.apply_snapshot(entity_state_snapshot)
 
 
@@ -61,9 +62,11 @@ func apply_state_snapshot(entity_state_snapshot : Dictionary):
 
 
 func _physics_process(delta : float) -> void:
+	state.update_attributes()
+	#if is_multiplayer_authority():
 	#_entity_apply_state()
-	_process_tick(delta, game.server_tick)
 	#_entity_pull_properties()
+	_process_tick(delta, Game.server_tick)
 
 #
 ### Overload in child classes
@@ -82,10 +85,14 @@ class State:
 		self.attributes = attributes
 
 
-	func add_attribute(attribute_id : String, linked_property : StringName, default_value: Variant, type : Entity.Attribute.Type):
+	func add_attribute(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
 		attributes.append(
-			Entity.Attribute.new(owner, attribute_id, linked_property, default_value, type)
+			Entity.Attribute.new(owner, attribute_id, linked_property, type)
 			)
+
+	func update_attributes() -> void:
+		for attribute in attributes:
+			attribute._update_value_from_linked_property()
 
 
 	func create_snapshot() -> Dictionary:
@@ -120,7 +127,7 @@ class State:
 
 
 
-## Attributes are teh building blocks of Entity States
+## Attributes are the building blocks of Entity States
 class Attribute:
 	signal attribute_updated(value : Variant)
 
@@ -169,8 +176,8 @@ class Attribute:
 
 	func _init(owner : Entity,
 		attribute_id : String,
-		linked_attribute : StringName,
-		default_value : Variant,
+		linked_property : StringName,
+		#default_value : Variant,
 		type : Entity.Attribute.Type,
 		#precision := Entity.Attribute.Precision.FULL,
 		#precision_bias := Entity.Attribute.PrecisionBias.NONE,
@@ -182,9 +189,11 @@ class Attribute:
 		self.owner = owner
 		self.attribute_id = attribute_id
 
-		self.linked_attribute = linked_attribute
-		self.value = default_value
+		self.linked_property = linked_property
 		self.type = type
+
+		_update_value_from_linked_property()
+
 		#self.transient = transient
 		#self.precision = precision
 		#self.precision_bias = precision_bias
@@ -245,8 +254,8 @@ class Attribute:
 		#var pos : int = 0
 		#buf.encode_u16(entity_id, pos)
 		#pos += 16 / 8
-		##buf.encode_u8(component_id, pos)
-		##pos += 8 / 8
+		#buf.encode_u8(component_id, pos)
+		#pos += 8 / 8
 		#buf.encode_var(pos, attribute.attribute_id.left(3).rpad(3).to_ascii_buffer())
 		#pos += 3 # ASCII string, 3 characters long, not terminated
 		#buf.encode_u16(pos, tick) # server tick timestamp
