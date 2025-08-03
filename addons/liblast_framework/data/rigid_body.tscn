@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://di8l26jptbks8"]
 
-[ext_resource type="Script" uid="uid://b0rgvcer34820" path="res://addons/liblast_framework/entity/entity.gd" id="1_k76m7"]
+[ext_resource type="Script" uid="uid://372nkks0y7j3" path="res://addons/liblast_framework/data/rigid_body_entity.gd" id="1_ajehq"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7lsck"]
 size = Vector3(0.5, 0.5, 0.5)
@@ -11,6 +11,7 @@ size = Vector3(0.5, 0.5, 0.5)
 [node name="RigidBody" type="RigidBody3D"]
 collision_layer = 4
 collision_mask = 7
+script = ExtResource("1_ajehq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_7lsck")
@@ -18,13 +19,3 @@ mesh = SubResource("BoxMesh_7lsck")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 visible = false
 shape = SubResource("BoxShape3D_vq1rg")
-
-[node name="StateComponent" type="Node" parent="."]
-script = ExtResource("1_k76m7")
-state_definition = {
-"avel": &"angular_velocity",
-"pos": &"position",
-"rot": &"rotation",
-"slp": &"sleeping",
-"vel": &"linear_velocity"
-}

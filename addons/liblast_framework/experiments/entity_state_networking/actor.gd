@@ -6,14 +6,14 @@ class_name Actor
 extends Entity
 
 
-var input_definition : Dictionary = {
+#var input_definition : Dictionary = {
 	#'mlt' : 'move_left',
 	#'mrt' : 'move_right',
 	#'mfd' : 'move_forward',
 	#'mbk' : 'move_back',
 	#'mup' : 'move_up',
 	#'mdn' : 'move_down',
-}
+#}
 
 
 # INLINE CLASSES

@@ -7,12 +7,12 @@ signal game_ready
 #var services : Dictionary
 #
 #enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
-var role: GamePeer.Role
+var role : GamePeer.Role
 
 #var is_server: bool
 
-var time_start_msec: int
-var time_ready_msec: int
+#var time_start_msec : int
+#var time_ready_msec : int
 
 #const DEFAULT_PORT = 30012 # unfa subs on YT at 2024-08-25 19:07 CET
 
@@ -21,10 +21,27 @@ var time_ready_msec: int
 #var map_path: String = ""
 var map: Map
 
-var game_config: GameConfig
-var game_state: GameState
+var game_peer : GamePeer
+var game_config : GameConfig
+var game_state : GameState
 
-var shared_time: SharedTime
+var local_character : Character #
+
+### SHARED TIME
+
+static var shared_time : SharedTime
+static var server_tick : int:
+	get:
+		return shared_time.server_tick
+static var server_tick_msec : int:
+	get:
+		return shared_time.server_tick_msec
+
+var world_state_history : Dictionary[int, Dictionary]
+
+static var _entities_by_id : Dictionary[int, Entity]
+static var _next_entity_id : int = 0
+#static var enlist_lock : Semaphore
 
 @export var characters_root: Node3D
 @export var character_spawner: MultiplayerSpawner
@@ -34,7 +51,97 @@ var character_res_path: String = "res://addons/liblast_framework/entity/characte
 
 var debug: bool = true
 
-### LIFE CYCLE
+
+static func enlist_entity(entity : Entity) -> int:
+	#enlist_lock.wait()
+	var id = _next_entity_id
+	_next_entity_id += 1
+	_entities_by_id[id] = entity
+	Logger.log("Game: Enlisted Entity #%d, name \"%s\"" % [id, entity.name], Logger.MessageType.INFO)
+	#enlist_lock.post(1)
+	return id
+
+
+static func delist_entity(entity : Entity):
+	pass
+
+#region LIFECYCLE
+
+func _process(delta: float) -> void:
+	if not debug:
+		return
+
+
+func _physics_process(delta: float) -> void:
+	var world_state_snapshot = get_world_state()
+	world_state_history[server_tick] = world_state_snapshot
+	#print(world_state_snapshot)
+
+
+func _ready():
+	game_state = GameState.new(self)
+
+	#characters_root = Node3D.new()
+	#self.add_child(characters_root)
+	#characters_root.name = "Characters"
+	characters_root.set_multiplayer_authority(1)
+	#characters_root.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	#character_spawner = MultiplayerSpawner.new()
+	#self.add_child(character_spawner)
+	#character_spawner.name = "CharacterSpawner"
+	#character_spawner.add_spawnable_scene(character_res_path)
+	character_spawner.set_multiplayer_authority(1)
+	#character_spawner.spawn_path = characters_root.get_path()
+	character_spawner.spawn_limit = game_config.player_limit
+	character_spawner.spawn_function = _spawn_character
+	#character_spawner.process_mode = Node.PROCESS_MODE_ALWAYS
+
+#
+	#spawn_light_checker(map)
+#
+	while not is_instance_valid(characters_root):
+		await get_tree().process_frame
+#
+	while not characters_root.is_node_ready():
+		await get_tree().process_frame
+#endregion
+
+
+
+#region WORLD STATE MANAGEMENT
+
+func get_world_state() -> Dictionary:
+	var buf = {}
+	buf['what'] = 'world_state_snapshot'
+	buf["tick"] = server_tick
+	buf["tick_msec"] = server_tick_msec
+	buf["peer_id"] = multiplayer.get_unique_id()
+	buf["peer_role"] = role
+	buf["entity_states_by_id"] = {}
+
+	for id in _entities_by_id.keys():
+		buf["entity_states_by_id"][id] = _entities_by_id[id].get_state_snapshot()
+
+	return buf
+
+
+func set_world_state(buf : Dictionary) -> void:
+	#buf["tick"] = server_tick
+	#buf["tick_msec"] = server_tick_msec
+	assert(buf.keys().has('what'), "World state snapshot is missing \"what\" header")
+	assert(buf.what == 'world_state_snapshot', "World state snapshot unexpected header: %s" % buf.what)
+	assert(buf.peer_id == multiplayer.get_unique_id(), "World state snapshot peer_id mismatch. Expected: %d, got: %d" % [multiplayer.get_unique_id(), buf.peer_id])
+
+
+	buf["peer_id"] = multiplayer.get_unique_id()
+	buf["peer_role"] = role
+	buf["entity_states_by_id"] = {}
+
+	for id in buf.entity_states_by_id.keys():
+		_entities_by_id[id].set_state(buf.entity_states_by_id[id])
+
+#endregion
 
 
 #func _init(game_config: GameConfig, role: GamePeer.Role):
@@ -76,7 +183,7 @@ var debug: bool = true
 	#process_mode = Node.PROCESS_MODE_ALWAYS
 
 
-### METHODS
+#region METHODS
 
 func spawn_light_checker(parent: Node3D) -> void:
 	var light_checker_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/core/debug/light_checker.tscn")
@@ -107,36 +214,7 @@ func load_and_spawn_map():
 	#var character = await spawn_character()
 	#Logger.log("Game: spawned player character: %s" % str(character), Logger.MessageType.INFO)
 
-
-func _ready():
-	game_state = GameState.new(self)
-
-	#characters_root = Node3D.new()
-	#self.add_child(characters_root)
-	#characters_root.name = "Characters"
-	characters_root.set_multiplayer_authority(1)
-	#characters_root.process_mode = Node.PROCESS_MODE_ALWAYS
-
-	#character_spawner = MultiplayerSpawner.new()
-	#self.add_child(character_spawner)
-	#character_spawner.name = "CharacterSpawner"
-	#character_spawner.add_spawnable_scene(character_res_path)
-	character_spawner.set_multiplayer_authority(1)
-	#character_spawner.spawn_path = characters_root.get_path()
-	character_spawner.spawn_limit = game_config.player_limit
-	character_spawner.spawn_function = _spawn_character
-	#character_spawner.process_mode = Node.PROCESS_MODE_ALWAYS
-
-#
-	#spawn_light_checker(map)
-#
-	while not is_instance_valid(characters_root):
-		await get_tree().process_frame
-#
-	while not characters_root.is_node_ready():
-		await get_tree().process_frame
-
-
+## Hihg level method to request a character to be spawned
 func spawn_character(data: Dictionary):
 	if not multiplayer.is_server():
 		push_error("Attempted to spawn character from a client %d" % multiplayer.get_unique_id())
@@ -144,6 +222,7 @@ func spawn_character(data: Dictionary):
 	character_spawner.spawn(data)
 
 
+## method called under the hood to spawn a character
 func _spawn_character(data: Dictionary) -> Node:
 	if not game_state.ready_to_spawn_characters:
 		await game_state.is_ready_to_spawn_characters
@@ -159,6 +238,7 @@ func _spawn_character(data: Dictionary) -> Node:
 	return char
 
 
+## Remove a character from the game world (for example when player leaves server, or the game ends)
 func destroy_character(owner_pid: int):
 	var char = characters_root.get_node_or_null(str(owner_pid))
 	if char is not Character:
@@ -166,6 +246,7 @@ func destroy_character(owner_pid: int):
 	char.queue_free()
 
 
+## Stop the game in progress
 func leave(reason: String):
 	match role:
 		GamePeer.Role.SINGLE: # TODO
@@ -180,8 +261,3 @@ func leave(reason: String):
 	if not reason.is_empty():
 		Logger.log("Reason given: %s" % reason, Logger.MessageType.INFO)
 	queue_free()
-
-
-func _process(delta: float) -> void:
-	if not debug:
-		return

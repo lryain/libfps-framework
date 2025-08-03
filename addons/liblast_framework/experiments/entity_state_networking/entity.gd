@@ -15,53 +15,110 @@ extends Node
 #var local_multiplayer_role := Role.NONE
 #var remote_multiplayer_role := Role.NONE
 
-signal state_changed(new_state: Dictionary)
+signal state_changed(new_state: Entity.State)
 
-var entity_id : int # unique ID of every instance of the Entity class,consistent across network peers
+var entity_id : int # unique ID of every instance of the Entity class, consistent across network peers
+var game : Game # game that this entity belongs to
 
-var components : Array [EntityComponent]
+#var components : Array [EntityComponent]
 
 #@export var is_static: bool = false
-@export_category("Networking")
-@export var is_networked: bool = true
-@export_range(0, 64) var networking_priority : int
+#@export_category("Networking")
+#@export var is_networked: bool = true
+#@export_range(0, 64) var networking_priority : int
 
-var state_history_length: int = 128
-var state_history: Dictionary[int, Array] # entity state history by server tick number
+#var state_timeline_length: int = 128
+#var state_timeline: Dictionary[int, Array] # entity state history by server tick number
 
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
-@onready var state := Entity.State.new(self, [
-	Entity.Attribute.new(self, "pos", &"position", Vector3.ZERO, Entity.Attribute.Type.POSITION),
-	Entity.Attribute.new(self, "rot", &"rotation", Quaternion.IDENTITY, Entity.Attribute.Type.QUATERNION),
-	Entity.Attribute.new(self, "hp", &"hit_points", 25, Entity.Attribute.Type.INTEGER, Entity.Attribute.Precision.LOW),
-	Entity.Attribute.new(self, "act", &"active", false, Entity.Attribute.Type.BOOL),
-	Entity.Attribute.new(self, "col", &"color", Color.WHITE, Entity.Attribute.Type.COLOR),
-	])
+## Concrete Entity classes must initialize their state in _init()
+var state : Entity.State
+
+## Define what attributes this entity class posesses
+func _init_state(state : Entity.State):
+	state.add_attribute("pos", &"position", Vector3.ZERO, Entity.Attribute.Type.VECTOR3)
 
 
-func get_state_snapshot() -> Dictionary:
-	return state.get_snapshot()
+func _init():
+	entity_id = await game.enlist_entity(self)
+	state = Entity.State.new(self)
+	_init_state(state)
 
 
-func _ready() -> void:
-	if not multiplayer.has_multiplayer_peer():
-		return
-	#set_multiplayer_authority(1) # server always has authority over all entities
+func create_state_snapshot() -> Dictionary:
+	return state.create_snapshot()
+
+
+func apply_state_snapshot(entity_state_snapshot : Dictionary):
+	state.apply_snapshot(entity_state_snapshot)
+
+
+#func _ready() -> void:
+	#if not multiplayer.has_multiplayer_peer():
+		#return
+	##set_multiplayer_authority(1) # server always has authority over all entities
 
 
 func _physics_process(delta : float) -> void:
 	#_entity_apply_state()
-	_process_tick(GamePeer.server_tick)
+	_process_tick(delta, game.server_tick)
 	#_entity_pull_properties()
 
 #
 ### Overload in child classes
-func _process_tick(tick : int):
+func _process_tick(delta : float, tick : int):
 	pass
 
 
 ### INLINE CLASSES
+
+## Entity State - holds entity attributes and helps manage them
+class State:
+	var owner : Entity
+	var attributes : Array [Entity.Attribute]
+	func _init(owner : Entity):
+		self.owner = owner
+		self.attributes = attributes
+
+
+	func add_attribute(attribute_id : String, linked_property : StringName, default_value: Variant, type : Entity.Attribute.Type):
+		attributes.append(
+			Entity.Attribute.new(owner, attribute_id, linked_property, default_value, type)
+			)
+
+
+	func create_snapshot() -> Dictionary:
+		var buf = {
+			'what' = 'entity_state_snapshot',
+			'entity_id' = owner.entity_id,
+			#'tick' = owner.game.server_tick,
+			'attributes' = {},
+			#'components' = {},
+		}
+
+		for attribute in attributes:
+			buf.attributes[attribute.attribute_id] = attribute.encode_value()
+
+		#for component in owner.components:
+			#buf.components[component.component_id] = component.get_snapshot()
+
+		return buf
+
+
+	func apply_snapshot(buf: Dictionary) -> void:
+		assert(buf.keys().has('what'), "Entity state snapshot is missing \"what\" header")
+		assert(buf.what == 'entity_state_snapshot', "Entity state snapshot unexpected header: %s" % buf.what)
+		assert(buf.entity_id == owner.entity_id, "Entity state snapshot entity_id mismatch. Expected: %d, got: %d" % [owner.entity_id, buf.entity_id])
+
+		for attribute_id in buf.attributes.keys():
+			attributes[attribute_id].decode_value(buf.attributes[attribute_id])
+
+		#for component in owner.components:
+			#buf.components[component.component_id] = component.get_snapshot()
+
+
+
 
 ## Attributes are teh building blocks of Entity States
 class Attribute:
@@ -71,26 +128,29 @@ class Attribute:
 		BOOL,
 		INTEGER,
 		FLOAT,
-		STRING,
+		#STRING,
+		#VECTOR2,
+		VECTOR3,
+		#VECTOR2I,
+		#VECTOR3I,
 		QUATERNION,
-		POSITION,
-		COLOR,
+		#COLOR,
 	}
 
-	enum Precision {
-		LOW,
-		MEDIUM,
-		HIGH,
-		FULL,
-	}
-
-	## Determines what kind of emphasis and de-emphasis are applied when decimating numbers
-	enum PrecisionBias {
-		NONE,
-		LOW_RANGE,
-		MID_RANGE,
-		HIGH_RANGE,
-	}
+	#enum Precision {
+		#LOW,
+		#MEDIUM,
+		#HIGH,
+		#FULL,
+	#}
+#
+	### Determines what kind of emphasis and de-emphasis are applied when decimating numbers
+	#enum PrecisionBias {
+		#NONE,
+		#LOW_RANGE,
+		#MID_RANGE,
+		#HIGH_RANGE,
+	#}
 
 	var owner : Entity
 	var attribute_id : String # exactly 3 characters long
@@ -98,13 +158,13 @@ class Attribute:
 	var value : Variant:
 		set = _set_value, get = _get_value
 	var type : Type # bool, int, vector3
-	var value_min : float
-	var value_max : float
-	var precision : Precision
-	var precision_bias : PrecisionBias
-	var string_max_length : int
+	#var value_min : float
+	#var value_max : float
+	#var precision : Precision
+	#var precision_bias : PrecisionBias
+	#var string_max_length : int
 	#var transient : bool # for weapon triggers, reload, interaction, jump etc.
-	var is_dirty : bool = false # has the attribute changed since the last update?
+	#var is_dirty : bool = false # has the attribute changed since the last update?
 
 
 	func _init(owner : Entity,
@@ -112,28 +172,24 @@ class Attribute:
 		linked_attribute : StringName,
 		default_value : Variant,
 		type : Entity.Attribute.Type,
-		precision := Entity.Attribute.Precision.FULL,
-		precision_bias := Entity.Attribute.PrecisionBias.NONE,
-		value_min : float = 0,
-		value_max : float = 0,
-		transient : bool = false):
-
-		if attribute_id.length() > 3:
-			push_error("Entity.Attribute.new: attribute_id can be no longer than 3 characters. The id will be truncated, this might cause name collisions")
-		if not attribute_id.is_valid_ascii_identifier():
-			push_error("Entity.Attribute.new: attribute_id contains disallowed characters or starts with a digit. The id should be a valid ASCII identifier")
+		#precision := Entity.Attribute.Precision.FULL,
+		#precision_bias := Entity.Attribute.PrecisionBias.NONE,
+		#value_min : float = 0,
+		#value_max : float = 0,
+		#transient : bool = false
+		):
 
 		self.owner = owner
-		self.attribute_id = attribute_id.left(3)
+		self.attribute_id = attribute_id
 
 		self.linked_attribute = linked_attribute
 		self.value = default_value
 		self.type = type
-		self.transient = transient
-		self.precision = precision
-		self.precision_bias = precision_bias
-		self.value_min = value_min
-		self.value_max = value_max
+		#self.transient = transient
+		#self.precision = precision
+		#self.precision_bias = precision_bias
+		#self.value_min = value_min
+		#self.value_max = value_max
 
 
 	func _set_value(_value : Variant) -> void:
@@ -150,13 +206,11 @@ class Attribute:
 
 
 	func encode_value() -> PackedByteArray:
-		var buf : PackedByteArray
-		return buf
+		return var_to_bytes(value)
 
 
 	func decode_value(buf: PackedByteArray):
-		self.value = 0
-
+		self.value = bytes_to_var(buf)
 
 
 #class AttributeSnapshot:
@@ -206,26 +260,3 @@ class Attribute:
 		#buf.encode_u32(pos, hash)
 		#pos += 32 / 8
 		#return buf
-
-
-## Entity State - holds entity attributes and helps manage them
-class State:
-	var owner : Entity
-	var attributes : Array [Entity.Attribute]
-	func _init(owner : Entity, attributes: Array[Entity.Attribute]):
-		self.owner = owner
-		self.attributes = attributes
-
-	func get_snapshot() -> Dictionary:
-		var buf = {
-			'what' = 'entity_state_snapshot',
-			'entity_id' = owner.entity_id,
-			'tick' = GamePeer.server_tick,
-		}
-		for attribute in attributes:
-			buf[attribute.attribute_id] = attribute.value
-		return buf
-
-
-	func apply_snapshot(buf: Dictionary) -> void:
-		pass
