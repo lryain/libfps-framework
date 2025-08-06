@@ -37,6 +37,7 @@ static var server_tick_msec : int:
 	get:
 		return shared_time.server_tick_msec
 
+var world_state_snapshot : Dictionary
 var world_state_history : Dictionary[int, Dictionary]
 
 static var _entities_by_id : Dictionary[int, Entity]
@@ -57,7 +58,7 @@ static func enlist_entity(entity : Entity) -> int:
 	var id = _next_entity_id
 	_next_entity_id += 1
 	_entities_by_id[id] = entity
-	Logger.log("Game: Enlisted Entity #%d, name \"%s\"" % [id, entity.name], Logger.MessageType.INFO)
+	Logger.log("Game: Enlisted Entity #%d\t name\t \"%s\" type \t%s" % [id, entity.name, entity.get_class()], Logger.MessageType.INFO)
 	#enlist_lock.post(1)
 	return id
 
@@ -71,11 +72,33 @@ func _process(delta: float) -> void:
 	if not debug:
 		return
 
+	if Game.server_tick % 60 != 0:
+		return
+
+	if world_state_snapshot.is_empty():
+		return
+
+	$Debug.text = ""
+	$Debug.push_mono()
+
+	for entity_id in world_state_snapshot.entity_states_by_id.keys():
+		if world_state_snapshot.entity_states_by_id[entity_id].debug:
+			$Debug.append_text("[b]ENTITY #%d (%s - \"%s\"):[/b]\n" % [\
+					entity_id,
+					_entities_by_id[entity_id].get_script().get_global_name(),
+					_entities_by_id[entity_id].name,
+					])
+			for attribute_id in world_state_snapshot.entity_states_by_id[entity_id].attributes.keys():
+				$Debug.append_text(attribute_id + " = " +\
+						var_to_str(bytes_to_var(\
+							world_state_snapshot.entity_states_by_id[entity_id].attributes[attribute_id])))
+				$Debug.newline()
+
 
 func _physics_process(delta: float) -> void:
-	var world_state_snapshot = get_world_state()
+	world_state_snapshot = get_world_state()
 	world_state_history[server_tick] = world_state_snapshot
-	print(world_state_snapshot.size())
+	#print(world_state_snapshot.size())
 
 
 func _ready():
