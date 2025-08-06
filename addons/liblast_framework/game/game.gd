@@ -75,7 +75,9 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	var world_state_snapshot = get_world_state()
 	world_state_history[server_tick] = world_state_snapshot
-	print(world_state_snapshot.size())
+		
+	if Game.server_tick % 60 == 0 and is_multiplayer_authority():
+		print("Compressed world state is %.3f KB long " % (var_to_bytes(world_state_snapshot).compress().size() / 1000.0))
 
 
 func _ready():
@@ -248,6 +250,14 @@ func destroy_character(owner_pid: int):
 
 ## Stop the game in progress
 func leave(reason: String):
+	
+	var file = FileAccess.open("res://game.rec", FileAccess.WRITE)
+	
+	if multiplayer.is_server():
+		for tick in world_state_history.keys():
+			file.store_line(var_to_str(world_state_history[tick]))
+		file.close()
+	
 	match role:
 		GamePeer.Role.SINGLE: # TODO
 			Logger.log("Stopping single-player game", Logger.MessageType.INFO)
