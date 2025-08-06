@@ -26,6 +26,7 @@ var aim: Vector2:
 		aim = value
 		rotation.y = aim.x
 		head.rotation.x = aim.y
+		$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, -89,89, 0, 2), true)
 	get():
 		return Vector2(
 			rotation.y,
@@ -178,6 +179,7 @@ func _physics_process(delta: float) -> void:
 func look(x: float, y: float):
 	head.rotation.x = clamp(head.rotation.x + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
 	rotation.y += x * mouse_sensitivity
+	$WorldModel/bot01/AnimationPlayer.seek(remap(head.rotation.x, -89,89, 0, 2), true)
 
 
 func process_control_signals():
