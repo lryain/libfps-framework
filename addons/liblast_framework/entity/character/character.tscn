@@ -1,9 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=31 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
+[ext_resource type="Resource" uid="uid://cg1qcymkm0b5i" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/rk48.tres" id="5_6vo1u"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_8vqe5"]
@@ -45,6 +46,86 @@ top_radius = 0.02
 bottom_radius = 0.03
 height = 0.1
 
+[sub_resource type="Gradient" id="Gradient_kwwdl"]
+offsets = PackedFloat32Array(0.00321543, 0.572347, 1)
+colors = PackedColorArray(2, 1.8, 0.729, 1, 1, 0.413809, 0.140199, 1, 1, 0.215336, 0.170549, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6fb7k"]
+gradient = SubResource("Gradient_kwwdl")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_8na68"]
+_limits = [0.0, 1.35294, 0.0, 1.0]
+_data = [Vector2(0, 1.35294), 0.0, 0.0, 0, 0, Vector2(1e-05, 1.35294), 0.0, 0.0, 0, 0, Vector2(1, 0.0493423), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8tm5k"]
+curve = SubResource("Curve_8na68")
+
+[sub_resource type="Curve" id="Curve_swwt6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_p5x7n"]
+curve = SubResource("Curve_swwt6")
+
+[sub_resource type="Curve" id="Curve_rw1xt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.0207715, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dq213"]
+curve = SubResource("Curve_rw1xt")
+
+[sub_resource type="Curve" id="Curve_bv56u"]
+_data = [Vector2(0, 0), 0.0, 2.08207, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_3sn6b"]
+curve = SubResource("Curve_bv56u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4nh0y"]
+lifetime_randomness = 0.56
+direction = Vector3(0, 0, -1)
+spread = 15.0
+initial_velocity_min = 21.33
+initial_velocity_max = 53.33
+gravity = Vector3(0, 0, 0)
+damping_min = 118.133
+damping_max = 121.867
+damping_curve = SubResource("CurveTexture_8tm5k")
+scale_curve = SubResource("CurveTexture_dq213")
+color_ramp = SubResource("GradientTexture1D_6fb7k")
+emission_curve = SubResource("CurveTexture_p5x7n")
+turbulence_enabled = true
+turbulence_noise_scale = 0.979
+turbulence_influence_over_life = SubResource("CurveTexture_3sn6b")
+
+[sub_resource type="Gradient" id="Gradient_whgra"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g5syu"]
+gradient = SubResource("Gradient_whgra")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jgql0"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_g5syu")
+disable_receive_shadows = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_7hrwr"]
+material = SubResource("StandardMaterial3D_jgql0")
+size = Vector2(0.2, 0.2)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
 height = 1.8
@@ -77,26 +158,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57453, 0)
 [node name="ViewModel" type="Node3D" parent="Head"]
 unique_name_in_owner = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/ViewModel"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.135, -0.0599999, -0.541762)
-layers = 128
-mesh = SubResource("CylinderMesh_6vo1u")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Head/ViewModel"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.135, -0.0446397, -0.853399)
-layers = 128
-mesh = SubResource("CylinderMesh_kwwdl")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/ViewModel"]
-transform = Transform3D(0.341936, 0, 0, 0, 0.330696, 0.943738, 0, -0.943738, 0.330696, 0.135, -0.120059, -0.334049)
-layers = 128
-mesh = SubResource("CylinderMesh_6fb7k")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Head/ViewModel"]
-transform = Transform3D(0.341936, 0, 0, 0, 0.999989, 0.00474721, 0, -0.00474721, 0.999989, 0.135, -0.132866, -0.554692)
-layers = 128
-mesh = SubResource("CylinderMesh_8na68")
-
 [node name="Camera" type="Camera3D" parent="Head"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
@@ -115,13 +176,52 @@ script = ExtResource("2_ixyd0")
 character = NodePath("../..")
 head = NodePath("..")
 hitscan = NodePath("Hitscan")
+current_weapon = ExtResource("5_6vo1u")
 
 [node name="Hitscan" type="RayCast3D" parent="Head/WeaponRight"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.327, 0.647)
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
-[node name="Marker3D" type="Marker3D" parent="Head/WeaponRight"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/WeaponRight"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.365, 0.267, 0.105238)
+layers = 128
+mesh = SubResource("CylinderMesh_6vo1u")
+skeleton = NodePath("../../ViewModel")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Head/WeaponRight"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.365, 0.28236, -0.206399)
+layers = 128
+mesh = SubResource("CylinderMesh_kwwdl")
+skeleton = NodePath("../../ViewModel")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/WeaponRight"]
+transform = Transform3D(0.341936, 0, 0, 0, 0.330696, 0.943738, 0, -0.943738, 0.330696, -0.365, 0.206941, 0.312951)
+layers = 128
+mesh = SubResource("CylinderMesh_6fb7k")
+skeleton = NodePath("../../ViewModel")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Head/WeaponRight"]
+transform = Transform3D(0.341936, 0, 0, 0, 0.999989, 0.00474721, 0, -0.00474721, 0.999989, -0.365, 0.194134, 0.092308)
+layers = 128
+mesh = SubResource("CylinderMesh_8na68")
+skeleton = NodePath("../../ViewModel")
+
+[node name="MuzzleExit" type="Marker3D" parent="Head/WeaponRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.351509, 0.287954, -0.459999)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Head/WeaponRight/MuzzleExit"]
+cast_shadow = 0
+emitting = false
+amount = 32
+amount_ratio = 0.5
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+randomness = 0.6
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_4nh0y")
+draw_pass_1 = SubResource("QuadMesh_7hrwr")
 
 [node name="WeaponLeft" type="Node3D" parent="Head" node_paths=PackedStringArray("character", "head", "hitscan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.327, -0.647)

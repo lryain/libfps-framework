@@ -35,6 +35,7 @@ var entity_id : int # unique ID of every instance of the Entity class, consisten
 ## Concrete Entity classes must initialize their state in _init()
 var state : Entity.State
 
+@export var debug : bool = false
 
 ## Define what attributes this entity class posesses
 func _init_state(state : Entity.State):
@@ -98,6 +99,7 @@ class State:
 	func create_snapshot() -> Dictionary:
 		var buf = {
 			'what' = 'entity_state_snapshot',
+			'debug' = owner.debug,
 			'entity_id' = owner.entity_id,
 			#'tick' = owner.game.server_tick,
 			'attributes' = {},
