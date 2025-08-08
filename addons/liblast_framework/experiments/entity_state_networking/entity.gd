@@ -120,8 +120,8 @@ class State:
 		assert(buf.what == 'entity_state_snapshot', "Entity state snapshot unexpected header: %s" % buf.what)
 		assert(buf.entity_id == owner.entity_id, "Entity state snapshot entity_id mismatch. Expected: %d, got: %d" % [owner.entity_id, buf.entity_id])
 
-		for attribute_id in buf.attributes.keys():
-			attributes[attribute_id].decode_value(buf.attributes[attribute_id])
+		for i in range(0,buf.attributes.size()):
+			attributes[i].decode_value(buf.attributes[attributes[i].attribute_id])
 
 		#for component in owner.components:
 			#buf.components[component.component_id] = component.get_snapshot()
