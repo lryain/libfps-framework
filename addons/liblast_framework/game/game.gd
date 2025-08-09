@@ -94,22 +94,24 @@ func _process(delta: float) -> void:
 							world_state_snapshot.entity_states_by_id[entity_id].attributes[attribute_id])))
 				$Debug.newline()
 
+
 @rpc("authority", "unreliable", "call_remote")
 func _set_world_state(buf: PackedByteArray):
+	if not multiplayer.get_remote_sender_id() == 1:
+		return
 	world_state_snapshot = bytes_to_var(buf)
-	if multiplayer.get_remote_sender_id() == 1:
-		for eid in _entities_by_id.keys():
-			var snap = world_state_snapshot.entity_states_by_id[eid]
-			_entities_by_id[eid].apply_snapshot(snap)
+	for eid in _entities_by_id.keys():
+		var snap = world_state_snapshot.entity_states_by_id[eid]
+		_entities_by_id[eid].apply_snapshot(snap)
 
 
 func _physics_process(delta: float) -> void:
 	world_state_snapshot = get_world_state()
 	world_state_history[server_tick] = world_state_snapshot
-	
+
 	if multiplayer.is_server():
 		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
-		
+
 	if Game.server_tick % 60 == 0 and is_multiplayer_authority():
 		print("Raw world state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state_snapshot).size() * 8) / 1000.0) * 60.0])
 
@@ -284,14 +286,14 @@ func destroy_character(owner_pid: int):
 
 ## Stop the game in progress
 func leave(reason: String):
-	
+
 	var file = FileAccess.open("res://game.rec", FileAccess.WRITE)
-	
+
 	if multiplayer.is_server():
 		for tick in world_state_history.keys():
 			file.store_buffer(var_to_bytes(world_state_history[tick]))
 		file.close()
-	
+
 	match role:
 		GamePeer.Role.SINGLE: # TODO
 			Logger.log("Stopping single-player game", Logger.MessageType.INFO)

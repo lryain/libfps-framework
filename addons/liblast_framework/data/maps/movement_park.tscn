@@ -1,11 +1,18 @@
-[gd_scene load_steps=15 format=3 uid="uid://dw4uuuy6j0onr"]
+[gd_scene load_steps=28 format=3 uid="uid://dw4uuuy6j0onr"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_ijmml"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_0rlu4"]
+[ext_resource type="Script" uid="uid://mjkt3gsemne8" path="res://addons/liblast_framework/entity/geometry/mover.gd" id="3_b0a23"]
 [ext_resource type="LightmapGIData" uid="uid://c1jy3swpjsfje" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
+[ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="4_gog0b"]
 [ext_resource type="PackedScene" uid="uid://cwh10i633mhj4" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.glb" id="5_aa4du"]
+[ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_mdn08"]
+[ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="6_3g8m8"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="6_46jbx"]
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
+[ext_resource type="Script" uid="uid://chi1hofjkw7am" path="res://addons/liblast_framework/entity/zone/zone.gd" id="7_onisi"]
+[ext_resource type="Script" uid="uid://gnljnl0clrov" path="res://addons/liblast_framework/components/trigger_component.gd" id="8_soq0c"]
+[ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body.tscn" id="9_n70hp"]
 
 [sub_resource type="Gradient" id="Gradient_toiac"]
 offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
@@ -74,6 +81,49 @@ adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p87mn"]
+frequency = 0.2
+fractal_octaves = 2
+fractal_lacunarity = 0.415
+fractal_gain = 1.74
+fractal_weighted_strength = 1.0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 20.0
+domain_warp_frequency = 0.04
+domain_warp_fractal_type = 2
+domain_warp_fractal_octaves = 2
+domain_warp_fractal_lacunarity = 4.85
+domain_warp_fractal_gain = 0.69
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ghs3a"]
+width = 2048
+height = 2048
+seamless = true
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("FastNoiseLite_p87mn")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_61mpe"]
+albedo_color = Color(1, 0.388467, 0.358613, 1)
+albedo_texture = ExtResource("5_mdn08")
+orm_texture = ExtResource("6_3g8m8")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_ghs3a")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_y3jab"]
+size = Vector3(4, 0.25, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jhqv"]
+size = Vector3(4, 0.25, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uyymx"]
+size = Vector3(3.34937, 7.95, 3.24902)
+
 [sub_resource type="Curve" id="Curve_wo4ix"]
 _limits = [1200.0, 1600.0, 0.0, 1.0]
 _data = [Vector2(0, 1558.18), 0.0, -988.087, 0, 0, Vector2(0.5, 1360), -5.1346, -5.1346, 0, 0, Vector2(1, 1561.76), 483.553, 0.0, 0, 0]
@@ -113,7 +163,154 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.158
 [node name="WorldEnvironment" parent="Environment" index="0"]
 environment = SubResource("Environment_ijmml")
 
-[node name="movement_test_map" parent="World" index="0" instance=ExtResource("5_aa4du")]
+[node name="Entities" type="Node3D" parent="World" index="0"]
+metadata/_edit_lock_ = true
+
+[node name="Lift" type="AnimatableBody3D" parent="World/Entities" index="0"]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.3581, 0.219102, 0.999996)
+script = ExtResource("3_b0a23")
+target_offset = Vector3(0, 5, 0)
+debug = true
+
+[node name="DebugIndicator" parent="World/Entities/Lift" index="0" instance=ExtResource("4_gog0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0282, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Entities/Lift" index="1"]
+material_override = SubResource("ORMMaterial3D_61mpe")
+mesh = SubResource("BoxMesh_y3jab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Entities/Lift" index="2"]
+shape = SubResource("BoxShape3D_2jhqv")
+
+[node name="Area3D" type="Area3D" parent="World/Entities/Lift" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777836, 0)
+collision_layer = 256
+collision_mask = 256
+monitorable = false
+script = ExtResource("7_onisi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Entities/Lift/Area3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.403056, 0)
+shape = SubResource("BoxShape3D_uyymx")
+
+[node name="TriggerComponent" type="Node" parent="World/Entities/Lift/Area3D" index="1" node_paths=PackedStringArray("target_entities")]
+script = ExtResource("8_soq0c")
+target_entities = [NodePath("../..")]
+
+[node name="DebugIndicator" parent="World/Entities/Lift/Area3D/TriggerComponent" index="0" instance=ExtResource("4_gog0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.887387, -10.55)
+property_name = &"active"
+
+[node name="Pusher" type="AnimatableBody3D" parent="World/Entities" index="1"]
+transform = Transform3D(1, -4.37114e-08, 1.78814e-07, -1.78814e-07, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, -21.1581, 2.0691, 7.1)
+script = ExtResource("3_b0a23")
+target_offset = Vector3(0, 0, -5)
+move_duration_seconds = 2.0
+debug = true
+
+[node name="DebugIndicator" parent="World/Entities/Pusher" index="0" instance=ExtResource("4_gog0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0282, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Entities/Pusher" index="1"]
+material_override = SubResource("ORMMaterial3D_61mpe")
+mesh = SubResource("BoxMesh_y3jab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Entities/Pusher" index="2"]
+shape = SubResource("BoxShape3D_2jhqv")
+
+[node name="Area3D" type="Area3D" parent="World/Entities/Pusher" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777836, 0)
+collision_layer = 256
+collision_mask = 256
+monitorable = false
+script = ExtResource("7_onisi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Entities/Pusher/Area3D" index="0"]
+transform = Transform3D(0.999992, 5.71987e-13, 1.91067e-15, -3.58824e-13, 0.999992, -4.51195e-13, -8.93373e-13, 1.20792e-13, 1, 0, 3.51427, -4.76837e-07)
+shape = SubResource("BoxShape3D_uyymx")
+
+[node name="TriggerComponent" type="Node" parent="World/Entities/Pusher/Area3D" index="1" node_paths=PackedStringArray("target_entities")]
+script = ExtResource("8_soq0c")
+target_entities = [NodePath("../..")]
+
+[node name="DebugIndicator" parent="World/Entities/Pusher/Area3D/TriggerComponent" index="0" instance=ExtResource("4_gog0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.887387, -10.55)
+property_name = &"active"
+
+[node name="RigidBody" parent="World/Entities" index="2" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.248824, -0.267841)
+
+[node name="RigidBody2" parent="World/Entities" index="3" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.890855, -0.267841)
+
+[node name="RigidBody3" parent="World/Entities" index="4" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 1.52337, -0.267841)
+
+[node name="RigidBody4" parent="World/Entities" index="5" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.14959, -0.267841)
+
+[node name="RigidBody5" parent="World/Entities" index="6" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.76955, -0.267841)
+
+[node name="RigidBody6" parent="World/Entities" index="7" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.34751, -0.267841)
+
+[node name="RigidBody7" parent="World/Entities" index="8" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.96118, -0.267841)
+
+[node name="RigidBody8" parent="World/Entities" index="9" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 4.58322, -0.267841)
+
+[node name="RigidBody9" parent="World/Entities" index="10" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.248824, 3.3184)
+
+[node name="RigidBody10" parent="World/Entities" index="11" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.890855, 3.3184)
+
+[node name="RigidBody11" parent="World/Entities" index="12" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 1.52337, 3.3184)
+
+[node name="RigidBody12" parent="World/Entities" index="13" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.14959, 3.3184)
+
+[node name="RigidBody13" parent="World/Entities" index="14" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.76955, 3.3184)
+
+[node name="RigidBody14" parent="World/Entities" index="15" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.34751, 3.3184)
+
+[node name="RigidBody15" parent="World/Entities" index="16" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.96118, 3.3184)
+
+[node name="RigidBody16" parent="World/Entities" index="17" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 4.58322, 3.3184)
+
+[node name="RigidBody17" parent="World/Entities" index="18" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 0.517039, 0.994296)
+
+[node name="RigidBody18" parent="World/Entities" index="19" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 1.15907, 0.994296)
+
+[node name="RigidBody19" parent="World/Entities" index="20" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 1.79158, 0.994296)
+
+[node name="RigidBody20" parent="World/Entities" index="21" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 2.4178, 0.994296)
+
+[node name="RigidBody21" parent="World/Entities" index="22" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 3.03777, 0.994296)
+
+[node name="RigidBody22" parent="World/Entities" index="23" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 3.61573, 0.994296)
+
+[node name="RigidBody23" parent="World/Entities" index="24" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 4.22939, 0.994296)
+
+[node name="RigidBody24" parent="World/Entities" index="25" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 4.85143, 0.994296)
+debug = true
+
+[node name="movement_test_map" parent="World" index="1" instance=ExtResource("5_aa4du")]
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="World/movement_test_map" index="38"]
 layers = 1048575
