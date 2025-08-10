@@ -3,7 +3,7 @@ render_mode blend_mix, cull_back, diffuse_burley, specular_schlick_ggx, alpha_to
 
 group_uniforms BaseMaterial.Textures;
 uniform int texture_base_uv_channel : hint_range(0,5) = 0;
-uniform lowp float texture_base_uv_scale : hint_range(0.01, 8.0) = 1.0;
+uniform lowp vec2 texture_base_uv_scale = vec2(1.0, 1.0);
 uniform lowp vec2 texture_base_uv_offset = vec2(0.0, 0.0);
 uniform lowp sampler2D texture_base_rgba : source_color,	hint_default_white, filter_linear_mipmap,				repeat_enable;
 uniform lowp sampler2D texture_base_ormd : 				hint_default_white, filter_linear_mipmap,				repeat_enable;
