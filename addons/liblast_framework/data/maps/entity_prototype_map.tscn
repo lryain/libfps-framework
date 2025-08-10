@@ -26,7 +26,7 @@ domain_warp_fractal_octaves = 2
 domain_warp_fractal_lacunarity = 4.85
 domain_warp_fractal_gain = 0.69
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m1q2q"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bh26"]
 width = 2048
 height = 2048
 seamless = true
@@ -39,7 +39,7 @@ albedo_color = Color(1, 0.388467, 0.358613, 1)
 albedo_texture = ExtResource("4_j04aj")
 orm_texture = ExtResource("5_2bh26")
 normal_enabled = true
-normal_texture = SubResource("NoiseTexture2D_m1q2q")
+normal_texture = SubResource("NoiseTexture2D_2bh26")
 uv1_scale = Vector3(0.25, 0.25, 0.25)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -54,7 +54,7 @@ size = Vector3(4, 0.25, 4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_skf0t"]
 size = Vector3(3.34937, 1.72754, 3.24902)
 
-[node name="Map" instance=ExtResource("1_6x200")]
+[node name="Map2" instance=ExtResource("1_6x200")]
 
 [node name="PreviewCamera" parent="." index="0"]
 transform = Transform3D(1, 4.60124e-08, -5.36614e-08, 3.19795e-08, 0.382522, 0.923946, 6.30396e-08, -0.923946, 0.382522, -0.25, 10.8886, -1.79465)
