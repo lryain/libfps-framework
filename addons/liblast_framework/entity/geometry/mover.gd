@@ -5,13 +5,15 @@ extends Entity
 
 var move_progress : float = 0.0:
 	set(value):
+		move_progress_previous = move_progress
 		move_progress = value
 		if not is_node_ready():
 			await ready
 		update_debug_indicator_text()
 		debug_indicator.dot_color.b = clamp(move_progress, 0, 1)
-		set(&"position", lerp(start_position, target_position, move_progress))
+		set(&"position", lerp(start_position, target_position, _applied_speed(move_progress)))
 
+var move_progress_previous : float
 
 var start_position : Vector3
 var target_position : Vector3
@@ -27,6 +29,11 @@ signal target_reached
 			return # skip non-updates
 		active = value
 
+		#if active:
+			#$AudioLoop.play()
+		#else:
+			#$AudioLoop.stop()
+
 		if not debug_indicator:
 			return
 		update_debug_indicator_text()
@@ -37,6 +44,19 @@ signal target_reached
 
 
 @export var move_duration_seconds : float = 5.0
+@export var move_bezier_easing_offset : float = 0
+@export var move_progress_curve : Curve
+
+
+@export_category("Audio")
+
+@export var audio_loop_stream : AudioStream
+@export var audio_start_stream : AudioStream
+@export var audio_stop_stream : AudioStream
+
+@export var audio_loop_pitch : float = 1.0
+
+var audio_loop_tween : Tween
 
 
 func _init_state(state : Entity.State) -> void:
@@ -54,20 +74,72 @@ func _ready() -> void:
 	start_position = get(&"position")
 	target_position = get(&"position") + target_offset
 
+	$AudioLoop.stream = audio_loop_stream
+	$AudioLoop.play(randf_range(0, audio_loop_stream.get_length()))
+	$AudioLoop.stream_paused = true
+
+	if move_progress_curve:
+		move_progress_curve.bake()
+
+	audio_loop_tween = create_tween()
+
+
+func _speed(move_progress : float):
+	if move_progress_curve:
+		var sample_spread = 0.005
+		var sample_undershot = move_progress_curve.sample_baked(move_progress - sample_spread / 2.0)
+		var sample_overshot = move_progress_curve.sample_baked(move_progress + sample_spread / 2.0)
+		return abs((sample_overshot - sample_undershot) / sample_spread)
+
+	else:
+		return abs(bezier_derivative(0,
+				move_bezier_easing_offset,
+				1.0 - move_bezier_easing_offset,
+				1, move_progress))
+
+
+func _applied_speed(move_progress : float):
+	if move_progress_curve:
+		print("Move progress curve sampled at %0.3f gives %0.3f" %\
+				[move_progress,
+				move_progress_curve.sample_baked(move_progress)])
+		return move_progress_curve.sample_baked(move_progress)
+	else:
+		return bezier_interpolate(0,
+				move_bezier_easing_offset,
+				1.0 - move_bezier_easing_offset,
+				1, move_progress)
+
 
 func _physics_process(delta: float) -> void:
 	super(delta)
 
 	if active and move_progress < 1:
-		move_progress += delta / move_duration_seconds;
+		$AudioLoop.stream_paused = false
+		#$AudioLoop.pitch_scale = clamp(0.001, 2, speed)
+		move_progress += delta / move_duration_seconds
 	elif not active and move_progress > 0:
-		move_progress -= delta / move_duration_seconds;
+		$AudioLoop.stream_paused = false
+		move_progress -= delta / move_duration_seconds
 
 	if move_progress == 0:
 		start_reached.emit()
+		$AudioLoop.stream_paused = true
+		$AudioOneShot.stream = audio_stop_stream
+		$AudioOneShot.play()
 
 	if move_progress == 1:
 		target_reached.emit()
+		$AudioLoop.stream_paused = true
+		$AudioOneShot.stream = audio_stop_stream
+		$AudioOneShot.play()
 
 
 	move_progress = clampf(move_progress, 0, 1)
+	if not $AudioLoop.stream_paused:
+		#print("Mover progress: %0.2f \tspeed: \t%0.2f" % [move_progress, speed])
+		$AudioLoop.pitch_scale = clamp(0.01, 2, _speed(move_progress)) * audio_loop_pitch
+		$AudioLoop.volume_linear = _speed(move_progress)
+
+		#var calculated_speed = _applied_speed(move_progress) - _applied_speed(move_progress_previous)
+		print("Calculated mover speed: %0.2f" % _speed(move_progress))
