@@ -54,6 +54,7 @@ signal target_reached
 @export var audio_start_stream : AudioStream
 @export var audio_stop_stream : AudioStream
 
+@export var audio_volume_db = -12
 @export var audio_loop_pitch : float = 1.0
 
 var audio_loop_tween : Tween
@@ -100,9 +101,9 @@ func _speed(move_progress : float):
 
 func _applied_speed(move_progress : float):
 	if move_progress_curve:
-		print("Move progress curve sampled at %0.3f gives %0.3f" %\
-				[move_progress,
-				move_progress_curve.sample_baked(move_progress)])
+		#print("Move progress curve sampled at %0.3f gives %0.3f" %\
+				#[move_progress,
+				#move_progress_curve.sample_baked(move_progress)])
 		return move_progress_curve.sample_baked(move_progress)
 	else:
 		return bezier_interpolate(0,
@@ -139,7 +140,8 @@ func _physics_process(delta: float) -> void:
 	if not $AudioLoop.stream_paused:
 		#print("Mover progress: %0.2f \tspeed: \t%0.2f" % [move_progress, speed])
 		$AudioLoop.pitch_scale = clamp(0.01, 2, _speed(move_progress)) * audio_loop_pitch
-		$AudioLoop.volume_linear = _speed(move_progress)
+		$AudioLoop.volume_db = audio_volume_db + linear_to_db(_speed(move_progress))
+		print("mover volume_db: ", $AudioLoop.volume_db)
 
 		#var calculated_speed = _applied_speed(move_progress) - _applied_speed(move_progress_previous)
 		print("Calculated mover speed: %0.2f" % _speed(move_progress))

@@ -181,11 +181,24 @@ move_duration_seconds = 4.0
 move_bezier_easing_offset = 0.05
 move_progress_curve = SubResource("Curve_b0a23")
 audio_loop_stream = ExtResource("9_b0a23")
+audio_volume_db = -36
 debug = true
 
 [node name="AudioLoop" type="AudioStreamPlayer3D" parent="World/Entities/Lift" index="0"]
+attenuation_model = 2
+volume_db = -16.0
+max_db = -18.0
+max_distance = 32.0
+attenuation_filter_cutoff_hz = 12000.0
+attenuation_filter_db = -12.0
 
 [node name="AudioOneShot" type="AudioStreamPlayer3D" parent="World/Entities/Lift" index="1"]
+attenuation_model = 2
+volume_db = -16.0
+max_db = -18.0
+max_distance = 32.0
+attenuation_filter_cutoff_hz = 12000.0
+attenuation_filter_db = -12.0
 
 [node name="DebugIndicator2" parent="World/Entities/Lift" index="2" instance=ExtResource("4_gog0b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0282, 0)
@@ -224,18 +237,27 @@ script = ExtResource("3_b0a23")
 target_offset = Vector3(0, 0, -5)
 move_duration_seconds = 2.0
 audio_loop_stream = ExtResource("9_b0a23")
+audio_volume_db = -36
 debug = true
 
 [node name="AudioLoop" type="AudioStreamPlayer3D" parent="World/Entities/Pusher" index="0"]
 transform = Transform3D(1, -7.10543e-15, 1.91069e-15, 0, 1, 7.10543e-15, 1.91069e-15, 0, 1, 0, 0, 0)
 stream = ExtResource("9_b0a23")
-volume_db = -6.0
-unit_size = 4.0
-max_db = 0.0
+attenuation_model = 2
+volume_db = -16.0
+max_db = -18.0
 max_distance = 32.0
+attenuation_filter_cutoff_hz = 12000.0
+attenuation_filter_db = -12.0
 
 [node name="AudioOneShot" type="AudioStreamPlayer3D" parent="World/Entities/Pusher" index="1"]
 transform = Transform3D(1, -7.10543e-15, 1.91069e-15, 0, 1, 7.10543e-15, 1.91069e-15, 0, 1, 0, 0, 0)
+attenuation_model = 2
+volume_db = -16.0
+max_db = -18.0
+max_distance = 32.0
+attenuation_filter_cutoff_hz = 12000.0
+attenuation_filter_db = -12.0
 
 [node name="DebugIndicator" parent="World/Entities/Pusher" index="2" instance=ExtResource("4_gog0b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0282, 0)
@@ -2039,7 +2061,21 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="World/movement_test_map" index="66"]
+[node name="SpotLight3D8" type="SpotLight3D" parent="World/movement_test_map" index="66"]
+transform = Transform3D(-3.10362e-08, 1, 7.44919e-08, 0.704176, -3.10362e-08, 0.710026, 0.710026, 7.44919e-08, -0.704176, -18.5815, 6.59357, -5.4474)
+light_color = Color(1, 0.972733, 0.657584, 1)
+light_energy = 15.0
+light_size = 0.665
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+distance_fade_shadow = 20.0
+distance_fade_length = 25.0
+spot_range = 20.0
+spot_angle = 45.65
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="World/movement_test_map" index="67"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 17.9118)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -2053,7 +2089,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D6" type="SpotLight3D" parent="World/movement_test_map" index="67"]
+[node name="SpotLight3D6" type="SpotLight3D" parent="World/movement_test_map" index="68"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 17.9118)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
@@ -2067,8 +2103,22 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D7" type="SpotLight3D" parent="World/movement_test_map" index="68"]
+[node name="SpotLight3D7" type="SpotLight3D" parent="World/movement_test_map" index="69"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 11.1026)
+light_color = Color(0.640625, 1, 1, 1)
+light_energy = 15.0
+light_size = 0.665
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+distance_fade_shadow = 20.0
+distance_fade_length = 25.0
+spot_range = 20.0
+spot_angle = 45.65
+
+[node name="SpotLight3D9" type="SpotLight3D" parent="World/movement_test_map" index="70"]
+transform = Transform3D(-3.10361e-08, -1, -1.29308e-08, 0.704176, -3.10361e-08, 0.710026, -0.710026, 1.29309e-08, 0.704176, -19.4815, 6.59357, 7.7026)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
 light_size = 0.665

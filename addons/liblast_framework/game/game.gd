@@ -113,7 +113,8 @@ func _physics_process(delta: float) -> void:
 		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
 
 	if Game.server_tick % 60 == 0 and is_multiplayer_authority():
-		print("Raw world state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state_snapshot).size() * 8) / 1000.0) * 60.0])
+		pass
+		#print("Raw world state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state_snapshot).size() * 8) / 1000.0) * 60.0])
 
 
 func _ready():
