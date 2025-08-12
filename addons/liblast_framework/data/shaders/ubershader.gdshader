@@ -56,11 +56,10 @@ uniform lowp vec2 texture_effect_masks_uv_offset = vec2(0.0, 0.0);
 
 group_uniforms ProceduralMasks.WorldNoise;
 uniform bool world_noise_enabled = true;
+instance uniform bool world_noise_dynamic_object = false; // enable for models that are supposed to move around
 global uniform lowp sampler3D world_noise : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform float texture_world_noise_uvw_scale : hint_range(0.1, 4.0, 0.1) = 1.0;
+instance uniform vec3 texture_world_noise_uvw_scale = vec3(0.1);
 instance uniform vec3 texture_world_noise_uvw_offset = vec3(0.0);
-instance uniform bool texture_world_noise_uvw_locked = false; // enable for models that are supposed to move around
-//uniform float texture_world_noise_uv_scale : hint_range(0.01, 8.0) = 1.0;
 group_uniforms ProceduralEffects.EdgeWear;
 group_uniforms ProceduralEffects.EdgeWearMask;
 uniform lowp float edge_wear_mask_power : hint_range(0.0, 4.0) = 1.0;
@@ -174,7 +173,6 @@ uniform lowp float    overlay_layer_4_vertex_color_mask_amount : hint_range(0.05
 //uniform lowp float overlay_layer_4_normal_map_strength_override : hint_range(0,4) = 1.0;
 group_uniforms;
 
-
 //group_uniforms ShapeDecals.Textures;
 //uniform bool shape_decals = false;
 //uniform sampler2D texture_shape_decals_cxhy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
@@ -189,6 +187,13 @@ uniform bool deep_parallax = false;
 uniform int heightmap_min_layers : hint_range(1, 64) = 8;
 uniform int heightmap_max_layers : hint_range(1, 64) = 32;
 uniform ivec2 heightmap_flip = ivec2(1,1);
+group_uniforms;
+
+group_uniforms LevelOfDetail_EXPERIMENTAL;
+uniform float lod_min = 0.0;
+uniform float lod_max = 10.0;
+uniform float lod_bias = 0.0;
+instance uniform float lod : hint_range(0.0, 10.0, 0.0125) = 0.0;
 group_uniforms;
 
 group_uniforms Debug;
@@ -207,6 +212,7 @@ uniform bool debug_dust_mask = false;
 
 //uniform int debug_custom_attribute : hint_range(-1,3) = -1;
 group_uniforms;
+
 
 varying lowp vec2 UV3;
 varying lowp vec2 UV4;
@@ -368,39 +374,59 @@ void fragment() {
 	//EMISSION = pow(sample_cxhy.rrr, vec3(2.4));
 
 
-	if (world_noise_enabled) {
-		lowp vec3 uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz; // local space to global space
-		uvw -= NODE_POSITION_WORLD; // correcting for object position
-		uvw += (MODEL_MATRIX * vec4(texture_world_noise_uvw_offset, 1.0)).xyz; // applying offset
+	if (world_noise_enabled && lod < 9.0) {
+		lowp vec3 uvw;
+		if (world_noise_dynamic_object == false){
+			// local space to global space, correcting for object position
+			uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz - NODE_POSITION_WORLD;
+			uvw += (MODEL_MATRIX * vec4(texture_world_noise_uvw_offset, 0.0)).xyz; // applying offset
+		} else {
+			uvw = vec3(UV.x, UV.y, (UV.x + UV.y) * 0.005) * vec3(texture_base_uv_scale, 1.0) + texture_world_noise_uvw_offset;
+		}
 		//lowp float texture_world_noise_uvw_scale = 1.0;
 		// for testing - enabling this helps with balancing the noise to moddle grey
 		//uvw *= 100000.0;
 
 		/*
-		the following 5 samplers should be able to execute in parallel
+		the following 7 samplers should be able to execute in parallel
 		because none of them depends on the other
 		*/
 
 		//		sampling world noise							applying UI scale					coordinates swizzle		color
-		lowp vec4 sample_world_noise_1 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.02351).zxy) * 	vec4(-0.3,	1.4,	0.2,	1.0);
-		lowp vec4 sample_world_noise_2 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.1032).yzx) * 	vec4(1.3,	-2.0,	-1.0,	1.0);
-		lowp vec4 sample_world_noise_3 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.53).xzy) * 		vec4(1.2,	1.75,	0.5,	1.0);
-		lowp vec4 sample_world_noise_4 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 1.0).xyz) * 		vec4(1.0,	-.75,	2.2,	1.0);
-		lowp vec4 sample_world_noise_5 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 3.1).yxz) * 		vec4(0.7,	-1.5,	-1.0,	1.0);
-		lowp vec4 sample_world_noise_6 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 7.23).xzy) * 		vec4(-0.8,	0.75,	1.4,	1.0);
-		lowp vec4 sample_world_noise_7 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 9.821).zyx) * 		vec4(0.9,	-0.2,	-1.5,	1.0);
+		//if (lod >= 9.0) {
+			//sample_world_noise = vec4(0.5);
+		//}
+		if (lod < 9.0) {
+			lowp vec4 sample_world_noise_1 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.02351).zxy) * 	vec4(-0.3,	1.4,	0.2,	1.0);
+			sample_world_noise = sample_world_noise_1 * 5.0;
+		}
+		if (lod < 8.0) {
+			lowp vec4 sample_world_noise_2 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.1032).yzx) * 	vec4(1.3,	-2.0,	-1.0,	1.0);
+			sample_world_noise += sample_world_noise_2 * 1.0;
+		}
+		if (lod < 6.0) {
+			lowp vec4 sample_world_noise_3 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.53).xzy) * 		vec4(1.2,	1.75,	0.5,	1.0);
+			sample_world_noise += sample_world_noise_3 * 0.8;
+		}
+		if (lod < 4.0) {
+			lowp vec4 sample_world_noise_4 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 1.0).xyz) * 		vec4(1.0,	-.75,	2.2,	1.0);
+			lowp vec4 sample_world_noise_5 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 3.1).yxz) * 		vec4(0.7,	-1.5,	-1.0,	1.0);
+			sample_world_noise += sample_world_noise_4 * sample_world_noise_5 * 4.0;
+		}
+		if (lod < 2.0) {
+			lowp vec4 sample_world_noise_6 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 7.23).xzy) * 		vec4(-0.8,	0.75,	1.4,	1.0);
+			lowp vec4 sample_world_noise_7 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 9.821).zyx) * 		vec4(0.9,	-0.2,	-1.5,	1.0);
 
-		sample_world_noise = sample_world_noise_1 * 5.0;
-		sample_world_noise += sample_world_noise_2 * 1.0;
-		sample_world_noise += sample_world_noise_3 * 0.8;
-		sample_world_noise += sample_world_noise_4 * sample_world_noise_5 * 4.0;
-		sample_world_noise += (sample_world_noise_6 * sample_world_noise_7 * 2.0) - 0.5;
-		sample_world_noise /= 3.0;
-		sample_world_noise += vec4(0.2, -0.5, 1.8, 0.0); // bias
-		sample_world_noise *= vec4(1.8, 0.65, 0.85, 1.0); // gain
+			sample_world_noise += (sample_world_noise_6 * sample_world_noise_7 * 2.0) - 0.5;
+		}
+		if (lod < 9.0) {
+			sample_world_noise /= 3.0;
+			sample_world_noise += vec4(0.2, -0.5, 1.8, 0.0); // bias
+			sample_world_noise *= vec4(1.8, 0.65, 0.85, 1.0); // gain
+		}
 
 	} else {
-		sample_world_noise = vec4(0.5); // middle gra so the influence is neutral
+		sample_world_noise = vec4(0.5); // middle grey so the influence is neutral
 	}
 
 

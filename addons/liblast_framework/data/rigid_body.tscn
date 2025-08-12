@@ -1,10 +1,15 @@
-[gd_scene load_steps=9 format=3 uid="uid://di8l26jptbks8"]
+[gd_scene load_steps=11 format=3 uid="uid://di8l26jptbks8"]
 
 [ext_resource type="Script" uid="uid://372nkks0y7j3" path="res://addons/liblast_framework/data/rigid_body_entity.gd" id="1_ajehq"]
 [ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_0w6d8"]
 [ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="3_gwnta"]
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="4_5scp8"]
 [ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_rc6b7"]
+[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/entity/geometry/mesh.gd" id="6_gwnta"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0w6d8"]
+friction = 0.65
+bounce = 0.15
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y45hm"]
 render_priority = 0
@@ -14,13 +19,13 @@ shader_parameter/texture_base_uv_scale = Vector2(0.75, 0.5)
 shader_parameter/texture_base_uv_offset = Vector2(0, 0)
 shader_parameter/texture_base_rgba = ExtResource("5_rc6b7")
 shader_parameter/texture_base_ormd = ExtResource("4_5scp8")
-shader_parameter/albedo = Color(0.62289, 1, 0.685475, 1)
+shader_parameter/albedo = Color(0.0673104, 0.304641, 0.378906, 1)
 shader_parameter/alpha_blend = false
 shader_parameter/alpha_hash = false
 shader_parameter/alpha_clip = false
 shader_parameter/alpha_clip_threshold = 0.5
 shader_parameter/roughness_min = 0.0
-shader_parameter/roughness_max = 0.12
+shader_parameter/roughness_max = 0.31
 shader_parameter/metallic_min = 0.0
 shader_parameter/metallic_max = 1.0
 shader_parameter/occlusion_min = 0.0
@@ -36,8 +41,7 @@ shader_parameter/texture_edge_effects_uv_channel = 2
 shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 1.0
 shader_parameter/texture_effect_masks_uv_offset = Vector2(0, 0)
-shader_parameter/world_noise_enabled = false
-shader_parameter/texture_world_noise_uvw_scale = 1.0
+shader_parameter/world_noise_enabled = true
 shader_parameter/edge_wear_mask_power = 1.0
 shader_parameter/edge_wear_mask_bias = 0.0
 shader_parameter/edge_wear_mask_mesh_curvature_power = 2.0
@@ -45,7 +49,7 @@ shader_parameter/edge_wear_mask_mesh_occlusion_power = 1.5
 shader_parameter/edge_wear_mask_edge_effects_power = 1.0
 shader_parameter/edge_wear_mask_scratches_amount = 0.75
 shader_parameter/edge_wear_mask_world_noise_amount = 2.0
-shader_parameter/edge_wear_mask_world_noise_channel = 0
+shader_parameter/edge_wear_mask_world_noise_channel = 1
 shader_parameter/edge_wear_roughness_amount = 0.5
 shader_parameter/edge_wear_metallic_amount = 0.0
 shader_parameter/udim_variants = false
@@ -68,14 +72,14 @@ shader_parameter/udim_variant_4_base_color_override = Color(1, 1, 1, 1)
 shader_parameter/udim_variant_4_roughness_power = 1.0
 shader_parameter/udim_variant_4_metallic_override = 1.0
 shader_parameter/udim_variant_4_normal_map_strength_override = 1.0
-shader_parameter/overlay_layers = false
+shader_parameter/overlay_layers = true
 shader_parameter/overlay_layers_active = 0
 shader_parameter/overlay_layer_1_uv_channel = 2
 shader_parameter/overlay_layer_1_alpha_range = 1.0
 shader_parameter/overlay_layer_1_alpha_bias = 0.0
-shader_parameter/overlay_layer_1_tint = Color(1, 1, 1, 1)
-shader_parameter/overlay_layer_1_roughness_power = 1.0
-shader_parameter/overlay_layer_1_metallic_override = 1.0
+shader_parameter/overlay_layer_1_tint = Color(0.377655, 0.386719, 0.386719, 1)
+shader_parameter/overlay_layer_1_roughness_power = 2.785
+shader_parameter/overlay_layer_1_metallic_override = 0.269
 shader_parameter/overlay_layer_1_normal_map_strength_override = 1.0
 shader_parameter/overlay_layer_1_vertex_color_mask = false
 shader_parameter/overlay_layer_1_vertex_color_mask_channel = 0
@@ -84,7 +88,7 @@ shader_parameter/overlay_layer_2_uv_channel = 3
 shader_parameter/overlay_layer_2_alpha_range = 1.0
 shader_parameter/overlay_layer_2_alpha_bias = 0.0
 shader_parameter/overlay_layer_2_tint = Color(1, 1, 1, 1)
-shader_parameter/overlay_layer_2_roughness_power = 1.0
+shader_parameter/overlay_layer_2_roughness_power = 1.443
 shader_parameter/overlay_layer_2_metallic_override = 1.0
 shader_parameter/overlay_layer_2_is_eraser = false
 shader_parameter/overlay_layer_2_vertex_color_mask = false
@@ -115,6 +119,9 @@ shader_parameter/deep_parallax = false
 shader_parameter/heightmap_min_layers = 8
 shader_parameter/heightmap_max_layers = 32
 shader_parameter/heightmap_flip = Vector2i(1, 1)
+shader_parameter/lod_min = 0.0
+shader_parameter/lod_max = 10.0
+shader_parameter/lod_bias = 0.0
 shader_parameter/debug_enabled = false
 shader_parameter/debug_vertex_colors = false
 shader_parameter/debug_vertex_color_channel = -1
@@ -128,6 +135,7 @@ shader_parameter/debug_dirt_mask = false
 shader_parameter/debug_dust_mask = false
 script = ExtResource("2_0w6d8")
 physical_material_type = 2
+physics_material = SubResource("PhysicsMaterial_0w6d8")
 metadata/_custom_type_script = "uid://bqrnb1vde804v"
 
 [sub_resource type="BoxMesh" id="BoxMesh_7lsck"]
@@ -143,7 +151,13 @@ collision_mask = 7
 script = ExtResource("1_ajehq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+instance_shader_parameters/lod = 0.0
+instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(0, 0, 0)
+instance_shader_parameters/texture_world_noise_uvw_scale = Vector3(0.1, 0.1, 0.1)
+instance_shader_parameters/world_noise_dynamic_object = true
 mesh = SubResource("BoxMesh_7lsck")
+script = ExtResource("6_gwnta")
+randomize_world_noise_uvw_offset = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_vq1rg")
