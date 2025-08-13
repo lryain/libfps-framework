@@ -1,5 +1,4 @@
 ## CVars is a global manager class that handles the CVar objects and everything related to them
-@tool
 class_name CVars
 extends CoreService
 
