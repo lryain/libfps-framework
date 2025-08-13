@@ -153,15 +153,16 @@ script = ExtResource("2_170a7")
 
 [node name="Head" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57453, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="ViewModel" type="Node3D" parent="Head"]
 unique_name_in_owner = true
 
 [node name="Camera" type="Camera3D" parent="Head"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0649942, -0.228506)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0489808, -0.0869435)
 cull_mask = 623843
+fov = 90.0
 
 [node name="Interaction" type="RayCast3D" parent="Head" node_paths=PackedStringArray("character")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
@@ -171,7 +172,7 @@ script = ExtResource("2_xipcx")
 character = NodePath("../..")
 
 [node name="WeaponRight" type="Node3D" parent="Head" node_paths=PackedStringArray("character", "head", "hitscan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.327, -0.647)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.174, -0.165, -0.307525)
 script = ExtResource("2_ixyd0")
 character = NodePath("../..")
 head = NodePath("..")
@@ -179,36 +180,36 @@ hitscan = NodePath("Hitscan")
 current_weapon = ExtResource("5_6vo1u")
 
 [node name="Hitscan" type="RayCast3D" parent="Head/WeaponRight"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.327, 0.647)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.158616, 0.132279, 0.413584)
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Head/WeaponRight"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.365, 0.267, 0.105238)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.0236164, 0.072279, -0.128178)
 layers = 128
 mesh = SubResource("CylinderMesh_6vo1u")
 skeleton = NodePath("../../ViewModel")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Head/WeaponRight"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.365, 0.28236, -0.206399)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.0236164, 0.087639, -0.439815)
 layers = 128
 mesh = SubResource("CylinderMesh_kwwdl")
 skeleton = NodePath("../../ViewModel")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/WeaponRight"]
-transform = Transform3D(0.341936, 0, 0, 0, 0.330696, 0.943738, 0, -0.943738, 0.330696, -0.365, 0.206941, 0.312951)
+transform = Transform3D(0.341936, 0, 0, 0, 0.330696, 0.943738, 0, -0.943738, 0.330696, -0.0236164, 0.01222, 0.0795352)
 layers = 128
 mesh = SubResource("CylinderMesh_6fb7k")
 skeleton = NodePath("../../ViewModel")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Head/WeaponRight"]
-transform = Transform3D(0.341936, 0, 0, 0, 0.999989, 0.00474721, 0, -0.00474721, 0.999989, -0.365, 0.194134, 0.092308)
+transform = Transform3D(0.341936, 0, 0, 0, 0.999989, 0.00474721, 0, -0.00474721, 0.999989, -0.0236164, -0.000586987, -0.141108)
 layers = 128
 mesh = SubResource("CylinderMesh_8na68")
 skeleton = NodePath("../../ViewModel")
 
 [node name="MuzzleExit" type="Marker3D" parent="Head/WeaponRight"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.351509, 0.287954, -0.459999)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0101254, 0.093233, -0.693415)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Head/WeaponRight/MuzzleExit"]
 cast_shadow = 0
@@ -244,25 +245,27 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0, 
 [node name="Skeleton3D" parent="WorldModel/bot01/bot_01" index="0"]
 bones/0/position = Vector3(0, 1.0099, -0.0552)
 bones/0/rotation = Quaternion(0.12582, 0, 0, 0.992053)
-bones/1/rotation = Quaternion(-0.221587, 0.00814493, 0.0428622, 0.974164)
-bones/2/rotation = Quaternion(-0.179401, 0.00129349, 0.0282693, 0.983369)
-bones/3/rotation = Quaternion(-0.0126377, 1.15428e-07, -5.18444e-09, 0.99992)
-bones/4/rotation = Quaternion(-0.172542, 0.1373, 0.0292266, 0.974948)
+bones/1/rotation = Quaternion(-0.0697655, 0.000272731, 0.00143523, 0.997562)
+bones/2/rotation = Quaternion(-0.0808825, 4.31951e-05, 0.000944033, 0.996723)
+bones/3/rotation = Quaternion(-0.0126376, 1.19078e-07, -1.62517e-09, 0.99992)
+bones/4/rotation = Quaternion(-0.0263651, 0.140576, 0.0106454, 0.989662)
+bones/4/scale = Vector3(1, 1, 1)
 bones/5/position = Vector3(1.76951e-08, 0.0532324, -6.7331e-08)
-bones/5/rotation = Quaternion(-0.272815, -0.000155025, -0.00373011, 0.962059)
+bones/5/rotation = Quaternion(-0.0184134, -5.05184e-06, -0.000124614, 0.99983)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/position = Vector3(1.11759e-08, 0.0791487, 1.92014e-07)
 bones/6/rotation = Quaternion(-0.0103561, -7.1262e-10, -1.36057e-09, 0.999946)
+bones/6/scale = Vector3(1, 1, 1)
 bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428508, 0.601834)
-bones/8/rotation = Quaternion(0.278853, 0.128149, -0.508274, 0.804659)
-bones/9/rotation = Quaternion(0.319027, -0.517923, -0.623881, 0.490662)
+bones/8/rotation = Quaternion(-0.257777, 0.51174, -0.582659, 0.576352)
+bones/9/rotation = Quaternion(0.319028, -0.517923, -0.623881, 0.490663)
 bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127266, 0.999239)
 bones/11/rotation = Quaternion(-0.0429756, -0.00389136, -0.114312, 0.992507)
 bones/12/rotation = Quaternion(0.28209, 0.00380143, -0.0861259, 0.955507)
 bones/13/rotation = Quaternion(-0.0753675, 1.77094e-08, -0.0158437, 0.99703)
 bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
-bones/15/rotation = Quaternion(-0.132166, -0.483949, 0.623996, 0.599128)
-bones/16/rotation = Quaternion(0.81447, 0.101381, 0.303215, 0.48417)
+bones/15/rotation = Quaternion(-0.183052, -0.771112, 0.42836, 0.434034)
+bones/16/rotation = Quaternion(0.813482, 0.101353, 0.30373, 0.485513)
 bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
 bones/19/rotation = Quaternion(0.28209, -0.00380146, 0.0861259, 0.955507)
 bones/25/rotation = Quaternion(0.98801, 0.0148764, -0.00231485, 0.153657)

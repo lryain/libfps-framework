@@ -28,8 +28,13 @@ var is_reloading = false
 var is_iron_sights = false
 var weapon_origin : Vector3
 
+var _initial_position : Vector3
+var _initial_rotation : Vector3
 
 func _ready():
+	_initial_position = position
+	_initial_rotation = rotation
+	
 	add_child(audio)
 	add_child(rate_of_fire_timer)
 
@@ -82,9 +87,30 @@ func _on_fire_timer_timeout():
 	# Logic to fire the weapon
 	#barrel_position = current_model.get_node("Barrel").global_position
 	audio.play()
+	$MuzzleExit/GPUParticles3D.emitting = true
 	var cube = MeshInstance3D.new()
 	var mesh = BoxMesh.new()
 	mesh.size = Vector3(0.1, 0.1, 0.1)
 	cube.mesh = mesh
 	cube.position = hitscan.get_collision_point()
 	character.owner.add_child(cube)
+
+func swing(tick_ms):
+	# sideways swing - one cycle per walk cycle (goes right for left leg, goes left for right leg)
+	position.x = _initial_position.x + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 3 if character.is_on_floor() else 0)
+	#rotation.y = _initial_rotation.y + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 4 if character.is_on_floor() else 0)
+	# up/down swing - two cycles per walk cycle (goes up and down with every step, no matter which leg)
+	position.y = _initial_position.y + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 500.0) / 500) * (character.velocity.length() / 4) * 1 if character.is_on_floor() else 0)\
+			- smoothstep(-0.5, 0.5, character.velocity.y / 200)/4 + 0.125 # this gives user visual feedback on jumping and other vertical velocity changes like falling
+	#rotation.x = _initial_rotation.x + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 4 if character.is_on_floor() else 0)\
+			#- smoothstep(-0.5, 0.5, character.velocity.y / 200)*1
+	# forward/back swing - another component of the sideways swing, same frequency
+	position.z = _initial_position.z + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 1.5 if character.is_on_floor() else 0)
+
+
+func _process(delta):
+	if not is_node_ready():
+		await ready
+	
+	swing(Game.server_tick_msec)
+	transform = transform.orthonormalized() # correct for any shearing or scale drift

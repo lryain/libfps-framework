@@ -13,7 +13,7 @@ enum Medium {GROUND, AIR, WATER}
 
 @export_group("Movement")
 @export var movement_speed := 8.0
-@export var sprint_factor := 2.0
+@export var sprint_factor := 1.75
 @export var jump_velocity := 10.0
 @export var gravity_factor := 2.0
 @export var joypad_look_sensitivity := 1.0
@@ -69,7 +69,10 @@ func _init():
 	setup_control_signals()
 
 
-#func _ready():
+#func _ready():	
+	#$WorldModel/bot01/AnimationPlayer.play("AimVertically")
+	#$WorldModel/bot01/AnimationPlayer.seek(1)
+	#$WorldModel/bot01/AnimationPlayer.pause()
 	#if multiplayer.has_multiplayer_peer():
 		#if self.name == str(get_multiplayer_authority()):
 			#set_current(true)
@@ -179,7 +182,9 @@ func _physics_process(delta: float) -> void:
 func look(x: float, y: float):
 	head.rotation.x = clamp(head.rotation.x + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
 	rotation.y += x * mouse_sensitivity
+	$WorldModel/bot01/AnimationPlayer.play("AimVertically")
 	$WorldModel/bot01/AnimationPlayer.seek(remap(head.rotation.x, -89,89, 0, 2), true)
+	$WorldModel/bot01/AnimationPlayer.pause()
 
 
 func process_control_signals():
