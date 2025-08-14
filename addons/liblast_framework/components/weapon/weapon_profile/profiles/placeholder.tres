@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WeaponProfile" load_steps=3 format=3 uid="uid://c4q60m1s3qw1"]
+
+[ext_resource type="Script" uid="uid://ttxldvseq61m" path="res://addons/liblast_framework/components/weapon/weapon_profile/weapon_profile.gd" id="1_0pida"]
+[ext_resource type="PackedScene" uid="uid://csv1m7wen6dpm" path="res://addons/liblast_framework/data/models/weapons/placeholder.tscn" id="1_wunrm"]
+
+[resource]
+script = ExtResource("1_0pida")
+name = "PLaceholder"
+model_code = "PCHD1"
+scene = ExtResource("1_wunrm")
+projectile_per_shot = 1
+ammo_per_shot = 1
+rate_of_fire = 1.0
+reload_time = 2.5
+damage = 10.0
+range = 1000.0
+projectile_speed = 100.0
+explosion_radius = 0.0
+recoil = 0.1
+capacity = 30
+total_ammo_capacity = 120
+explosion_type = 0
+thrown = false
+arc = false
+lob = false
+charge_throw = false
+iron_sight = false
+complex_projectile = false
+dual_wielding = false
+silenced = false
+uses_energy = false
+uses_hitscan = false
+charge_time = 0.0
+has_scope = false
+metadata/_custom_type_script = "uid://ttxldvseq61m"

@@ -83,6 +83,7 @@ func alt_fire_pressed():
 func alt_fire_released():
 	pass
 
+
 func _on_fire_timer_timeout():
 	# Logic to fire the weapon
 	#barrel_position = current_model.get_node("Barrel").global_position
@@ -93,7 +94,8 @@ func _on_fire_timer_timeout():
 	mesh.size = Vector3(0.1, 0.1, 0.1)
 	cube.mesh = mesh
 	cube.position = hitscan.get_collision_point()
-	character.owner.add_child(cube)
+	character.get_parent_node_3d().add_child(cube)
+
 
 func swing(tick_ms):
 	# sideways swing - one cycle per walk cycle (goes right for left leg, goes left for right leg)
