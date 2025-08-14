@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://dw4uuuy6j0onr"]
+[gd_scene load_steps=43 format=3 uid="uid://dw4uuuy6j0onr"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_ijmml"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_0rlu4"]
@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="3_kkx0f"]
 [ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="3_lb3pa"]
 [ext_resource type="AudioStream" uid="uid://lr1sl3wikum7" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_01.ogg" id="3_uyymx"]
-[ext_resource type="LightmapGIData" uid="uid://c1jy3swpjsfje" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
+[ext_resource type="LightmapGIData" uid="uid://qkbma6g85155" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="4_gog0b"]
 [ext_resource type="AudioStream" uid="uid://cv85uaxfgyjcn" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_02.ogg" id="4_lb3pa"]
 [ext_resource type="PackedScene" uid="uid://cwh10i633mhj4" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.glb" id="5_aa4du"]
@@ -15,18 +15,17 @@
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="6_3g8m8"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="6_46jbx"]
 [ext_resource type="AudioStream" uid="uid://cxr1qxc2nm5a1" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_04.ogg" id="6_stnil"]
-[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
+[ext_resource type="Script" uid="uid://b6sjkijvyolw8" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
 [ext_resource type="Script" uid="uid://chi1hofjkw7am" path="res://addons/liblast_framework/entity/zone/zone.gd" id="7_onisi"]
 [ext_resource type="AudioStream" uid="uid://cq8f1wpf3pccg" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_05.ogg" id="7_rsqj3"]
 [ext_resource type="AudioStream" uid="uid://y7hd3myqdocw" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_06.ogg" id="8_s3t2t"]
 [ext_resource type="Script" uid="uid://gnljnl0clrov" path="res://addons/liblast_framework/components/trigger_component.gd" id="8_soq0c"]
-[ext_resource type="AudioStream" path="res://addons/liblast_framework/data/sound_effects/movers/electric_motor_loop_01.wav" id="9_b0a23"]
+[ext_resource type="AudioStream" uid="uid://ej0t3k38fnqv" path="res://addons/liblast_framework/data/sound_effects/movers/mover_electric_motor_loop_01.wav" id="9_b0a23"]
 [ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body.tscn" id="9_n70hp"]
 [ext_resource type="AudioStream" uid="uid://df4wpa8oaytfs" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_07.ogg" id="9_sj2fn"]
 [ext_resource type="AudioStream" uid="uid://dl3fjueyrn14w" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_08.ogg" id="10_45ke2"]
 [ext_resource type="AudioStream" uid="uid://cmlieubjnwy75" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_09.ogg" id="11_7lau4"]
 [ext_resource type="AudioStream" uid="uid://cjkp655i7nm5c" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_10.ogg" id="12_2guat"]
-[ext_resource type="AudioStream" uid="uid://ej0t3k38fnqv" path="res://addons/liblast_framework/data/sound_effects/movers/mover_electric_motor_loop_01.wav" id="15_umdrm"]
 
 [sub_resource type="Gradient" id="Gradient_toiac"]
 offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
@@ -194,6 +193,7 @@ label = "QQX"
 
 [node name="Spawnpoint" parent="Spawnpoints" index="5"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.1589, 0, 0)
+label = "VRS"
 
 [node name="WorldEnvironment" parent="Environment" index="0"]
 environment = SubResource("Environment_ijmml")
@@ -240,7 +240,7 @@ target_offset = Vector3(0, 5, 0)
 move_duration_seconds = 4.0
 move_bezier_easing_offset = 0.05
 move_progress_curve = SubResource("Curve_b0a23")
-audio_loop_stream = ExtResource("15_umdrm")
+audio_loop_stream = ExtResource("9_b0a23")
 audio_volume_db = -36
 debug = true
 
@@ -296,7 +296,7 @@ transform = Transform3D(1, -4.37114e-08, 1.78814e-07, -1.78814e-07, -4.37114e-08
 script = ExtResource("3_b0a23")
 target_offset = Vector3(0, 0, -5)
 move_duration_seconds = 2.0
-audio_loop_stream = ExtResource("15_umdrm")
+audio_loop_stream = ExtResource("9_b0a23")
 audio_volume_db = -36
 debug = true
 

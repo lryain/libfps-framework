@@ -1,5 +1,5 @@
 @tool
-class_name MeshEntity
+class_name MeshComponent
 extends MeshInstance3D
 
 @export var randomize_world_noise_uvw_offset : bool = false
