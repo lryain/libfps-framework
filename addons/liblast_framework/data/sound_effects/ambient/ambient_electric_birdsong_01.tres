@@ -1,0 +1,27 @@
+[gd_resource type="AudioStreamPlaylist" load_steps=11 format=3 uid="uid://bm1b1y2uib3g4"]
+
+[ext_resource type="AudioStream" uid="uid://lr1sl3wikum7" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_01.ogg" id="1_r3xs4"]
+[ext_resource type="AudioStream" uid="uid://cv85uaxfgyjcn" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_02.ogg" id="2_u0vkt"]
+[ext_resource type="AudioStream" uid="uid://cqw3jekbdpma5" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_03.ogg" id="3_qd0v3"]
+[ext_resource type="AudioStream" uid="uid://cxr1qxc2nm5a1" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_04.ogg" id="4_0dweg"]
+[ext_resource type="AudioStream" uid="uid://cq8f1wpf3pccg" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_05.ogg" id="5_srixh"]
+[ext_resource type="AudioStream" uid="uid://y7hd3myqdocw" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_06.ogg" id="6_8uqhr"]
+[ext_resource type="AudioStream" uid="uid://df4wpa8oaytfs" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_07.ogg" id="7_5m3hv"]
+[ext_resource type="AudioStream" uid="uid://dl3fjueyrn14w" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_08.ogg" id="8_3tdm2"]
+[ext_resource type="AudioStream" uid="uid://cmlieubjnwy75" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_09.ogg" id="9_x2tyd"]
+[ext_resource type="AudioStream" uid="uid://cjkp655i7nm5c" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_10.ogg" id="10_fi2fx"]
+
+[resource]
+shuffle = true
+fade_time = 0.0
+stream_count = 10
+stream_0 = ExtResource("1_r3xs4")
+stream_1 = ExtResource("2_u0vkt")
+stream_2 = ExtResource("3_qd0v3")
+stream_3 = ExtResource("4_0dweg")
+stream_4 = ExtResource("5_srixh")
+stream_5 = ExtResource("6_8uqhr")
+stream_6 = ExtResource("7_5m3hv")
+stream_7 = ExtResource("8_3tdm2")
+stream_8 = ExtResource("9_x2tyd")
+stream_9 = ExtResource("10_fi2fx")

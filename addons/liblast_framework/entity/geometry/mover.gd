@@ -141,7 +141,7 @@ func _physics_process(delta: float) -> void:
 		#print("Mover progress: %0.2f \tspeed: \t%0.2f" % [move_progress, speed])
 		$AudioLoop.pitch_scale = clamp(0.01, 2, _speed(move_progress)) * audio_loop_pitch
 		$AudioLoop.volume_db = audio_volume_db + linear_to_db(_speed(move_progress))
-		print("mover volume_db: ", $AudioLoop.volume_db)
+		#print("mover volume_db: ", $AudioLoop.volume_db)
 
 		#var calculated_speed = _applied_speed(move_progress) - _applied_speed(move_progress_previous)
-		print("Calculated mover speed: %0.2f" % _speed(move_progress))
+		#print("Calculated mover speed: %0.2f" % _speed(move_progress))
