@@ -26,7 +26,7 @@ var aim: Vector2:
 		aim = value
 		rotation.y = aim.x
 		head.rotation.x = aim.y
-		$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, -89,89, 0, 2), true)
+		$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, deg_to_rad(89),deg_to_rad(-89), 0, 2), true)
 	get():
 		return Vector2(
 			rotation.y,
@@ -69,10 +69,10 @@ func _init():
 	setup_control_signals()
 
 
-#func _ready():	
-	#$WorldModel/bot01/AnimationPlayer.play("AimVertically")
-	#$WorldModel/bot01/AnimationPlayer.seek(1)
-	#$WorldModel/bot01/AnimationPlayer.pause()
+func _ready():	
+	$WorldModel/bot01/AnimationPlayer.play("AimVertically")
+	$WorldModel/bot01/AnimationPlayer.seek(1)
+	$WorldModel/bot01/AnimationPlayer.pause()
 	#if multiplayer.has_multiplayer_peer():
 		#if self.name == str(get_multiplayer_authority()):
 			#set_current(true)
@@ -182,9 +182,9 @@ func _physics_process(delta: float) -> void:
 func look(x: float, y: float):
 	head.rotation.x = clamp(head.rotation.x + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
 	rotation.y += x * mouse_sensitivity
-	$WorldModel/bot01/AnimationPlayer.play("AimVertically")
-	$WorldModel/bot01/AnimationPlayer.seek(remap(head.rotation.x, -89,89, 0, 2), true)
-	$WorldModel/bot01/AnimationPlayer.pause()
+	#$WorldModel/bot01/AnimationPlayer.play("AimVertically")
+	$WorldModel/bot01/AnimationPlayer.seek(remap(head.rotation.x, deg_to_rad(89),deg_to_rad(-89), 0, 2), true)
+	#$WorldModel/bot01/AnimationPlayer.pause()
 
 
 func process_control_signals():
