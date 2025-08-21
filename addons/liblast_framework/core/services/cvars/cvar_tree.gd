@@ -3,9 +3,8 @@
 class_name CVarTree extends Resource
 
 const FILE_EXTENSION = ".cvt" ## CVarTree
-const FILE_ACCESS_ENABLED = false ## TODO this is a temporary flag to
 
-static var disable_file_access = true ## temporary override
+var read_only = false
 
 ## Root directory of the tree. Analogous to a root directory in a Unix-like filesystem
 var root_dir : CVarDirectory
@@ -51,7 +50,7 @@ static func hash_path(cvar_path:String) -> PackedByteArray:
 
 func on_cvar_got_dirty(cvar: CVar) -> void:
 	is_dirty = true
-	if not is_loading:
+	if not is_loading and not read_only:
 		save_to_file()
 
 
@@ -71,8 +70,9 @@ func get_from_uuid(uuid: UUID):
 
 func save_to_file(file_path : String = file_path):
 	if is_loading:
-		push_error("A CVarTree cannot be saved to file, while it has not finished loading yet!")
+		push_error("CVarTree: cannot be saved to file, while it has not finished loading yet!")
 		return
+		
 
 	## To prevent a series of quick consecutive CVar value changes from hammering the storage medium
 	## This method uses a SceneTreeTimer to enforce a minimum amount of time passing between saves
@@ -90,21 +90,28 @@ func save_to_file(file_path : String = file_path):
 		save_timer.timeout.connect(save_to_file)
 
 	# temporary
-	if FILE_ACCESS_ENABLED == false:
-		push_warning("CVar Tree attempted to save to file, but file access is disabled")
-		return
-
+	#if read_only == false:
+		#push_warning("CVar Tree attempted to save to file, but file access is disabled")
+		#return
+	if read_only:
+		push_warning("CVarTree: saving a read-only tree \"%s\" to file. Modifying the file will not affect the tree" % tree_name)
+	
 	var file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
 
 	if not file:
-		push_error("CVarTree can't save to file: opened file handle is %s" % [file_path + FILE_EXTENSION, str(file)])
+		push_error("CVarTree can't save to file \"%s\": opened file handle is %s" % [file_path + FILE_EXTENSION, str(file)])
 		return
 
 
 	var dict = self.to_dict()
 	file.store_string(var_to_str(dict))
 	var err = file.get_error()
-
+	
+	Logger.log("CVarTree \"%s\": saved to file %s" % [tree_name, error_string(err)], Logger.MessageType.SUCCESS)
+	
+	file.flush()
+	file.close()
+	
 	is_dirty = false
 	return err
 
@@ -199,8 +206,8 @@ func override_cvar(original: CVar, override_value: Variant) -> void:
 
 
 static func load_from_file(file_path: String) -> CVarTree:
-	if disable_file_access:
-		return
+	#if read_only:
+		#return
 
 	var file : FileAccess
 	file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.READ)

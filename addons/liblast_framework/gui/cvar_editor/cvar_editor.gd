@@ -121,7 +121,10 @@ func walk_cvar_tree(root : TreeItem, what):
 			walk_cvar_tree(item, dir.contents[i])
 		else:
 			item.set_icon(0, icon_cvar)
-			item.set_custom_color(0, Color.WHITE)
+			if dir.contents[i].is_override:
+				item.set_custom_color(0, Color.YELLOW)
+			else:
+				item.set_custom_color(0, Color.WHITE)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -317,6 +320,13 @@ func update_tree_item_to_new_cvt(ti : TreeItem, cvt : CVarTree):
 			if metadata.parent_tree == cvt:
 				# for all CVar items that belong to the current CVarTree, make the background green
 				ti.set_custom_bg_color(0, Color(0.2, 1, 0.2, 0.1)) # hilight cvars in the currently selected tree to green
+				if metadata is CVar:
+					if metadata.is_override:
+						ti.set_custom_color(0, Color.YELLOW)
+					else:
+						ti.set_custom_color(0, Color.WHITE)
+				else:
+					ti.set_custom_color(0, Color.WHITE)
 			else:
 				# for others - make the background neutral
 				ti.clear_custom_bg_color(0)

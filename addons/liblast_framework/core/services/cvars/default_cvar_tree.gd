@@ -5,12 +5,13 @@ extends CVarTree
 func _init():
 	self.tree_name = "base"
 	self.file_path = CVars.config_paths[0].path_join("base")
-	self.uuid = UUID.from_string(CVars.BASE_TREE_RESERVED_UUID) # reserved UUID
+	self.uuid = UUID.new(PackedByteArray([0]))
 	self.priority = 0 # reserved priority
 	self.description = "hard-coded framework defaults"
 	self.root_path = "" ##  mount path
 	self.root_dir = CVarDirectory.new(self, "", "root of the built-in default config tree", UUID.new(PackedByteArray([0]))) ## override the default
 	self.root_dir.parent_tree = self
+	self.read_only = true
 
 	# ROOT LEVEL DIRECTORIES
 

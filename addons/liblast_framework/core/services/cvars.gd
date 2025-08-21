@@ -3,7 +3,6 @@ class_name CVars
 extends CoreService
 
 const SERIALIZED_FORMAT_VERSION := 0
-const BASE_TREE_RESERVED_UUID : String = "ffffffff-ffffffff-ffffffff-ffffffff-ffff"
 enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
 static var config_paths: Array[String] = [
@@ -18,21 +17,21 @@ static var tree_stack: Array[CVarTree]
 
 
 func _init() -> void:
+	# ensure that config directories exist
+	for path in config_paths:
+		DirAccess.make_dir_recursive_absolute(path)
+	
 	add_tree_to_stack(_get_default_cvar_tree())
+	
 	is_tree_ready = true
 
 
 static func add_tree_to_stack(tree: CVarTree):
-	# is the tree being added a reserved default base tree?
-	if tree.uuid == UUID.from_string(BASE_TREE_RESERVED_UUID):
-		# in that case, the tree_stack must be empty, because that one MUST be added first
-		if tree_stack.is_empty():
-			# if so, let's make sure it's priority is 0:
-			tree.priority = 0
-		else:
-			# otherwise report an error
-			push_error("CVar Service cannot add a base tree if the tree stack is not empty")
-			return ERR_ALREADY_EXISTS
+	# is the tree being added the base tree?
+	if tree_stack.is_empty():
+		# if so, let's make sure it's priority is 0:
+		tree.priority = 0
+		Logger.log("CVars: adding base tree to stack", Logger.MessageType.INFO)
 
 	var priorities = []
 	for i in tree_stack:
@@ -43,6 +42,10 @@ static func add_tree_to_stack(tree: CVarTree):
 		return ERR_ALREADY_IN_USE
 
 	tree_stack.append(tree)
+	_sort_tree_stack()
+
+
+static func _sort_tree_stack():
 	tree_stack.sort_custom(func(a,b): return true if a.priority > b.priority else false)
 
 
@@ -115,11 +118,19 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 
 
 func apply_cvar_overrides(overrides: Dictionary[String, Variant]) -> void:
-	var tree: CVarTree = CVars.tree_stack.front()
+	var override_tree = CVarTree.new()
+	override_tree.tree_name = "temp overrides"
+	override_tree.file_path = CVars.config_paths[0].path_join("temp_overrides")
+	override_tree.description = "temporary CVar overrides as requested with commandline arguments"
+	override_tree.read_only = true
+	override_tree.priority = 1
+	override_tree.uuid = UUID.new(PackedByteArray([1]))
+	
 	for cvar_path in overrides.keys():
 		var cvar = get_cvar_from_path(cvar_path)
 		if cvar is CVar:
 			Logger.log("CVars: creating override: [b]%s = %s[/b]" % [cvar_path, overrides[cvar_path]])
-			tree.override_cvar(cvar, overrides[cvar_path])
+			override_tree.override_cvar(cvar, overrides[cvar_path])
 
-	tree.update_index()
+	override_tree.update_index()
+	add_tree_to_stack(override_tree)
