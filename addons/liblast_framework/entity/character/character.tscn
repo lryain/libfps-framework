@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=31 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_8vqe5"]
+[ext_resource type="Script" uid="uid://datgci87knpid" path="res://addons/liblast_framework/entity/character/feet_audio.gd" id="9_kwwdl"]
+[ext_resource type="Resource" uid="uid://dgnhmtncdjjxn" path="res://addons/liblast_framework/data/materials/physical_materials/metal_02.tres" id="10_6fb7k"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8vqe5"]
 properties/0/path = NodePath(".:position")
@@ -127,7 +129,7 @@ height = 1.8
 height = 0.15
 radius = 0.25
 
-[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "head", "collision")]
+[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "head", "collision", "feet_audio")]
 physics_interpolation_mode = 1
 collision_layer = 256
 collision_mask = 69911
@@ -136,7 +138,7 @@ script = ExtResource("1_ldby3")
 camera = NodePath("Head/Camera")
 head = NodePath("Head")
 collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
-jump_velocity = 7.0
+feet_audio = NodePath("FeetAudio")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_8vqe5")
@@ -218,25 +220,25 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0, 
 [node name="Skeleton3D" parent="WorldModel/bot01/bot_01" index="0"]
 bones/0/position = Vector3(0, 1.0099, -0.0552)
 bones/0/rotation = Quaternion(0.12582, 0, 0, 0.992053)
-bones/1/rotation = Quaternion(-0.0697655, 0.000272731, 0.00143523, 0.997562)
-bones/2/rotation = Quaternion(-0.0808825, 4.31951e-05, 0.000944033, 0.996723)
-bones/3/rotation = Quaternion(-0.0126376, 1.19078e-07, -1.62517e-09, 0.99992)
-bones/4/rotation = Quaternion(-0.0263651, 0.140576, 0.0106454, 0.989662)
+bones/1/rotation = Quaternion(-0.221587, 0.00814493, 0.0428622, 0.974164)
+bones/2/rotation = Quaternion(-0.179401, 0.00129349, 0.0282693, 0.983369)
+bones/3/rotation = Quaternion(-0.0126377, 1.15428e-07, -5.18444e-09, 0.99992)
+bones/4/rotation = Quaternion(-0.172542, 0.1373, 0.0292266, 0.974948)
 bones/5/position = Vector3(1.76951e-08, 0.0532324, -6.7331e-08)
-bones/5/rotation = Quaternion(-0.0184134, -5.05184e-06, -0.000124614, 0.99983)
+bones/5/rotation = Quaternion(-0.272815, -0.000155025, -0.00373011, 0.962059)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/position = Vector3(1.11759e-08, 0.0791487, 1.92014e-07)
 bones/6/rotation = Quaternion(-0.0103561, -7.1262e-10, -1.36057e-09, 0.999946)
 bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428508, 0.601834)
-bones/8/rotation = Quaternion(-0.257777, 0.51174, -0.582659, 0.576352)
-bones/9/rotation = Quaternion(0.319028, -0.517923, -0.623881, 0.490663)
+bones/8/rotation = Quaternion(0.278853, 0.128149, -0.508274, 0.804659)
+bones/9/rotation = Quaternion(0.319027, -0.517923, -0.623881, 0.490662)
 bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127266, 0.999239)
 bones/11/rotation = Quaternion(-0.0429756, -0.00389136, -0.114312, 0.992507)
 bones/12/rotation = Quaternion(0.28209, 0.00380143, -0.0861259, 0.955507)
 bones/13/rotation = Quaternion(-0.0753675, 1.77094e-08, -0.0158437, 0.99703)
 bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
-bones/15/rotation = Quaternion(-0.183052, -0.771112, 0.42836, 0.434034)
-bones/16/rotation = Quaternion(0.813482, 0.101353, 0.30373, 0.485513)
+bones/15/rotation = Quaternion(-0.132166, -0.483949, 0.623996, 0.599128)
+bones/16/rotation = Quaternion(0.81447, 0.101381, 0.303215, 0.48417)
 bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
 bones/19/rotation = Quaternion(0.28209, -0.00380146, 0.0861259, 0.955507)
 bones/25/rotation = Quaternion(0.98801, 0.0148764, -0.00231485, 0.153657)
@@ -272,5 +274,17 @@ property_name = &"position"
 [node name="DebugIndicator2" parent="." instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0.0119555, 1.04168, -2.41856)
 property_name = &"rotation"
+
+[node name="FeetAudio" type="Node3D" parent="."]
+script = ExtResource("9_kwwdl")
+current_ground_physical_material = ExtResource("10_6fb7k")
+
+[node name="FeetRayCast" type="RayCast3D" parent="FeetAudio"]
+collision_mask = 3
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="FeetAudio"]
+volume_db = -24.0
+attenuation_filter_cutoff_hz = 12000.0
+attenuation_filter_db = -12.0
 
 [editable path="WorldModel/bot01"]

@@ -3,6 +3,9 @@ extends CharacterBody3D
 
 enum Medium {GROUND, AIR, WATER}
 
+signal jumped
+signal landed(y_velocity_loss : float)
+
 @export_group("General")
 @export var camera: Camera3D
 @export var head: Node3D
@@ -20,6 +23,9 @@ enum Medium {GROUND, AIR, WATER}
 @export var joypad_deadzone := 0.1
 @export var step_height := 0.4
 @export var step_depth := 0.3
+@export var footstep_frequency_bpm : float = 130
+
+@export var feet_audio : Node
 
 var aim: Vector2:
 	set(value):
@@ -37,9 +43,10 @@ var seated := false # the character is sitting in a Seat
 var input_active := false
 
 var current_speed: float
-var input_dir: Vector2
-var direction: Vector3
-var jump_active: bool = false
+var input_dir : Vector2
+var direction : Vector3
+var jump_active : bool = false
+var previous_velocity : Vector3
 
 @export var medium_accel: Dictionary[Medium, float] = {
 	Medium.GROUND : 8.0,
@@ -69,10 +76,13 @@ func _init():
 	setup_control_signals()
 
 
-func _ready():	
+func _ready():
 	$WorldModel/bot01/AnimationPlayer.play("AimVertically")
 	$WorldModel/bot01/AnimationPlayer.seek(1)
 	$WorldModel/bot01/AnimationPlayer.pause()
+	feet_audio.character = self
+	feet_audio._ready()
+
 	#if multiplayer.has_multiplayer_peer():
 		#if self.name == str(get_multiplayer_authority()):
 			#set_current(true)
@@ -130,11 +140,13 @@ func _physics_process(delta: float) -> void:
 	elif is_on_floor() and medium == Medium.AIR:
 		# character lands on the ground
 		medium = Medium.GROUND
+		landed.emit(previous_velocity.y)
 
 	if input_active:
 		if Input.is_action_just_pressed("move_jump") and is_on_floor():
 			jump_active = true
 			velocity.y += jump_velocity
+			jumped.emit()
 		current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	else:
@@ -170,13 +182,14 @@ func _physics_process(delta: float) -> void:
 			else:
 				pass
 				#print("STEP TOO HIGH or TOO SHALLOW")
+	previous_velocity = velocity
 	move_and_slide()
-
 	#if not seated:
 
 
 	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	look(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
+
 
 
 func look(x: float, y: float):

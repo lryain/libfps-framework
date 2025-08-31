@@ -28,13 +28,17 @@ var is_reloading = false
 var is_iron_sights = false
 var weapon_origin : Vector3
 
+var footstep_frequency_bpm : float:
+	get():
+		return character.footstep_frequency_bpm
+
 var _initial_position : Vector3
 var _initial_rotation : Vector3
 
 func _ready():
 	_initial_position = position
 	_initial_rotation = rotation
-	
+
 	add_child(audio)
 	add_child(rate_of_fire_timer)
 
@@ -113,6 +117,6 @@ func swing(tick_ms):
 func _process(delta):
 	if not is_node_ready():
 		await ready
-	
+
 	swing(Game.server_tick_msec)
 	transform = transform.orthonormalized() # correct for any shearing or scale drift

@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="PhysicalMaterial" load_steps=24 format=3 uid="uid://dgnhmtncdjjxn"]
+
+[ext_resource type="AudioStream" uid="uid://dcbq00vh1gvq3" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_01_hit_01.wav" id="1_rxdnc"]
+[ext_resource type="AudioStream" uid="uid://dw75pexbkufe0" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_step_01.wav" id="2_tb1is"]
+[ext_resource type="AudioStream" uid="uid://cy4x5moji13no" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_step_02.wav" id="3_47s42"]
+[ext_resource type="AudioStream" uid="uid://dwdjfux7yy34r" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_step_03.wav" id="4_52o6s"]
+[ext_resource type="AudioStream" uid="uid://q8qx3jshuy8i" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_step_04.wav" id="5_awbn6"]
+[ext_resource type="AudioStream" uid="uid://dy3pf261in5oy" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_step_05.wav" id="6_b0f1g"]
+[ext_resource type="AudioStream" uid="uid://xwtx4qpnu2a3" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_step_06.wav" id="7_3y2ys"]
+[ext_resource type="AudioStream" uid="uid://b8b2dtlxis5px" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_step_07.wav" id="8_mmxi5"]
+[ext_resource type="AudioStream" uid="uid://bnxihemwqx73l" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_01_hit_02.wav" id="8_qq2sv"]
+[ext_resource type="AudioStream" uid="uid://bpbd38pdbfbyq" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_01_hit_03.wav" id="9_mmxi5"]
+[ext_resource type="AudioStream" uid="uid://chucfx53bwx0y" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_01_hit_04.wav" id="10_t3x1f"]
+[ext_resource type="AudioStream" uid="uid://dhvl4osnlfpv6" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_jump_01.wav" id="12_52o6s"]
+[ext_resource type="AudioStream" uid="uid://b87uhrjfgma6i" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_01_hit_05.wav" id="13_8h2kn"]
+[ext_resource type="AudioStream" uid="uid://7c5apf1p6ii6" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_jump_02.wav" id="13_awbn6"]
+[ext_resource type="AudioStream" uid="uid://31wdm42djuue" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_land_01.wav" id="14_b0f1g"]
+[ext_resource type="Script" uid="uid://cc7kj1ouyk3lf" path="res://addons/liblast_framework/material/physical_material.gd" id="14_ps2gt"]
+[ext_resource type="AudioStream" uid="uid://dtqg6jimc037r" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_02_land_02.wav" id="15_3y2ys"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ky0q4"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("1_rxdnc")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_t3x1f"]
+random_pitch = 1.05
+streams_count = 7
+stream_0/stream = ExtResource("2_tb1is")
+stream_1/stream = ExtResource("3_47s42")
+stream_2/stream = ExtResource("4_52o6s")
+stream_3/stream = ExtResource("5_awbn6")
+stream_4/stream = ExtResource("6_b0f1g")
+stream_5/stream = ExtResource("7_3y2ys")
+stream_6/stream = ExtResource("8_mmxi5")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ngo0f"]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("8_qq2sv")
+stream_1/stream = ExtResource("9_mmxi5")
+stream_2/stream = ExtResource("10_t3x1f")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qq2sv"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("12_52o6s")
+stream_1/stream = ExtResource("13_awbn6")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mmxi5"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("14_b0f1g")
+stream_1/stream = ExtResource("15_3y2ys")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_65frn"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("13_8h2kn")
+
+[resource]
+script = ExtResource("14_ps2gt")
+audio_footstep = SubResource("AudioStreamRandomizer_t3x1f")
+audio_land = SubResource("AudioStreamRandomizer_mmxi5")
+audio_jump = SubResource("AudioStreamRandomizer_qq2sv")
+audio_bump = SubResource("AudioStreamRandomizer_ky0q4")
+audio_hit = SubResource("AudioStreamRandomizer_ngo0f")
+audio_smash = SubResource("AudioStreamRandomizer_65frn")
+metadata/_custom_type_script = "uid://cc7kj1ouyk3lf"

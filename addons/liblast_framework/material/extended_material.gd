@@ -2,9 +2,9 @@
 class_name ExtendedMaterial
 extends ShaderMaterial
 
-enum PysicalMaterialType {DEFAULT, CONCRETE, METAL, GLASS, ELECTRIC, ROCK, WATER, WOOD, DISPLAY}
+@export var physical_material : PhysicalMaterial
 
-@export var physical_material_type := PysicalMaterialType.DEFAULT
+#@export var physical_material_type := PysicalMaterialType.DEFAULT
 
 @export var physics_material : PhysicsMaterial
 

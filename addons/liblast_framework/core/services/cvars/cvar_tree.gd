@@ -72,7 +72,7 @@ func save_to_file(file_path : String = file_path):
 	if is_loading:
 		push_error("CVarTree: cannot be saved to file, while it has not finished loading yet!")
 		return
-		
+
 
 	## To prevent a series of quick consecutive CVar value changes from hammering the storage medium
 	## This method uses a SceneTreeTimer to enforce a minimum amount of time passing between saves
@@ -95,7 +95,7 @@ func save_to_file(file_path : String = file_path):
 		#return
 	if read_only:
 		push_warning("CVarTree: saving a read-only tree \"%s\" to file. Modifying the file will not affect the tree" % tree_name)
-	
+
 	var file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
 
 	if not file:
@@ -106,12 +106,12 @@ func save_to_file(file_path : String = file_path):
 	var dict = self.to_dict()
 	file.store_string(var_to_str(dict))
 	var err = file.get_error()
-	
+
 	Logger.log("CVarTree \"%s\": saved to file %s" % [tree_name, error_string(err)], Logger.MessageType.SUCCESS)
-	
+
 	file.flush()
 	file.close()
-	
+
 	is_dirty = false
 	return err
 

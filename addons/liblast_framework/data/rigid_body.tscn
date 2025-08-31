@@ -1,11 +1,12 @@
-[gd_scene load_steps=11 format=3 uid="uid://di8l26jptbks8"]
+[gd_scene load_steps=12 format=3 uid="uid://di8l26jptbks8"]
 
 [ext_resource type="Script" uid="uid://372nkks0y7j3" path="res://addons/liblast_framework/data/rigid_body_entity.gd" id="1_ajehq"]
 [ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_0w6d8"]
+[ext_resource type="Resource" uid="uid://diopxuft778ft" path="res://addons/liblast_framework/data/materials/physical_materials/metal_01.tres" id="2_5scp8"]
 [ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="3_gwnta"]
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="4_5scp8"]
 [ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_rc6b7"]
-[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/components/mesh.gd" id="6_gwnta"]
+[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/entity/geometry/mesh.gd" id="6_gwnta"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0w6d8"]
 friction = 0.65
@@ -134,7 +135,7 @@ shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false
 shader_parameter/debug_dust_mask = false
 script = ExtResource("2_0w6d8")
-physical_material_type = 2
+physical_material = ExtResource("2_5scp8")
 physics_material = SubResource("PhysicsMaterial_0w6d8")
 metadata/_custom_type_script = "uid://bqrnb1vde804v"
 
@@ -152,7 +153,7 @@ script = ExtResource("1_ajehq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 instance_shader_parameters/lod = 0.0
-instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(0, 0, 0)
+instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.0578277, 0.251414, -0.598684)
 instance_shader_parameters/texture_world_noise_uvw_scale = Vector3(0.1, 0.1, 0.1)
 instance_shader_parameters/world_noise_dynamic_object = true
 mesh = SubResource("BoxMesh_7lsck")
