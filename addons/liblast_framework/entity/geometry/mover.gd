@@ -28,7 +28,7 @@ var active : bool = 0:
 		if value == active:
 			return
 		active = value
-		
+
 		if direction == 0 and\
 			is_zero_approx(move_progress) and\
 			active:

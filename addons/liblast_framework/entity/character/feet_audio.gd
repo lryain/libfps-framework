@@ -3,7 +3,10 @@ extends Node3D
 
 var character : Character
 var base_volume_db : float
-@export var current_ground_physical_material : PhysicalMaterial
+@export var default_ground_physical_material : PhysicalMaterial\
+	= preload("res://addons/liblast_framework/data/materials/physical_materials/asphalt_01.tres")
+var current_ground_physical_material : PhysicalMaterial = default_ground_physical_material
+
 @onready var player : AudioStreamPlayer3D = $AudioStreamPlayer3D
 
 @export var ground_raycast : RayCast3D
@@ -14,7 +17,7 @@ var was_on_floor : bool
 
 var previous_y_velocity
 
-var debug : bool = false
+var debug : bool = true
 
 var floor : Node3D
 
@@ -25,6 +28,7 @@ var floor : Node3D
 
 
 func _ready() -> void:
+	current_ground_physical_material = default_ground_physical_material
 	base_volume_db = player.volume_db
 
 	if not is_instance_valid(character):
@@ -87,27 +91,39 @@ func probe_ground_material() -> void:
 	#if not character.is_on_floor():
 		#Logger.log("FeetAudioComponent: attepmpting to probe ground material, but character._is_on_floor() returns %s" % (str(character._is_on_floor())), Logger.MessageType.ERROR)
 		#return
-	
 	ground_raycast.force_raycast_update()
-	
+
 	if not ground_raycast.is_colliding():
+		current_ground_physical_material = default_ground_physical_material
+		print("reverted current physical material to ", current_ground_physical_material.material_name)
 		return
-	
+
 	floor = ground_raycast.get_collider()
-	
+
 	print("Floor is ", floor)
-	
+
+	if floor is CSGShape3D: # for prototyping only
+		var mat
+		mat = floor.get_material_override()
+		if not mat:
+			floor.get_active_material()
+		if mat is ExtendedMaterial:
+			var phys_mat = mat.physical_material
+			if is_instance_valid(phys_mat):
+				current_ground_physical_material = phys_mat
+				print("updated current physical material to ", current_ground_physical_material.material_name)
+
 	for mesh in floor.find_children("*Mesh*", "", true, true):
 		if mesh is MeshInstance3D or mesh is MeshComponent:
 			if mesh.has_method(&"get_physical_material"):
 				current_ground_physical_material = mesh.get_physical_material()
-				print("updated current physical material to ", current_ground_physical_material)
+				print("updated current physical material to ", current_ground_physical_material.material_name)
 		else:
-			push_warning("Failed to get Physicalmnaterial from %s", str(floor))
-	
+			push_warning("Failed to get Physical Material from %s", str(floor))
+			current_ground_physical_material = default_ground_physical_material
+
 	#if not is_instance_valid(floor):
 		#Logger.log("FeetAudioComponent: attepmpting to probe ground material, but floor is %s" % str(floor), Logger.MessageType.ERROR)
 		#return
 	#
 	#if floor
-	

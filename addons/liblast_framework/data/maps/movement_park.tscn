@@ -1,11 +1,11 @@
-[gd_scene load_steps=40 format=3 uid="uid://dw4uuuy6j0onr"]
+[gd_scene load_steps=43 format=3 uid="uid://dw4uuuy6j0onr"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_ijmml"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_0rlu4"]
 [ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="3_kkx0f"]
 [ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="3_lb3pa"]
 [ext_resource type="AudioStream" uid="uid://lr1sl3wikum7" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_01.ogg" id="3_uyymx"]
-[ext_resource type="LightmapGIData" uid="uid://qkbma6g85155" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
+[ext_resource type="LightmapGIData" uid="uid://c1jy3swpjsfje" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
 [ext_resource type="AudioStream" uid="uid://cv85uaxfgyjcn" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_02.ogg" id="4_lb3pa"]
 [ext_resource type="PackedScene" uid="uid://cwh10i633mhj4" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.glb" id="5_aa4du"]
 [ext_resource type="AudioStream" uid="uid://cqw3jekbdpma5" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_03.ogg" id="5_kkx0f"]
@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="6_3g8m8"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="6_46jbx"]
 [ext_resource type="AudioStream" uid="uid://cxr1qxc2nm5a1" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_04.ogg" id="6_stnil"]
-[ext_resource type="Script" uid="uid://b6sjkijvyolw8" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
+[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
 [ext_resource type="AudioStream" uid="uid://cq8f1wpf3pccg" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_05.ogg" id="7_rsqj3"]
 [ext_resource type="AudioStream" uid="uid://y7hd3myqdocw" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_06.ogg" id="8_s3t2t"]
 [ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body_entity.tscn" id="9_n70hp"]
@@ -24,7 +24,10 @@
 [ext_resource type="PackedScene" uid="uid://bk1xaph6npvt0" path="res://addons/liblast_framework/entity/geometry/mover_entity.tscn" id="15_61mpe"]
 [ext_resource type="Material" uid="uid://5ei16e0a58g1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_extended_material.tres" id="18_ghs3a"]
 [ext_resource type="Resource" uid="uid://dgnhmtncdjjxn" path="res://addons/liblast_framework/data/materials/physical_materials/metal_02.tres" id="19_lb3pa"]
+[ext_resource type="Material" uid="uid://dl2vylgjgjita" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_metal_01.tres" id="19_rsqj3"]
 [ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="20_kkx0f"]
+[ext_resource type="Material" uid="uid://b4ckuiplldjau" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_metal_02.tres" id="20_s3t2t"]
+[ext_resource type="Material" uid="uid://dpm7j7fhq1aau" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_asphalt_01.tres" id="21_sj2fn"]
 [ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="21_stnil"]
 
 [sub_resource type="Gradient" id="Gradient_toiac"]
@@ -408,6 +411,24 @@ debug = true
 
 [node name="movement_test_map" parent="World" index="1" instance=ExtResource("5_aa4du")]
 
+[node name="CSGBox3D" type="CSGBox3D" parent="World/movement_test_map" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5512, 0.55, -10.9775)
+material_override = ExtResource("19_rsqj3")
+use_collision = true
+size = Vector3(4.20234, 0.2, 5.555)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/movement_test_map" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.3512, 0.55, -10.9775)
+material_override = ExtResource("20_s3t2t")
+use_collision = true
+size = Vector3(4.20234, 0.2, 5.555)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World/movement_test_map" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.0012, 0.55, -10.9775)
+material_override = ExtResource("21_sj2fn")
+use_collision = true
+size = Vector3(4.20234, 0.2, 5.555)
+
 [node name="Floor_001" parent="World/movement_test_map/Floor_001Body" index="1"]
 surface_material_override/0 = ExtResource("18_ghs3a")
 
@@ -522,11 +543,11 @@ surface_material_override/0 = ExtResource("18_ghs3a")
 [node name="Stairs_001" parent="World/movement_test_map/Stairs_001Body" index="1"]
 surface_material_override/0 = ExtResource("18_ghs3a")
 
-[node name="OccluderInstance3D" type="OccluderInstance3D" parent="World/movement_test_map" index="38"]
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="World/movement_test_map" index="41"]
 layers = 1048575
 bake_mask = 4293918721
 
-[node name="ReflectionProbe" type="ReflectionProbe" parent="World/movement_test_map" index="39"]
+[node name="ReflectionProbe" type="ReflectionProbe" parent="World/movement_test_map" index="42"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177263, 2.90398, -0.0883846)
 blend_distance = 0.5
 size = Vector3(24.7001, 5.76688, 23.1402)
@@ -535,7 +556,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe14" type="ReflectionProbe" parent="World/movement_test_map" index="40"]
+[node name="ReflectionProbe14" type="ReflectionProbe" parent="World/movement_test_map" index="43"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177263, 23.0454, -0.0883846)
 blend_distance = 15.0
 size = Vector3(505.4, 71.7346, 510)
@@ -543,7 +564,7 @@ origin_offset = Vector3(0, 20.735, 0)
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe5" type="ReflectionProbe" parent="World/movement_test_map" index="41"]
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="World/movement_test_map" index="44"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177263, 10.0205, -0.0883846)
 blend_distance = 5.0
 size = Vector3(38.0234, 20, 40.8691)
@@ -551,7 +572,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe6" type="ReflectionProbe" parent="World/movement_test_map" index="42"]
+[node name="ReflectionProbe6" type="ReflectionProbe" parent="World/movement_test_map" index="45"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.732, 6.63323, -0.470926)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
@@ -559,7 +580,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe7" type="ReflectionProbe" parent="World/movement_test_map" index="43"]
+[node name="ReflectionProbe7" type="ReflectionProbe" parent="World/movement_test_map" index="46"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.268, 6.63323, -0.470926)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
@@ -567,7 +588,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe8" type="ReflectionProbe" parent="World/movement_test_map" index="44"]
+[node name="ReflectionProbe8" type="ReflectionProbe" parent="World/movement_test_map" index="47"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.26796, 6.63323, -27.4709)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
@@ -575,7 +596,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe9" type="ReflectionProbe" parent="World/movement_test_map" index="45"]
+[node name="ReflectionProbe9" type="ReflectionProbe" parent="World/movement_test_map" index="48"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.26796, 6.63323, 26.5291)
 blend_distance = 4.0
 size = Vector3(25, 20, 66)
@@ -583,7 +604,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe10" type="ReflectionProbe" parent="World/movement_test_map" index="46"]
+[node name="ReflectionProbe10" type="ReflectionProbe" parent="World/movement_test_map" index="49"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.22691, 6.63323, 58.2019)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
@@ -591,7 +612,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe11" type="ReflectionProbe" parent="World/movement_test_map" index="47"]
+[node name="ReflectionProbe11" type="ReflectionProbe" parent="World/movement_test_map" index="50"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.22691, 6.63323, -53.7981)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
@@ -599,7 +620,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe12" type="ReflectionProbe" parent="World/movement_test_map" index="48"]
+[node name="ReflectionProbe12" type="ReflectionProbe" parent="World/movement_test_map" index="51"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -54.7731, 6.63323, 2.20192)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
@@ -607,7 +628,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe13" type="ReflectionProbe" parent="World/movement_test_map" index="49"]
+[node name="ReflectionProbe13" type="ReflectionProbe" parent="World/movement_test_map" index="52"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 57.2269, 6.63323, 2.20193)
 blend_distance = 4.0
 size = Vector3(46.3457, 20, 116.55)
@@ -615,7 +636,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe2" type="ReflectionProbe" parent="World/movement_test_map" index="50"]
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="World/movement_test_map" index="53"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.258989, 6.69486, -0.261667)
 blend_distance = 2.0
 size = Vector3(24.7001, 7.69267, 23.1402)
@@ -623,7 +644,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe3" type="ReflectionProbe" parent="World/movement_test_map" index="51"]
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="World/movement_test_map" index="54"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.258989, 11.3619, -0.261667)
 blend_distance = 2.0
 size = Vector3(24.7001, 8.99471, 23.1402)
@@ -631,7 +652,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="ReflectionProbe4" type="ReflectionProbe" parent="World/movement_test_map" index="52"]
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="World/movement_test_map" index="55"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.258989, 16.6457, -0.261667)
 blend_distance = 2.0
 size = Vector3(24.7001, 8.99471, 23.1402)
@@ -639,7 +660,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 981791
 
-[node name="Sun" type="DirectionalLight3D" parent="World/movement_test_map" index="53"]
+[node name="Sun" type="DirectionalLight3D" parent="World/movement_test_map" index="56"]
 transform = Transform3D(-0.15168, -0.428799, -0.890575, -0.941849, -0.210631, 0.261829, -0.299855, 0.878502, -0.371916, 0, 0, 0)
 light_color = Color(1, 0.398235, 0.413157, 1)
 light_angular_distance = 2.0
@@ -647,7 +668,7 @@ shadow_enabled = true
 directional_shadow_mode = 0
 directional_shadow_max_distance = 30.0
 
-[node name="LightmapGI" type="LightmapGI" parent="World/movement_test_map" index="54"]
+[node name="LightmapGI" type="LightmapGI" parent="World/movement_test_map" index="57"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0107241, 0.0896453, -0.010561)
 layers = 1048575
 quality = 2
@@ -2061,7 +2082,7 @@ transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261
 [node name="LightmapProbe120" type="LightmapProbe" parent="World/movement_test_map/LightmapGI" index="467"]
 transform = Transform3D(0.15168, 0.428799, 0.890576, -0.941849, -0.210631, 0.261828, 0.299855, -0.878502, 0.371916, -0.605712, 3.2927, 10.3195)
 
-[node name="StepLabelSpawner" type="Node3D" parent="World/movement_test_map" index="55" node_paths=PackedStringArray("source_label")]
+[node name="StepLabelSpawner" type="Node3D" parent="World/movement_test_map" index="58" node_paths=PackedStringArray("source_label")]
 script = ExtResource("7_b0a23")
 source_label = NodePath("../Label3D")
 label_count = 12
@@ -2071,7 +2092,7 @@ angle_increment = 5
 inner_ring_y_offset = SubResource("Curve_wo4ix")
 metadata/_edit_lock_ = true
 
-[node name="Label3D" type="Label3D" parent="World/movement_test_map" index="56"]
+[node name="Label3D" type="Label3D" parent="World/movement_test_map" index="59"]
 transform = Transform3D(-0.998666, -0.0516265, -0.000448277, -0.000449178, 5.85741e-06, 1, -0.0516265, 0.998666, -2.90345e-05, -1.16815e-08, 0.267243, 0)
 visible = false
 offset = Vector2(0, 2100)
@@ -2089,7 +2110,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel01" type="Label3D" parent="World/movement_test_map" index="57"]
+[node name="StaircaseLabel01" type="Label3D" parent="World/movement_test_map" index="60"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, 6)
 shaded = true
 double_sided = false
@@ -2104,7 +2125,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel02" type="Label3D" parent="World/movement_test_map" index="58"]
+[node name="StaircaseLabel02" type="Label3D" parent="World/movement_test_map" index="61"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, 3)
 shaded = true
 double_sided = false
@@ -2119,7 +2140,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel03" type="Label3D" parent="World/movement_test_map" index="59"]
+[node name="StaircaseLabel03" type="Label3D" parent="World/movement_test_map" index="62"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -1.90735e-06)
 shaded = true
 double_sided = false
@@ -2134,7 +2155,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel04" type="Label3D" parent="World/movement_test_map" index="60"]
+[node name="StaircaseLabel04" type="Label3D" parent="World/movement_test_map" index="63"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -3)
 shaded = true
 double_sided = false
@@ -2149,7 +2170,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel05" type="Label3D" parent="World/movement_test_map" index="61"]
+[node name="StaircaseLabel05" type="Label3D" parent="World/movement_test_map" index="64"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -6)
 shaded = true
 double_sided = false
@@ -2164,7 +2185,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="SpotLight3D" type="SpotLight3D" parent="World/movement_test_map" index="62"]
+[node name="SpotLight3D" type="SpotLight3D" parent="World/movement_test_map" index="65"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 7.21312, 3.11853)
 light_color = Color(0.757309, 0.865798, 1, 1)
 light_energy = 15.0
@@ -2178,7 +2199,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="World/movement_test_map" index="63"]
+[node name="SpotLight3D2" type="SpotLight3D" parent="World/movement_test_map" index="66"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 7.21312, -4.38566)
 light_color = Color(0.66625, 1, 0.680568, 1)
 light_energy = 15.0
@@ -2192,7 +2213,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="World/movement_test_map" index="64"]
+[node name="SpotLight3D3" type="SpotLight3D" parent="World/movement_test_map" index="67"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -1.2985, 17.6265, 0.123503)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -2206,7 +2227,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="World/movement_test_map" index="65"]
+[node name="SpotLight3D4" type="SpotLight3D" parent="World/movement_test_map" index="68"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 11.1026)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -2220,7 +2241,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D8" type="SpotLight3D" parent="World/movement_test_map" index="66"]
+[node name="SpotLight3D8" type="SpotLight3D" parent="World/movement_test_map" index="69"]
 transform = Transform3D(-3.10362e-08, 1, 7.44919e-08, 0.704176, -3.10362e-08, 0.710026, 0.710026, 7.44919e-08, -0.704176, -18.5815, 6.59357, -5.4474)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -2234,7 +2255,21 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="World/movement_test_map" index="67"]
+[node name="SpotLight3D10" type="SpotLight3D" parent="World/movement_test_map" index="70"]
+transform = Transform3D(-3.10362e-08, 1, 7.44919e-08, -0.00413659, -7.46196e-08, 0.999991, 0.999991, 3.07278e-08, 0.00413659, -20.3315, 10.3436, -10.2474)
+light_color = Color(0.894894, 1, 0.926448, 1)
+light_energy = 15.0
+light_size = 0.665
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+distance_fade_shadow = 20.0
+distance_fade_length = 25.0
+spot_range = 25.0
+spot_angle = 45.65
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="World/movement_test_map" index="71"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 17.9118)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
@@ -2248,7 +2283,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D6" type="SpotLight3D" parent="World/movement_test_map" index="68"]
+[node name="SpotLight3D6" type="SpotLight3D" parent="World/movement_test_map" index="72"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 17.9118)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
@@ -2262,7 +2297,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D7" type="SpotLight3D" parent="World/movement_test_map" index="69"]
+[node name="SpotLight3D7" type="SpotLight3D" parent="World/movement_test_map" index="73"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 11.1026)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
@@ -2276,7 +2311,7 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D9" type="SpotLight3D" parent="World/movement_test_map" index="70"]
+[node name="SpotLight3D9" type="SpotLight3D" parent="World/movement_test_map" index="74"]
 transform = Transform3D(-3.10361e-08, -1, -1.29308e-08, 0.704176, -3.10361e-08, 0.710026, -0.710026, 1.29309e-08, 0.704176, -19.4815, 6.59357, 7.7026)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0

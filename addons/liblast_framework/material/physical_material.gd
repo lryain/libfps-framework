@@ -1,6 +1,8 @@
 extends Resource
 class_name PhysicalMaterial
 
+@export var material_name : String
+
 @export_category("Audio")
 
 @export var audio_footstep : AudioStream
