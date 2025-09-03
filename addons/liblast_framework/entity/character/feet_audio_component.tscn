@@ -1,14 +1,16 @@
 [gd_scene load_steps=3 format=3 uid="uid://lppb6kq731hw"]
 
 [ext_resource type="Script" uid="uid://datgci87knpid" path="res://addons/liblast_framework/entity/character/feet_audio.gd" id="1_sirde"]
-[ext_resource type="Resource" uid="uid://dgnhmtncdjjxn" path="res://addons/liblast_framework/data/materials/physical_materials/metal_02.tres" id="2_1ul20"]
+[ext_resource type="Resource" uid="uid://dtpyfd8j314mu" path="res://addons/liblast_framework/data/sound_effects/placeholder_physical_material.tres" id="2_sirde"]
 
 [node name="FeetAudioComponent" type="Node3D" node_paths=PackedStringArray("ground_raycast")]
 script = ExtResource("1_sirde")
-current_ground_physical_material = ExtResource("2_1ul20")
+current_ground_physical_material = ExtResource("2_sirde")
 ground_raycast = NodePath("FeetRayCast")
 
 [node name="FeetRayCast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+enabled = false
 collision_mask = 3
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PhysicalMaterial" load_steps=8 format=3 uid="uid://dtpyfd8j314mu"]
+
+[ext_resource type="Script" uid="uid://cc7kj1ouyk3lf" path="res://addons/liblast_framework/material/physical_material.gd" id="2_3vax0"]
+
+[sub_resource type="AudioStream" id="AudioStream_n1nkg"]
+
+[sub_resource type="AudioStream" id="AudioStream_g46w5"]
+
+[sub_resource type="AudioStream" id="AudioStream_3vax0"]
+
+[sub_resource type="AudioStream" id="AudioStream_qq401"]
+
+[sub_resource type="AudioStream" id="AudioStream_k6qfj"]
+
+[sub_resource type="AudioStream" id="AudioStream_dafvw"]
+
+[resource]
+script = ExtResource("2_3vax0")
+audio_footstep = SubResource("AudioStream_g46w5")
+audio_land = SubResource("AudioStream_k6qfj")
+audio_jump = SubResource("AudioStream_qq401")
+audio_bump = SubResource("AudioStream_n1nkg")
+audio_hit = SubResource("AudioStream_3vax0")
+audio_smash = SubResource("AudioStream_dafvw")
+metadata/_custom_type_script = "uid://cc7kj1ouyk3lf"

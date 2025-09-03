@@ -84,15 +84,30 @@ func _physics_process(delta: float) -> void:
 
 
 func probe_ground_material() -> void:
-	if not character.is_on_floor():
-		Logger.log("FeetAudioComponent: attepmpting to probe ground material, but character._is_on_floor() returns %s" % (str(character._is_on_floor())), Logger.MessageType.ERROR)
+	#if not character.is_on_floor():
+		#Logger.log("FeetAudioComponent: attepmpting to probe ground material, but character._is_on_floor() returns %s" % (str(character._is_on_floor())), Logger.MessageType.ERROR)
+		#return
+	
+	ground_raycast.force_raycast_update()
+	
+	if not ground_raycast.is_colliding():
 		return
 	
 	floor = ground_raycast.get_collider()
 	
-	if not is_instance_valid(floor):
-		Logger.log("FeetAudioComponent: attepmpting to probe ground material, but floor is %s" % str(floor), Logger.MessageType.ERROR)
-		return
+	print("Floor is ", floor)
 	
+	for mesh in floor.find_children("*Mesh*", "", true, true):
+		if mesh is MeshInstance3D or mesh is MeshComponent:
+			if mesh.has_method(&"get_physical_material"):
+				current_ground_physical_material = mesh.get_physical_material()
+				print("updated current physical material to ", current_ground_physical_material)
+		else:
+			push_warning("Failed to get Physicalmnaterial from %s", str(floor))
+	
+	#if not is_instance_valid(floor):
+		#Logger.log("FeetAudioComponent: attepmpting to probe ground material, but floor is %s" % str(floor), Logger.MessageType.ERROR)
+		#return
+	#
 	#if floor
 	

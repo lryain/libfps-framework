@@ -13,3 +13,11 @@ func _ready() -> void:
 		rng.seed = hash(global_position)
 		var offset = Vector3.FORWARD.rotated(Vector3(rng.randf(), rng.randf(), rng.randf()).normalized(), rng.randf()) * rng.randf()
 		set_instance_shader_parameter(&"texture_world_noise_uvw_offset", offset)
+
+
+func get_physical_material() -> PhysicalMaterial:
+	var mat = get_active_material(0)
+	if mat is ExtendedMaterial:
+		return mat.physical_material
+	else:
+		return PhysicalMaterial.new()

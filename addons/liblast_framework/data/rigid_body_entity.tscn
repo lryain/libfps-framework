@@ -6,7 +6,7 @@
 [ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="3_gwnta"]
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="4_5scp8"]
 [ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_rc6b7"]
-[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/entity/geometry/mesh.gd" id="6_gwnta"]
+[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/components/mesh.gd" id="7_ce38x"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0w6d8"]
 friction = 0.65
@@ -157,7 +157,7 @@ instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.0578277, 
 instance_shader_parameters/texture_world_noise_uvw_scale = Vector3(0.1, 0.1, 0.1)
 instance_shader_parameters/world_noise_dynamic_object = true
 mesh = SubResource("BoxMesh_7lsck")
-script = ExtResource("6_gwnta")
+script = ExtResource("7_ce38x")
 randomize_world_noise_uvw_offset = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://chi1hofjkw7am" path="res://addons/liblast_framework/entity/zone/zone.gd" id="6_daim8"]
 [ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="7_kg4e0"]
 [ext_resource type="Script" uid="uid://gnljnl0clrov" path="res://addons/liblast_framework/components/trigger_component.gd" id="7_tl16j"]
-[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/entity/geometry/mesh.gd" id="10_tl16j"]
+[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/components/mesh.gd" id="10_tl16j"]
 
 [sub_resource type="Curve" id="Curve_b0a23"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.16, 0.06), 0.634872, 0.634872, 0, 0, Vector2(0.84, 0.94), 0.658552, 0.658552, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
