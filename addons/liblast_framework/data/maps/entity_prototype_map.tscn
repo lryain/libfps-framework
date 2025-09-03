@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="5_2bh26"]
 [ext_resource type="Script" uid="uid://chi1hofjkw7am" path="res://addons/liblast_framework/entity/zone/zone.gd" id="6_g452m"]
 [ext_resource type="Script" uid="uid://gnljnl0clrov" path="res://addons/liblast_framework/components/trigger_component.gd" id="7_h66qv"]
-[ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body.tscn" id="10_2bh26"]
+[ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body_entity.tscn" id="10_2bh26"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i8jqe"]
 frequency = 0.2

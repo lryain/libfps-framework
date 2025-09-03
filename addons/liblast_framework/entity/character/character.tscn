@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=30 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
@@ -8,8 +8,7 @@
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_8vqe5"]
-[ext_resource type="Script" uid="uid://datgci87knpid" path="res://addons/liblast_framework/entity/character/feet_audio.gd" id="9_kwwdl"]
-[ext_resource type="Resource" uid="uid://dgnhmtncdjjxn" path="res://addons/liblast_framework/data/materials/physical_materials/metal_02.tres" id="10_6fb7k"]
+[ext_resource type="PackedScene" uid="uid://lppb6kq731hw" path="res://addons/liblast_framework/entity/character/feet_audio_component.tscn" id="9_kwwdl"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8vqe5"]
 properties/0/path = NodePath(".:position")
@@ -138,7 +137,7 @@ script = ExtResource("1_ldby3")
 camera = NodePath("Head/Camera")
 head = NodePath("Head")
 collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
-feet_audio = NodePath("FeetAudio")
+feet_audio = NodePath("FeetAudioComponent")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_8vqe5")
@@ -275,16 +274,6 @@ property_name = &"position"
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0.0119555, 1.04168, -2.41856)
 property_name = &"rotation"
 
-[node name="FeetAudio" type="Node3D" parent="."]
-script = ExtResource("9_kwwdl")
-current_ground_physical_material = ExtResource("10_6fb7k")
-
-[node name="FeetRayCast" type="RayCast3D" parent="FeetAudio"]
-collision_mask = 3
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="FeetAudio"]
-volume_db = -24.0
-attenuation_filter_cutoff_hz = 12000.0
-attenuation_filter_db = -12.0
+[node name="FeetAudioComponent" parent="." instance=ExtResource("9_kwwdl")]
 
 [editable path="WorldModel/bot01"]

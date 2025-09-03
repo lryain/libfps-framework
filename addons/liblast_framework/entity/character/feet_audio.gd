@@ -1,4 +1,4 @@
-class_name CharacterFeetAudioComponent
+class_name FeetAudioComponent
 extends Node3D
 
 var character : Character
@@ -6,11 +6,17 @@ var base_volume_db : float
 @export var current_ground_physical_material : PhysicalMaterial
 @onready var player : AudioStreamPlayer3D = $AudioStreamPlayer3D
 
+@export var ground_raycast : RayCast3D
+
 var footstep_progress : float
 
 var was_on_floor : bool
 
 var previous_y_velocity
+
+var debug : bool = false
+
+var floor : Node3D
 
 ## FIXME I tried adding customizable decay for footstep loudness but it doesn't
 ## seem to have an effect. Animating unit_size in in AnimationPLayer does work though
@@ -30,20 +36,25 @@ func _ready() -> void:
 
 
 func play_footstep(gain_db : float):
+	probe_ground_material()
 	player.stream = current_ground_physical_material.audio_footstep
 	player.volume_db = base_volume_db + gain_db
 	player.play()
-	Logger.log("CharacterFeetAudio: Playing footstep sound")
+	if debug:
+		Logger.log("CharacterFeetAudio: Playing footstep sound")
 
 
 func play_jump(gain_db : float):
+	probe_ground_material()
 	player.stream = current_ground_physical_material.audio_jump
 	player.volume_db = base_volume_db + gain_db
 	player.play()
-	Logger.log("CharacterFeetAudio: Playing JUMP sound")
+	if debug:
+		Logger.log("CharacterFeetAudio: Playing JUMP sound")
 
 
 func play_land(y_velocity_loss : float):
+	probe_ground_material()
 	var gain_db = remap(y_velocity_loss, 0, -15, -24, 0)
 	player.stream = current_ground_physical_material.audio_land
 	player.volume_db = base_volume_db + gain_db
@@ -55,7 +66,8 @@ func play_land(y_velocity_loss : float):
 	#fade_tween = create_tween()
 	#fade_tween.tween_property(player, "unit_size", 0.1, decay_time_sec).from(10)
 	#fade_tween.play()
-	Logger.log("CharacterFeetAudio: Playing land sound with gain %.02f db" % gain_db)
+	if debug:
+		Logger.log("CharacterFeetAudio: Playing land sound with gain %.02f db" % gain_db)
 
 
 func _physics_process(delta: float) -> void:
@@ -69,3 +81,18 @@ func _physics_process(delta: float) -> void:
 	if footstep_progress >= 1.0:
 		play_footstep(-12)
 		footstep_progress = footstep_progress - 1.0
+
+
+func probe_ground_material() -> void:
+	if not character.is_on_floor():
+		Logger.log("FeetAudioComponent: attepmpting to probe ground material, but character._is_on_floor() returns %s" % (str(character._is_on_floor())), Logger.MessageType.ERROR)
+		return
+	
+	floor = ground_raycast.get_collider()
+	
+	if not is_instance_valid(floor):
+		Logger.log("FeetAudioComponent: attepmpting to probe ground material, but floor is %s" % str(floor), Logger.MessageType.ERROR)
+		return
+	
+	#if floor
+	

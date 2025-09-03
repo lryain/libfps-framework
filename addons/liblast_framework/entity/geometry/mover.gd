@@ -19,15 +19,31 @@ var start_position : Vector3
 var target_position : Vector3
 @export var target_offset : Vector3
 
-signal is_active
 signal start_reached # reached?
 signal target_reached
 
-@export var active : bool = false:
+## The included trigger coponent uses this to communicate with the mover entity
+var active : bool = 0:
 	set(value):
 		if value == active:
-			return # skip non-updates
+			return
 		active = value
+		
+		if direction == 0 and\
+			is_zero_approx(move_progress) and\
+			active:
+				direction = 1
+		elif direction == 0 and\
+			is_equal_approx(move_progress, 1.0) and\
+			not active:
+				direction = -1
+
+
+@export var direction : int = 0:
+	set(value):
+		if value == direction:
+			return # skip non-updates
+		direction = value
 
 		#if active:
 			#$AudioLoop.play()
@@ -37,13 +53,20 @@ signal target_reached
 		if not debug_indicator:
 			return
 		update_debug_indicator_text()
-		if active:
-			debug_indicator.dot_color = Color.GREEN
-		else:
-			debug_indicator.dot_color = Color.RED
-
+		match direction:
+			1:
+				debug_indicator.dot_color = Color.GREEN
+			-1:
+				debug_indicator.dot_color = Color.YELLOW
+			0:
+				debug_indicator.dot_color = Color.BLUE
 
 @export var move_duration_seconds : float = 5.0
+#@export var destination_rest_duration_seconds : float = 1.5
+#var auto_return_at_tick_msec : int = -1
+#@export var auto_return : bool = true
+
+
 @export var move_bezier_easing_offset : float = 0
 @export var move_progress_curve : Curve
 
@@ -63,17 +86,17 @@ var audio_loop_tween : Tween
 func _init_state(state : Entity.State) -> void:
 	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
 	#Entity.Property.new("rot", &"rotation", Variant.Type.TYPE_QUATERNION),
-	state.add_attribute("act", &"active", Entity.Attribute.Type.BOOL)
+	state.add_attribute("dir", &"direction", Entity.Attribute.Type.INTEGER)
 	state.add_attribute("mps", &"move_progress", Entity.Attribute.Type.FLOAT)
 
 
 func update_debug_indicator_text():
-	debug_indicator.label_text = "Mover active: %s, progress: %1.2f" % [str(active), move_progress]
+	debug_indicator.label_text = "Mover direction: %d, progress: %1.2f" % [direction, move_progress]
 
 
 func _ready() -> void:
 	start_position = get(&"position")
-	target_position = get(&"position") + target_offset
+	target_position = get(&"position") + (get(&"global_transform").basis * target_offset) # local space offset
 
 	$AudioLoop.stream = audio_loop_stream
 	$AudioLoop.play(randf_range(0, audio_loop_stream.get_length()))
@@ -115,26 +138,31 @@ func _applied_speed(move_progress : float):
 func _physics_process(delta: float) -> void:
 	super(delta)
 
-	if active and move_progress < 1:
+	if direction == 1 and move_progress < 1:
 		$AudioLoop.stream_paused = false
 		#$AudioLoop.pitch_scale = clamp(0.001, 2, speed)
 		move_progress += delta / move_duration_seconds
-	elif not active and move_progress > 0:
+	elif direction == -1 and move_progress > 0:
 		$AudioLoop.stream_paused = false
 		move_progress -= delta / move_duration_seconds
 
-	if move_progress == 0:
+	if move_progress == 0 and direction == -1:
 		start_reached.emit()
 		$AudioLoop.stream_paused = true
 		$AudioOneShot.stream = audio_stop_stream
 		$AudioOneShot.play()
+		direction = 0
 
-	if move_progress == 1:
+	if move_progress == 1 and direction == 1:
 		target_reached.emit()
 		$AudioLoop.stream_paused = true
 		$AudioOneShot.stream = audio_stop_stream
 		$AudioOneShot.play()
-
+		# remain stationary if the trigger is active still
+		if active:
+			direction = 0
+		else: # otherwise return to starting position
+			direction = -1
 
 	move_progress = clampf(move_progress, 0, 1)
 	if not $AudioLoop.stream_paused:
