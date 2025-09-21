@@ -83,7 +83,7 @@ func start(map_path: String):
 	ScreenFade.fade_in(0.5, Color.BLACK, func(): pass, "fade in after loading starts")
 
 	assert("load_and_spawn_map() was called but map_path is %s " % [str(map_path)])
-	Logger.log("Loading a map from file %s" % map_path, Logger.MessageType.INFO)
+	Log.log("Loading a map from file %s" % map_path, Log.Type.INFO)
 
 	#if not loading_screen.is_node_ready():
 		#loading_screen.request_ready()
@@ -120,7 +120,7 @@ func start(map_path: String):
 		push_error("Map failed to load from file %s" % map_path)
 		return ERR_FILE_NOT_FOUND
 
-	Logger.log("Loaded map from file %s in %0.2f seconds" % [map_path, time_elapsed / 1000.0], Logger.MessageType.INFO)
+	Log.log("Loaded map from file %s in %0.2f seconds" % [map_path, time_elapsed / 1000.0], Log.Type.INFO)
 
 	map = map_scene.instantiate()
 	map.name = "Map"
@@ -184,9 +184,9 @@ func start(map_path: String):
 
 	time_ready_msec = Time.get_ticks_msec()
 
-	Logger.log("Total map preparation time: %0.3f seconds" % [
+	Log.log("Total map preparation time: %0.3f seconds" % [
 		(time_ready_msec - time_start_msec) / 1000.0
-		], Logger.MessageType.SUCCESS)
+		], Log.Type.SUCCESS)
 
 	await loading_screen.finish()
 	get_tree().paused = false
@@ -206,7 +206,7 @@ func update_loading_screen() -> void:
 		MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS
 		]:
 		if map_loading_state == MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS and not loading_screen.subviewport:
-			Logger.log("Subviewport unavailable", Logger.MessageType.ERROR)
+			Log.log("Subviewport unavailable", Log.Type.ERROR)
 			return
 
 		loading_screen.progress = float(fs_stable_frames) / float(fs_required_stable_frames)
@@ -248,7 +248,7 @@ func update_loading_screen() -> void:
 			MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS:
 				loading_screen.set_loading_description_string("initializing rendering")
 				if fs_stable_frames >= fs_required_stable_frames:
-					Logger.log("Map loading Flicker Suppression 1st Pass finished in %d frames" % fs_1st_pass_total_frames, Logger.MessageType.INFO)
+					Log.log("Map loading Flicker Suppression 1st Pass finished in %d frames" % fs_1st_pass_total_frames, Log.Type.INFO)
 					fs_stable_frames = 0
 					fs_maximum_vp_metrics_mean = 0.01
 					fs_vp_metrics_mean_history.clear()
@@ -256,7 +256,7 @@ func update_loading_screen() -> void:
 			MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS:
 				loading_screen.set_loading_description_string("initializing lighting")
 				if fs_stable_frames >= fs_2nd_pass_required_stable_frames:
-					Logger.log("Map loading Flicker Suppression 2nd Pass finished in %d frames" % fs_2nd_pass_total_frames, Logger.MessageType.INFO)
+					Log.log("Map loading Flicker Suppression 2nd Pass finished in %d frames" % fs_2nd_pass_total_frames, Log.Type.INFO)
 					fs_stable_frames = 0
 					map_loading_state = MapLoadingState.READY
 
@@ -266,9 +266,9 @@ func update_loading_screen() -> void:
 			map_loading_state = MapLoadingState.READY
 
 		if debug_map_loading:
-			Logger.log("Map initialization: fs_maximum_vp_metrics_mean = [b]%01.2f[/b]; vp_mean_ = [b]%01.2f[/b]; vp_mean_AVERAGE = [b]%01.2f[/b] vp_stable_frames = [b]%d[/b]" % [
+			Log.log("Map initialization: fs_maximum_vp_metrics_mean = [b]%01.2f[/b]; vp_mean_ = [b]%01.2f[/b]; vp_mean_AVERAGE = [b]%01.2f[/b] vp_stable_frames = [b]%d[/b]" % [
 				fs_maximum_vp_metrics_mean,
 				vp_metrics.mean,
 				fs_average_vp_metrics_mean,
 				fs_stable_frames,
-				], Logger.MessageType.INFO)
+				], Log.Type.INFO)

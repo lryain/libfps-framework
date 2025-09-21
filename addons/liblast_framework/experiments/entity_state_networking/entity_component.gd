@@ -8,4 +8,4 @@ extends RefCounted
 #func _init() -> void:
 	#entity = get_parent()
 	#if not entity:
-		#Logger.log("EntityComponent %s is not child of an entity!" % name, Logger.MessageType.ERROR)
+		#Log.log("EntityComponent %s is not child of an entity!" % name, Log.Type.ERROR)

@@ -32,12 +32,12 @@ func _create_server(network_peer := ENetMultiplayerPeer.new()):
 	peer.create_server(port)
 	multiplayer.multiplayer_peer = peer # custom high-level multiplayer
 
-	Logger.log("Server created", Logger.MessageType.SUCCESS)
+	Log.log("Server created", Log.Type.SUCCESS)
 	if is_instance_valid(game_config):
 		_spawn_server_game()
 	else:
 		push_warning("No valid game config provided. Cannot spawn game_state. Unless this is a test, this is incorrect behavior.")
-	Logger.log("Spawned Game", Logger.MessageType.SUCCESS)
+	Log.log("Spawned Game", Log.Type.SUCCESS)
 	#print("OK")
 
 
@@ -65,7 +65,7 @@ func _spawn_server_game() -> void:
 ## peers use this to request joing the game
 @rpc("any_peer", "reliable", "call_remote")
 func spawn_client_character() -> void:
-	Logger.log("spawn_client_character")
+	Log.log("spawn_client_character")
 	if not multiplayer.is_server():
 		return
 
@@ -93,7 +93,7 @@ func send_message(message):
 
 ## SERVER SENDS AUTH QUERY
 func _on_client_authenticating(client_id: int):
-	Logger.log(["Client %d authenticating!" % [client_id]], Logger.MessageType.QUESTION)
+	Log.log(["Client %d authenticating!" % [client_id]], Log.Type.QUESTION)
 
 	var dict : Dictionary = {
 		'protocol' = PROTOCOL_NAME,
@@ -110,7 +110,7 @@ func _on_client_authenticating(client_id: int):
 
 
 func _on_client_connected(client_id: int):
-	Logger.log(["Client %d connected!" % [client_id]], Logger.MessageType.INFO)
+	Log.log(["Client %d connected!" % [client_id]], Log.Type.INFO)
 	send_message.rpc_id(client_id, "Welcome! Your client ID is " + str(client_id))
 	if is_instance_valid(game_config):
 		# This is where the server tells the newly joined peer what the map is etc
@@ -120,7 +120,7 @@ func _on_client_connected(client_id: int):
 
 
 func _on_client_auth_failed(client_id: int):
-	Logger.log(["Client %d auth failed!" % [client_id]], Logger.MessageType.ERROR)
+	Log.log(["Client %d auth failed!" % [client_id]], Log.Type.ERROR)
 
 
 ## Server uses this to update clients
@@ -130,18 +130,18 @@ func update_game_config(update: Dictionary):
 
 
 func _on_client_disconnected(client_id: int):
-	Logger.log(["Client %d disconnected!" % [client_id]], Logger.MessageType.INFO)
+	Log.log(["Client %d disconnected!" % [client_id]], Log.Type.INFO)
 	game.destroy_character(client_id)
 
 
 ## CIENT's REPLY RECIEVED
 func _auth_callback(client_id: int, buf: PackedByteArray):
 	var dict: Dictionary = bytes_to_var(buf)
-	Logger.log(["_auth_callback recieved data ", str(dict), "from PID", client_id, "or", multiplayer.get_remote_sender_id()], Logger.MessageType.QUESTION)
+	Log.log(["_auth_callback recieved data ", str(dict), "from PID", client_id, "or", multiplayer.get_remote_sender_id()], Log.Type.QUESTION)
 	if multiplayer is SceneMultiplayer:
 		if dict.client_token != "me2":
-			Logger.log(["Client untrustworthy"], Logger.MessageType.ERROR)
+			Log.log(["Client untrustworthy"], Log.Type.ERROR)
 			peer.disconnect_peer(client_id)
 			return
-		Logger.log(["Client ", dict.client_name, "authenticated"], Logger.MessageType.SUCCESS)
+		Log.log(["Client ", dict.client_name, "authenticated"], Log.Type.SUCCESS)
 		multiplayer.complete_auth(client_id)

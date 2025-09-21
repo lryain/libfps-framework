@@ -36,7 +36,7 @@ func _spawn_client_game() -> void:
 
 
 func on_connected():
-	Logger.log("Connected to server!", Logger.MessageType.SUCCESS)
+	Log.log("Connected to server!", Log.Type.SUCCESS)
 	print("Spawning GameState... ")
 	if not game_config:
 		await _game_config_updated
@@ -46,28 +46,28 @@ func on_connected():
 
 
 func on_connection_failed():
-	Logger.log("Connection to server failed", Logger.MessageType.ERROR)
+	Log.log("Connection to server failed", Log.Type.ERROR)
 
 
 func on_server_disconnected():
-	Logger.log("Disconnected from server!", Logger.MessageType.INFO)
+	Log.log("Disconnected from server!", Log.Type.INFO)
 
 
 @rpc("any_peer", "reliable", "call_local")
 func send_message(message):
 	if multiplayer.get_remote_sender_id() == multiplayer.get_unique_id():
-		Logger.log("Sending a message to peers: " + str(message))
+		Log.log("Sending a message to peers: " + str(message))
 	elif multiplayer.get_remote_sender_id() == 1:
-		Logger.log("Message from the server: " + str(message))
+		Log.log("Message from the server: " + str(message))
 	else:
-		Logger.log("Message from a peer: " + str(message))
+		Log.log("Message from a peer: " + str(message))
 		#create_tween().tween_interval(1)\
 		#.finished.connect(func(): send_message.rpc("I got your message, what's up"))
 
 
 @rpc("authority", "reliable", "call_remote")
 func update_game_config(update: Dictionary):
-	Logger.log("Recieved server's game config update", Logger.MessageType.SUCCESS)
+	Log.log("Recieved server's game config update", Log.Type.SUCCESS)
 	game_config = dict_to_inst(update)
 	_game_config_updated.emit()
 
@@ -75,28 +75,28 @@ func update_game_config(update: Dictionary):
 ## peers use this to request joing the game
 @rpc("any_peer", "reliable", "call_local")
 func spawn_client_character() -> void:
-	Logger.log("Client %d requests spawning a character" % [multiplayer.get_unique_id()], Logger.MessageType.INFO)
+	Log.log("Client %d requests spawning a character" % [multiplayer.get_unique_id()], Log.Type.INFO)
 
 
 ## CLIENT GETS SERVER's QUERY and SENDS REPLY
 func _auth_callback(client_id: int, buf : PackedByteArray):
 	var dict:Dictionary = bytes_to_var(buf)
-	Logger.log(["_auth_callback recieved data ", str(dict), "from PID", client_id, "or", multiplayer.get_remote_sender_id()], Logger.MessageType.QUESTION)
+	Log.log(["_auth_callback recieved data ", str(dict), "from PID", client_id, "or", multiplayer.get_remote_sender_id()], Log.Type.QUESTION)
 
 	if dict.protocol != 'liblast':
-		Logger.log(["Server protocol mismatch"], Logger.MessageType.ERROR)
+		Log.log(["Server protocol mismatch"], Log.Type.ERROR)
 		peer.disconnect_peer(1)
 
 	if dict.protocol_version > PROTOCOL_VERSION:
-		Logger.log(["Server protocol version too new"], Logger.MessageType.ERROR)
+		Log.log(["Server protocol version too new"], Log.Type.ERROR)
 		peer.disconnect_peer(1)
 
 	if dict.protocol_version < PROTOCOL_VERSION:
-		Logger.log(["Server protocol version too old"], Logger.MessageType.ERROR)
+		Log.log(["Server protocol version too old"], Log.Type.ERROR)
 		peer.disconnect_peer(1)
 
 	if dict.host_token != 'bruh im legit':
-		Logger.log(["Server SUS"], Logger.MessageType.PANIC)
+		Log.log(["Server SUS"], Log.Type.PANIC)
 		peer.disconnect_peer(1)
 
 	dict = {
@@ -129,4 +129,4 @@ func _connect_to_server(network_peer := ENetMultiplayerPeer.new()):
 	if err != OK:
 		push_error("Failed to create network client: ", error_string(err))
 		return
-	Logger.log("Created client!", Logger.MessageType.SUCCESS)
+	Log.log("Created client!", Log.Type.SUCCESS)

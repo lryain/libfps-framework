@@ -17,7 +17,7 @@ extends Node
 
 signal state_changed(new_state: Entity.State)
 
-var entity_id : int # unique ID of every instance of the Entity class, consistent across network peers
+var id : int # unique ID of every instance of the Entity class, consistent across network peers
 #var game : Game # game that this entity belongs to
 
 #var components : Array [EntityComponent]
@@ -43,7 +43,7 @@ func _init_state(state : Entity.State):
 
 
 func _init():
-	entity_id = await Game.enlist_entity(self)
+	id = await Game.enlist_entity(self)
 	state = Entity.State.new(self)
 	_init_state(state)
 
@@ -79,16 +79,16 @@ func _process_tick(delta : float, tick : int):
 
 ## Entity State - holds entity attributes and helps manage them
 class State:
-	var owner : Entity
+	var entity : Entity
 	var attributes : Array [Entity.Attribute]
-	func _init(owner : Entity):
-		self.owner = owner
+	func _init(entity : Entity):
+		self.entity = entity
 		self.attributes = attributes
 
 
 	func add_attribute(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
 		attributes.append(
-			Entity.Attribute.new(owner, attribute_id, linked_property, type)
+			Entity.Attribute.new(entity, attribute_id, linked_property, type)
 			)
 
 	func update_attributes() -> void:
@@ -99,9 +99,9 @@ class State:
 	func create_snapshot() -> Dictionary:
 		var buf = {
 			'what' = 'entity_state_snapshot',
-			'debug' = owner.debug,
-			'entity_id' = owner.entity_id,
-			#'tick' = owner.game.server_tick,
+			'debug' = entity.debug,
+			'entity_id' = entity.id,
+			#'tick' = entity.game.server_tick,
 			'attributes' = {},
 			#'components' = {},
 		}
@@ -118,10 +118,11 @@ class State:
 	func apply_snapshot(buf: Dictionary) -> void:
 		assert(buf.keys().has('what'), "Entity state snapshot is missing \"what\" header")
 		assert(buf.what == 'entity_state_snapshot', "Entity state snapshot unexpected header: %s" % buf.what)
-		assert(buf.entity_id == owner.entity_id, "Entity state snapshot entity_id mismatch. Expected: %d, got: %d" % [owner.entity_id, buf.entity_id])
+		assert(buf.id == entity.id, "Entity state snapshot entity_id mismatch. Expected: %d, got: %d" % [entity.id, buf.id])
 
 		for i in range(0,buf.attributes.size()):
-			attributes[i].decode_value(buf.attributes[attributes[i].attribute_id])
+			attributes[i].decode_value(buf.attributes[attributes[i].
+			id])
 
 		#for component in owner.components:
 			#buf.components[component.component_id] = component.get_snapshot()
@@ -161,8 +162,8 @@ class Attribute:
 		#HIGH_RANGE,
 	#}
 
-	var owner : Entity
-	var attribute_id : String # exactly 3 characters long
+	var entity : Entity
+	var id : String # exactly 3 characters long
 	var linked_property : StringName # for example &"position"
 	var value : Variant:
 		set = _set_value, get = _get_value
@@ -176,8 +177,8 @@ class Attribute:
 	#var is_dirty : bool = false # has the attribute changed since the last update?
 
 
-	func _init(owner : Entity,
-		attribute_id : String,
+	func _init(entity : Entity,
+		id : String,
 		linked_property : StringName,
 		#default_value : Variant,
 		type : Entity.Attribute.Type,
@@ -188,8 +189,8 @@ class Attribute:
 		#transient : bool = false
 		):
 
-		self.owner = owner
-		self.attribute_id = attribute_id
+		self.entity = entity
+		self.id = id
 
 		self.linked_property = linked_property
 		self.type = type
@@ -205,7 +206,7 @@ class Attribute:
 
 	func _set_value(_value : Variant) -> void:
 		value = _value
-		owner.set(linked_property, value)
+		entity.set(linked_property, value)
 
 
 	func _get_value() -> Variant:
@@ -213,7 +214,7 @@ class Attribute:
 
 
 	func _update_value_from_linked_property() -> void:\
-		self.value = owner.get(linked_property)
+		self.value = entity.get(linked_property)
 
 
 	func encode_value() -> PackedByteArray:

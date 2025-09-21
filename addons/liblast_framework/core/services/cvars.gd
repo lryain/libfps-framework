@@ -31,7 +31,7 @@ static func add_tree_to_stack(tree: CVarTree):
 	if tree_stack.is_empty():
 		# if so, let's make sure it's priority is 0:
 		tree.priority = 0
-		Logger.log("CVars: adding base tree to stack", Logger.MessageType.INFO)
+		Log.log("CVars: adding base tree to stack", Log.Type.INFO)
 
 	var priorities = []
 	for i in tree_stack:
@@ -129,7 +129,7 @@ func apply_cvar_overrides(overrides: Dictionary[String, Variant]) -> void:
 	for cvar_path in overrides.keys():
 		var cvar = get_cvar_from_path(cvar_path)
 		if cvar is CVar:
-			Logger.log("CVars: creating override: [b]%s = %s[/b]" % [cvar_path, overrides[cvar_path]])
+			Log.log("CVars: creating override: [b]%s = %s[/b]" % [cvar_path, overrides[cvar_path]])
 			override_tree.override_cvar(cvar, overrides[cvar_path])
 
 	override_tree.update_index()

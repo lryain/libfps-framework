@@ -78,9 +78,9 @@ func _physics_process(delta: float) -> void:
 
 	if Engine.get_frames_drawn() % 60 == 0:
 		if not multiplayer.is_server():
-			Logger.log("Sv \t%d msec,\t %d tick,\t offset %d msec\t ping %d msec" % [server_tick_msec, server_tick, _server_tick_msec_offset, _ping], Logger.MessageType.INFO)
+			Log.log("Sv \t%d msec,\t %d tick,\t offset %d msec\t ping %d msec" % [server_tick_msec, server_tick, _server_tick_msec_offset, _ping], Log.Type.INFO)
 		else:
-			Logger.log("Sv \t%d msec,\t %d tick" % [server_tick_msec, server_tick], Logger.MessageType.INFO)
+			Log.log("Sv \t%d msec,\t %d tick" % [server_tick_msec, server_tick], Log.Type.INFO)
 	$SyncFlash.color = Color.from_hsv(float(time) / 10000.0, 1, 1)
 	$SyncFlash.color.a = smoothstep(0.99, 1.0, sin(float(time) / 200.0))
 

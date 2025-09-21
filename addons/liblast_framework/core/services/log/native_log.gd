@@ -1,4 +1,4 @@
-## TODO : copyright properly
+## TODO - this class is no longer needed, Godot 4.5 added Logger class which can do this for us
 ## based on panku native logger used under MIT
 ## thank you panku console !
 ## Copyright (c) 2022-present, Feo (k2kra) Wu
@@ -31,7 +31,7 @@ func _ready():
 func _read_data():
 	while godot_log.get_position() < godot_log.get_length():
 		var new_line = godot_log.get_line()
-		if new_line.begins_with(Logger.INVISIBLE_PREFIX):
+		if new_line.begins_with(Log.INVISIBLE_PREFIX):
 			#print("NATIVE LOG FEEDBACK SKIPPED")
 			continue
 		if new_line.begins_with(IGNORE_PREFIX):
@@ -39,10 +39,10 @@ func _read_data():
 			continue
 		if new_line.begins_with(ERROR_MSG_PREFIX):
 			#print("ERROR LOG: ", new_line)
-			log_message_recieved.emit(new_line.trim_prefix(ERROR_MSG_PREFIX), Logger.MessageType.ERROR)
+			log_message_recieved.emit(new_line.trim_prefix(ERROR_MSG_PREFIX), Log.Type.ERROR)
 		elif new_line.begins_with(WARNING_MSG_PREFIX):
 			#print("WARNING LOG: ", new_line)
-			log_message_recieved.emit(new_line.trim_prefix(WARNING_MSG_PREFIX), Logger.MessageType.WARNING)
+			log_message_recieved.emit(new_line.trim_prefix(WARNING_MSG_PREFIX), Log.Type.WARNING)
 		else:
-			#Logger.log("UNRECOGNIZED LOG PASSTHROUGH:" + new_line)
-			log_message_recieved.emit(new_line, Logger.MessageType.PASSTHROUGH)
+			#Log.log("UNRECOGNIZED LOG PASSTHROUGH:" + new_line)
+			log_message_recieved.emit(new_line, Log.Type.PASSTHROUGH)

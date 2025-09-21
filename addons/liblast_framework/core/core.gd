@@ -11,9 +11,12 @@ const LF_VERSION = {
 
 var services_path = "res://addons/liblast_framework/core/services/"
 
+## Core Services
+## NOTE the order of these is very particular.
+## If you're adding more, you'll probably want to add them at the end
 var service_paths: Array = [
 	"screen_fade.tscn",
-	"logger.gd",
+	"log.gd",
 	"cvars.gd",
 	"map_discovery.gd",
 	"commands.gd",
@@ -48,7 +51,7 @@ func _init() -> void:
 	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
 
 	print_rich("[b]Liblast Framework[/b] v. %s" % [lf_ver])
-	Logger.log("loading core services...", Logger.MessageType.INFO)
+	Log.log("loading core services...", Log.Type.INFO)
 
 	var errors : int = 0
 
@@ -70,8 +73,8 @@ func _init() -> void:
 			add_child(node)
 			services[component_name] = node
 		else:
-			Logger.log("FAILED to load service from path %s " % [[i]],\
-					Logger.MessageType.ERROR)
+			Log.log("FAILED to load service from path %s " % [[i]],\
+					Log.Type.ERROR)
 			errors += 1
 
 	assert(errors == 0, "%d error%s occured while loading core services" % [errors, 's' if errors > 1 else ''])
@@ -85,19 +88,19 @@ func _init() -> void:
 	command_text = await process_commandline_arguments()
 
 	if not cvar_overrides.is_empty():
-		Logger.log("applying CVar overrides...", Logger.MessageType.INFO)
+		Log.log("applying CVar overrides...", Log.Type.INFO)
 		services.CVars.apply_cvar_overrides(cvar_overrides)
 
-	Logger.log("instantiating console...", Logger.MessageType.INFO)
+	Log.log("instantiating console...", Log.Type.INFO)
 	spawn_console()
-	Logger.log("instantiating performance monitor...", Logger.MessageType.INFO)
+	Log.log("instantiating performance monitor...", Log.Type.INFO)
 	spawn_perf_monitor()
 
 	if not skip_intro_sequence:
-		Logger.log("instantiating intro sequence...", Logger.MessageType.INFO)
+		Log.log("instantiating intro sequence...", Log.Type.INFO)
 		ScreenFade.fade_in(0) # intro needs to start from an "open" state
 		await spawn_intro_sequence()
-		Logger.log("intro sequence finished...", Logger.MessageType.INFO)
+		Log.log("intro sequence finished...", Log.Type.INFO)
 	else:
 		ScreenFade.fade_out(0) # necessary to prepare for an incoming fade out
 
@@ -170,37 +173,37 @@ func process_commandline_arguments():
 				skip_intro_sequence = true
 				command = "dedicated_host"
 				command_arg = args[args.find(arg) + 1]
-				if Logger.instance_identifier.is_empty():
-					Logger.instance_identifier = "DSV"
+				if Log.instance_identifier.is_empty():
+					Log.instance_identifier = "DSV"
 			"--host":
 				skip_intro_sequence = true
 				command = "host"
 				command_arg = args[args.find(arg) + 1]
-				if Logger.instance_identifier.is_empty():
-					Logger.instance_identifier = "SRV"
+				if Log.instance_identifier.is_empty():
+					Log.instance_identifier = "SRV"
 			"--join":
 				skip_intro_sequence = true
 				command = "join"
 				command_arg = args[args.find(arg) + 1]
-				if Logger.instance_identifier.is_empty():
-					Logger.instance_identifier = "CLN"
+				if Log.instance_identifier.is_empty():
+					Log.instance_identifier = "CLN"
 			"--play":
 				skip_intro_sequence = true
 				command = "play"
 				command_arg = args[args.find(arg) + 1]
-				if Logger.instance_identifier.is_empty():
-					Logger.instance_identifier = "LCL"
+				if Log.instance_identifier.is_empty():
+					Log.instance_identifier = "LCL"
 			"--id":
 				id = args[args.find(arg) + 1]
-				Logger.instance_identifier = id
-				Logger.log("Setting instance identifier to [b]%s[/b] " % [id], Logger.MessageType.INFO)
+				Log.instance_identifier = id
+				Log.log("Setting instance identifier to [b]%s[/b] " % [id], Log.Type.INFO)
 			"--cvar":
 				var arg_idx = args.find(arg, last_cvar_override_idx + 1) # keep track of how many overrides were defined
 				last_cvar_override_idx = arg_idx # we need this otherwise we'll just get stuck on the 1st --cvar argument
 				var cvar_override = args[arg_idx + 1] + " = " + args[arg_idx + 2] +\
 						" (%s)" % type_string(typeof(str_to_var(args[arg_idx + 2])))
 				cvar_overrides[args[arg_idx + 1]] = str_to_var(args[arg_idx + 2])
-				Logger.log("Registered CVar override: [b]%s[/b] " % [cvar_override], Logger.MessageType.INFO)
+				Log.log("Registered CVar override: [b]%s[/b] " % [cvar_override], Log.Type.INFO)
 			"--skip-intro":
 				skip_intro_sequence = true
 			_:
@@ -210,15 +213,15 @@ func process_commandline_arguments():
 	await get_tree().process_frame
 
 	if size != Vector2i.ZERO:
-		Logger.log("Setting window size to %s " % [size], Logger.MessageType.INFO)
+		Log.log("Setting window size to %s " % [size], Log.Type.INFO)
 		get_window().size = size
 	if pos != Vector2i.ZERO:
-		Logger.log("Setting window position to %s " % [pos], Logger.MessageType.INFO)
+		Log.log("Setting window position to %s " % [pos], Log.Type.INFO)
 		get_window().position = pos
 
 	var window_title = "Liblast Framework | %s%s" % \
-		[command.to_upper().replace("-", " "), "" if Logger.instance_identifier.is_empty() else\
-		 " | id: " + Logger.instance_identifier]
+		[command.to_upper().replace("-", " "), "" if Log.instance_identifier.is_empty() else\
+		 " | id: " + Log.instance_identifier]
 
 
 	while get_window().title != window_title:

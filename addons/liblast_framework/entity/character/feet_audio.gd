@@ -31,9 +31,13 @@ func _ready() -> void:
 	current_ground_physical_material = default_ground_physical_material
 	base_volume_db = player.volume_db
 
-	if not is_instance_valid(character):
-		Logger.log("CharacetrFeet: can't get Character reference", Logger.MessageType.WARNING)
-		return
+	var tries = 10
+	while not is_instance_valid(character):
+		await get_tree().process_frame
+		tries -= 1
+		if tries == 0:
+			push_warning("CharacetrFeet: can't get Character reference in 10 tries, what the heck?")
+			return
 
 	character.connect(&"jumped", play_jump.bind(0))
 	character.connect(&"landed", play_land)
@@ -45,7 +49,7 @@ func play_footstep(gain_db : float):
 	player.volume_db = base_volume_db + gain_db
 	player.play()
 	if debug:
-		Logger.log("CharacterFeetAudio: Playing footstep sound")
+		Log.log("CharacterFeetAudio: Playing footstep sound")
 
 
 func play_jump(gain_db : float):
@@ -54,7 +58,7 @@ func play_jump(gain_db : float):
 	player.volume_db = base_volume_db + gain_db
 	player.play()
 	if debug:
-		Logger.log("CharacterFeetAudio: Playing JUMP sound")
+		Log.log("CharacterFeetAudio: Playing JUMP sound")
 
 
 func play_land(y_velocity_loss : float):
@@ -71,7 +75,7 @@ func play_land(y_velocity_loss : float):
 	#fade_tween.tween_property(player, "unit_size", 0.1, decay_time_sec).from(10)
 	#fade_tween.play()
 	if debug:
-		Logger.log("CharacterFeetAudio: Playing land sound with gain %.02f db" % gain_db)
+		Log.log("CharacterFeetAudio: Playing land sound with gain %.02f db" % gain_db)
 
 
 func _physics_process(delta: float) -> void:
@@ -89,7 +93,7 @@ func _physics_process(delta: float) -> void:
 
 func probe_ground_material() -> void:
 	#if not character.is_on_floor():
-		#Logger.log("FeetAudioComponent: attepmpting to probe ground material, but character._is_on_floor() returns %s" % (str(character._is_on_floor())), Logger.MessageType.ERROR)
+		#Log.log("FeetAudioComponent: attepmpting to probe ground material, but character._is_on_floor() returns %s" % (str(character._is_on_floor())), Log.Type.ERROR)
 		#return
 	ground_raycast.force_raycast_update()
 
@@ -123,7 +127,7 @@ func probe_ground_material() -> void:
 			current_ground_physical_material = default_ground_physical_material
 
 	#if not is_instance_valid(floor):
-		#Logger.log("FeetAudioComponent: attepmpting to probe ground material, but floor is %s" % str(floor), Logger.MessageType.ERROR)
+		#Log.log("FeetAudioComponent: attepmpting to probe ground material, but floor is %s" % str(floor), Log.Type.ERROR)
 		#return
 	#
 	#if floor

@@ -52,8 +52,8 @@ static func run_command(command_name: StringName, args: Array = []):
 
 	if args.size() < command.required:
 		# Handle the case where not enough arguments were provided
-		Logger.log("Error: The command requires at least %d arguments." % command.required,\
-				Logger.MessageType.ERROR)
+		Log.log("Error: The command requires at least %d arguments." % command.required,\
+				Log.Type.ERROR)
 		return ERR_INVALID_PARAMETER
 
 	return command.function.callv(args)
@@ -116,13 +116,13 @@ func find_map_path_from_string(what: String) -> Variant:
 	var map_path = MapDiscovery.find_map(what)
 
 	if map_path is not String:
-		Logger.log("Play: can't find map: %s" % error_string(map_path),\
-				Logger.MessageType.ERROR)
+		Log.log("Play: can't find map: %s" % error_string(map_path),\
+				Log.Type.ERROR)
 		return false
 
 	if map_path.is_empty():
-		Logger.log("Cannot find a map to play %s" % what,\
-				Logger.MessageType.ERROR)
+		Log.log("Cannot find a map to play %s" % what,\
+				Log.Type.ERROR)
 
 		return false
 
@@ -134,8 +134,8 @@ func command_quit(arg = "") -> bool:
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 
 	if is_instance_valid(current_game) and not force:
-		Logger.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
-				Logger.MessageType.WARNING)
+		Log.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
+				Log.Type.WARNING)
 		return false # command unsucessful
 
 	if is_instance_valid(current_game) and force:
@@ -152,10 +152,10 @@ func command_quit(arg = "") -> bool:
 
 func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT) -> Variant:
 	if is_instance_valid(current_game):
-		Logger.log("Cannot join a new game, another game is in progress! Leave game first.",\
-				Logger.MessageType.WARNING)
+		Log.log("Cannot join a new game, another game is in progress! Leave game first.",\
+				Log.Type.WARNING)
 		return false
-	Logger.log("Creating a client and attempting connection to %s:%d" % [addr, port], Logger.MessageType.INFO)
+	Log.log("Creating a client and attempting connection to %s:%d" % [addr, port], Log.Type.INFO)
 
 	var client = Client.new(addr, port)
 	client.name = "GamePeer"
@@ -167,8 +167,8 @@ func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT)
 
 func command_play(what: String) -> Variant:
 	if is_instance_valid(current_game):
-		Logger.log("Cannot play a new game, another game is in progress! Leave game first.",\
-				Logger.MessageType.WARNING)
+		Log.log("Cannot play a new game, another game is in progress! Leave game first.",\
+				Log.Type.WARNING)
 		return false
 
 	return false # TODO temporary
@@ -186,11 +186,11 @@ func command_play(what: String) -> Variant:
 
 func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
 	if is_instance_valid(current_game):
-		Logger.log("Cannot host a new game, another game is in progress! Leave game first.",\
-				Logger.MessageType.WARNING)
+		Log.log("Cannot host a new game, another game is in progress! Leave game first.",\
+				Log.Type.WARNING)
 		return false
 
-	Logger.log("Creating a server on map %s (port %d)" % [what, port], Logger.MessageType.INFO)
+	Log.log("Creating a server on map %s (port %d)" % [what, port], Log.Type.INFO)
 
 	var game_config = GameConfig.new()
 	game_config.map_path = find_map_path_from_string(what)
@@ -205,8 +205,8 @@ func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
 
 func command_leave(reason: String = "") -> bool:
 	if not is_instance_valid(current_game):
-		Logger.log("No game in progress, cannot leave!",\
-				Logger.MessageType.WARNING)
+		Log.log("No game in progress, cannot leave!",\
+				Log.Type.WARNING)
 		return false
 
 	current_game.leave(reason)
@@ -215,12 +215,12 @@ func command_leave(reason: String = "") -> bool:
 
 
 func command_get_window_rect() -> bool:
-	Logger.log("Window position and size:\n--rect %d,%d,%d,%d" % [
+	Log.log("Window position and size:\n--rect %d,%d,%d,%d" % [
 			DisplayServer.window_get_position().x,
 			DisplayServer.window_get_position().y,
 			DisplayServer.window_get_size().x,
 			DisplayServer.window_get_size().y,
-			], Logger.MessageType.INFO)
+			], Log.Type.INFO)
 	return true
 
 
@@ -230,7 +230,7 @@ func get_action_event_text(action_name: StringName) -> String:
 
 func command_help(topic: String = "") -> bool:
 	if topic.is_empty():
-		var help_text = Logger.INVISIBLE_PREFIX + "Welcome to Liblast Framework Console!\n\
+		var help_text = Log.INVISIBLE_PREFIX + "Welcome to Liblast Framework Console!\n\
 This is a power tool that's mostly useful for development, \
 debugging and tweaking.\nYou can toggle the console by hitting "
 		help_text += get_action_event_text(&"console") + ". "
@@ -244,7 +244,7 @@ debugging and tweaking.\nYou can toggle the console by hitting "
 		help_text += "\nYou can back off from te suggestions by hitting "
 		help_text += get_action_event_text(&"ui_cancel") + "."
 
-		Logger.log(help_text, Logger.MessageType.INFO)
+		Log.log(help_text, Log.Type.INFO)
 	else:
 		var command_match := false
 		var desc: String
@@ -253,7 +253,7 @@ debugging and tweaking.\nYou can toggle the console by hitting "
 				desc = commands[command_name].description
 				if desc.is_empty():
 					push_warning("Command [i]\"%s\"[/i] does not have any description to show" % command_name)
-				Logger.log(desc, Logger.MessageType.INFO)
+				Log.log(desc, Log.Type.INFO)
 				return true
 
 		if not command_match:
@@ -266,13 +266,13 @@ debugging and tweaking.\nYou can toggle the console by hitting "
 					best_match_command_name = command_name
 					best_match_command_score = command_score
 			if best_match_command_score > 0:
-				Logger.log("Unrecognized command [i]\"%s\"[/i], did you mean [i]\"%s\"[/i]?" % [
+				Log.log("Unrecognized command [i]\"%s\"[/i], did you mean [i]\"%s\"[/i]?" % [
 						topic,
 						best_match_command_name,
-					], Logger.MessageType.QUESTION)
+					], Log.Type.QUESTION)
 				return true
 			else:
-				Logger.log("Unrecognized command [i]\"%s\"[/i]" % topic, Logger.MessageType.ERROR)
+				Log.log("Unrecognized command [i]\"%s\"[/i]" % topic, Log.Type.ERROR)
 				return false
 
 	return true

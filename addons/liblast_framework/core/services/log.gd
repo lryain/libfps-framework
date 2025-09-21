@@ -1,8 +1,9 @@
-## Liblast Logger
-class_name Logger
+## Liblast Log Core Service
+class_name Log
 extends CoreService
 
-enum MessageType {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, PASSTHROUGH, RADIO, PROMPT, MAX}
+enum Type {NONE, INFO, WARNING, QUESTION, ERROR, SUCCESS, PANIC, PASSTHROUGH, RADIO, PROMPT, MAX}
+
 
 ## An invisible prefix character that is usedfor all messages printed to stdout through the Logger service
 ## The NativeLog LogSource uses that character to avoid Logger's rich_print() to get fed back to Logger again
@@ -35,7 +36,7 @@ func set_multiplayer(new_multiplayer: MultiplayerAPI):
 	_multiplayer = new_multiplayer
 
 
-static func style_message(what: Variant, message_type: MessageType, use_instance_id: bool = false) -> String:
+static func style_message(what: Variant, message_type: Type, use_instance_id: bool = false) -> String:
 	var id_instance_color : Color
 	var log_instance_id : String
 
@@ -102,9 +103,9 @@ static func style_message(what: Variant, message_type: MessageType, use_instance
 	return final_msg
 
 
-static func _get_message_type_style(message_type : MessageType) -> Dictionary:
-	var style_name = str(MessageType.keys()[message_type]).to_lower()
-	if CVars.get_cvar_from_path("core.logs.styles.%s" % [style_name]) : #and message_type != MessageType.NONE:
+static func _get_message_type_style(message_type : Type) -> Dictionary:
+	var style_name = str(Type.keys()[message_type]).to_lower()
+	if CVars.get_cvar_from_path("core.logs.styles.%s" % [style_name]) : #and message_type != Type.NONE:
 		var style = {
 			"prefix": CVars.get_cvar_from_path("core.logs.styles.%s.prefix" % style_name).value,
 			"color": CVars.get_cvar_from_path("core.logs.styles.%s.color" % style_name).value,
@@ -125,7 +126,7 @@ static func _get_message_type_style(message_type : MessageType) -> Dictionary:
 
 
 
-static func log(what : Variant, message_type := MessageType.NONE) -> void:
+static func log(what : Variant, message_type := Type.NONE) -> void:
 	var styled_message_no_id = style_message(what, message_type, false)
 	var styled_message_with_id = style_message(what, message_type, true)
 
@@ -151,7 +152,7 @@ func _ready() -> void:
 
 	var log_styles: Array
 
-	Logger.log("Logger: initializing log style configuration", MessageType.INFO)
+	Log.log("Logger: initializing log style configuration", Type.INFO)
 
 	log_styles.append(CVarDirectory.new(base_tree, &"none").with([
 		CVar.new(&"color", Color("808080")),
@@ -220,20 +221,20 @@ func _ready() -> void:
 
 	super()
 
-	#self.log("self-test following:", MessageType.INFO)
+	#self.log("self-test following:", Type.INFO)
 	#_self_test()
 
-	services.Commands.add_command(&"logger_test", _self_test, [], 0, "prints out all possible logger message types to check the styling")
+	services.Commands.add_command(&"log_test", _self_test, [], 0, "prints out all possible log message types to check the styling")
 
 
 func _self_test():
-	Logger.log("None type message test", MessageType.NONE)
-	Logger.log("Passthrough type message test", MessageType.PASSTHROUGH)
-	Logger.log("Info type message test", MessageType.INFO)
-	Logger.log("Warning type message test", MessageType.WARNING)
-	Logger.log("Question type message test", MessageType.QUESTION)
-	Logger.log("Error type message test", MessageType.ERROR)
-	Logger.log("Succcess type message test", MessageType.SUCCESS)
-	Logger.log("Panic message test", MessageType.PANIC)
-	Logger.log("Radio message test", MessageType.RADIO)
-	Logger.log("Prompt message test", MessageType.PROMPT)
+	Log.log("None type message test", Type.NONE)
+	Log.log("Passthrough type message test", Type.PASSTHROUGH)
+	Log.log("Info type message test", Type.INFO)
+	Log.log("Warning type message test", Type.WARNING)
+	Log.log("Question type message test", Type.QUESTION)
+	Log.log("Error type message test", Type.ERROR)
+	Log.log("Succcess type message test", Type.SUCCESS)
+	Log.log("Panic message test", Type.PANIC)
+	Log.log("Radio message test", Type.RADIO)
+	Log.log("Prompt message test", Type.PROMPT)

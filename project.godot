@@ -13,16 +13,12 @@ config_version=5
 config/name="Liblast Framework"
 config/tags=PackedStringArray("project")
 run/main_scene="res://addons/liblast_framework/boot.tscn"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [bless]
 
 project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
-
-[editor]
-
-run/main_run_args="--host movement_park --cvar debug.debug_indicators true --cvar client.flicker_suppression.enabled false"
 
 [editor_plugins]
 

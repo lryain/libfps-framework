@@ -80,7 +80,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	%ConsoleInput.grab_click_focus()
 
 	%ConsoleInput.edit()
-	Logger.log("Replaying unhandled key input to ConsoleInput")
+	Log.log("Replaying unhandled key input to ConsoleInput")
 
 
 func _on_visibility_changed() -> void:
@@ -124,19 +124,19 @@ func command_ls(path: String = "") -> bool:
 		path = shell_dir_access.get_current_dir()
 
 	if not shell_dir_access.dir_exists(ls_path):
-		Logger.log("cd: invalid directory \"%s\"" % [path], Logger.MessageType.ERROR)
+		Log.log("cd: invalid directory \"%s\"" % [path], Log.Type.ERROR)
 		return false
 
 	var dirs = shell_dir_access.get_directories_at(path)
 	var files = DirAccess.get_files_at(path)
 	#var files = ResourceLoader.list_directory(path)
-	Logger.log(["[color=60FFFF]", dirs, "[/color]"], Logger.MessageType.PASSTHROUGH)
-	Logger.log(["[color=D0F040]", files, "[/color]"], Logger.MessageType.PASSTHROUGH)
+	Log.log(["[color=60FFFF]", dirs, "[/color]"], Log.Type.PASSTHROUGH)
+	Log.log(["[color=D0F040]", files, "[/color]"], Log.Type.PASSTHROUGH)
 	return true
 
 
 func command_pwd() -> bool:
-	Logger.log(shell_dir_access.get_current_dir(), Logger.MessageType.INFO)
+	Log.log(shell_dir_access.get_current_dir(), Log.Type.INFO)
 	return true
 
 
@@ -145,7 +145,7 @@ func command_cd(path: String = "") -> bool:
 	if err == OK:
 		return true
 	else:
-		Logger.log("cd: invalid directory \"%s\" (%s)" % [path, error_string(err)], Logger.MessageType.ERROR)
+		Log.log("cd: invalid directory \"%s\" (%s)" % [path, error_string(err)], Log.Type.ERROR)
 		return false
 
 

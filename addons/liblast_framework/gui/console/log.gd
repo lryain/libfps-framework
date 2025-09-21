@@ -12,8 +12,8 @@ func _ready():
 		log_source.log_message_recieved.connect(_on_log_message_recieved)
 
 
-func _on_log_message_recieved(msg: Variant, message_type: Logger.MessageType):
-	append_text(Logger.style_message(msg, message_type))
+func _on_log_message_recieved(msg: Variant, message_type: Log.Type):
+	append_text(Log.style_message(msg, message_type))
 	newline()
 
 

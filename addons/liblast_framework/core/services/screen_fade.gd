@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 	if not order_queue.is_empty():
 		_queue_cleared_emitted = false
 		if debug:
-			Logger.log("Screen Fade: PROCESSING QUEUE (%s)" % str(order_queue))
+			Log.log("Screen Fade: PROCESSING QUEUE (%s)" % str(order_queue))
 		set_process(false) # stop process
 		_process_queue()
 	elif not _queue_cleared_emitted:
@@ -213,35 +213,35 @@ func _pause(duration: float):
 
 func _process_order(order: Order):
 	if debug:
-		Logger.log("Screen Fade: processing order")
+		Log.log("Screen Fade: processing order")
 	if order.change_color:
 		if debug:
-			Logger.log("Screen Fade: setting card color")
+			Log.log("Screen Fade: setting card color")
 		_set_color(order.color)
 	match order.action:
 		Action.FADE_IN:
 			if debug:
-				Logger.log("Screen Fade: applying fade IN")
+				Log.log("Screen Fade: applying fade IN")
 			await _fade_in(order.duration)
 		Action.FADE_OUT:
 			if debug:
-				Logger.log("Screen Fade: applying fade OUT")
+				Log.log("Screen Fade: applying fade OUT")
 			await _fade_out(order.duration)
 		Action.FADE_COLOR:
 			if debug:
-				Logger.log("Screen Fade: applying fade COLOR")
+				Log.log("Screen Fade: applying fade COLOR")
 			await _fade_color(order.color, order.duration)
 		Action.SET_COLOR:
 			if debug:
-				Logger.log("Screen Fade: applying SET color")
+				Log.log("Screen Fade: applying SET color")
 			_set_color(order.color)
 		Action.PAUSE:
 			if debug:
-				Logger.log("Screen Fade: applying PAUSE")
+				Log.log("Screen Fade: applying PAUSE")
 			_pause(order.duration)
 	if order.call_on_finished.is_valid():
 		if debug:
-			Logger.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
+			Log.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
 		order.call_on_finished.call()
 
 
@@ -250,18 +250,18 @@ func _process_queue():
 		if tween is Tween:
 			if tween.is_running():
 				if debug:
-					Logger.log("Screen Fade: TWEEN IS RUNNING - waiting for it to finish")
+					Log.log("Screen Fade: TWEEN IS RUNNING - waiting for it to finish")
 				await tween.finished
 			else:
 				if debug:
-					Logger.log("Screen Fade: TWEEN IS IDLE - carrying on")
+					Log.log("Screen Fade: TWEEN IS IDLE - carrying on")
 
 		else:
 			if debug:
-				Logger.log("Screen Fade: TWEEN IS NULL - carrying on")
+				Log.log("Screen Fade: TWEEN IS NULL - carrying on")
 
 		if debug:
-			Logger.log("Screen Fade: starting to process an order from the queue, and removing it ")
+			Log.log("Screen Fade: starting to process an order from the queue, and removing it ")
 		order_queue.erase(order)
 		past_orders.append(order)
 		await _process_order(order)

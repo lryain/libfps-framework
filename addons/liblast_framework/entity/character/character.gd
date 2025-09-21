@@ -92,7 +92,7 @@ func _ready():
 
 # switch the character from being viewed from 1st of 3rd person perspective
 func set_current(current: bool):
-	Logger.log("Character: set_current - %s" % str(current))
+	Log.log("Character: set_current - %s" % str(current))
 	if not is_node_ready():
 		await ready
 

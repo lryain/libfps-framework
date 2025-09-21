@@ -22,12 +22,12 @@ static func find_map(searched_map_name : String):
 			best_match_score = score
 			best_match_map = map_name
 
-	Logger.log("Find Map matches: %s" % str(matches), Logger.MessageType.SUCCESS)
+	Log.log("Find Map matches: %s" % str(matches), Log.Type.SUCCESS)
 
 
 	if best_match_score == 0:
 		return ERR_DOES_NOT_EXIST
-		Logger.log("No matching map found for \"%s\"" % str(searched_map_name), Logger.MessageType.ERROR)
+		Log.log("No matching map found for \"%s\"" % str(searched_map_name), Log.Type.ERROR)
 
 	return map_scene_files[best_match_map]
 
@@ -35,18 +35,18 @@ static func find_map(searched_map_name : String):
 func discover_maps():
 	for path in map_search_paths:
 		if not DirAccess.dir_exists_absolute(path):
-			Logger.log("Path %s does not exist" % path, Logger.MessageType.WARNING)
+			Log.log("Path %s does not exist" % path, Log.Type.WARNING)
 			continue
 		for file in ResourceLoader.list_directory(path):
 			if file.ends_with(".tscn"):
-				Logger.log("Found map %s/%s" % [path,file.trim_suffix(".tscn")], Logger.MessageType.SUCCESS)
+				Log.log("Found map %s/%s" % [path,file.trim_suffix(".tscn")], Log.Type.SUCCESS)
 				map_scene_files[file.trim_suffix(".tscn")] = path.path_join(file)
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Logger.log("Discovering maps...", Logger.MessageType.INFO)
+	Log.log("Discovering maps...", Log.Type.INFO)
 	discover_maps()
-	#Logger.log(["Discovered maps:", map_scene_files], Logger.MessageType.INFO)
+	#Log.log(["Discovered maps:", map_scene_files], Log.Type.INFO)
 
 	super()

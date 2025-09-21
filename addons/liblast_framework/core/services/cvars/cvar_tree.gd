@@ -107,7 +107,7 @@ func save_to_file(file_path : String = file_path):
 	file.store_string(var_to_str(dict))
 	var err = file.get_error()
 
-	Logger.log("CVarTree \"%s\": saved to file %s" % [tree_name, error_string(err)], Logger.MessageType.SUCCESS)
+	Log.log("CVarTree \"%s\": saved to file %s" % [tree_name, error_string(err)], Log.Type.SUCCESS)
 
 	file.flush()
 	file.close()
@@ -178,7 +178,7 @@ func update_index() -> void:
 		#hash_map[hash_path(path)] = cvar
 		cvar_count += 1
 
-	Logger.log("CVars: indexing finished. added %d CVarDirectories and %d CVars (overrides: %d)" % [dir_count, cvar_count, override_count], Logger.MessageType.INFO)
+	Log.log("CVars: indexing finished. added %d CVarDirectories and %d CVars (overrides: %d)" % [dir_count, cvar_count, override_count], Log.Type.INFO)
 
 
 ## Deltes a CVar from the tree (but it can be moved to a different tree)

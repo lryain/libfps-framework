@@ -41,14 +41,14 @@ func _on_perimeter_body_entered(body: Node3D) -> void:
 	_bodies_in_perimeter.append(body)
 	_is_available = _bodies_in_perimeter.size() == 0
 	_number_of_bodies_in_perimeter = _bodies_in_perimeter.size()
-	#Logger.log("Spawnpoint %s: body %s entered perimeter. Spawnpoint available = %s" % [name, body.name, str(_is_available)], Logger.MessageType.INFO)
+	#Log.log("Spawnpoint %s: body %s entered perimeter. Spawnpoint available = %s" % [name, body.name, str(_is_available)], Log.Type.INFO)
 
 
 func _on_perimeter_body_exited(body: Node3D) -> void:
 	_bodies_in_perimeter.erase(body)
 	_is_available = _bodies_in_perimeter.size() == 0
 	_number_of_bodies_in_perimeter = _bodies_in_perimeter.size()
-	#Logger.log("Spawnpoint %s: body %s exited perimeter. Spawnpoint available = %s" % [name, body.name, str(_is_available)], Logger.MessageType.INFO)
+	#Log.log("Spawnpoint %s: body %s exited perimeter. Spawnpoint available = %s" % [name, body.name, str(_is_available)], Log.Type.INFO)
 
 
 func get_random_label(length: int = 3) -> String:

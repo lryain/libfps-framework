@@ -80,9 +80,9 @@ func _input(event: InputEvent) -> void:
 		grab_focus()
 		grab_click_focus()
 		#if %ConsoleInput.has_focus():
-			#Logger.log("Console Input: after suggestion box was closed, input has recovered focus", Logger.MessageType.SUCCESS)
+			#Log.log("Console Input: after suggestion box was closed, input has recovered focus", Log.Type.SUCCESS)
 		#else:
-			#Logger.log("Console Input: after suggestion box was closed, input has not recovered focus", Logger.MessageType.ERROR)
+			#Log.log("Console Input: after suggestion box was closed, input has not recovered focus", Log.Type.ERROR)
 		#return
 
 
@@ -107,7 +107,7 @@ func _on_text_submitted(new_text: String):
 		grab_click_focus()
 		return
 
-	Logger.log(new_text, Logger.MessageType.PROMPT)
+	Log.log(new_text, Log.Type.PROMPT)
 
 	var command_output = Commands.run_command_from_string(new_text)
 
@@ -133,20 +133,20 @@ func _on_text_submitted(new_text: String):
 	if cvar is CVar:
 		if new_value_str is String and typeof(str_to_var(new_value_str)) == cvar.value_type:
 			cvar.value = new_value_str # CVar class will convert the string to var itself
-			Logger.log("changed to: [i][color=#b0f080]%s[/color][/i]" %\
-					[var_to_str(cvar.value)], Logger.MessageType.SUCCESS)
+			Log.log("changed to: [i][color=#b0f080]%s[/color][/i]" %\
+					[var_to_str(cvar.value)], Log.Type.SUCCESS)
 		elif new_value_str is String:
-			Logger.log("Failed changing cvar value. Invalid data type: %s. Expected: %s" %\
+			Log.log("Failed changing cvar value. Invalid data type: %s. Expected: %s" %\
 					[
 						type_string(typeof(new_value_str)),
 						type_string(cvar.value_type),
-					], Logger.MessageType.ERROR)
+					], Log.Type.ERROR)
 		elif new_value_str == null: # the user isn't trying to set a new value
-			Logger.log("[i][color=#b080f0]\t%s[/color] (%s)[/i]" %\
-					[var_to_str(cvar.value), type_string(cvar.value_type)], Logger.MessageType.INFO)
+			Log.log("[i][color=#b080f0]\t%s[/color] (%s)[/i]" %\
+					[var_to_str(cvar.value), type_string(cvar.value_type)], Log.Type.INFO)
 	elif cvar is CVarDirectory:
-		Logger.log("CvarDir content is: [i][color=#b0f080]\t%s[/color][/i]"%\
-				[str(cvar.contents)], Logger.MessageType.INFO)
+		Log.log("CvarDir content is: [i][color=#b0f080]\t%s[/color][/i]"%\
+				[str(cvar.contents)], Log.Type.INFO)
 
 	grab_focus()
 	grab_click_focus()

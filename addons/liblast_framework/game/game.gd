@@ -58,7 +58,7 @@ static func enlist_entity(entity : Entity) -> int:
 	var id = _next_entity_id
 	_next_entity_id += 1
 	_entities_by_id[id] = entity
-	Logger.log("Game: Enlisted Entity #%d\t name\t \"%s\" type \t%s" % [id, entity.name, entity.get_class()], Logger.MessageType.INFO)
+	Log.log("Game: Enlisted Entity #%d\t name\t \"%s\" type \t%s" % [id, entity.name, entity.get_class()], Log.Type.INFO)
 	#enlist_lock.post(1)
 	return id
 
@@ -231,7 +231,7 @@ func spawn_light_checker(parent: Node3D) -> void:
 
 
 func load_and_spawn_map():
-	Logger.log("Game: load_and_spawn_map ", Logger.MessageType.INFO)
+	Log.log("Game: load_and_spawn_map ", Log.Type.INFO)
 	#var map_loader_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/map/map_loader.tscn")
 	#var map_loader = map_loader_scene.instantiate()
 	map_loader.role = role
@@ -251,7 +251,7 @@ func load_and_spawn_map():
 	game_state.is_ready_to_spawn_characters.emit()
 	game_ready.emit()
 	#var character = await spawn_character()
-	#Logger.log("Game: spawned player character: %s" % str(character), Logger.MessageType.INFO)
+	#Log.log("Game: spawned player character: %s" % str(character), Log.Type.INFO)
 
 ## Hihg level method to request a character to be spawned
 func spawn_character(data: Dictionary):
@@ -266,7 +266,7 @@ func _spawn_character(data: Dictionary) -> Node:
 	if not game_state.ready_to_spawn_characters:
 		await game_state.is_ready_to_spawn_characters
 
-	Logger.log("_spawn_character called with data: " + var_to_str(data) + " on peer %d" % multiplayer.get_unique_id(), Logger.MessageType.INFO)
+	Log.log("_spawn_character called with data: " + var_to_str(data) + " on peer %d" % multiplayer.get_unique_id(), Log.Type.INFO)
 	ResourceLoader.load_threaded_request(character_res_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
 	var char_scene = ResourceLoader.load_threaded_get(character_res_path)
 	var char = char_scene.instantiate()
@@ -297,14 +297,14 @@ func leave(reason: String):
 
 	match role:
 		GamePeer.Role.SINGLE: # TODO
-			Logger.log("Stopping single-player game", Logger.MessageType.INFO)
+			Log.log("Stopping single-player game", Log.Type.INFO)
 		GamePeer.Role.CLIENT: # TODO
-			Logger.log("Disconnecting from server", Logger.MessageType.INFO)
+			Log.log("Disconnecting from server", Log.Type.INFO)
 		GamePeer.Role.SERVER: # TODO
-			Logger.log("Disconnecting all clients and stopping server", Logger.MessageType.INFO)
+			Log.log("Disconnecting all clients and stopping server", Log.Type.INFO)
 		GamePeer.Role.DEDICATED_SERVER: # TODO
-			Logger.log("Disconnecting all clients and stopping dedicated server", Logger.MessageType.INFO)
+			Log.log("Disconnecting all clients and stopping dedicated server", Log.Type.INFO)
 
 	if not reason.is_empty():
-		Logger.log("Reason given: %s" % reason, Logger.MessageType.INFO)
+		Log.log("Reason given: %s" % reason, Log.Type.INFO)
 	queue_free()

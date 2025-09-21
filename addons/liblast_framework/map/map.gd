@@ -23,8 +23,8 @@ func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 
 func _set_debug_render_mode(value):
 	get_viewport().debug_draw = value
-	Logger.log("Map: setting Viewport Debug Draw mode to %s " %\
-			str(value as RenderingServer.ViewportDebugDraw), Logger.MessageType.INFO)
+	Log.log("Map: setting Viewport Debug Draw mode to %s " %\
+			str(value as RenderingServer.ViewportDebugDraw), Log.Type.INFO)
 
 
 func _ready():
@@ -32,7 +32,7 @@ func _ready():
 	debug_render_mode.setter = _set_debug_render_mode
 
 	#for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
-		#Logger.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Logger.MessageType.INFO)
+		#Log.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Log.Type.INFO)
 
 
 func _init():

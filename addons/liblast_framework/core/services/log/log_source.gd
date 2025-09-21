@@ -3,7 +3,7 @@ extends Node
 
 const UPDATE_INTERVAL = 0.05 #seconds
 
-signal log_message_recieved(msg: Variant, type: Logger.MessageType)
+signal log_message_recieved(msg: Variant, type: Log.Type)
 
 var processed_log_message_count: int = 0
 
@@ -15,4 +15,4 @@ func _ready() -> void:
 
 
 func _read_data(): ## overload me
-	log_message_recieved.emit("test log message", Logger.MessageType.NONE)
+	log_message_recieved.emit("test log message", Log.Type.NONE)

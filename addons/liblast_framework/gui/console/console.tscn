@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b3lv7ymrh7uqj" path="res://addons/liblast_framework/gui/console/log.gd" id="2_vj5va"]
 [ext_resource type="Theme" uid="uid://day466d6yrv6o" path="res://addons/liblast_framework/gui/console/console_theme.tres" id="3_1oaha"]
 [ext_resource type="Shader" uid="uid://bmedj25gr61th" path="res://addons/liblast_framework/gui/console/background_shader.tres" id="3_ark3m"]
-[ext_resource type="Script" uid="uid://d1xbgimt8la2b" path="res://addons/liblast_framework/core/services/logger/native_log.gd" id="3_xhy57"]
+[ext_resource type="Script" uid="uid://d1xbgimt8la2b" path="res://addons/liblast_framework/core/services/log/native_log.gd" id="3_xhy57"]
 [ext_resource type="Script" uid="uid://cttgxavwfbnoy" path="res://addons/liblast_framework/gui/console/internal_log.gd" id="5_ark3m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mysvu"]

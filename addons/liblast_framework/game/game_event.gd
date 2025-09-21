@@ -14,4 +14,4 @@ func _init(event_type: Type):
 
 
 func execute() -> void:
-	Logger.log("GameEvent [b]%s[/b] executed!" % message, Logger.MessageType.SUCCESS)
+	Log.log("GameEvent [b]%s[/b] executed!" % message, Log.Type.SUCCESS)
