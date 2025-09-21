@@ -9,6 +9,9 @@ signal game_ready
 #enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
 var role : GamePeer.Role
 
+## HACK - this is just temporary for debugging game world state history
+const RECORD_GAME_STATE_HISTORY = false
+
 #var is_server: bool
 
 #var time_start_msec : int
@@ -107,7 +110,10 @@ func _set_world_state(buf: PackedByteArray):
 
 func _physics_process(delta: float) -> void:
 	world_state_snapshot = get_world_state()
-	world_state_history[server_tick] = world_state_snapshot
+
+	## HACK - this takes a lot of memory, because each record uses Strings, but it compresses well after the fact
+	if RECORD_GAME_STATE_HISTORY:
+		world_state_history[server_tick] = world_state_snapshot
 
 	if multiplayer.is_server():
 		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
@@ -288,12 +294,14 @@ func destroy_character(owner_pid: int):
 ## Stop the game in progress
 func leave(reason: String):
 
-	var file = FileAccess.open("res://game.rec", FileAccess.WRITE)
+	## HACK - this is just temporary for debugging game world state history
+	if RECORD_GAME_STATE_HISTORY:
+		var file = FileAccess.open("res://game.rec", FileAccess.WRITE)
 
-	if multiplayer.is_server():
-		for tick in world_state_history.keys():
-			file.store_buffer(var_to_bytes(world_state_history[tick]))
-		file.close()
+		if multiplayer.is_server():
+			for tick in world_state_history.keys():
+				file.store_buffer(var_to_bytes(world_state_history[tick]))
+			file.close()
 
 	match role:
 		GamePeer.Role.SINGLE: # TODO

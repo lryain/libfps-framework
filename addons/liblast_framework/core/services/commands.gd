@@ -170,7 +170,7 @@ func command_play(what: String) -> Variant:
 		Log.log("Cannot play a new game, another game is in progress! Leave game first.",\
 				Log.Type.WARNING)
 		return false
-
+	Log.log("The play command is temporarily unimplemented. Use [i]host[/i] instead.", Log.Type.PANIC)
 	return false # TODO temporary
 
 	#var game = Game.new(Game.Role.SINGLE, {

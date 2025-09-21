@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 
 	%ConsoleLogLastLine.clear()
 	%ConsoleLogLastLine.push_mono()
-	%ConsoleLogLastLine.append_text(Logger._log_history.back()['styled_message'])
+	%ConsoleLogLastLine.append_text(Log._log_history.back()['styled_message'])
 
 
 func finish():

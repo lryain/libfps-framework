@@ -107,7 +107,7 @@ class State:
 		}
 
 		for attribute in attributes:
-			buf.attributes[attribute.attribute_id] = attribute.encode_value()
+			buf.attributes[attribute.id] = attribute.encode_value()
 
 		#for component in owner.components:
 			#buf.components[component.component_id] = component.get_snapshot()
