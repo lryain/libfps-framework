@@ -118,7 +118,7 @@ class State:
 	func apply_snapshot(buf: Dictionary) -> void:
 		assert(buf.keys().has('what'), "Entity state snapshot is missing \"what\" header")
 		assert(buf.what == 'entity_state_snapshot', "Entity state snapshot unexpected header: %s" % buf.what)
-		assert(buf.id == entity.id, "Entity state snapshot entity_id mismatch. Expected: %d, got: %d" % [entity.id, buf.id])
+		assert(buf.entity_id == entity.id, "Entity state snapshot entity_id mismatch. Expected: %d, got: %d" % [entity.id, buf.entity_id])
 
 		for i in range(0,buf.attributes.size()):
 			attributes[i].decode_value(buf.attributes[attributes[i].
