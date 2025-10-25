@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 			restore_snapshot(state_stream.recorded_states[playback_index])
 			playback_index += 1
 		else:
-			playback = false 
+			playback = false
 
 
 ## also unecessary ?
@@ -55,13 +55,13 @@ func restore_snapshot(state: Dictionary) -> void:
 		var node = get_tree().root.get_node(path)
 		if node:
 			node.set_state_packed(state["entity_states"][path])
-	
-	
+
+
 	print("The world state #%s is %d bytes in size." % [state["tick"], var_to_bytes(state).size()])
 
-	
-	
-	
+
+
+
 	## this loop is for restoring rigidbodies in game for visual consistency.
 	## basically inside this loop we restore_snapshot() for n times to get rigidbody to behave
 	## had to move it down here sorry

@@ -39,7 +39,7 @@ default_input_values = [0, 0.5, 1, 0.0]
 
 [resource]
 code = "shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_lambert, specular_disabled, unshaded, shadows_disabled, ambient_light_disabled, alpha_to_coverage, alpha_to_coverage_and_one, fog_disabled;
+render_mode blend_mix, depth_draw_opaque, depth_test_default, cull_disabled, diffuse_lambert, specular_disabled, unshaded, shadows_disabled, ambient_light_disabled, alpha_to_coverage, alpha_to_coverage_and_one, fog_disabled;
 
 
 
@@ -101,7 +101,6 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-769.484, -267.599)
 modes/cull = 2
 modes/specular = 2
 flags/unshaded = true

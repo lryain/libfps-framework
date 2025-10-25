@@ -158,7 +158,6 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-544.65, -135.873)
 modes/cull = 2
 modes/specular = 2
 flags/depth_test_disabled = true

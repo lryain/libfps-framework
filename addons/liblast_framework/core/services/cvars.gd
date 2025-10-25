@@ -20,9 +20,9 @@ func _init() -> void:
 	# ensure that config directories exist
 	for path in config_paths:
 		DirAccess.make_dir_recursive_absolute(path)
-	
+
 	add_tree_to_stack(_get_default_cvar_tree())
-	
+
 	is_tree_ready = true
 
 
@@ -125,7 +125,7 @@ func apply_cvar_overrides(overrides: Dictionary[String, Variant]) -> void:
 	override_tree.read_only = true
 	override_tree.priority = 1
 	override_tree.uuid = UUID.new(PackedByteArray([1]))
-	
+
 	for cvar_path in overrides.keys():
 		var cvar = get_cvar_from_path(cvar_path)
 		if cvar is CVar:

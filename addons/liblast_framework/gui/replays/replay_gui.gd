@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 		%progress.value = state_system.playback_index
 		%scrub.value = state_system.playback_index
 		%frame_index.text = str(state_system.playback_index)
-	
+
 
 func _on_scrub_value_changed(value: int) -> void:
 	state_system.playback = %play.button_pressed
@@ -33,7 +33,7 @@ func finish_recording() -> void:
 func _on_play_toggled(toggled_on: bool) -> void:
 	if state_system:
 		state_system.playback = toggled_on  # Sync playback with toggle state
-		
+
 		if toggled_on:
 			# Optionally handle logic when playback starts, e.g., reset recording if needed
 			state_system.recording = false
@@ -46,7 +46,7 @@ func _on_play_toggled(toggled_on: bool) -> void:
 func _on_load_pressed() -> void:
 	load_selected_replay()
 
-	
+
 func _on_record_toggled(toggled_on: bool) -> void:
 	if state_system:
 		if toggled_on:
@@ -73,7 +73,7 @@ func load_selected_replay() -> void:
 			state_system.playback_index = 0
 			state_system.playback_started = false
 			state_system.playback = true
-			
+
 			var total_states = state_system.state_document.recorded_states.size()
 			%progress.max_value = total_states
 			%scrub.max_value = total_states

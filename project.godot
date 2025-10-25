@@ -29,7 +29,6 @@ enabled=PackedStringArray("res://addons/liblast_framework/plugin.cfg")
 folder_colors={
 "res://addons/gltf_extensions/bless/": "orange",
 "res://addons/liblast_framework/": "red",
-"res://addons/liblast_framework/audio/generator/": "teal",
 "res://addons/liblast_framework/components/weapon/weapon_profile/profiles/": "yellow",
 "res://addons/liblast_framework/data/": "green",
 "res://addons/liblast_framework/data/audio/": "green",
@@ -38,15 +37,12 @@ folder_colors={
 "res://addons/liblast_framework/device/computer/os/": "yellow",
 "res://addons/liblast_framework/entity/vehicle/": "pink",
 "res://addons/liblast_framework/experiments/": "purple",
+"res://addons/liblast_framework/experiments/audio/generator/": "teal",
 "res://addons/liblast_framework/gui/": "orange",
 "res://addons/liblast_framework/gui/replays/": "yellow",
 "res://addons/liblast_framework/lore/worldbuilding/corporations/": "yellow",
 "res://addons/liblast_framework/networking/": "blue",
-"res://addons/liblast_framework/tests/": "teal",
-"res://addons/utilities/": "gray",
-"res://addons/utilities/bless/gltf_extension_library/": "green",
-"res://addons/utilities/bless/gltf_extension_library/extensions/": "yellow",
-"res://addons/utilities/bless/gltf_extension_library/gltfx/": "orange"
+"res://addons/liblast_framework/tests/": "teal"
 }
 
 [filesystem]
@@ -205,6 +201,10 @@ console_suggest={
 3d_physics/layer_13="Interactables"
 3d_physics/layer_17="Projectiles"
 3d_physics/layer_21="Decoratives"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
 
 [rendering]
 

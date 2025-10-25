@@ -1,7 +1,7 @@
 @tool # Needed so it runs in editor.
 # Liblast scene post-import that enforces material library to imported scenes
 
-extends EditorScenePostImport
+extends EditorScenePostImportPlugin
 
 ## tile to live in seconds; don't save the library cache to disk more freqently than this
 const MATERIAL_LIB_CACHE_TTL = 3
@@ -103,9 +103,9 @@ func iterate(node):
 				mesh_instance.mesh.surface_set_material(i, mat)
 				#print("Processed %s on %s" % [res_name, mesh_instance.name]);
 			else:
-				var rich_error = "[color=ff0000][b]ERROR[/b][/color] [color=ff00ff]while importing MeshInstance [b]%s[/b] in scene %s: [/color][color=00ff00]\"[/color][b][color=ffffff]%s[/color][/b][color=00ff00]\" material was [b]not found in the library!" % [node.name.strip_edges(), get_source_file(), res_name]
+				var rich_error = "[color=ff0000][b]ERROR[/b][/color] [color=ff00ff]while importing MeshInstance [b]%s[/b] in scene %s: [/color][color=00ff00]\"[/color][b][color=ffffff]%s[/color][/b][color=00ff00]\" material was [b]not found in the library!" % [node.name.strip_edges(), node.get_source_file(), res_name]
 				print_rich(rich_error)
-				var error = "Error while importing MeshInstance %s in scene %s - \"%s\" material was not found in the library!" % [node.name.strip_edges(), get_source_file(), res_name]
+				var error = "Error while importing MeshInstance %s in scene %s - \"%s\" material was not found in the library!" % [node.name.strip_edges(), node.get_source_file(), res_name]
 				push_error(error)
 
 				mat = MISSING_MATERIAL

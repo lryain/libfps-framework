@@ -172,7 +172,6 @@ void process() {
 }
 
 "
-graph_offset = Vector2(-202, -231)
 mode = 2
 flags/collision_use_scale = false
 flags/disable_force = false

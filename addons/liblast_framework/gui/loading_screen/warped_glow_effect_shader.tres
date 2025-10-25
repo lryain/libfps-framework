@@ -42,8 +42,8 @@ fractal_weighted_strength = 0.35
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7q35r"]
 width = 256
 height = 255
-invert = true
 noise = SubResource("FastNoiseLite_yckfs")
+invert = true
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_pavno"]
 source = 5
