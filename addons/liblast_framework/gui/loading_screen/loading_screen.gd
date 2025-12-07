@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal finished
+
 @export var progress: float = -1:
 	set = _set_progress
 @onready var subviewport = $SubViewportContainer/SubViewport
@@ -81,7 +83,19 @@ func _process(delta: float) -> void:
 	%ConsoleLogLastLine.push_mono()
 	%ConsoleLogLastLine.append_text(Log._log_history.back()['styled_message'])
 
-
+## MapLoader calls this function, when it's done with it's stuff and is ready to un-pause the game and start it up
+## This hook lets the loading screen nicely disappear with smooth animation (MapLoader should not cause high system load at this point)
+## The LoadingScreen:
+## 1. starts a fade to black
+## 2. then hides itself
+## 3. quees itself for deletion in next process frame
+## 4. emits the finished signal that MapLoader is awaiting in the backgroun
+## 5. lastly - schedules a fade IN that will fde from black to the game  
 func finish():
-	ScreenFade.fade_out(0.1, Color.BLACK, self.queue_free, "loading screen fade OUT")
-	ScreenFade.fade_in(0.1, Color.BLACK, func(): pass, "post-loading screen game fade IN")
+	ScreenFade.fade_out(0.5, Color.BLACK,
+			func():
+			self.hide()
+			self.finished.emit()
+			self.queue_free()
+			, "loading screen fade OUT")
+	ScreenFade.fade_in(0.5, Color.BLACK, func(): pass, "post-loading screen game fade IN")

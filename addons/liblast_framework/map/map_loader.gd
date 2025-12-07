@@ -167,11 +167,17 @@ func start(map_path: String):
 		get_viewport().scaling_3d_scale = 1
 
 	#loading_screen.increment_loading_stage()
+	loading_screen.increment_loading_stage()
+	loading_screen.set_loading_description_string("spawning light checker...")
+	Log.log("Spawning LightChecker...", Log.Type.INFO)
+	spawn_light_checker(map)
+	await get_tree().process_frame
+	
 	map_loading_state = MapLoadingState.READY
 	loading_screen.set_loading_description_string("finished")
+	Log.log("MapLoader finished", Log.Type.INFO)
 	loading_screen.progress = 1
 
-	spawn_light_checker(map)
 
 	#while not is_instance_valid(characters_root):
 		#await get_tree().process_frame
@@ -188,7 +194,8 @@ func start(map_path: String):
 		(time_ready_msec - time_start_msec) / 1000.0
 		], Log.Type.SUCCESS)
 
-	await loading_screen.finish()
+	loading_screen.finish()
+	await loading_screen.finished
 	get_tree().paused = false
 
 	finished.emit(map)
