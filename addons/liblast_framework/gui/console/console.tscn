@@ -47,7 +47,7 @@ subpixel_positioning = 0
 
 [node name="CanvasLayer" type="CanvasLayer"]
 process_mode = 3
-layer = 10
+layer = 16
 
 [node name="Console" type="PanelContainer" parent="." node_paths=PackedStringArray("console_input", "console_output")]
 z_index = 1000
@@ -88,8 +88,9 @@ focus_mode = 2
 mouse_default_cursor_shape = 1
 theme = ExtResource("3_1oaha")
 bbcode_enabled = true
+scroll_active = false
 scroll_following = true
-context_menu_enabled = true
+shortcut_keys_enabled = false
 selection_enabled = true
 deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false

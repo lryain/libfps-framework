@@ -6,10 +6,10 @@ signal finished
 	set = _set_progress
 @onready var subviewport = $SubViewportContainer/SubViewport
 @export var loading_stages_colors: Array[Color]
-@export var animation_target_framerate: int = 24 # prevents the animation from using too much GPU time
+@export var animation_target_framerate: int = 30 # prevents the animation from using too much GPU time
 
 var _max_progress_since_last_stage_change: float = 0
-var loading_stage: int = 0:
+var loading_stage: int = -1:
 	set = _set_loading_stage
 
 var _animation_last_frame_update_time: float = 0
@@ -57,6 +57,7 @@ func increment_loading_stage():
 
 func _set_progress_bar_color_from_stage():
 	%ProgressBar.modulate = loading_stages_colors[loading_stage]
+	%ProgressBar2.modulate = loading_stages_colors[loading_stage]
 
 
 #func _init() -> void:
@@ -73,11 +74,13 @@ func _set_progress_bar_color_from_stage():
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	#%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	#_animation_last_frame_update_time += delta
-	#if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
-		#_animation_last_frame_update_time -= 1.0 / animation_target_framerate
-		#%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if not $AnimationSubViewportContainer.visible:
+		return
+	_animation_last_frame_update_time += delta
+	if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
+		_animation_last_frame_update_time -= 1.0 / animation_target_framerate
+		%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 	%ConsoleLogLastLine.clear()
 	%ConsoleLogLastLine.push_mono()
@@ -98,4 +101,5 @@ func finish():
 			self.finished.emit()
 			self.queue_free()
 			, "loading screen fade OUT")
-	ScreenFade.fade_in(0.5, Color.BLACK, func(): pass, "post-loading screen game fade IN")
+	ScreenFade.pause(0.015, "black out") # this helps mitigating stutters during the fade out
+	ScreenFade.fade_in(0.25, Color.BLACK, func(): pass, "post-loading screen game fade IN")

@@ -147,7 +147,7 @@ func start(map_path: String):
 			fs_1st_pass_total_frames += 1
 
 		loading_screen.increment_loading_stage()
-		loading_screen.set_loading_description_string("initializing lighting")
+		loading_screen.set_loading_description_string("precaching lighting")
 
 		loading_screen.subviewport.size = get_viewport().size
 		loading_screen.subviewport.scaling_3d_scale = 0.15

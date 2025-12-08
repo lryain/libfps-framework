@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=19 format=3 uid="uid://pmonffh8vrui"]
+[gd_resource type="VisualShader" load_steps=20 format=3 uid="uid://pmonffh8vrui"]
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_uqnip"]
 default_input_values = [0, 0.0, 1, 1.0]
@@ -33,6 +33,10 @@ operator = 2
 
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_uqnip"]
 constant = 0.5
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_uqnip"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(-0.1, -0.1, -0.1), 2, Vector3(1, 1, 1)]
+op_type = 4
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_xfh0k"]
 source = 2
@@ -170,8 +174,14 @@ void fragment() {
 	}
 
 
+// Clamp:21
+	vec3 n_in21p1 = vec3(-0.10000, -0.10000, -0.10000);
+	vec3 n_in21p2 = vec3(1.00000, 1.00000, 1.00000);
+	vec3 n_out21p0 = clamp(n_out6p0, n_in21p1, n_in21p2);
+
+
 // Output:0
-	COLOR.rgb = n_out6p0;
+	COLOR.rgb = n_out21p0;
 
 
 }
@@ -179,7 +189,7 @@ void fragment() {
 mode = 1
 flags/unshaded = true
 flags/light_only = false
-nodes/fragment/0/position = Vector2(3400, 240)
+nodes/fragment/0/position = Vector2(3540, 0)
 nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_xfh0k")
 nodes/fragment/3/position = Vector2(-260, 60)
 nodes/fragment/4/node = SubResource("VisualShaderNodeInput_iocmt")
@@ -216,4 +226,6 @@ nodes/fragment/19/node = SubResource("VisualShaderNodeFloatOp_n6pqt")
 nodes/fragment/19/position = Vector2(1460, -220)
 nodes/fragment/20/node = SubResource("VisualShaderNodeFloatConstant_uqnip")
 nodes/fragment/20/position = Vector2(-740, 200)
-nodes/fragment/connections = PackedInt32Array(4, 0, 3, 0, 3, 0, 5, 0, 5, 0, 7, 0, 8, 0, 6, 0, 6, 0, 0, 0, 11, 0, 9, 0, 10, 0, 11, 0, 7, 1, 12, 0, 12, 0, 8, 1, 13, 0, 14, 1, 9, 0, 15, 0, 15, 0, 14, 0, 14, 0, 16, 0, 16, 0, 8, 2, 7, 2, 17, 0, 17, 0, 13, 0, 17, 0, 10, 0, 9, 0, 19, 0, 9, 0, 12, 1, 7, 0, 18, 0, 19, 0, 18, 1, 18, 0, 8, 0, 20, 0, 3, 1)
+nodes/fragment/21/node = SubResource("VisualShaderNodeClamp_uqnip")
+nodes/fragment/21/position = Vector2(3280, -60)
+nodes/fragment/connections = PackedInt32Array(4, 0, 3, 0, 3, 0, 5, 0, 5, 0, 7, 0, 8, 0, 6, 0, 11, 0, 9, 0, 10, 0, 11, 0, 7, 1, 12, 0, 12, 0, 8, 1, 13, 0, 14, 1, 9, 0, 15, 0, 15, 0, 14, 0, 14, 0, 16, 0, 16, 0, 8, 2, 7, 2, 17, 0, 17, 0, 13, 0, 17, 0, 10, 0, 9, 0, 19, 0, 9, 0, 12, 1, 7, 0, 18, 0, 19, 0, 18, 1, 18, 0, 8, 0, 20, 0, 3, 1, 6, 0, 21, 0, 21, 0, 0, 0)

@@ -6,16 +6,20 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_3x5l4"]
 font_size = 24
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_70twd"]
 font_size = 10
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8jtho"]
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
 [node name="PerfMonitor" type="CanvasLayer" node_paths=PackedStringArray("_label", "_graph")]
-layer = 5
+layer = 18
 script = ExtResource("1_dkx7m")
 _label = NodePath("Label")
 _graph = NodePath("FPSGraph")
@@ -62,6 +66,18 @@ offset_bottom = 23.0
 text = "120 FPS"
 label_settings = SubResource("LabelSettings_70twd")
 
+[node name="Cap" type="Label" parent="FPSGraph"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -59.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "unlimited"
+label_settings = SubResource("LabelSettings_70twd")
+horizontal_alignment = 2
+
 [node name="Avg" type="Label" parent="FPSGraph"]
 layout_mode = 1
 anchors_preset = 4
@@ -87,6 +103,22 @@ text = "0 FPS"
 label_settings = SubResource("LabelSettings_70twd")
 vertical_alignment = 2
 
+[node name="Vsync" type="Label" parent="FPSGraph"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -59.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "vsync"
+label_settings = SubResource("LabelSettings_70twd")
+horizontal_alignment = 2
+vertical_alignment = 2
+
 [node name="Label" type="Label" parent="."]
 unique_name_in_owner = true
 anchors_preset = -1
@@ -96,4 +128,5 @@ offset_left = 15.0
 offset_top = 40.0
 offset_bottom = -8.0
 grow_vertical = 2
+text = "perf monitor details"
 label_settings = SubResource("LabelSettings_8jtho")

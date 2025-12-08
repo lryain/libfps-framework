@@ -176,7 +176,7 @@ input_name = "uv"
 
 [resource]
 code = "shader_type canvas_item;
-render_mode blend_add, unshaded;
+render_mode blend_mix, unshaded;
 
 instance uniform float time_scale = 1.0;
 instance uniform float time_offset;
@@ -360,7 +360,6 @@ void fragment() {
 }
 "
 mode = 1
-modes/blend = 1
 flags/unshaded = true
 flags/light_only = false
 nodes/fragment/0/position = Vector2(3140, -120)

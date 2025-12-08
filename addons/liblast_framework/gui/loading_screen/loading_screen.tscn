@@ -9,6 +9,8 @@
 shader = ExtResource("2_ybijp")
 
 [sub_resource type="Environment" id="Environment_lw0dq"]
+background_mode = 3
+background_energy_multiplier = 0.5
 tonemap_mode = 4
 adjustment_brightness = 0.31
 
@@ -546,8 +548,8 @@ shader_parameter/direction = Vector3(0, -1, 0)
 shader_parameter/spread = 45.0
 shader_parameter/flatness = 0.0
 shader_parameter/inherit_emitter_velocity_ratio = 0.0
-shader_parameter/initial_linear_velocity_min = 80.44
-shader_parameter/initial_linear_velocity_max = 109.03
+shader_parameter/initial_linear_velocity_min = 25.0
+shader_parameter/initial_linear_velocity_max = 50.0
 shader_parameter/directional_velocity_min = 1.0
 shader_parameter/directional_velocity_max = 1.0
 shader_parameter/angular_velocity_min = 0.0
@@ -566,8 +568,8 @@ shader_parameter/damping_min = 0.0
 shader_parameter/damping_max = 0.0
 shader_parameter/initial_angle_min = 0.0
 shader_parameter/initial_angle_max = 0.0
-shader_parameter/scale_min = 1.0
-shader_parameter/scale_max = 1.0
+shader_parameter/scale_min = 2.0
+shader_parameter/scale_max = 4.0
 shader_parameter/hue_variation_min = 0.0
 shader_parameter/hue_variation_max = 0.0
 shader_parameter/anim_speed_min = 0.0
@@ -656,7 +658,7 @@ curve = SubResource("Curve_wfbeq")
 process_mode = 3
 layer = 5
 script = ExtResource("1_04xxe")
-loading_stages_colors = Array[Color]([Color(0.148438, 0.148438, 0.148438, 1), Color(0.609375, 0.0693353, 0, 1), Color(1, 0.462068, 0, 1), Color(1, 0.601418, 0, 1), Color(0.890625, 0.748125, 0, 1), Color(0.660461, 0.90625, 0, 1), Color(0.0351332, 0.902344, 0.642281, 1), Color(0.16551, 0.578391, 0.875, 1), Color(0.84375, 0.84375, 0.84375, 1)])
+loading_stages_colors = Array[Color]([Color(1, 0.98895144, 0.99723786, 1), Color(0.104388505, 0.60073847, 0.8745098, 1), Color(0.19217147, 0.90588236, 0.5445171, 1), Color(1, 0.75032306, 0.17018157, 1), Color(0.9019608, 0.2549896, 0.112839505, 1)])
 metadata/_edit_vertical_guides_ = [576.0]
 metadata/_edit_horizontal_guides_ = [320.0]
 
@@ -680,18 +682,12 @@ positional_shadow_atlas_size = 512
 size = Vector2i(160, 90)
 render_target_update_mode = 4
 
-[node name="Background" type="ColorRect" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Background2" type="ColorRect" parent="."]
 color = Color(0, 0, 0, 0.95)
 
 [node name="AnimationSubViewportContainer" type="SubViewportContainer" parent="."]
-visible = false
-modulate = Color(1, 1, 1, 0.980392)
-texture_filter = 4
+modulate = Color(1, 1, 1, 0.95000005)
+texture_filter = 2
 material = SubResource("ShaderMaterial_ywmkb")
 anchors_preset = 15
 anchor_right = 1.0
@@ -699,34 +695,51 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
-stretch_shrink = 3
+stretch_shrink = 2
+
+[node name="Background" type="ColorRect" parent="AnimationSubViewportContainer"]
+visible = false
+layout_mode = 2
+color = Color(0, 0, 0, 0.95)
 
 [node name="AnimationSubViewport" type="SubViewport" parent="AnimationSubViewportContainer"]
 unique_name_in_owner = true
-disable_3d = true
 own_world_3d = true
 world_3d = SubResource("World3D_ybijp")
+transparent_bg = true
 handle_input_locally = false
-msaa_2d = 1
+use_taa = true
+use_debanding = true
 use_hdr_2d = true
+scaling_3d_mode = 2
+scaling_3d_scale = 0.5
+fsr_sharpness = 2.0
+vrs_update_mode = 2
 gui_disable_input = true
-size = Vector2i(384, 216)
+positional_shadow_atlas_size = 0
+positional_shadow_atlas_quad_0 = 0
+positional_shadow_atlas_quad_1 = 0
+positional_shadow_atlas_quad_2 = 0
+positional_shadow_atlas_quad_3 = 0
+oversampling = false
+size = Vector2i(576, 324)
 render_target_clear_mode = 1
-render_target_update_mode = 0
+render_target_update_mode = 4
 
 [node name="ProgressBar" type="ProgressBar" parent="AnimationSubViewportContainer/AnimationSubViewport"]
 unique_name_in_owner = true
 modulate = Color(1, 0.6, 0, 1)
 self_modulate = Color(1, 1, 1, 0.6)
 material = SubResource("CanvasItemMaterial_lw0dq")
-anchors_preset = 12
-anchor_top = 1.0
+custom_minimum_size = Vector2(64, 0)
+anchors_preset = -1
+anchor_top = 0.753
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 95.635
-offset_top = -60.15
-offset_right = -80.365
-offset_bottom = -48.15
+anchor_bottom = 0.79
+offset_left = 128.0
+offset_top = 0.055999756
+offset_right = -128.0
+offset_bottom = -15.920013
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset = Vector2(200, 6)
@@ -735,7 +748,6 @@ theme_override_styles/background = SubResource("StyleBoxFlat_lw0dq")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ybijp")
 max_value = 1.0
 step = 0.0
-value = 1.0
 show_percentage = false
 
 [node name="Control" type="Control" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar"]
@@ -754,11 +766,11 @@ grow_vertical = 0
 
 [node name="Particles" type="GPUParticles2D" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar/Control"]
 unique_name_in_owner = true
-modulate = Color(2, 2, 2, 1)
-amount = 150
+modulate = Color(2.0002677, 2.0002677, 2.0002677, 1)
+amount = 500
 texture = SubResource("GradientTexture2D_ywmkb")
 lifetime = 12.0
-randomness = 0.95
+randomness = 0.5
 visibility_rect = Rect2(-480, -100, 960, 200)
 local_coords = true
 trail_enabled = true
@@ -768,7 +780,6 @@ process_material = SubResource("ShaderMaterial_tgggu")
 unique_name_in_owner = true
 visible = false
 position = Vector2(569, 578)
-emitting = false
 amount = 1500
 texture = SubResource("GradientTexture2D_ywmkb")
 lifetime = 4.0
@@ -781,6 +792,7 @@ trail_section_subdivisions = 3
 process_material = SubResource("ParticleProcessMaterial_d4wuj")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+visible = false
 modulate = Color(1, 1, 1, 0.497)
 anchors_preset = 10
 anchor_right = 1.0
@@ -799,7 +811,7 @@ copy_mode = 2
 material = ExtResource("2_lw0dq")
 instance_shader_parameters/MIP = 1.5
 instance_shader_parameters/distortion_amount = Vector2(0.02, 0.04)
-instance_shader_parameters/time_scale = 1.0
+instance_shader_parameters/time_scale = 0.25
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -811,11 +823,12 @@ texture = SubResource("CurveTexture_fk37u")
 copy_mode = 2
 
 [node name="WarpedGlowEffect2" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+self_modulate = Color(1, 1, 1, 0.55200005)
 material = ExtResource("2_lw0dq")
 instance_shader_parameters/MIP = 2.5
 instance_shader_parameters/distortion_amount = Vector2(0.02, 0.03)
 instance_shader_parameters/time_offset = 1.6
-instance_shader_parameters/time_scale = 1.0
+instance_shader_parameters/time_scale = 0.32
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -824,9 +837,11 @@ grow_vertical = 2
 texture = SubResource("CurveTexture_fk37u")
 
 [node name="BackBufferCopy3" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport"]
-copy_mode = 2
+visible = false
+copy_mode = 0
 
 [node name="WarpedGlowEffect3" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+visible = false
 material = ExtResource("2_lw0dq")
 instance_shader_parameters/MIP = 4.5
 instance_shader_parameters/distortion_amount = Vector2(0.04, 0.07)
@@ -840,9 +855,11 @@ grow_vertical = 2
 texture = SubResource("CurveTexture_fk37u")
 
 [node name="BackBufferCopy4" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport"]
-copy_mode = 2
+visible = false
+copy_mode = 0
 
 [node name="WarpedGlowEffect4" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+visible = false
 self_modulate = Color(1, 1, 1, 0.105882)
 material = ExtResource("2_lw0dq")
 instance_shader_parameters/MIP = 6.0
@@ -877,7 +894,6 @@ theme_override_styles/background = SubResource("StyleBoxFlat_lw0dq")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ybijp")
 max_value = 1.0
 step = 0.0
-value = 1.0
 show_percentage = false
 
 [node name="LoadingLabel" type="RichTextLabel" parent="."]
@@ -904,8 +920,8 @@ anchor_right = 1.0
 anchor_bottom = 0.395
 offset_bottom = 2.03999
 grow_horizontal = 2
-theme_override_font_sizes/bold_italics_font_size = 24
 theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/bold_italics_font_size = 24
 bbcode_enabled = true
 text = "map name here"
 fit_content = true
@@ -944,13 +960,13 @@ grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("4_ywmkb")
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_constants/outline_size = 0
 theme_override_constants/shadow_outline_size = 0
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
 theme_override_font_sizes/bold_italics_font_size = 12
 theme_override_font_sizes/italics_font_size = 12
 theme_override_font_sizes/mono_font_size = 12
-theme_override_font_sizes/normal_font_size = 12
-theme_override_font_sizes/bold_font_size = 12
 bbcode_enabled = true
 text = "very verbose progress text here"
 fit_content = true

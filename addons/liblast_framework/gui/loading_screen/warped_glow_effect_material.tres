@@ -14,12 +14,12 @@ fractal_weighted_strength = 0.35
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gdvky"]
 width = 256
 height = 128
+noise = SubResource("FastNoiseLite_yckfs")
+seamless = true
 invert = true
 in_3d_space = true
-seamless = true
 seamless_blend_skirt = 0.206
 bump_strength = 1.0
-noise = SubResource("FastNoiseLite_yckfs")
 
 [sub_resource type="Gradient" id="Gradient_d4wuj"]
 interpolation_mode = 2
