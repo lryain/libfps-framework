@@ -58,8 +58,14 @@ func _init():
 	self.root_dir.add(other)
 	self.root_dir.add(runtime)
 	self.root_dir.add(debug)
-
-	var display_name = CVar.new(&"display_name", "player")
+	
+	# attempt to get user's name form the OS
+	var username: String = OS.get_environment("USER")
+	if not username:
+		username = OS.get_environment("USERNAME")
+	if not username: # fallback
+		username = "player"
+	var display_name = CVar.new(&"display_name", username)
 
 	user.add(display_name)
 
