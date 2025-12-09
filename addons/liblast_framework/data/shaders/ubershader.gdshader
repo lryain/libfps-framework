@@ -1,13 +1,17 @@
+// Liblast Ubershader created by unfa.
+// Thanks to Yo Soy Freeman for bringing me a lot of inspiration and helping prototype this thing.
+
 shader_type spatial;
 render_mode blend_mix, cull_back, diffuse_burley, specular_schlick_ggx, alpha_to_coverage_and_one;
 
 group_uniforms BaseMaterial.Textures;
-uniform int texture_base_uv_channel : hint_range(0,5) = 0;
+uniform lowp int texture_base_uv_channel : hint_range(0,5) = 0;
 uniform lowp vec2 texture_base_uv_scale = vec2(1.0, 1.0);
 uniform lowp vec2 texture_base_uv_offset = vec2(0.0, 0.0);
 uniform lowp sampler2D texture_base_rgba : source_color,	hint_default_white, filter_linear_mipmap,				repeat_enable;
-uniform lowp sampler2D texture_base_ormd : 				hint_default_white, filter_linear_mipmap,				repeat_enable;
-uniform lowp sampler2D texture_base_cxhy : 				hint_default_white, filter_linear_mipmap_anisotropic,	repeat_enable; // turns out using anisotropic sampling for just this one map gives a big visual improvement
+uniform lowp sampler2D texture_base_ormd : 					hint_default_white, filter_linear_mipmap,				repeat_enable;
+// using anisotropic sampling for just the CXHY map gives a big visual improvement
+uniform mediump sampler2D texture_base_cxhy : 				hint_default_white, filter_linear_mipmap_anisotropic,	repeat_enable;
 group_uniforms;
 
 group_uniforms BaseMaterial.Parameters;
@@ -29,28 +33,24 @@ uniform lowp float occlusion_max : hint_range(0.0, 1.0) = 1.0;
 
 uniform lowp float emission_energy_max : hint_range(0.0, 16.0) = 0.0;
 uniform lowp float emission_energy_min : hint_range(0.0, 16.0) = 0.0;
-//uniform sampler2D texture_albedo : source_color,filter_linear_mipmap,repeat_enable;
-//uniform float point_size : hint_range(0,128) = 1.0;
-//uniform sampler2D texture_orm : hint_roughness_g,filter_linear_mipmap,repeat_enable;
-//uniform sampler2D texture_normal : hint_roughness_normal,filter_linear_mipmap,repeat_enable;
+
 uniform lowp float height_scale : hint_range(-16,16) = 1.0;
 uniform lowp float height_offset : hint_range(-1,1) = 0.0;
 uniform lowp float normal_scale : hint_range(-16,16) = 1.0;
-//uniform sampler2D texture_heightmap : hint_default_black,filter_linear_mipmap,repeat_enable;
 group_uniforms;
 
 group_uniforms EdgeEffects;
+// this is used for fake bevels and various "geometric" detail provided by a hybrid hotspot atlas
+// texture in CXOY channel layout (Curvature, Normal X, Occlusion, Normal Y)
 uniform bool edge_effects = false;
-uniform lowp float edge_effects_height_scale : hint_range(-16.0, 16.0, 0.001) = 1.0;
-uniform lowp sampler2D texture_edge_effects_cxhy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform int texture_edge_effects_uv_channel : hint_range(0,5) = 2;
-//uniform int edge_effects_uv_channel : hint_range(1, 6, 1);
+uniform mediump sampler2D texture_edge_effects_cxoy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
+uniform lowp int texture_edge_effects_uv_channel : hint_range(0,5) = 2;
 group_uniforms;
 
 group_uniforms ProceduralMasks;
 group_uniforms ProceduralMasks.Textures;
 uniform lowp sampler2D texture_effect_masks : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform int texture_effect_masks_uv_channel : hint_range(0,5) = 0;
+uniform lowp int texture_effect_masks_uv_channel : hint_range(0,5) = 0;
 uniform lowp float texture_effect_masks_uv_scale : hint_range(0.01, 8.0) = 1.0;
 uniform lowp vec2 texture_effect_masks_uv_offset = vec2(0.0, 0.0);
 
@@ -58,8 +58,8 @@ group_uniforms ProceduralMasks.WorldNoise;
 uniform bool world_noise_enabled = true;
 instance uniform bool world_noise_dynamic_object = false; // enable for models that are supposed to move around
 global uniform lowp sampler3D world_noise : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
-instance uniform vec3 texture_world_noise_uvw_scale = vec3(0.1);
-instance uniform vec3 texture_world_noise_uvw_offset = vec3(0.0);
+instance uniform lowp vec3 texture_world_noise_uvw_scale = vec3(0.1);
+instance uniform lowp vec3 texture_world_noise_uvw_offset = vec3(0.0);
 group_uniforms ProceduralEffects.EdgeWear;
 group_uniforms ProceduralEffects.EdgeWearMask;
 uniform lowp float edge_wear_mask_power : hint_range(0.0, 4.0) = 1.0;
@@ -74,14 +74,13 @@ uniform lowp int edge_wear_mask_world_noise_channel : hint_range(0,2,1) = 0;
 group_uniforms ProceduralEffects.EdgeWearParameters;
 uniform lowp float edge_wear_roughness_amount : hint_range(-2.0, 2.0) = 0.5;
 uniform lowp float edge_wear_metallic_amount : hint_range(-2.0, 2.0) = 0.0;
-
 group_uniforms;
 
 group_uniforms UdimVariants;
 uniform bool udim_variants = false;
-uniform int  udim_variants_active : hint_range(0,4) = 0;
-uniform int udim_variants_uv_channel : hint_range(0,5) = 1;
-uniform ivec2 udim_variants_direction = ivec2(1,0);
+uniform lowp int  udim_variants_active : hint_range(0,4) = 0;
+uniform lowp int udim_variants_uv_channel : hint_range(0,5) = 1;
+uniform lowp ivec2 udim_variants_direction = ivec2(1,0);
 
 group_uniforms UdimVariants.Variant1;
 uniform lowp vec3  	  udim_variant_1_base_color_override : source_color = vec3(1.0);
@@ -110,12 +109,12 @@ group_uniforms;
 
 group_uniforms OverlayLayers;
 uniform bool overlay_layers = false;
-uniform int  overlay_layers_active : hint_range(0,3) = 0;
+uniform lowp int  overlay_layers_active : hint_range(0,3) = 0;
 
 group_uniforms OverlayLayers.Layer1;
 uniform lowp sampler2D overlay_layer_1_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_1_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform int			  overlay_layer_1_uv_channel : hint_range(0,5) = 2;
+uniform lowp int			  overlay_layer_1_uv_channel : hint_range(0,5) = 2;
 uniform lowp float	  overlay_layer_1_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_1_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3	  overlay_layer_1_tint : source_color = vec3(1.0);
@@ -123,14 +122,14 @@ uniform lowp float	  overlay_layer_1_roughness_power : hint_range(0,4) = 1.0;
 uniform lowp float	  overlay_layer_1_metallic_override : hint_range(0,1) = 1.0;
 uniform lowp float	  overlay_layer_1_normal_map_strength_override : hint_range(0,4) = 1.0;
 uniform bool		  overlay_layer_1_vertex_color_mask = false;
-uniform int			  overlay_layer_1_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int			  overlay_layer_1_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float	  overlay_layer_1_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
 
 group_uniforms;
 group_uniforms OverlayLayers.Layer2;
 uniform lowp sampler2D overlay_layer_2_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_2_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform int			  overlay_layer_2_uv_channel : hint_range(0,5) = 3;
+uniform lowp int			  overlay_layer_2_uv_channel : hint_range(0,5) = 3;
 uniform lowp float	  overlay_layer_2_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_2_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3  	  overlay_layer_2_tint : source_color = vec3(1.0);
@@ -138,14 +137,14 @@ uniform lowp float	  overlay_layer_2_roughness_power : hint_range(0,4) = 1.0;
 uniform lowp float	  overlay_layer_2_metallic_override : hint_range(0,1) = 1.0;
 uniform bool		  overlay_layer_2_is_eraser = false;
 uniform bool		  overlay_layer_2_vertex_color_mask = false;
-uniform int			  overlay_layer_2_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int			  overlay_layer_2_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float	  overlay_layer_2_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
-//uniform lowp float overlay_layer_2_normal_map_strength_override : hint_range(0,4) = 1.0;
+
 group_uniforms;
 group_uniforms OverlayLayers.Layer3;
 uniform lowp sampler2D overlay_layer_3_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_3_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform int			  overlay_layer_3_uv_channel : hint_range(0,5) = 4;
+uniform lowp int			  overlay_layer_3_uv_channel : hint_range(0,5) = 4;
 uniform lowp float	  overlay_layer_3_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_3_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3  	  overlay_layer_3_tint : source_color = vec3(1.0);
@@ -153,14 +152,14 @@ uniform lowp float	  overlay_layer_3_roughness_power : hint_range(0,4) = 1.0;
 uniform lowp float	  overlay_layer_3_metallic_override : hint_range(0,1) = 1.0;
 uniform bool		  overlay_layer_3_is_eraser = false;
 uniform bool		  overlay_layer_3_vertex_color_mask = false;
-uniform int			  overlay_layer_3_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int			  overlay_layer_3_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float	  overlay_layer_3_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
-//uniform lowp float overlay_layer_3_normal_map_strength_override : hint_range(0,4) = 1.0;
+
 group_uniforms;
 group_uniforms OverlayLayers.Layer4;
 uniform lowp sampler2D overlay_layer_4_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_4_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform int			  overlay_layer_4_uv_channel : hint_range(0,5) = 5;
+uniform lowp int			  overlay_layer_4_uv_channel : hint_range(0,5) = 5;
 uniform lowp float	  overlay_layer_4_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_4_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3	  overlay_layer_4_tint : source_color = vec3(1.0);
@@ -168,59 +167,47 @@ uniform lowp float	  overlay_layer_4_roughness_power : hint_range(0,4) = 1.0;
 uniform lowp float	  overlay_layer_4_metallic_override : hint_range(0,1) = 1.0;
 uniform bool		  overlay_layer_4_is_eraser = false;
 uniform bool		  overlay_layer_4_vertex_color_mask = false;
-uniform int			  overlay_layer_4_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int			  overlay_layer_4_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float    overlay_layer_4_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
-//uniform lowp float overlay_layer_4_normal_map_strength_override : hint_range(0,4) = 1.0;
 group_uniforms;
-
-//group_uniforms ShapeDecals.Textures;
-//uniform bool shape_decals = false;
-//uniform sampler2D texture_shape_decals_cxhy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-//uniform int texture_shape_decals_uv_channel : hint_range(0,3) = 3;
-//uniform float shape_decals_height_scale : hint_range(-16.0, 16.0, 0.001) = 1.0;
 
 group_uniforms HeightMapping;
 uniform bool height_mapping = false;
 uniform bool deep_parallax = false;
 
-//uniform float heightmap_scale : hint_range(-16.0, 16.0, 0.001) = 5.0;
-uniform int heightmap_min_layers : hint_range(1, 64) = 8;
-uniform int heightmap_max_layers : hint_range(1, 64) = 32;
-uniform ivec2 heightmap_flip = ivec2(1,1);
+uniform lowp int heightmap_min_layers : hint_range(1, 64) = 8;
+uniform lowp int heightmap_max_layers : hint_range(1, 64) = 32;
+uniform lowp ivec2 heightmap_flip = ivec2(1,1);
 group_uniforms;
 
 group_uniforms LevelOfDetail_EXPERIMENTAL;
-uniform float lod_min = 0.0;
-uniform float lod_max = 10.0;
-uniform float lod_bias = 0.0;
-instance uniform float lod : hint_range(0.0, 10.0, 0.0125) = 0.0;
+uniform lowp float lod_min = 0.0;
+uniform lowp float lod_max = 10.0;
+uniform lowp float lod_bias = 0.0;
+instance uniform lowp float lod : hint_range(0.0, 10.0, 0.0125) = 0.0;
 group_uniforms;
 
 group_uniforms Debug;
 uniform bool debug_enabled = false;
 uniform bool debug_vertex_colors = false;
-uniform int debug_vertex_color_channel : hint_range(-1,3) = -1;
+uniform lowp int debug_vertex_color_channel : hint_range(-1,3) = -1;
 uniform bool debug_uv = false;
-uniform int debug_uv_channel : hint_range(0,4) = 0;
+uniform lowp int debug_uv_channel : hint_range(0,4) = 0;
 uniform bool debug_world_noise = false;
-uniform int debug_world_noise_channel : hint_range(-1,2) = -1;
+uniform lowp int debug_world_noise_channel : hint_range(-1,2) = -1;
 uniform bool debug_edge_mask = false;
 uniform bool debug_wear_mask = false;
 uniform bool debug_dirt_mask = false;
 uniform bool debug_dust_mask = false;
-
-
-//uniform int debug_custom_attribute : hint_range(-1,3) = -1;
 group_uniforms;
 
-
-varying lowp vec2 UV3;
-varying lowp vec2 UV4;
-varying lowp vec2 UV5;
-varying lowp vec2 UV6;
-varying lowp vec4 C2;
-varying lowp vec4 C3;
-varying lowp vec4 IC;
+varying mediump vec2 UV3;
+varying mediump vec2 UV4;
+varying mediump vec2 UV5;
+varying mediump vec2 UV6;
+varying mediump vec4 C2;
+varying mediump vec4 C3;
+varying mediump vec4 IC;
 
 
 void vertex() {
@@ -228,7 +215,7 @@ void vertex() {
 	UV4 = CUSTOM0.zw;
 	UV5 = CUSTOM1.xy;
 	UV6 = CUSTOM1.zw;
-	//C1 = CUSTOM1;
+
 	C2 = CUSTOM2;
 	C3 = CUSTOM3;
 	IC = INSTANCE_CUSTOM;
@@ -237,14 +224,6 @@ void vertex() {
 
 // taken from Normal Blend node in Material Maker 1.3 by RodZilla
 vec3 normal_map_blend(vec3 n1, vec3 n2, float opacity) {
-	//n1.z = 1.0 - n1.z; // inverting z channel before calculations
-	//n2.z = 1.0 - n2.z; // inverting z channel before calculations
-	//vec3 t = n1*vec3( 2,  2, 2) + vec3(-1, -1,  0);
-	//vec3 u = n2*vec3(-2, -2, 2) + vec3( 1,  1, -1);
-	//vec3 r = mix(n2 * 2.0 - 1.0, t * dot(t, u) / t.z - u, opacity);
-	//r.z = r.z * -1.0; // inverting z channel after calculations
-	//return r * 0.5 + 0.5;
-
 	vec3 nor = n2 - vec3(0.5);
 	nor += (n1 - vec3(0.5) * vec3(opacity));
 
@@ -252,32 +231,8 @@ vec3 normal_map_blend(vec3 n1, vec3 n2, float opacity) {
 }
 
 
-float sample_height_textures(vec2 uv) {
-	//vec4 sample_shape_decals_cxhy;
-	//float shape_decals_factor;
-//
-	//if (shape_decals) {
-	 //sample_shape_decals_cxhy = texture(texture_shape_decals_cxhy, uv);
-	//}
-
-	//vec4 sample_edge_effects_cxhy;
-	//float edge_effects_factor;
-	//if (edge_effects) {
-		//sample_edge_effects_cxhy = texture(texture_edge_effects_cxhy, uv);
-	//}
-
+float sample_height_texture(vec2 uv) {
 	float height = texture(texture_base_cxhy, uv)[2];
-
-	//if (shape_decals) { // this implementation does not branch on a per-fragment basis, only on a per instance one
-		//shape_decals_factor = float(sample_shape_decals_cxhy[2] < 0.99);
-		//height = height - (sample_shape_decals_cxhy[2] * shape_decals_height_scale) * shape_decals_factor;
-	//}
-//
-	//if (edge_effects) { // this implementation does not branch on a per-fragment basis, only on a per instance one
-		//edge_effects_factor = float(sample_edge_effects_cxhy[2] < 0.99);
-		//height = height - (sample_edge_effects_cxhy[2] * edge_effects_height_scale) * edge_effects_factor;
-	//}
-
 	return height;
 }
 
@@ -290,11 +245,11 @@ float remap(float x, float min_, float max_) {
 
 void fragment() {
 	vec3 debug; // debug view sink
-	float debug_gamma = 2.4; // corrective function
+	float debug_gamma = 2.4; // crudely convert linear color to sRGB
 	mediump vec2 uvs[6];
 
 	uvs[0] = UV;
-	uvs[1] = UV2; // WARNING - used for lightmaps!
+	uvs[1] = UV2; // WARNING - for static geometry UV2 is used for lightmaps by Godot!
 	uvs[2] = UV3;
 	uvs[3] = UV4;
 	uvs[4] = UV5;
@@ -307,46 +262,33 @@ void fragment() {
 		if (deep_parallax) { // Height Deep Parallax Enabled
 			float num_layers = mix(float(heightmap_max_layers), float(heightmap_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));
 			float layer_depth = 1.0 / num_layers;
-			//float current_layer_depth = 0.0;
 			vec2 p = view_dir.xy * height_scale * 0.01;
 			vec2 delta = p / num_layers;
 			vec2 ofs = base_uv;
 
-			//float height = 0.0;
-			//height += texture(texture_base_cxhy, ofs)[2];
-			//if (shape_decals) {
-				//height += 1.0 - texture(texture_shape_decals_cxhy, ofs)[2];
-			//}
-
-			float depth = 1.0 - sample_height_textures(ofs);
+			float depth = 1.0 - sample_height_texture(ofs);
 
 			float current_depth = 0.0;
 			while (current_depth < depth) {
 				ofs -= delta;
-				//height = 0.0;
-				//height += texture(texture_base_cxhy, ofs)[2];
-				//if (shape_decals) {
-					//height += 1.0 - texture(texture_shape_decals_cxhy, ofs)[2] * 5.0;
-				//}
-				depth = 1.0 - sample_height_textures(ofs);
+				depth = 1.0 - sample_height_texture(ofs);
 
 				current_depth += layer_depth;
 			}
 			vec2 prev_ofs = ofs + delta;
 			float after_depth = depth - current_depth;
-			float before_depth = (1.0 - sample_height_textures(prev_ofs)) - current_depth + layer_depth;
+			float before_depth = (1.0 - sample_height_texture(prev_ofs)) - current_depth + layer_depth;
 
 			float weight = after_depth / (after_depth - before_depth);
 			ofs = mix(ofs, prev_ofs, weight);
 			base_uv = ofs;
 		} else { // Height Deep Parallax: Disabled
 			vec3 view_dir = normalize(normalize(-VERTEX + EYE_OFFSET) * mat3(TANGENT * float(heightmap_flip.x), -BINORMAL * float(heightmap_flip.y), NORMAL));
-			float depth = 1.0 - sample_height_textures(base_uv);
+			float depth = 1.0 - sample_height_texture(base_uv);
 			vec2 ofs = base_uv - view_dir.xy * depth * height_scale * 0.01;
 			base_uv = ofs;
 		}
 	}
-
 
 	// sample all base material textures
 	lowp vec4 sample_rgba = texture(texture_base_rgba, base_uv);
@@ -361,17 +303,10 @@ void fragment() {
 
 	lowp vec4 sample_world_noise;
 
-	//vec4 sample_shape_decals_cxhy; // conditionally sample
-	//if (shape_decals) {
-		//sample_shape_decals_cxhy = texture(texture_shape_decals_cxhy, uvs[texture_shape_decals_uv_channel]);
-	//}
-
-	lowp vec4 sample_edge_effects_cxhy; // conditionally sample
+	lowp vec4 sample_edge_effects_cxoy;
 	if (edge_effects) {
-		sample_edge_effects_cxhy = texture(texture_edge_effects_cxhy, uvs[texture_edge_effects_uv_channel]);
+		sample_edge_effects_cxoy = texture(texture_edge_effects_cxoy, uvs[texture_edge_effects_uv_channel]);
 	}
-
-	//EMISSION = pow(sample_cxhy.rrr, vec3(2.4));
 
 
 	if (world_noise_enabled && lod < 9.0) {
@@ -384,7 +319,7 @@ void fragment() {
 			uvw = vec3(UV.x, UV.y, (UV.x + UV.y) * 0.005) * vec3(texture_base_uv_scale, 1.0) + texture_world_noise_uvw_offset;
 		}
 		//lowp float texture_world_noise_uvw_scale = 1.0;
-		// for testing - enabling this helps with balancing the noise to moddle grey
+		// for testing - enabling the line below helps with balancing the noise to middle grey
 		//uvw *= 100000.0;
 
 		/*
@@ -429,41 +364,17 @@ void fragment() {
 		sample_world_noise = vec4(0.5); // middle grey so the influence is neutral
 	}
 
-
 	// FINAL OUTPUTS
 
 	// BASE MATERIAL
 	ALBEDO = albedo.rgb * sample_rgba.rgb;
 
-	//ALPHA = -1.0;
-	/*
-	//#ifdef alpha_blend
-	if (alpha_blend == true) {
-		ALPHA = albedo.a * sample_rgba.a;
-	}
-	if (alpha_clip == true) {
-		ALPHA = albedo.a * sample_rgba.a;
-	}
-	//#endif
-	//}
-	if (alpha_hash == true) {
-		//ALPHA = albedo.a * sample_rgba.a * COLOR.a;
-		//ALPHA_SCISSOR_THRESHOLD = 0.0;
-		ALPHA_HASH_SCALE = 0.5;
-		//ALPHA_TEXTURE_COORDINATE = vec2(0);
-		//ALPHA_ANTIALIASING_EDGE = 0.5;
-	}
-	*/
-	//#ifdef alpha_clip
 	if (alpha_clip) {
 		ALPHA = albedo.a * sample_rgba.a;
-		ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold;// setting this value enabled alpha clip
-
-		//ALPHA_ANTIALIASING_EDGE = 0.12;
-		//ALPHA_HASH_SCALE = 1.0;
+		ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold; // setting this value enablea alpha clip
 
 	}
-	//#endif
+
 	//EMISSION = ALBEDO * vec3(sample_ormd[3]);
 
 	// very rough attempt at testing the vertex color masks
@@ -474,7 +385,6 @@ void fragment() {
 
 	lowp vec3 normal_map;
 	lowp vec3 nor_base = vec3(1.0 - sample_cxhy[1], sample_cxhy[3], 1.0);
-	//vec3 nor_base = vec3(0.5, 0.5, 1.0);.
 
 	normal_map = nor_base;
 
@@ -538,26 +448,16 @@ void fragment() {
 
 	lowp float CURVATURE = sample_cxhy[0] * 2.0 - 1.0; // negative is cavity, positive is edge
 
-	//if (shape_decals) {
-		//CURVATURE += sample_shape_decals_cxhy[0] * 2.0 - 1.0;
-		//AO *= min(sample_shape_decals_cxhy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
-	//}
-
 	if (edge_effects) {
-		CURVATURE += sample_edge_effects_cxhy[0] * 2.0 - 1.0;
-		//aAO *= min(sample_edge_effects_cxhy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
+		CURVATURE += sample_edge_effects_cxoy[0] * 2.0 - 1.0;
+		//AO *= min(sample_edge_effects_cxoy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
 	}
 
 	// NORMAL MAP OVERLAY
 	lowp vec3 nor_overlay;
-
-	//if (shape_decals && false) {
-		//nor_overlay = vec3(1.0 - sample_shape_decals_cxhy[1], sample_shape_decals_cxhy[3], 1.0);
-		//normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
-	//}
 	lowp float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
 	if (edge_effects) {
-		nor_overlay = vec3(1.0 - sample_edge_effects_cxhy[1], sample_edge_effects_cxhy[3], 0.0);
+		nor_overlay = vec3(1.0 - sample_edge_effects_cxoy[1], sample_edge_effects_cxoy[3], 0.0);
 		nor_overlay = mix(normal_map, nor_overlay, ANGLE);
 		normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
 	}
@@ -571,7 +471,6 @@ void fragment() {
 	lowp float MASK_DIRT = 0.0;
 	lowp float MASK_DUST = 0.0;
 
-
 	// EDGE MASK
 	// base_material curvature
 	MASK_EDGE += clamp(0.0,1.0, (sample_cxhy[0] - 0.5) * 2.0);
@@ -582,9 +481,9 @@ void fragment() {
 	// vcolor AO
 	MASK_EDGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), edge_wear_mask_mesh_occlusion_power);
 
-	// bevel atlas curvature
+	// edge effects curvature
 	if (edge_effects) {
-		MASK_EDGE += pow(clamp(0.0, 1.0, sample_edge_effects_cxhy[0] * 2.0 - 1.0), edge_wear_mask_edge_effects_power);
+		MASK_EDGE += pow(clamp(0.0, 1.0, sample_edge_effects_cxoy[0] * 2.0 - 1.0), edge_wear_mask_edge_effects_power);
 	}
 
 	// scratches
@@ -603,10 +502,9 @@ void fragment() {
 	//preview = ALBEDO;
 	//use_preview = true;
 
-
 	// APPLYING OVERLAY LAYERS
 	if ( overlay_layers ){
-		// including "base layer" we're couinting 5, hence the size of the arrays
+		// including "base layer" we're counting 5, hence the size of the arrays
 		lowp vec4 sample_overlay_layers_rgba[4];
 		lowp vec4 sample_overlay_layers_ormd[4];
 
@@ -644,8 +542,6 @@ void fragment() {
 			ALBEDO = mix(ALBEDO, sample_overlay_layers_rgba[3].rgb * overlay_layer_4_tint, layer_4_alpha);
 		}
 	}
-
-
 
 	// APPLYING MASK-BASED EFFECTS
 
@@ -692,7 +588,6 @@ void fragment() {
 	}
 
 	// DIRT
-	//DIRT_MASK
 	if (debug_enabled) {
 		ALBEDO = vec3(0);
 		SPECULAR = 0.0;
@@ -707,8 +602,3 @@ void fragment() {
 		EMISSION = clamp(pow(debug, vec3(debug_gamma)), vec3(0), vec3(1));
 	}
 }
-
-//void light() {
-	// Called for every pixel for every light affecting the material.
-	// Uncomment to replace the default light processing function with this one.
-//}
