@@ -43,6 +43,8 @@ func _init():
 			"enables Screen Fade debug information overlay, 50% opacity and verbose logging")
 	var shared_time = CVar.new("shared_time", false, "controls the debug display for the Shared Time module",\
 			Variant.Type.TYPE_BOOL)
+	var game_state = CVar.new("game_state", false, "controls the debug display for Game's State display",\
+			Variant.Type.TYPE_BOOL)
 
 	debug.add(perf_mon)
 	debug.add(indicators)
@@ -50,6 +52,7 @@ func _init():
 	debug.add(render_mode)
 	debug.add(screen_fade)
 	debug.add(shared_time)
+	debug.add(game_state)
 
 	self.root_dir.add(core)
 	self.root_dir.add(user)
@@ -58,7 +61,7 @@ func _init():
 	self.root_dir.add(other)
 	self.root_dir.add(runtime)
 	self.root_dir.add(debug)
-	
+
 	# attempt to get user's name form the OS
 	var username: String = OS.get_environment("USER")
 	if not username:

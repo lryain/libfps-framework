@@ -45,7 +45,7 @@ var blank_color := Color.BLACK
 
 func _init() -> void:
 	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
-	
+
 	# on slower machines the default clear color gets shown between
 	# the splash screen and the initial ScreenFade, so to avoid a jarring
 	# change the two colors should be one and the same
@@ -53,7 +53,7 @@ func _init() -> void:
 	default_bg_color = RenderingServer.get_default_clear_color()
 	# ...then override it just for the framework's boot up sequence
 	RenderingServer.set_default_clear_color(blank_color)
-	
+
 	var lf_ver : String = "%d.%d.%d" % [
 		LF_VERSION.major,
 		LF_VERSION.minor,
@@ -128,7 +128,7 @@ func _init() -> void:
 		# restore the user-defined color
 		RenderingServer.set_default_clear_color(default_bg_color)
 		ScreenFade.fade_in(0.25, blank_color, func(): pass, "core fade IN after intro is over")
-		
+
 
 func spawn_intro_sequence() -> void:
 	var intro_sequence = ResourceLoader.load("res://addons/liblast_framework/gui/intro_sequence/intro_sequence.tscn").instantiate()

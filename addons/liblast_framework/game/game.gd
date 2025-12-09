@@ -28,7 +28,7 @@ var game_peer : GamePeer
 var game_config : GameConfig
 var game_state : GameState
 
-var local_character : Character #
+var local_character : Character
 
 ### SHARED TIME
 
@@ -53,7 +53,11 @@ static var _next_entity_id : int = 0
 
 var character_res_path: String = "res://addons/liblast_framework/entity/character/character.tscn"
 
-var debug: bool = true
+@onready var debug_cvr : CVarRef
+var debug: bool = true:
+	set(value):
+		debug = value
+		$Debug.visible = value
 
 
 static func enlist_entity(entity : Entity) -> int:
@@ -124,6 +128,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _ready():
+	debug_cvr = CVarRef.new("debug.game_state", null, false)
+	debug_cvr.link_property(self, &"debug")
+
 	game_state = GameState.new(self)
 
 	#characters_root = Node3D.new()

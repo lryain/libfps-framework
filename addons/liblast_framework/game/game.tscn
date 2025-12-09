@@ -20,7 +20,6 @@ _spawnable_scenes = PackedStringArray("uid://6a8agta4he3o")
 spawn_path = NodePath("../Characters")
 
 [node name="Debug" type="RichTextLabel" parent="."]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -34,6 +33,6 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.464)
 theme_override_fonts/mono_font = SubResource("SystemFont_vmniv")
 theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
-text = "debug text goes here lalala"
+text = "game state debug"
 
 [node name="MapLoader" parent="." instance=ExtResource("2_vmniv")]
