@@ -35,9 +35,7 @@ func _ready() -> void:
 	while not is_instance_valid(character):
 		await get_tree().process_frame
 		tries -= 1
-		if tries == 0:
-			push_warning("CharacetrFeet: can't get Character reference in 10 tries, what the heck?")
-			return
+		assert( tries > 0, "CharacetrFeet: can't get Character reference in 10 tries, what the heck?")
 
 	character.connect(&"jumped", play_jump.bind(0))
 	character.connect(&"landed", play_land)
