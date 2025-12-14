@@ -107,6 +107,12 @@ uniform lowp float	  udim_variant_4_metallic_override : hint_range(0,1) = 1.0;
 uniform lowp float	  udim_variant_4_normal_map_strength_override : hint_range(0,4) = 1.0;
 group_uniforms;
 
+group_uniforms InstanceVariantColorOverrides;
+instance uniform lowp vec4	  instance_udim_variant_1_base_color_override : source_color = vec4(0.0);
+instance uniform lowp vec4	  instance_udim_variant_2_base_color_override : source_color = vec4(0.0);
+instance uniform lowp vec4	  instance_udim_variant_3_base_color_override : source_color = vec4(0.0);
+instance uniform lowp vec4	  instance_udim_variant_4_base_color_override : source_color = vec4(0.0);
+
 group_uniforms OverlayLayers;
 uniform bool overlay_layers = false;
 uniform lowp int  overlay_layers_active : hint_range(0,3) = 0;
@@ -404,24 +410,38 @@ void fragment() {
 			udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
 		//if (udim_variants_active >= 0) {
 			udim_variants_base_color_override[1] = udim_variant_1_base_color_override;
+			if (instance_udim_variant_1_base_color_override.a > 0.0){
+				udim_variants_base_color_override[1] = mix(udim_variants_base_color_override[1], instance_udim_variant_1_base_color_override.rgb, instance_udim_variant_1_base_color_override.a);
+			}
 			udim_variants_roughness_power[1] = udim_variant_1_roughness_power;
 			udim_variants_metallic_override[1] = udim_variant_1_metallic_override;
 		 	udim_variants_normal_map_strength_override[1] = udim_variant_1_normal_map_strength_override;
 		//}
 		if (udim_variants_active >= 1) {
 			udim_variants_base_color_override[2] = udim_variant_2_base_color_override;
+			// if per-instance color override has alpha above 0, blend it with the material's default for that variant
+			if (instance_udim_variant_2_base_color_override.a > 0.0){
+				udim_variants_base_color_override[2] = mix(udim_variants_base_color_override[2], instance_udim_variant_2_base_color_override.rgb, instance_udim_variant_2_base_color_override.a);
+			}
 			udim_variants_roughness_power[2] = udim_variant_2_roughness_power;
 			udim_variants_metallic_override[2] = udim_variant_2_metallic_override;
 		 	udim_variants_normal_map_strength_override[2] = udim_variant_2_normal_map_strength_override;
 		}
 		if (udim_variants_active >= 2) {
 			udim_variants_base_color_override[3] = udim_variant_3_base_color_override;
+			// if per-instance color override has alpha above 0, blend it with the material's default for that variant
+			if (instance_udim_variant_3_base_color_override.a > 0.0){
+				udim_variants_base_color_override[3] = mix(udim_variants_base_color_override[3], instance_udim_variant_3_base_color_override.rgb, instance_udim_variant_3_base_color_override.a);
+			}
 			udim_variants_roughness_power[3] = udim_variant_3_roughness_power;
 			udim_variants_metallic_override[3] = udim_variant_3_metallic_override;
 			udim_variants_normal_map_strength_override[3] = udim_variant_3_normal_map_strength_override;
 		}
 		if (udim_variants_active >= 3) {
 			udim_variants_base_color_override[4] = udim_variant_4_base_color_override;
+			if (instance_udim_variant_4_base_color_override.a > 0.0){
+				udim_variants_base_color_override[4] = mix(udim_variants_base_color_override[4], instance_udim_variant_4_base_color_override.rgb, instance_udim_variant_4_base_color_override.a);
+			}
 			udim_variants_roughness_power[4] = udim_variant_4_roughness_power;
 			udim_variants_metallic_override[4] = udim_variant_4_metallic_override;
 			udim_variants_normal_map_strength_override[4] = udim_variant_4_normal_map_strength_override;

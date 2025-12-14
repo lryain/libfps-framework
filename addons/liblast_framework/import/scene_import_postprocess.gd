@@ -1,7 +1,7 @@
 @tool # Needed so it runs in editor.
 # Liblast scene post-import that enforces material library to imported scenes
 
-extends EditorScenePostImportPlugin
+extends EditorScenePostImport
 
 ## tile to live in seconds; don't save the library cache to disk more freqently than this
 const MATERIAL_LIB_CACHE_TTL = 3

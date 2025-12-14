@@ -1,15 +1,36 @@
-[gd_scene load_steps=5 format=3 uid="uid://bmeqba14dy7ye"]
+[gd_scene load_steps=8 format=3 uid="uid://bmeqba14dy7ye"]
 
 [ext_resource type="Script" uid="uid://wjp8d03s6gte" path="res://addons/liblast_framework/gui/character_setup/character_setup.gd" id="1_q3xje"]
-[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_1/bot01.gltf" id="2_2tkhh"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="2_2tkhh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5g1kt"]
+metallic = 1.0
+roughness = 0.16
 
 [sub_resource type="BoxMesh" id="BoxMesh_rt16p"]
-size = Vector3(25, 0.5, 25)
+material = SubResource("StandardMaterial3D_5g1kt")
+size = Vector3(256, 0.5, 256)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wqbfl"]
+sky_top_color = Color(0.45564356, 0.7284639, 0.8671875, 1)
+sky_horizon_color = Color(0.7651453, 0.7744198, 0.79296875, 1)
+ground_bottom_color = Color(0.2, 0.11971398, 0.0691039, 1)
+
+[sub_resource type="Sky" id="Sky_l7cim"]
+sky_material = SubResource("ProceduralSkyMaterial_wqbfl")
 
 [sub_resource type="Environment" id="Environment_7de27"]
-background_mode = 1
+background_mode = 2
+sky = SubResource("Sky_l7cim")
+ssr_enabled = true
+ssr_fade_in = 0.38236782
+fog_enabled = true
+fog_mode = 1
+fog_sun_scatter = 0.24
+fog_density = 1.0
+fog_depth_begin = 25.0
 
-[node name="CharacterSetupMenu" type="Control"]
+[node name="CharacterSetupMenu" type="Control" node_paths=PackedStringArray("anim", "body_mesh")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,6 +38,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q3xje")
+anim = NodePath("HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/AnimationPlayer")
+body_mesh = NodePath("HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/Rig/Skeleton3D/WorldModel")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -50,14 +73,18 @@ render_target_update_mode = 4
 
 [node name="Full" type="Camera3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.991689, 0.128657, 0, -0.128657, 0.991689, 0, 1.27711, 2.0005)
+transform = Transform3D(1, 0, 0, 0, 0.9729052, 0.23120445, 0, -0.23120445, 0.9729052, 0, 1.4488016, 2.0005)
 projection = 1
+current = true
 fov = 45.0
-size = 2.305
+size = 3.0
+near = 0.01
+far = 300.0
 
 [node name="Head" type="Camera3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
 unique_name_in_owner = true
 transform = Transform3D(0.864766, 0.0646083, -0.498001, 1.01845e-08, 0.991689, 0.128657, 0.502175, -0.111258, 0.857579, -0.351991, 1.7762, 0.583148)
+current = true
 fov = 45.0
 size = 0.5
 
@@ -70,6 +97,17 @@ spot_attenuation = -0.09
 unique_name_in_owner = true
 
 [node name="bot01" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World" instance=ExtResource("2_2tkhh")]
+
+[node name="Cube" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01" index="0"]
+transform = Transform3D(0.45980123, -0.07537188, -0.18138869, 0.11279094, 0.47932696, 0.086739935, 0.1608135, -0.12068427, 0.45779285, -1.1976773, 0.8314256, -0.3788307)
+visible = false
+
+[node name="WorldModel" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/Rig/Skeleton3D" index="0"]
+layers = 32
+instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(1, 0, 0, 1)
+instance_shader_parameters/instance_udim_variant_2_base_color_override = Color(0.12941177, 0, 1, 1)
+instance_shader_parameters/instance_udim_variant_3_base_color_override = Color(0, 1, 0, 1)
+instance_shader_parameters/instance_udim_variant_4_base_color_override = Color(1, 1, 1, 1)
 
 [node name="Floor" type="MeshInstance3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.252796, 0)
@@ -159,6 +197,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 item_count = 2
 popup/item_0/text = "Full View"
+popup/item_0/id = 0
 popup/item_1/text = "Helmet"
 popup/item_1/id = 1
 

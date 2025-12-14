@@ -1,4 +1,9 @@
 @tool
+## Libast Framework's material resource that defines not just apearance
+## but also physics, audio, impact response. Usa cases: concrete-type material
+## that defines footsteps, bullet hit decals, sounds and particle effects,
+## friction etc.
+
 class_name ExtendedMaterial
 extends ShaderMaterial
 
