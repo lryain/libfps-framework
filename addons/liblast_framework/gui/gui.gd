@@ -42,8 +42,7 @@ func leave_game(selection):
 
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		Commands.run_command(&"play",\
-				["res://addons/liblast_framework/data/maps/test_map.tscn"])
+		Commands.run_command(&"host", ["movement_park"])
 		mouse_captured = true;
 	elif selection == 1:
 		%Game.show()

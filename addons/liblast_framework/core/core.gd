@@ -169,7 +169,15 @@ func process_commandline_arguments():
 	var command_arg: String
 	var id: String
 
+	# for debug builds a standard set of debug CVars will be activated automatically
+	if OS.has_feature(&"debug"):
+		cvar_overrides["debug.performance_monitor"] = true
+		cvar_overrides["debug.indicators"] = true
+		#cvar_overrides["debug.light_checker"] = true
+
 	var last_cvar_override_idx: int
+
+
 
 	for arg in args:
 		match arg:
@@ -224,6 +232,7 @@ func process_commandline_arguments():
 				skip_intro_sequence = true
 			_:
 				pass
+
 
 	# HACK trying to avoid the changes to Window position and size be reverted by Godot...
 	await get_tree().process_frame

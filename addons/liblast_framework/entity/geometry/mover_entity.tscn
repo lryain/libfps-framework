@@ -44,7 +44,6 @@ shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_scale = 7.6e-07
 shader_parameter/edge_effects = false
-shader_parameter/edge_effects_height_scale = 1.0
 shader_parameter/texture_edge_effects_uv_channel = 2
 shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 1.0
@@ -167,6 +166,8 @@ audio_stop_stream = ExtResource("3_kcooh")
 audio_volume_db = -36
 debug = true
 
+[node name="DebugIndicator" parent="." instance=ExtResource("3_tawj1")]
+
 [node name="AudioLoop" type="AudioStreamPlayer3D" parent="."]
 attenuation_model = 2
 volume_db = -16.0
@@ -183,12 +184,9 @@ max_distance = 32.0
 attenuation_filter_cutoff_hz = 12000.0
 attenuation_filter_db = -12.0
 
-[node name="DebugIndicator2" parent="." instance=ExtResource("3_tawj1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0282, 0)
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 material_override = SubResource("ShaderMaterial_daim8")
-instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.0578277, 0.251414, -0.598684)
+instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.057827722, 0.25141403, -0.5986838)
 instance_shader_parameters/world_noise_dynamic_object = true
 mesh = SubResource("BoxMesh_y3jab")
 script = ExtResource("10_tl16j")
@@ -213,7 +211,5 @@ script = ExtResource("7_tl16j")
 target_entities = [NodePath("../..")]
 
 [node name="DebugIndicator" parent="Area3D/TriggerComponent" instance=ExtResource("3_tawj1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88739, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.887, 0)
 property_name = &"active"
-
-[node name="DebugIndicator" parent="." instance=ExtResource("3_tawj1")]

@@ -1,3 +1,4 @@
+@tool
 class_name DebugIndicator ## An entity Component that can visualize properties of entity that owns it
 extends Node3D
 
