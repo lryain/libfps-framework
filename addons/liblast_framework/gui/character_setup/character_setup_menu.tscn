@@ -98,17 +98,6 @@ unique_name_in_owner = true
 
 [node name="bot01" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World" instance=ExtResource("2_2tkhh")]
 
-[node name="Cube" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01" index="0"]
-transform = Transform3D(0.45980123, -0.07537188, -0.18138869, 0.11279094, 0.47932696, 0.086739935, 0.1608135, -0.12068427, 0.45779285, -1.1976773, 0.8314256, -0.3788307)
-visible = false
-
-[node name="WorldModel" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/Rig/Skeleton3D" index="0"]
-layers = 32
-instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(1, 0, 0, 1)
-instance_shader_parameters/instance_udim_variant_2_base_color_override = Color(0.12941177, 0, 1, 1)
-instance_shader_parameters/instance_udim_variant_3_base_color_override = Color(0, 1, 0, 1)
-instance_shader_parameters/instance_udim_variant_4_base_color_override = Color(1, 1, 1, 1)
-
 [node name="Floor" type="MeshInstance3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.252796, 0)
 mesh = SubResource("BoxMesh_rt16p")

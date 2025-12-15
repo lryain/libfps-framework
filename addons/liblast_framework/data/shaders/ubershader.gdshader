@@ -199,8 +199,18 @@ uniform bool debug_vertex_colors = false;
 uniform lowp int debug_vertex_color_channel : hint_range(-1,3) = -1;
 uniform bool debug_uv = false;
 uniform lowp int debug_uv_channel : hint_range(0,4) = 0;
+uniform bool debug_tangents = false;
+uniform bool debug_normal_map = false;
+uniform bool debug_normal_map_depth = false;
+uniform bool debug_normal = false;
 uniform bool debug_world_noise = false;
 uniform lowp int debug_world_noise_channel : hint_range(-1,2) = -1;
+uniform bool debug_base_color = false;
+uniform bool debug_metallic = false;
+uniform bool debug_roughness = false;
+uniform bool debug_ambient_occlusion = false;
+uniform bool debug_curvature = false;
+//uniform bool debug_height = false;
 uniform bool debug_edge_mask = false;
 uniform bool debug_wear_mask = false;
 uniform bool debug_dirt_mask = false;
@@ -473,13 +483,17 @@ void fragment() {
 		//AO *= min(sample_edge_effects_cxoy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
 	}
 
-	// NORMAL MAP OVERLAY
+	 //NORMAL MAP OVERLAY
 	lowp vec3 nor_overlay;
+	// Mesh Curvature as stored in Vertex Colors is remapped to a fece edge ANGLE
+	// This is used to modulate the strength of fake bevels.
+	// Otherwise edges joining in at non-right angles don't look seamless
 	lowp float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
 	if (edge_effects) {
-		nor_overlay = vec3(1.0 - sample_edge_effects_cxoy[1], sample_edge_effects_cxoy[3], 0.0);
-		nor_overlay = mix(normal_map, nor_overlay, ANGLE);
-		normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
+		// reconstruct overlay normal map from CXOY texture
+		nor_overlay = vec3(sample_edge_effects_cxoy[1], sample_edge_effects_cxoy[3], 0.5);
+		//nor_overlay = mix(normal_map, nor_overlay, ANGLE);
+		normal_map = nor_overlay;
 	}
 
 	NORMAL_MAP = normal_map;
@@ -589,6 +603,36 @@ void fragment() {
 		} else if (debug_uv) {
 			debug = vec3(uvs[debug_uv_channel], 0.0);
 		// ---
+		} else if (debug_tangents) {
+			debug = vec3(TANGENT);
+		// ---
+		} else if (debug_normal_map) {
+			debug = vec3(NORMAL_MAP);
+		// ---
+		} else if (debug_normal_map_depth) {
+			debug = vec3(NORMAL_MAP_DEPTH);
+		// ---
+		} else if (debug_normal) {
+			debug = vec3(NORMAL);
+		// ---
+		} else if (debug_base_color) {
+			debug = vec3(ALBEDO);
+		// ---
+		} else if (debug_metallic) {
+			debug = vec3(METALLIC);
+		// ---
+		} else if (debug_roughness) {
+			debug = vec3(ROUGHNESS);
+		// ---
+		} else if (debug_ambient_occlusion) {
+			debug = vec3(AO);
+		// ---
+		} else if (debug_curvature) {
+			debug = vec3((CURVATURE / 2.0) + 0.5);
+		// ---
+		//} else if (debug_height) {
+			//debug = vec3(HEIGHT);
+		//// ---
 		} else if (debug_edge_mask) {
 			debug = vec3(MASK_EDGE);
 		// ---

@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyjcl6scdkka2"]
+
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="1_ydu17"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_ya3h8"]
+rayleigh_coefficient = 1.74
+turbidity = 237.27
+ground_color = Color(0.09803922, 0.12156863, 0.08627451, 1)
+energy_multiplier = 12.0
+
+[sub_resource type="Sky" id="Sky_p5x7n"]
+sky_material = SubResource("PhysicalSkyMaterial_ya3h8")
+
+[sub_resource type="Environment" id="Environment_gx445"]
+background_mode = 2
+background_color = Color(0.26171875, 0.26171875, 0.26171875, 1)
+sky = SubResource("Sky_p5x7n")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+reflected_light_source = 2
+tonemap_mode = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m7krl"]
+albedo_color = Color(0.08203125, 0.08203125, 0.08203125, 1)
+metallic_specular = 0.16
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ucl3r"]
+material = SubResource("StandardMaterial3D_m7krl")
+size = Vector2(8, 8)
+
+[node name="SubViewport" type="Node3D"]
+editor_description = "This node has a signal attached that triggers and holds a specific animation on the character model."
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gx445")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, -0.104528464, 0, 0.104528464, 0.9945219, 0.021, 1.378, 0.686)
+projection = 1
+current = true
+size = 0.78
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9196425, 0.28193015, 0.27344686, -0.36447668, 0.35320243, 0.8616291, 0.14633717, -0.89205563, 0.42757693, 0.39526367, 0, -0.56030273)
+layers = 1048575
+directional_shadow_max_distance = 31.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.10986711, 1.0457321, 0, -2.0680723, -0.05555491, 0, 0, 0, 1.1222135, -7.1226006, 1.9362198, 0)
+layers = 1048575
+mesh = SubResource("PlaneMesh_ucl3r")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.10233293, -0.97402066, -0.40841165, -2.0680726, -0.05555492, -4.983629e-16, -0.039984375, 0.38057745, -1.0452573, 4.5792456, 1.9362198, -3.106143)
+layers = 1048575
+mesh = SubResource("PlaneMesh_ucl3r")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="."]
+layers = 1048575
+size = Vector3(64, 64, 64)
+box_projection = true
+enable_shadows = true
+cull_mask = 1048543
+
+[node name="bot01" parent="." instance=ExtResource("1_ydu17")]
+
+[connection signal="ready" from="." to="bot01/AnimationPlayer" method="play" binds= [&"stand_idle_act", 0.0, 0.0]]
+
+[editable path="bot01"]
