@@ -12,6 +12,8 @@ uniform lowp sampler2D texture_base_rgba : source_color,	hint_default_white, fil
 uniform lowp sampler2D texture_base_ormd : 					hint_default_white, filter_linear_mipmap,				repeat_enable;
 // using anisotropic sampling for just the CXHY map gives a big visual improvement
 uniform mediump sampler2D texture_base_cxhy : 				hint_default_white, filter_linear_mipmap_anisotropic,	repeat_enable;
+//uniform bool texture_base_use_single_map = false; // standard materials would use 3 textures (RGBA + ORMD + CXHY) but osme materials may use a single CXOY texture instead
+//uniform mediump sampler2D texture_base_cxoy : 				hint_default_white, filter_linear_mipmap_anisotropic,	repeat_enable;
 group_uniforms;
 
 group_uniforms BaseMaterial.Parameters;
@@ -199,10 +201,11 @@ uniform bool debug_vertex_colors = false;
 uniform lowp int debug_vertex_color_channel : hint_range(-1,3) = -1;
 uniform bool debug_uv = false;
 uniform lowp int debug_uv_channel : hint_range(0,4) = 0;
-uniform bool debug_tangents = false;
 uniform bool debug_normal_map = false;
 uniform bool debug_normal_map_depth = false;
 uniform bool debug_normal = false;
+uniform bool debug_tangent = false;
+uniform bool debug_binormal = false;
 uniform bool debug_world_noise = false;
 uniform lowp int debug_world_noise_channel : hint_range(-1,2) = -1;
 uniform bool debug_base_color = false;
@@ -308,9 +311,12 @@ void fragment() {
 
 	// sample all base material textures
 	lowp vec4 sample_rgba = texture(texture_base_rgba, base_uv);
+	//if (texture_base_use_single_map == true) {
+		//lowp vec4 sample_cxoy = texture(texture_base_cxoy, base_uv);
+	//} else {
 	lowp vec4 sample_ormd = texture(texture_base_ormd, base_uv);
-	mediump vec4 sample_cxhy = texture(texture_base_cxhy, base_uv);
-
+	lowp vec4 sample_cxhy = texture(texture_base_cxhy, base_uv);
+	//}
 	// select UV channel
 	lowp vec2 effect_masks_uv = (uvs[texture_effect_masks_uv_channel] + texture_effect_masks_uv_offset) * texture_effect_masks_uv_scale;
 
@@ -323,7 +329,6 @@ void fragment() {
 	if (edge_effects) {
 		sample_edge_effects_cxoy = texture(texture_edge_effects_cxoy, uvs[texture_edge_effects_uv_channel]);
 	}
-
 
 	if (world_noise_enabled && lod < 9.0) {
 		lowp vec3 uvw;
@@ -388,19 +393,25 @@ void fragment() {
 	if (alpha_clip) {
 		ALPHA = albedo.a * sample_rgba.a;
 		ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold; // setting this value enablea alpha clip
-
 	}
 
 	//EMISSION = ALBEDO * vec3(sample_ormd[3]);
 
-	// very rough attempt at testing the vertex color masks
-
+	// standard materials use rgba + ormd + cxhy maps
+	//if (texture_base_use_single_map == false ) {
 	METALLIC = remap(sample_ormd[2], metallic_min, metallic_max);
 	ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
-	AO = remap(sample_ormd[0] * COLOR.x, occlusion_min, occlusion_max);
 
-	lowp vec3 normal_map;
-	lowp vec3 nor_base = vec3(1.0 - sample_cxhy[1], sample_cxhy[3], 1.0);
+	AO = clamp(remap(sample_ormd[0] * pow(COLOR.g, 1.0 / 2.4), occlusion_min, occlusion_max), 0.0, 1.0);
+	//} else { // but some simpler materials can use only a CXOY map
+		//METALLIC = metallic_max;
+		//ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
+		//AO = remap(sample_ormd[0] * pow(COLOR.r, 1.0 / 2.4) * sample_edge_effects_cxoy[2], occlusion_min, occlusion_max);
+	//}
+
+	mediump vec3 normal_map;
+
+	lowp vec3 nor_base = vec3(sample_cxhy[1], sample_cxhy[3], 0.5);
 
 	normal_map = nor_base;
 
@@ -470,13 +481,16 @@ void fragment() {
 		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
 	}
 
-	//AO_LIGHT_AFFECT = 1.0;
+	AO_LIGHT_AFFECT = 1.0;
 	//ALBEDO = COLOR.rgb; //vec3(UV3, 1); //vec3(0.18);0.125
 	//ROUGHNESS = 0.5;
 	//METALLIC = 0.0;
-	//ALPHA_ANTIALIASING_EDGE
+	//ALPHA_ANTIALIASING_EDGE = 0.5;
 
 	lowp float CURVATURE = sample_cxhy[0] * 2.0 - 1.0; // negative is cavity, positive is edge
+
+	// VertexColor-encoded GEOMETRY Curvature
+	CURVATURE += pow(COLOR.b, 1.0) * 2.0 - 1.0;
 
 	if (edge_effects) {
 		CURVATURE += sample_edge_effects_cxoy[0] * 2.0 - 1.0;
@@ -491,12 +505,12 @@ void fragment() {
 	lowp float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
 	if (edge_effects) {
 		// reconstruct overlay normal map from CXOY texture
-		nor_overlay = vec3(sample_edge_effects_cxoy[1], sample_edge_effects_cxoy[3], 0.5);
+		nor_overlay = vec3(1.0 - sample_edge_effects_cxoy[1], sample_edge_effects_cxoy[3], 1.0);
 		//nor_overlay = mix(normal_map, nor_overlay, ANGLE);
 		normal_map = nor_overlay;
 	}
 
-	NORMAL_MAP = normal_map;
+	//NORMAL_MAP = nor_overlay;
 
 	//ROUGHNESS = clamp(ROUGHNESS - (CURVATURE),0,1);
 
@@ -603,8 +617,11 @@ void fragment() {
 		} else if (debug_uv) {
 			debug = vec3(uvs[debug_uv_channel], 0.0);
 		// ---
-		} else if (debug_tangents) {
+		} else if (debug_tangent) {
 			debug = vec3(TANGENT);
+		// ---
+		} else if (debug_binormal) {
+			debug = vec3(BINORMAL);
 		// ---
 		} else if (debug_normal_map) {
 			debug = vec3(NORMAL_MAP);
@@ -628,7 +645,7 @@ void fragment() {
 			debug = vec3(AO);
 		// ---
 		} else if (debug_curvature) {
-			debug = vec3((CURVATURE / 2.0) + 0.5);
+			debug = vec3(CURVATURE / 2.0);
 		// ---
 		//} else if (debug_height) {
 			//debug = vec3(HEIGHT);

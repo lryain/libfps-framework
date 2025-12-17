@@ -209,6 +209,8 @@ console_suggest={
 [rendering]
 
 anti_aliasing/quality/msaa_3d=2
+anti_aliasing/screen_space_roughness_limiter/amount=0.5
+anti_aliasing/screen_space_roughness_limiter/limit=0.15000000000000002
 occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_size=16384
 

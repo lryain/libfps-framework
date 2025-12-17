@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co44et8p3yppc"
-path.bptc="res://.godot/imported/hardsurface_atlas_01_cxoy.png-2529e405b78899c787f3c1ea243d79ec.bptc.ctex"
+uid="uid://bjbmjmoa8oeww"
+path.bptc="res://.godot/imported/hardsurface_atlas_01_ormd.png-c72bf3f66755d1f8f3b83588cb3067d2.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_cxoy.png"
-dest_files=["res://.godot/imported/hardsurface_atlas_01_cxoy.png-2529e405b78899c787f3c1ea243d79ec.bptc.ctex"]
+source_file="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_ormd.png"
+dest_files=["res://.godot/imported/hardsurface_atlas_01_ormd.png-c72bf3f66755d1f8f3b83588cb3067d2.bptc.ctex"]
 
 [params]
 
@@ -21,12 +21,12 @@ compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
-compress/hdr_compression=0
-compress/normal_map=2
+compress/hdr_compression=1
+compress/normal_map=0
 compress/channel_pack=1
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
+roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1

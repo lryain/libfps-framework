@@ -1,6 +1,16 @@
-[gd_scene load_steps=7 format=3 uid="uid://cyjcl6scdkka2"]
+[gd_scene load_steps=12 format=3 uid="uid://cyjcl6scdkka2"]
 
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="1_ydu17"]
+[ext_resource type="Material" uid="uid://du3ps7lb2suye" path="res://addons/liblast_framework/data/materials/character_normal_debug.tres" id="2_5cvxx"]
+[ext_resource type="Material" uid="uid://ydyddsrh05t6" path="res://addons/liblast_framework/data/materials/extended_materials/character_bot_01.tres" id="3_cqooi"]
+
+[sub_resource type="GDScript" id="GDScript_5cvxx"]
+script/source = "@tool
+extends Node3D
+
+func _ready() -> void:
+	$bot01/AnimationPlayer.play(&\"stand_idle_act\", 0, 0)
+"
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_ya3h8"]
 rayleigh_coefficient = 1.74
@@ -28,8 +38,15 @@ metallic_specular = 0.16
 material = SubResource("StandardMaterial3D_m7krl")
 size = Vector2(8, 8)
 
+[sub_resource type="SphereMesh" id="SphereMesh_bedpe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puc55"]
+albedo_color = Color(0.75, 0.75, 0.75, 1)
+metallic = 1.0
+roughness = 0.26
+
 [node name="SubViewport" type="Node3D"]
-editor_description = "This node has a signal attached that triggers and holds a specific animation on the character model."
+script = SubResource("GDScript_5cvxx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_gx445")
@@ -64,6 +81,40 @@ cull_mask = 1048543
 
 [node name="bot01" parent="." instance=ExtResource("1_ydu17")]
 
-[connection signal="ready" from="." to="bot01/AnimationPlayer" method="play" binds= [&"stand_idle_act", 0.0, 0.0]]
+[node name="bot02" parent="." instance=ExtResource("1_ydu17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8274394, 0, 0)
+visible = false
+
+[node name="WorldModel" parent="bot02/Rig/Skeleton3D" index="0"]
+material_override = ExtResource("2_5cvxx")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(0.09871185, -0.9951161, 3.937996e-08, 0.4118301, 0.040851988, -0.91034454, 0.90589845, 0.0898618, 0.41385132, -1.6147856, 1.2909479, -1.3657116)
+light_color = Color(1, 0.23393738, 0, 1)
+light_energy = 5.0
+light_size = 0.4
+shadow_enabled = true
+omni_range = 15.0
+omni_shadow_mode = 0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="."]
+transform = Transform3D(0.09871185, -0.9951161, 3.937996e-08, 0.4118301, 0.040851988, -0.91034454, 0.90589845, 0.0898618, 0.41385132, 2.154881, 1.2909479, -1.3657116)
+light_color = Color(0.22972554, 1, 0.48038268, 1)
+light_energy = 5.0
+light_size = 0.2
+shadow_enabled = true
+omni_range = 15.0
+omni_shadow_mode = 0
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.41156897, -0.34077045, -0.27292183, -0.10424171, -0.28752425, 0.51620066, -0.42396283, 0.40150344, 0.13802263, -1.2369142, 1.417978, 0)
+material_override = ExtResource("3_cqooi")
+mesh = SubResource("SphereMesh_bedpe")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.059227105, -0.5970697, 2.6098744e-08, 0, -2.6226834e-08, -0.6, 0.5970697, 0.059227105, -2.588899e-09, -1.9008021, 1.417978, 0)
+material_override = SubResource("StandardMaterial3D_puc55")
+mesh = SubResource("SphereMesh_bedpe")
 
 [editable path="bot01"]
+[editable path="bot02"]

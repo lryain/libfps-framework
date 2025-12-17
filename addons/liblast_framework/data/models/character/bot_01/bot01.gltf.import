@@ -23,7 +23,7 @@ nodes/use_name_suffixes=false
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
-meshes/create_shadow_meshes=true
+meshes/create_shadow_meshes=false
 meshes/light_baking=0
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
@@ -2097,10 +2097,16 @@ _subresources={
 }
 },
 "nodes": {
+"PATH:Cube": {
+"import/skip_import": true
+},
 "PATH:Rig/Skeleton3D": {
 "rest_pose/selected_animation": "idle_rocket_act",
 "rest_pose/selected_timestamp": 0.395,
 "retarget/bone_map": null
+},
+"PATH:Rig/Skeleton3D/WorldModel": {
+"mesh_instance/layers": 32
 }
 }
 }
