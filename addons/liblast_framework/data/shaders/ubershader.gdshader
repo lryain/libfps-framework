@@ -276,7 +276,7 @@ void fragment() {
 
 	mediump vec2 base_uv = (uvs[texture_base_uv_channel] + texture_base_uv_offset) * texture_base_uv_scale;
 
-    if (height_mapping) { // Height Mapping Enabled
+    if (height_mapping && lod < 2.0 ) { // Height Mapping Enabled
 		vec3 view_dir = normalize(normalize(-VERTEX + EYE_OFFSET) * mat3(TANGENT * float(heightmap_flip.x), -BINORMAL * float(heightmap_flip.y), NORMAL));
 		if (deep_parallax) { // Height Deep Parallax Enabled
 			float num_layers = mix(float(heightmap_max_layers), float(heightmap_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));
@@ -332,13 +332,15 @@ void fragment() {
 
 	if (world_noise_enabled && lod < 9.0) {
 		lowp vec3 uvw;
-		if (world_noise_dynamic_object == false){
-			// local space to global space, correcting for object position
-			uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz - NODE_POSITION_WORLD;
-			uvw += (MODEL_MATRIX * vec4(texture_world_noise_uvw_offset, 0.0)).xyz; // applying offset
+		if (world_noise_dynamic_object) {
+			uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+			uvw = vec3(UV.x, UV.y, (UV.x + UV.y)) * vec3(texture_base_uv_scale, 1.0) + texture_world_noise_uvw_offset;
 		} else {
-			uvw = vec3(UV.x, UV.y, (UV.x + UV.y) * 0.005) * vec3(texture_base_uv_scale, 1.0) + texture_world_noise_uvw_offset;
+			// mapping in world space - taken from Godot Docs: https://docs.godotengine.org/en/4.5/tutorials/physics/large_world_coordinates.html#limitations
+			uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		}
+		//uvw += (MODEL_MATRIX * vec4(texture_world_noise_uvw_offset, world_noise_dynamic_object ? 0.0 : -1.0)).xyz; // applying user-defined per-instance offset
+		
 		//lowp float texture_world_noise_uvw_scale = 1.0;
 		// for testing - enabling the line below helps with balancing the noise to middle grey
 		//uvw *= 100000.0;
@@ -535,10 +537,12 @@ void fragment() {
 	}
 
 	// scratches
-	MASK_EDGE += sample_effect_masks[0] * edge_wear_mask_scratches_amount;
+	MASK_EDGE += sample_effect_masks[1] * edge_wear_mask_scratches_amount;
 
 	// world noise
-	MASK_EDGE += remap(sample_world_noise[edge_wear_mask_world_noise_channel], -1, 1) * edge_wear_mask_world_noise_amount;
+	if (world_noise_enabled) {
+		MASK_EDGE += remap(sample_world_noise[edge_wear_mask_world_noise_channel], -1, 1) * edge_wear_mask_world_noise_amount;
+	}
 
 	MASK_EDGE = clamp(0.0, 1.0, MASK_EDGE);
 	MASK_EDGE += edge_wear_mask_bias;

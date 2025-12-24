@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmd2kg2elvafh"
 path.s3tc="res://.godot/imported/paint_overlay_atlas_01.png-f27bca008bc73d032d11fc9cf4547bf6.s3tc.ctex"
+path.etc2="res://.godot/imported/paint_overlay_atlas_01.png-f27bca008bc73d032d11fc9cf4547bf6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/liblast_framework/data/textures/materials/paint_overlay_atlas_01/paint_overlay_atlas_01.png"
-dest_files=["res://.godot/imported/paint_overlay_atlas_01.png-f27bca008bc73d032d11fc9cf4547bf6.s3tc.ctex"]
+dest_files=["res://.godot/imported/paint_overlay_atlas_01.png-f27bca008bc73d032d11fc9cf4547bf6.s3tc.ctex", "res://.godot/imported/paint_overlay_atlas_01.png-f27bca008bc73d032d11fc9cf4547bf6.etc2.ctex"]
 
 [params]
 

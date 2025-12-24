@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdehfxf5l136d"
 path.s3tc="res://.godot/imported/hardsurface_atlas_01_rgba.png-ab396af0a0598d706b82d0d06256aa69.s3tc.ctex"
+path.etc2="res://.godot/imported/hardsurface_atlas_01_rgba.png-ab396af0a0598d706b82d0d06256aa69.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_rgba.png"
-dest_files=["res://.godot/imported/hardsurface_atlas_01_rgba.png-ab396af0a0598d706b82d0d06256aa69.s3tc.ctex"]
+dest_files=["res://.godot/imported/hardsurface_atlas_01_rgba.png-ab396af0a0598d706b82d0d06256aa69.s3tc.ctex", "res://.godot/imported/hardsurface_atlas_01_rgba.png-ab396af0a0598d706b82d0d06256aa69.etc2.ctex"]
 
 [params]
 
