@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://lppb6kq731hw"]
 
-[ext_resource type="Script" uid="uid://datgci87knpid" path="res://addons/liblast_framework/entity/character/feet_audio.gd" id="1_sirde"]
+[ext_resource type="Script" uid="uid://datgci87knpid" path="res://addons/liblast_framework/entity/character_legacy/feet_audio.gd" id="1_sirde"]
 [ext_resource type="Resource" uid="uid://dtpyfd8j314mu" path="res://addons/liblast_framework/data/sound_effects/placeholder_physical_material.tres" id="2_sirde"]
 
 [node name="FeetAudioComponent" type="Node3D" node_paths=PackedStringArray("ground_raycast")]

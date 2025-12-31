@@ -12,8 +12,10 @@ script = ExtResource("1_vlxbu")
 characters_root = NodePath("Characters")
 character_spawner = NodePath("CharacterSpawner")
 map_loader = NodePath("MapLoader")
+metadata/_edit_lock_ = true
 
 [node name="Characters" type="Node3D" parent="."]
+metadata/_edit_lock_ = true
 
 [node name="CharacterSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://6a8agta4he3o")

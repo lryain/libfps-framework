@@ -2,19 +2,8 @@
 ## and exerting influence on the world. Actor is meant as a parent class
 ## to characters, monsters, vehicles etc.
 
-class_name Actor
+@abstract class_name Actor
 extends Entity
-
-
-#var input_definition : Dictionary = {
-	#'mlt' : 'move_left',
-	#'mrt' : 'move_right',
-	#'mfd' : 'move_forward',
-	#'mbk' : 'move_back',
-	#'mup' : 'move_up',
-	#'mdn' : 'move_down',
-#}
-
 
 # INLINE CLASSES
 
@@ -23,7 +12,7 @@ class ActorInput extends Entity.Attribute:
 	pass
 	#var is_actor_input : bool = true
 
-## feedback from the game world - damagerecieved
+## feedback from the actor to it's controller
 class ActorOutput extends Entity.Attribute:
 	pass
 	#var is_actor_output : bool = true

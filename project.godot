@@ -8,6 +8,10 @@
 
 config_version=5
 
+[animation]
+
+warnings/check_invalid_track_paths=false
+
 [application]
 
 config/name="Liblast Framework"
@@ -214,6 +218,7 @@ anti_aliasing/screen_space_roughness_limiter/amount=0.5
 anti_aliasing/screen_space_roughness_limiter/limit=0.15000000000000002
 occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_size=16384
+environment/defaults/default_environment="uid://bufqxgi64hsiw"
 
 [shader_globals]
 

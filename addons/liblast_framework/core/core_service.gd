@@ -1,5 +1,5 @@
 ## Abstract class for a Liblast Framework Core Component
-class_name CoreService
+@abstract class_name CoreService
 extends Node
 
 ## References to all core services

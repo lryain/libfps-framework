@@ -1,14 +1,14 @@
 [gd_scene load_steps=30 format=3 uid="uid://6a8agta4he3o"]
 
-[ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character/character.gd" id="1_ldby3"]
+[ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character_legacy/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 [ext_resource type="Resource" uid="uid://c4q60m1s3qw1" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/placeholder.tres" id="5_6vo1u"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
-[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="6_ocwt8"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="6_ocwt8"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_8vqe5"]
-[ext_resource type="PackedScene" uid="uid://lppb6kq731hw" path="res://addons/liblast_framework/entity/character/feet_audio_component.tscn" id="9_kwwdl"]
+[ext_resource type="PackedScene" uid="uid://lppb6kq731hw" path="res://addons/liblast_framework/entity/character_legacy/feet_audio_component.tscn" id="9_kwwdl"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8vqe5"]
 properties/0/path = NodePath(".:position")

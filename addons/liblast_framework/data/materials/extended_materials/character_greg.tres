@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" load_steps=12 format=3 uid="uid://ydyddsrh05t6"]
+[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" load_steps=10 format=3 uid="uid://ydyddsrh05t6"]
 
 [ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="1_i7e5h"]
 [ext_resource type="Resource" uid="uid://diopxuft778ft" path="res://addons/liblast_framework/data/materials/physical_materials/metal_01.tres" id="1_nkqxe"]
@@ -7,33 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://cmd2kg2elvafh" path="res://addons/liblast_framework/data/textures/materials/paint_overlay_atlas_01/paint_overlay_atlas_01.png" id="4_sowso"]
 [ext_resource type="Texture2D" uid="uid://bjbmjmoa8oeww" path="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_ormd.png" id="5_sowso"]
 [ext_resource type="Texture2D" uid="uid://bdehfxf5l136d" path="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_rgba.png" id="6_xqgj7"]
+[ext_resource type="Texture2D" uid="uid://ct16kgdupg0aw" path="res://addons/liblast_framework/data/textures/materials/distress_masks/distress_masks_01.png" id="8_xqgj7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ouwbq"]
 friction = 0.6
 bounce = 0.25
-
-[sub_resource type="Gradient" id="Gradient_ityb6"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0.5233853)
-colors = PackedColorArray(0.47078118, 0.47078118, 0.47078118, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_nkqxe"]
-noise_type = 2
-seed = 2
-frequency = 0.0089
-offset = Vector3(0, 2.6, 0)
-fractal_type = 2
-fractal_octaves = 4
-fractal_gain = 0.755
-fractal_weighted_strength = 0.43
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ouwbq"]
-width = 1
-height = 1
-noise = SubResource("FastNoiseLite_nkqxe")
-color_ramp = SubResource("Gradient_ityb6")
-seamless = true
-in_3d_space = true
 
 [resource]
 render_priority = 0
@@ -59,11 +37,11 @@ shader_parameter/emission_energy_max = 0.0
 shader_parameter/emission_energy_min = 0.0
 shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
-shader_parameter/normal_scale = 1.000000807500001
-shader_parameter/edge_effects = false
+shader_parameter/normal_scale = 1.0
+shader_parameter/edge_effects = true
 shader_parameter/texture_edge_effects_uv_channel = 2
-shader_parameter/texture_effect_masks = SubResource("NoiseTexture2D_ouwbq")
-shader_parameter/texture_effect_masks_uv_channel = 0
+shader_parameter/texture_effect_masks = ExtResource("8_xqgj7")
+shader_parameter/texture_effect_masks_uv_channel = 2
 shader_parameter/texture_effect_masks_uv_scale = 1.00000004680148
 shader_parameter/texture_effect_masks_uv_offset = Vector2(0, 0)
 shader_parameter/world_noise_enabled = false
@@ -98,32 +76,34 @@ shader_parameter/udim_variant_4_roughness_power = 2.3750001128125
 shader_parameter/udim_variant_4_metallic_override = 1.0
 shader_parameter/udim_variant_4_normal_map_strength_override = 1.0
 shader_parameter/overlay_layers = true
-shader_parameter/overlay_layers_active = 1
+shader_parameter/overlay_layers_active = 0
 shader_parameter/overlay_layer_1_rgba = ExtResource("4_sowso")
 shader_parameter/overlay_layer_1_uv_channel = 2
-shader_parameter/overlay_layer_1_alpha_range = 1.50999996624848
-shader_parameter/overlay_layer_1_alpha_bias = 1.0
-shader_parameter/overlay_layer_1_tint = Color(0, 0, 0, 1)
+shader_parameter/overlay_layer_1_alpha_range = 0.37999999150624
+shader_parameter/overlay_layer_1_alpha_bias = 0.9999999552959999
+shader_parameter/overlay_layer_1_tint = Color(1, 0.16896343, 0, 1)
 shader_parameter/overlay_layer_1_roughness_power = 1.0
-shader_parameter/overlay_layer_1_metallic_override = 0.0
+shader_parameter/overlay_layer_1_metallic_override = 1.0
 shader_parameter/overlay_layer_1_normal_map_strength_override = 1.0
 shader_parameter/overlay_layer_1_vertex_color_mask = false
 shader_parameter/overlay_layer_1_vertex_color_mask_channel = 0
 shader_parameter/overlay_layer_1_vertex_color_mask_amount = 1.0
-shader_parameter/overlay_layer_2_uv_channel = 3
-shader_parameter/overlay_layer_2_alpha_range = 1.0
-shader_parameter/overlay_layer_2_alpha_bias = 0.0
-shader_parameter/overlay_layer_2_tint = Color(1, 1, 1, 1)
+shader_parameter/overlay_layer_2_rgba = ExtResource("4_sowso")
+shader_parameter/overlay_layer_2_uv_channel = 2
+shader_parameter/overlay_layer_2_alpha_range = 1.17999997362464
+shader_parameter/overlay_layer_2_alpha_bias = 0.5499999653544001
+shader_parameter/overlay_layer_2_tint = Color(0.97028923, 1, 0, 1)
 shader_parameter/overlay_layer_2_roughness_power = 1.0
 shader_parameter/overlay_layer_2_metallic_override = 1.0
 shader_parameter/overlay_layer_2_is_eraser = false
 shader_parameter/overlay_layer_2_vertex_color_mask = false
 shader_parameter/overlay_layer_2_vertex_color_mask_channel = 0
 shader_parameter/overlay_layer_2_vertex_color_mask_amount = 1.0
-shader_parameter/overlay_layer_3_uv_channel = 4
+shader_parameter/overlay_layer_3_rgba = ExtResource("4_sowso")
+shader_parameter/overlay_layer_3_uv_channel = 2
 shader_parameter/overlay_layer_3_alpha_range = 1.0
-shader_parameter/overlay_layer_3_alpha_bias = 0.0
-shader_parameter/overlay_layer_3_tint = Color(1, 1, 1, 1)
+shader_parameter/overlay_layer_3_alpha_bias = 0.6799999624486399
+shader_parameter/overlay_layer_3_tint = Color(0, 0.13124967, 1, 1)
 shader_parameter/overlay_layer_3_roughness_power = 1.0
 shader_parameter/overlay_layer_3_metallic_override = 1.0
 shader_parameter/overlay_layer_3_is_eraser = false

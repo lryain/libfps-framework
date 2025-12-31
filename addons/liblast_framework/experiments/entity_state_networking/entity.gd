@@ -1,6 +1,6 @@
-## Entity is an object that exists in the game world and posesses a variable state comprised of properties
+## Entity is an object that exists in the game world and posesses a variable state comprised of properties called attributes
 
-class_name Entity
+@abstract class_name Entity
 extends Node
 
 ## Entity Multiplayer Role

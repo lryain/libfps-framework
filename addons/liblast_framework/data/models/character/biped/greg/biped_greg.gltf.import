@@ -4,26 +4,26 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d20lq060b8yfe"
-path="res://.godot/imported/bot01.gltf-3b0e97320458857d02a3ff59025d49c2.scn"
+path="res://.godot/imported/biped_greg.gltf-f1d56daa5c3c8e24b1d10a45a528584b.scn"
 
 [deps]
 
-source_file="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf"
-dest_files=["res://.godot/imported/bot01.gltf-3b0e97320458857d02a3ff59025d49c2.scn"]
+source_file="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf"
+dest_files=["res://.godot/imported/biped_greg.gltf-f1d56daa5c3c8e24b1d10a45a528584b.scn"]
 
 [params]
 
-nodes/root_type=""
+nodes/root_type="CharacterBody3D"
 nodes/root_name=""
 nodes/root_script=null
 nodes/apply_root_scale=false
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
-nodes/use_name_suffixes=false
-nodes/use_node_type_suffixes=true
-meshes/ensure_tangents=true
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=false
+meshes/ensure_tangents=false
 meshes/generate_lods=true
-meshes/create_shadow_meshes=false
+meshes/create_shadow_meshes=true
 meshes/light_baking=0
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
@@ -2097,16 +2097,14 @@ _subresources={
 }
 },
 "nodes": {
-"PATH:Cube": {
-"import/skip_import": true
-},
 "PATH:Rig/Skeleton3D": {
 "rest_pose/selected_animation": "idle_rocket_act",
 "rest_pose/selected_timestamp": 0.395,
 "retarget/bone_map": null
 },
 "PATH:Rig/Skeleton3D/WorldModel": {
-"mesh_instance/layers": 32
+"mesh_instance/layers": 32,
+"node/script": null
 }
 }
 }
