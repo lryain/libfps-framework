@@ -71,10 +71,15 @@ func spawn_client_character() -> void:
 
 	if not is_instance_valid(game.map):
 		await game.game_ready
-
+	
+	var requirements = null
+	
+	if CVars.get_cvar_from_path("debug.override.spawnpoint"):
+		var spawnpoint_override = CVars.get_cvar_from_path("debug.override.spawnpoint").get_value()
+		requirements = {"label" : spawnpoint_override}
 	var data = {
 		"owner_pid" = multiplayer.get_remote_sender_id(),
-		"spawn_transform" = game.map.get_spawn_transform(),
+		"spawn_transform" = game.map.get_spawn_transform(requirements),
 	}
 
 	# local RPC call = special case (server calls for a local character spawn)

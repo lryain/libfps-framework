@@ -1,5 +1,5 @@
+@abstract class_name GameMode
 extends Resource
-class_name GameMode
 
 # TODO validate property?
 ## will not close when nobody is on.

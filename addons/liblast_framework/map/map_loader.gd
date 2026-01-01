@@ -17,6 +17,8 @@ enum MapLoadingState {
 var map: Map
 
 var _map_path: String
+var _map_metadata_path: String
+var _map_metadata: ContentMetadata = null
 var role: GamePeer.Role
 
 var loading_screen_scene_path: String = "res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn"
@@ -98,6 +100,18 @@ func start(map_path: String):
 
 	map_loading_state = MapLoadingState.LOADING
 	loading_screen.increment_loading_stage()
+	loading_screen.set_loading_description_string("loading map metadata")
+	
+	_map_metadata_path = Map.get_metadata_resource_path(_map_path)
+	ResourceLoader.load_threaded_request(_map_metadata_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
+	await get_tree().process_frame
+	_map_metadata = ResourceLoader.load_threaded_get(_map_metadata_path)
+	if _map_metadata:
+		loading_screen.get_node("%PreviewImage").texture = ImageTexture.create_from_image(_map_metadata.preview_image)
+		Log.log("Map Loader: showing map preview image", Log.Type.SUCCESS)
+	else:
+		push_error("Map Loader: failed to load map metadata!")
+	await get_tree().process_frame
 	loading_screen.set_loading_description_string("loading map scene")
 	ResourceLoader.load_threaded_request(map_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
 	set_process(true) # stat updating the loading screen
@@ -163,10 +177,12 @@ func start(map_path: String):
 			fs_2nd_pass_total_frames += 1
 
 		var world_3d: World3D = loading_screen.subviewport.find_world_3d()
-		RenderingServer.viewport_set_scenario(get_viewport().get_viewport_rid(), world_3d.scenario)
-		loading_screen.subviewport.remove_child(map)
+		#RenderingServer.viewport_set_scenario(get_viewport().get_viewport_rid(), world_3d.scenario)
+		get_viewport().own_world_3d = true
+		get_viewport().world_3d = world_3d
+		map.reparent(self, true)
 		loading_screen.subviewport.get_parent().hide()
-		add_child(map)
+		#add_child(map)
 		# pass created World3D to the target viewport, as otherwise
 		# the generated reflection atlas associated with scenario
 		# would not be used

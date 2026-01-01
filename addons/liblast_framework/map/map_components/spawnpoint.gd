@@ -29,14 +29,36 @@ func _ready() -> void:
 	%Gizmo.hide()
 	%CameraPreview.hide()
 
-## Used to query tjhe spawnpoint
+## Used to query the spawnpoint
 func can_spawn(requirements: Variant = null) -> bool:
-	if requirements != null:
-		push_warning("Spawnpoint: can_spawn query presented requirements, but the feature is not implemented! Requirements: ", requirements)
+	if not active:
+		return false
+	if not _is_available:
+		# spawnpoint is occupied
+		return false
+	if requirements == null:
+		# no reqirements is a valid requirement that always passes
+		pass
+	elif requirements is Dictionary: 
+		if requirements.keys().has("label"):
+			if label == requirements["label"]:
+				# requested spawnpoint label matches self,
+				# requiremepnt passes
+				pass
+			else:
+				return false
+		else:
+			push_warning("Spawnpoint: recieved empty requirements dict.\
+			Expected null or something. Got: %s"\
+			% var_to_str(requirements))
+			pass
+	
+	# if the evaluation was not failed before this point, this means
+	# the spawnpoint is ready to facilitate an Actor. Bring 'em on!
+	Log.log("Spawnpoint %s is available!" % label, Log.Type.INFO)
+	return true
 
-	return _is_available and active
-
-
+ 
 func _on_perimeter_body_entered(body: Node3D) -> void:
 	_bodies_in_perimeter.append(body)
 	_is_available = _bodies_in_perimeter.size() == 0

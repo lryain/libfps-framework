@@ -24,6 +24,10 @@ config/icon="res://icon.svg"
 
 project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
+[editor]
+
+run/main_run_args="--host park --cvar debug.light_checker true --cvar debug.override.spawnpoint \"VRS\""
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/liblast_framework/plugin.cfg")

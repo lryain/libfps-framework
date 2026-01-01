@@ -13,11 +13,17 @@ var global_radio = RadioChannel.new()
 var debug_render_mode: CVarRef
 
 
+static func get_metadata_resource_path(map_scene_file_path: String) -> String:
+	return map_scene_file_path.trim_suffix(".tscn") + "_metadata.res"
+	
+	
 func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 	var available_spawnpoints: Array
-	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").filter(func(x): return x.can_spawn(requirements))
+	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").\
+			filter(func(x): return x.can_spawn(requirements))
 	if available_spawnpoints.is_empty():
-		push_warning("No available spawnpoints found. Are all spots occupied? Ignoring...")
+		Log.log("Map: no spawnpoint matching given requirements (%s) is currently available. Returning a random one - this can go badly!"\
+				% var_to_str(requirements), Log.Type.PANIC)
 		return get_tree().get_nodes_in_group(&"spawnpoints").pick_random().get_global_transform()
 	return available_spawnpoints.pick_random().get_global_transform()
 
@@ -29,11 +35,55 @@ func _set_debug_render_mode(value):
 
 
 func _ready():
+	#if Engine.is_editor_hint():
+
 	debug_render_mode = CVarRef.new("debug.render_mode", null, RenderingServer.ViewportDebugDraw.VIEWPORT_DEBUG_DRAW_DISABLED)
 	debug_render_mode.setter = _set_debug_render_mode
 
-	#for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
-		#Log.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Log.Type.INFO)
+	for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
+		Log.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Log.Type.INFO)
+
+	if OS.has_feature("editor"):
+		await render_preview_image()
+
+
+func render_preview_image() -> void:
+	Log.log("Map: rendering preview image", Log.Type.INFO)
+	var start_time = Time.get_ticks_msec()
+	var prev_image : Image
+	prev_image = await _get_preview_image()
+	prev_image.resize(720, 480, Image.INTERPOLATE_LANCZOS)
+	prev_image.compress(Image.COMPRESS_ASTC, Image.COMPRESS_SOURCE_SRGB, Image.ASTC_FORMAT_8x8)
+	#prev_image.resize(320, 180, Image.INTERPOLATE_LANCZOS)
+	content_metadata.preview_image = prev_image
+	# for debugging
+	prev_image.save_webp(scene_file_path.trim_suffix(".tscn") + "_preview.webp", false, 1.0)
+	ResourceSaver.save(content_metadata, get_metadata_resource_path(scene_file_path), ResourceSaver.FLAG_BUNDLE_RESOURCES & ResourceSaver.FLAG_COMPRESS)
+	Log.log("Map: completed preview image render in %0.3f seconds" % [float(Time.get_ticks_msec() - start_time) / 1000.0], Log.Type.SUCCESS)
+
+func _get_preview_image() -> Image:
+	var vp : SubViewport = get_viewport()
+	preview_camera.make_current()
+	var scale = vp.scaling_3d_scale
+	var scale_mode = vp.scaling_3d_mode
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	vp.scaling_3d_scale = 4.0 # oversampling
+	var taa = vp.use_taa
+	vp.use_taa = true
+	var size = vp.size
+	vp.size = Vector2i(1280,720)
+	vp.debug_draw = Viewport.DEBUG_DRAW_DISABLED
+	# give TAA some time to do it's magic
+	for i in range(0, 4):
+		await get_tree().process_frame
+	# capture frame
+	var image =  vp.get_texture().get_image()
+	# restore previous viewport settings
+	vp.scaling_3d_scale = scale
+	vp.scaling_3d_mode = scale_mode
+	vp.size = size
+	vp.use_taa = taa
+	return image
 
 
 func _init():

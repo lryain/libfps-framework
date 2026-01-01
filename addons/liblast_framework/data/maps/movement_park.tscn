@@ -34,7 +34,7 @@
 
 [sub_resource type="Resource" id="Resource_sj2fn"]
 script = ExtResource("2_s3t2t")
-uuid = PackedByteArray(191, 92, 98, 179, 157, 12, 130, 162, 107, 45, 48, 165, 207, 129, 209, 158, 87, 166)
+uuid = PackedByteArray(138, 127, 122, 182, 91, 242, 198, 233, 107, 45, 48, 165, 153, 141, 206, 179, 87, 166)
 metadata/_custom_type_script = "uid://bf3s04uip662k"
 
 [sub_resource type="Resource" id="Resource_45ke2"]
@@ -290,7 +290,8 @@ base_font = ExtResource("6_46jbx")
 content_metadata = SubResource("Resource_45ke2")
 
 [node name="PreviewCamera" parent="." index="0"]
-transform = Transform3D(-3.78552e-08, 0.5, -0.866025, 2.18557e-08, 0.866025, 0.5, 1, 0, -4.37114e-08, -11.4633, 10.1472, 0)
+transform = Transform3D(-3.7855187e-08, -0.4999999, -0.86602557, -2.1855717e-08, 0.86602557, -0.4999999, 1, 1.9301938e-14, -4.3711417e-08, -9.7133, 4.1971993, 0)
+fov = 100.0
 
 [node name="Spawnpoint2" parent="Spawnpoints" index="0" instance=ExtResource("2_0rlu4")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.03615, 5.02653, -34.9104)
@@ -556,18 +557,23 @@ surface_material_override/0 = ExtResource("18_ghs3a")
 surface_material_override/0 = ExtResource("18_ghs3a")
 
 [node name="Stairs_height=0_15" parent="World/movement_test_map/Stairs_height=0_15Body" index="1"]
+material_override = ExtResource("20_s3t2t")
 surface_material_override/0 = ExtResource("18_ghs3a")
 
 [node name="Stairs_height=0_2" parent="World/movement_test_map/Stairs_height=0_2Body" index="1"]
+material_override = ExtResource("19_rsqj3")
 surface_material_override/0 = ExtResource("18_ghs3a")
 
 [node name="Stairs_height=0_25" parent="World/movement_test_map/Stairs_height=0_25Body" index="1"]
+material_override = ExtResource("20_s3t2t")
 surface_material_override/0 = ExtResource("18_ghs3a")
 
 [node name="Stairs" parent="World/movement_test_map/StairsBody" index="1"]
+material_override = ExtResource("19_rsqj3")
 surface_material_override/0 = ExtResource("18_ghs3a")
 
 [node name="Stairs_001" parent="World/movement_test_map/Stairs_001Body" index="1"]
+material_override = ExtResource("19_rsqj3")
 surface_material_override/0 = ExtResource("18_ghs3a")
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="World/movement_test_map" index="41"]

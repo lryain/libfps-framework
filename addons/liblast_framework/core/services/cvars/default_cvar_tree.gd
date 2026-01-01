@@ -24,6 +24,20 @@ func _init():
 	.with(CVar.new(&"enabled", true, "should the game use mitigations to remove flickering after a new game starts?", Variant.Type.TYPE_BOOL))
 
 	client.add(flicker_suppression)
+	
+	var focus = CVarDirectory.new(self, &"focus", "current domain of user attention", UUID.new(PackedByteArray([4,2])))\
+			.with([
+			CVar.new(&"current", 0, "where is user's attention currently?", Variant.Type.TYPE_INT),
+			CVar.new(&"previous", 0, "where did user's current attention come from?", Variant.Type.TYPE_INT),
+			CVar.new(&"user_active", true, "is the user paying attention?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"window_focused", true, "is the game window currently focused?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"window_visible", true, "is the game window currently visible on screen?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"last_activity", 0.0, "time since the last input from the user was registered (seconds)?", Variant.Type.TYPE_FLOAT),
+			CVar.new(&"inactivity_timeout", 5.0, "what is the time since last input after which the user is declared inactive? (seconds)?", Variant.Type.TYPE_FLOAT),
+			#CVar.new(&"options", [&'menu', &'game', &'chat', &'away'], "can the user freely change focus?", Variant.Type.TYPE_BOOL),
+			])
+	
+	client.add(focus)
 
 	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
@@ -45,6 +59,13 @@ func _init():
 			Variant.Type.TYPE_BOOL)
 	var game_state = CVar.new("game_state", false, "controls the debug display for Game's State display",\
 			Variant.Type.TYPE_BOOL)
+	
+	var override = CVarDirectory.new(self, "override", "game state overrides for debugging purposes", UUID.new(PackedByteArray([7,1]))).with(
+			CVar.new("spawnpoint", "", "if used, forces client's actor to spawn at a specific spawnpoint identified by label",\
+			Variant.Type.TYPE_STRING)
+			)
+
+
 
 	debug.add(perf_mon)
 	debug.add(indicators)
@@ -53,7 +74,9 @@ func _init():
 	debug.add(screen_fade)
 	debug.add(shared_time)
 	debug.add(game_state)
-
+	debug.add(override)
+	
+	
 	self.root_dir.add(core)
 	self.root_dir.add(user)
 	self.root_dir.add(server)

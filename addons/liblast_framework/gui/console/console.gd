@@ -90,13 +90,14 @@ func _on_visibility_changed() -> void:
 			console_input.grab_click_focus()
 
 			get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-			get_viewport().scaling_3d_scale = 0.333
+			get_viewport().scaling_3d_scale *= 0.33
 
 			Engine.max_fps = 30
 
 		else:
-			get_viewport().scaling_3d_scale = 1.0
-			Engine.max_fps = 0
+			get_viewport().scaling_3d_scale = ProjectSettings.get_setting("rendering/scaling_3d/scale")
+			get_viewport().scaling_3d_mode = ProjectSettings.get_setting("rendering/scaling_3d/mode")
+			Engine.max_fps = ProjectSettings.get_setting("application/run/max_fps")
 
 
 func _on_console_output_draw() -> void:
