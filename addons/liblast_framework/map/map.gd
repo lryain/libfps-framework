@@ -48,6 +48,13 @@ func _ready():
 
 
 func render_preview_image() -> void:
+	if not is_instance_valid(content_metadata):
+		Log.log("Map %s has no Metadata. Generating one. Please review it!" % scene_file_path, Log.Type.PANIC)
+		content_metadata = ContentMetadata.new()
+		content_metadata.content_uuid = UUID.new()
+		content_metadata.description = "<metadata generated automatically>"
+		content_metadata.authors.append("Liblast Contributors")
+		
 	Log.log("Map: rendering preview image", Log.Type.INFO)
 	var start_time = Time.get_ticks_msec()
 	var prev_image : Image
@@ -56,9 +63,11 @@ func render_preview_image() -> void:
 	prev_image.compress(Image.COMPRESS_ASTC, Image.COMPRESS_SOURCE_SRGB, Image.ASTC_FORMAT_8x8)
 	#prev_image.resize(320, 180, Image.INTERPOLATE_LANCZOS)
 	content_metadata.preview_image = prev_image
+	
 	# for debugging
-	prev_image.save_webp(scene_file_path.trim_suffix(".tscn") + "_preview.webp", false, 1.0)
+	#prev_image.save_webp(scene_file_path.trim_suffix(".tscn") + "_preview.webp", false, 1.0)
 	ResourceSaver.save(content_metadata, get_metadata_resource_path(scene_file_path), ResourceSaver.FLAG_BUNDLE_RESOURCES & ResourceSaver.FLAG_COMPRESS)
+	#ResourceSaver.save(PackedScene., scene_file_path) # overwrite map scene to include reference to the resource
 	Log.log("Map: completed preview image render in %0.3f seconds" % [float(Time.get_ticks_msec() - start_time) / 1000.0], Log.Type.SUCCESS)
 
 func _get_preview_image() -> Image:

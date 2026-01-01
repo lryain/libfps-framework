@@ -19,6 +19,7 @@ var map: Map
 var _map_path: String
 var _map_metadata_path: String
 var _map_metadata: ContentMetadata = null
+var _map_preview_texture_rect: TextureRect
 var role: GamePeer.Role
 
 var loading_screen_scene_path: String = "res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn"
@@ -107,7 +108,9 @@ func start(map_path: String):
 	await get_tree().process_frame
 	_map_metadata = ResourceLoader.load_threaded_get(_map_metadata_path)
 	if _map_metadata:
-		loading_screen.get_node("%PreviewImage").texture = ImageTexture.create_from_image(_map_metadata.preview_image)
+		_map_preview_texture_rect = loading_screen.get_node("%PreviewImage")
+		if is_instance_valid(_map_preview_texture_rect):
+			_map_preview_texture_rect.texture = ImageTexture.create_from_image(_map_metadata.preview_image)
 		Log.log("Map Loader: showing map preview image", Log.Type.SUCCESS)
 	else:
 		push_error("Map Loader: failed to load map metadata!")
