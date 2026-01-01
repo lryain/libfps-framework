@@ -2,10 +2,11 @@
 extends Node3D
 class_name Map
 
-@export var content_uuid: UUID
-@export var metadata: ContentMetadata
+@export var content_metadata: ContentMetadata
 @export var preview_camera: PreviewCamera
 @export var game_mode: GameMode
+
+#var world_3d : World3D
 
 var global_radio = RadioChannel.new()
 

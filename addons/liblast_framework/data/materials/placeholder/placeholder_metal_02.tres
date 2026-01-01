@@ -12,11 +12,11 @@
 frequency = 1.0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iambj"]
-seamless = true
-seamless_blend_skirt = 0.071
-as_normal_map = true
-bump_strength = 0.2
 noise = SubResource("FastNoiseLite_m36ku")
+seamless = true
+as_normal_map = true
+seamless_blend_skirt = 0.071
+bump_strength = 0.2
 
 [resource]
 render_priority = 0
@@ -44,7 +44,6 @@ shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_scale = 7.6e-07
 shader_parameter/edge_effects = false
-shader_parameter/edge_effects_height_scale = 1.0
 shader_parameter/texture_edge_effects_uv_channel = 2
 shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 1.0
@@ -135,8 +134,18 @@ shader_parameter/debug_vertex_colors = false
 shader_parameter/debug_vertex_color_channel = -1
 shader_parameter/debug_uv = false
 shader_parameter/debug_uv_channel = 0
+shader_parameter/debug_normal_map = false
+shader_parameter/debug_normal_map_depth = false
+shader_parameter/debug_normal = false
+shader_parameter/debug_tangent = false
+shader_parameter/debug_binormal = false
 shader_parameter/debug_world_noise = false
 shader_parameter/debug_world_noise_channel = -1
+shader_parameter/debug_base_color = false
+shader_parameter/debug_metallic = false
+shader_parameter/debug_roughness = false
+shader_parameter/debug_ambient_occlusion = false
+shader_parameter/debug_curvature = false
 shader_parameter/debug_edge_mask = false
 shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false

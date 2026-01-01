@@ -30,9 +30,9 @@ var fs_vp_prev_image: Image
 var fs_stable_frames: int = 0
 var fs_1st_pass_total_frames: int = 0
 var fs_2nd_pass_total_frames: int = 0
-var fs_maximum_total_frames: int = 2400 # the flicker suppression may not last longer than this no matter what
-var fs_required_stable_frames: int = 200
-var fs_2nd_pass_required_stable_frames: int = 200
+var fs_maximum_total_frames: int = 800 # the flicker suppression may not last longer than this no matter what
+var fs_required_stable_frames: int = 20
+var fs_2nd_pass_required_stable_frames: int = 20
 
 var fs_maximum_vp_metrics_mean: float = 0.01 # this value needs to slowly creep up if there' no change
 var fs_average_vp_metrics_mean: float = 0
@@ -58,6 +58,8 @@ func _init() -> void:
 
 func _process(delta: float) -> void:
 	update_loading_screen()
+	#if flicker_suppresion_vp_texture:
+		#flicker_suppresion_vp_texture.get_image().save_png("user://%d.png" % Engine.get_process_frames())
 
 
 ### METHODS
@@ -160,11 +162,16 @@ func start(map_path: String):
 			await get_tree().process_frame
 			fs_2nd_pass_total_frames += 1
 
+		var world_3d: World3D = loading_screen.subviewport.find_world_3d()
+		RenderingServer.viewport_set_scenario(get_viewport().get_viewport_rid(), world_3d.scenario)
 		loading_screen.subviewport.remove_child(map)
 		loading_screen.subviewport.get_parent().hide()
 		add_child(map)
-
-		get_viewport().scaling_3d_scale = 1
+		# pass created World3D to the target viewport, as otherwise
+		# the generated reflection atlas associated with scenario
+		# would not be used
+		get_viewport().scaling_3d_scale = ProjectSettings.get_setting("rendering/scaling_3d/scale")
+		get_viewport().scaling_3d_mode = ProjectSettings.get_setting("rendering/scaling_3d/mode")
 
 	#loading_screen.increment_loading_stage()
 	loading_screen.increment_loading_stage()
@@ -253,7 +260,7 @@ func update_loading_screen() -> void:
 
 		match map_loading_state:
 			MapLoadingState.FLICKER_SUPPRESSION_1ST_PASS:
-				loading_screen.set_loading_description_string("initializing rendering")
+				loading_screen.set_loading_description_string("initializing")
 				if fs_stable_frames >= fs_required_stable_frames:
 					Log.log("Map loading Flicker Suppression 1st Pass finished in %d frames" % fs_1st_pass_total_frames, Log.Type.INFO)
 					fs_stable_frames = 0
@@ -261,7 +268,7 @@ func update_loading_screen() -> void:
 					fs_vp_metrics_mean_history.clear()
 					map_loading_state = MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS
 			MapLoadingState.FLICKER_SUPPRESSION_2ND_PASS:
-				loading_screen.set_loading_description_string("initializing lighting")
+				loading_screen.set_loading_description_string("precaching")
 				if fs_stable_frames >= fs_2nd_pass_required_stable_frames:
 					Log.log("Map loading Flicker Suppression 2nd Pass finished in %d frames" % fs_2nd_pass_total_frames, Log.Type.INFO)
 					fs_stable_frames = 0

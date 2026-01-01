@@ -1,11 +1,13 @@
-[gd_scene load_steps=43 format=3 uid="uid://dw4uuuy6j0onr"]
+[gd_scene load_steps=47 format=3 uid="uid://dw4uuuy6j0onr"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_ijmml"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_0rlu4"]
+[ext_resource type="Script" uid="uid://bf3s04uip662k" path="res://addons/liblast_framework/core/uuid.gd" id="2_s3t2t"]
 [ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="3_kkx0f"]
 [ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="3_lb3pa"]
+[ext_resource type="Script" uid="uid://dpg2co3o5jmxc" path="res://addons/liblast_framework/systems/map_metadata.gd" id="3_sj2fn"]
 [ext_resource type="AudioStream" uid="uid://lr1sl3wikum7" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_01.ogg" id="3_uyymx"]
-[ext_resource type="LightmapGIData" uid="uid://c1jy3swpjsfje" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
+[ext_resource type="LightmapGIData" uid="uid://w0qr5jrjo72t" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
 [ext_resource type="AudioStream" uid="uid://cv85uaxfgyjcn" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_02.ogg" id="4_lb3pa"]
 [ext_resource type="PackedScene" uid="uid://cwh10i633mhj4" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.glb" id="5_aa4du"]
 [ext_resource type="AudioStream" uid="uid://cqw3jekbdpma5" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_03.ogg" id="5_kkx0f"]
@@ -13,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="6_3g8m8"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="6_46jbx"]
 [ext_resource type="AudioStream" uid="uid://cxr1qxc2nm5a1" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_04.ogg" id="6_stnil"]
-[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
+[ext_resource type="Script" uid="uid://b6sjkijvyolw8" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
 [ext_resource type="AudioStream" uid="uid://cq8f1wpf3pccg" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_05.ogg" id="7_rsqj3"]
 [ext_resource type="AudioStream" uid="uid://y7hd3myqdocw" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_06.ogg" id="8_s3t2t"]
 [ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body_entity.tscn" id="9_n70hp"]
@@ -29,6 +31,19 @@
 [ext_resource type="Material" uid="uid://b4ckuiplldjau" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_metal_02.tres" id="20_s3t2t"]
 [ext_resource type="Material" uid="uid://dpm7j7fhq1aau" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_asphalt_01.tres" id="21_sj2fn"]
 [ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="21_stnil"]
+
+[sub_resource type="Resource" id="Resource_sj2fn"]
+script = ExtResource("2_s3t2t")
+uuid = PackedByteArray(191, 92, 98, 179, 157, 12, 130, 162, 107, 45, 48, 165, 207, 129, 209, 158, 87, 166)
+metadata/_custom_type_script = "uid://bf3s04uip662k"
+
+[sub_resource type="Resource" id="Resource_45ke2"]
+script = ExtResource("3_sj2fn")
+content_uuid = SubResource("Resource_sj2fn")
+authors = PackedStringArray("unfa")
+license = "CC0"
+description = "Movement, lighting, networking test map"
+metadata/_custom_type_script = "uid://dpg2co3o5jmxc"
 
 [sub_resource type="Gradient" id="Gradient_toiac"]
 offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
@@ -52,10 +67,10 @@ domain_warp_fractal_gain = -0.33
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jmyey"]
 width = 1280
 height = 720
-invert = true
 generate_mipmaps = false
-color_ramp = SubResource("Gradient_toiac")
 noise = SubResource("FastNoiseLite_we5l4")
+color_ramp = SubResource("Gradient_toiac")
+invert = true
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_3i18t"]
 rayleigh_coefficient = 4.16
@@ -90,6 +105,8 @@ glow_hdr_threshold = 2.0
 glow_hdr_luminance_cap = 64.0
 glow_map_strength = 0.14
 glow_map = SubResource("NoiseTexture2D_jmyey")
+fog_enabled = true
+fog_light_color = Color(0.60784316, 0.24693629, 0.24693629, 1)
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.045
 volumetric_fog_detail_spread = 4.0
@@ -118,11 +135,11 @@ stream_9 = ExtResource("12_2guat")
 frequency = 1.0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iambj"]
-seamless = true
-seamless_blend_skirt = 0.071
-as_normal_map = true
-bump_strength = 0.2
 noise = SubResource("FastNoiseLite_m36ku")
+seamless = true
+as_normal_map = true
+seamless_blend_skirt = 0.071
+bump_strength = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rsqj3"]
 render_priority = 0
@@ -150,7 +167,6 @@ shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_scale = 7.6e-07
 shader_parameter/edge_effects = false
-shader_parameter/edge_effects_height_scale = 1.0
 shader_parameter/texture_edge_effects_uv_channel = 2
 shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 1.0
@@ -241,8 +257,18 @@ shader_parameter/debug_vertex_colors = false
 shader_parameter/debug_vertex_color_channel = -1
 shader_parameter/debug_uv = false
 shader_parameter/debug_uv_channel = 0
+shader_parameter/debug_normal_map = false
+shader_parameter/debug_normal_map_depth = false
+shader_parameter/debug_normal = false
+shader_parameter/debug_tangent = false
+shader_parameter/debug_binormal = false
 shader_parameter/debug_world_noise = false
 shader_parameter/debug_world_noise_channel = -1
+shader_parameter/debug_base_color = false
+shader_parameter/debug_metallic = false
+shader_parameter/debug_roughness = false
+shader_parameter/debug_ambient_occlusion = false
+shader_parameter/debug_curvature = false
 shader_parameter/debug_edge_mask = false
 shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false
@@ -261,6 +287,7 @@ point_count = 3
 base_font = ExtResource("6_46jbx")
 
 [node name="MovementPark" instance=ExtResource("1_ijmml")]
+content_metadata = SubResource("Resource_45ke2")
 
 [node name="PreviewCamera" parent="." index="0"]
 transform = Transform3D(-3.78552e-08, 0.5, -0.866025, 2.18557e-08, 0.866025, 0.5, 1, 0, -4.37114e-08, -11.4633, 10.1472, 0)

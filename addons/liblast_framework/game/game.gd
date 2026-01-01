@@ -51,7 +51,7 @@ static var _next_entity_id : int = 0
 @export var character_spawner: MultiplayerSpawner
 @export var map_loader: MapLoader
 
-var character_res_path: String = "res://addons/liblast_framework/entity/character/character.tscn"
+var character_res_path: String = "res://addons/liblast_framework/entity/character_legacy/character.tscn"
 
 @onready var debug_cvr : CVarRef
 var debug: bool = true:
