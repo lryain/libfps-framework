@@ -48,9 +48,9 @@ func _init():
 			CVar.new(&"is_active", false, "is there a game loaded at the moment?", Variant.Type.TYPE_BOOL),
 			CVar.new(&"is_server", false, "is the local game peer hosting the current game?", Variant.Type.TYPE_BOOL),
 			CVar.new(&"is_replay", false, "is the game played back from a replay file?", Variant.Type.TYPE_BOOL),
-			CVar.new(&"map_file_path", "", "path to current map scene (if a game is active)", Variant.Type.TYPE_STRING),
-			CVar.new(&"replay_file_path", "", "path to current re4play file (if relevant)", Variant.Type.TYPE_STRING),
-			CVar.new(&"game_peer", null, "node path to the active GamePeer (if a game is active)", Variant.Type.TYPE_NODE_PATH),
+			CVar.new(&"map_path", "", "path to current map scene (if a game is active)", Variant.Type.TYPE_STRING),
+			CVar.new(&"replay_path", "", "path to current re4play file (if relevant)", Variant.Type.TYPE_STRING),
+			CVar.new(&"node_path", null, "node path to the active GamePeer (if a game is active)", Variant.Type.TYPE_NODE_PATH),
 	])
 
 	runtime.add(game)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b1lrm1bbeayy8"]
+[gd_scene load_steps=10 format=3 uid="uid://b1lrm1bbeayy8"]
 
 [ext_resource type="Script" uid="uid://dnv7vyw2rfmad" path="res://addons/liblast_framework/gui/gui.gd" id="1_8b7p3"]
 [ext_resource type="PackedScene" uid="uid://bkjixadc4s3ae" path="res://addons/liblast_framework/gui/background/gui_background.tscn" id="2_a5h5d"]
@@ -9,14 +9,21 @@
 [ext_resource type="PackedScene" uid="uid://b5mfqgy7kyii0" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor.tscn" id="7_ijq4i"]
 [ext_resource type="PackedScene" uid="uid://ccndey0ym416n" path="res://addons/liblast_framework/gui/crosshair_setup/crosshair_setup_menu.tscn" id="8_43uco"]
 
+[sub_resource type="GDScript" id="GDScript_a5h5d"]
+resource_name = "gui_background"
+script/source = "extends CanvasLayer
+"
+
 [node name="GUI" type="CanvasLayer"]
 script = ExtResource("1_8b7p3")
-background_scene = ExtResource("2_a5h5d")
+background_scene_file_path = "res://addons/liblast_framework/gui/background/gui_background.tscn"
 
 [node name="Background" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = -10
+script = SubResource("GDScript_a5h5d")
 
 [node name="Background" parent="Background" instance=ExtResource("2_a5h5d")]
-unique_name_in_owner = true
 
 [node name="Menu" type="CanvasLayer" parent="."]
 

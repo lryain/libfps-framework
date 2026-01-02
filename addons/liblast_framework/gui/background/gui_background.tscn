@@ -18,6 +18,7 @@ use_taa = true
 mesh_lod_threshold = 0.0
 texture_mipmap_bias = -0.5
 fsr_sharpness = 0.0
+size = Vector2i(1152, 648)
 render_target_clear_mode = 2
 render_target_update_mode = 4
 

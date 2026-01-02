@@ -296,30 +296,3 @@ func destroy_character(owner_pid: int):
 	if char is not Character:
 		return
 	char.queue_free()
-
-
-## Stop the game in progress
-func leave(reason: String):
-
-	## HACK - this is just temporary for debugging game world state history
-	if RECORD_GAME_STATE_HISTORY:
-		var file = FileAccess.open("res://game.rec", FileAccess.WRITE)
-
-		if multiplayer.is_server():
-			for tick in world_state_history.keys():
-				file.store_buffer(var_to_bytes(world_state_history[tick]))
-			file.close()
-
-	match role:
-		GamePeer.Role.SINGLE: # TODO
-			Log.log("Stopping single-player game", Log.Type.INFO)
-		GamePeer.Role.CLIENT: # TODO
-			Log.log("Disconnecting from server", Log.Type.INFO)
-		GamePeer.Role.SERVER: # TODO
-			Log.log("Disconnecting all clients and stopping server", Log.Type.INFO)
-		GamePeer.Role.DEDICATED_SERVER: # TODO
-			Log.log("Disconnecting all clients and stopping dedicated server", Log.Type.INFO)
-
-	if not reason.is_empty():
-		Log.log("Reason given: %s" % reason, Log.Type.INFO)
-	queue_free()

@@ -4,7 +4,7 @@ class_name Commands
 
 static var commands: Dictionary = {}
 
-var current_game: Node3D
+#var current_game: Node3D
 
 ## Inline class storing all information that defines a Command
 class Command:
@@ -133,17 +133,17 @@ func find_map_path_from_string(what: String) -> Variant:
 func command_quit(arg = "") -> bool:
 	var force: bool = arg in [["-f"], ["--force"], "-f", "--force"]
 
-	if is_instance_valid(current_game) and not force:
+	if CVars.get_cvar_from_path("runtime.game.is_active").value and not force:
 		Log.log("Cannot quit while a game is in progress. Add --force / -f argument to override.",\
 				Log.Type.WARNING)
 		return false # command unsucessful
 
-	if is_instance_valid(current_game) and force:
+	if CVars.get_cvar_from_path("runtime.game.is_active").value and force:
 		command_leave("force quitting game")
 		ScreenFade.fade_out(1, Color.BLACK, get_tree().quit)
 		get_tree().quit()
 		return true
-	elif not is_instance_valid(current_game):
+	elif not CVars.get_cvar_from_path("runtime.game.is_active").value:
 		ScreenFade.fade_out(1, Color.BLACK, get_tree().quit)
 		return true
 	else:
@@ -151,7 +151,7 @@ func command_quit(arg = "") -> bool:
 
 
 func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT) -> Variant:
-	if is_instance_valid(current_game):
+	if CVars.get_cvar_from_path("runtime.game.is_active").value:
 		Log.log("Cannot join a new game, another game is in progress! Leave game first.",\
 				Log.Type.WARNING)
 		return false
@@ -166,7 +166,7 @@ func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT)
 
 
 func command_play(what: String) -> Variant:
-	if is_instance_valid(current_game):
+	if CVars.get_cvar_from_path("runtime.game.is_active").value:
 		Log.log("Cannot play a new game, another game is in progress! Leave game first.",\
 				Log.Type.WARNING)
 		return false
@@ -185,7 +185,7 @@ func command_play(what: String) -> Variant:
 
 
 func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
-	if is_instance_valid(current_game):
+	if CVars.get_cvar_from_path("runtime.game.is_active").value:
 		Log.log("Cannot host a new game, another game is in progress! Leave game first.",\
 				Log.Type.WARNING)
 		return false
@@ -204,13 +204,20 @@ func command_host(what: String, port: int = GamePeer.DEFAULT_PORT) -> Variant:
 
 
 func command_leave(reason: String = "") -> bool:
-	if not is_instance_valid(current_game):
+	if not CVars.get_cvar_from_path("runtime.game.is_active").value:
 		Log.log("No game in progress, cannot leave!",\
 				Log.Type.WARNING)
 		return false
 
-	current_game.leave(reason)
-	current_game = null
+	var game_peer = get_node(CVars.get_cvar_from_path("runtime.game.node_path").value) as GamePeer
+	if not game_peer:
+		push_error("Commands.Leave: invalid game peer nodepath! %s" % var_to_str(game_peer))
+		return false
+
+	ScreenFade.fade_out(3, Color.BLACK, func(): pass, "fading out before leaving the game")
+	await ScreenFade.pause(0.001, "pause after fade out to leave the game")
+	game_peer.leave(reason)
+	ScreenFade.fade_in(3, Color.BLACK, func(): pass, "fading into the menu after leaving the game")
 	return true
 
 

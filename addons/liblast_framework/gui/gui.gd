@@ -16,7 +16,45 @@ var mouse_captured = false: ## TODO this logic should probably be moved higher u
 		mouse_captured = value
 
 @onready var background: CanvasLayer = $Background
-@export var background_scene: PackedScene
+@export var background_scene_file_path: String
+
+var _background_scene: PackedScene
+
+@onready var game_is_active_cvr := CVarRef.new("runtime.game.is_active", null, false)
+
+
+func _on_game_is_active_changed(value: bool):
+	%play["item_0/disabled"] = value # play
+	%play["item_1/disabled"] = value # setup game
+	%play["item_2/disabled"] = not value # leave
+	if value:
+		Log.log("GUI: freeing background scene")
+		var bg_scene = %Background.get_child(0)
+		if is_instance_valid(bg_scene):
+			bg_scene.queue_free()
+		else:
+			push_error("GUI: failed freeing background scene! Nothing to free!")
+	else:
+		Log.log("GUI: instantiating background scene")
+
+		_background_scene = ResourceLoader.load_threaded_get(background_scene_file_path)
+		if is_instance_valid(_background_scene):
+			var background_scene_instance = _background_scene.instantiate()
+			%Background.call_deferred("add_child", background_scene_instance)
+			Log.log(["GUI: instanited background scene: ", background_scene_instance])
+		else:
+			push_error("GUI: failed to instantiate background scene!")
+
+
+func _ready():
+	ResourceLoader.load_threaded_request(background_scene_file_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
+	game_is_active_cvr.setter = _on_game_is_active_changed
+	# trigger the setter - otherwise games started right away might unnecessarily have to load/unload the bg scene
+	#game_is_active_cvr.setter.call(game_is_active_cvr.value)
+
+#func _init():
+	#pass
+
 
 func _input(event):
 	# Toggle mouse capture
