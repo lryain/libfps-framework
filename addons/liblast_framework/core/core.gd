@@ -170,9 +170,9 @@ func process_commandline_arguments():
 	var id: String
 
 	# for debug builds a standard set of debug CVars will be activated automatically
-	if OS.has_feature(&"debug"):
-		cvar_overrides["debug.performance_monitor"] = true
-		cvar_overrides["debug.indicators"] = true
+	#if OS.has_feature(&"debug"):
+		#cvar_overrides["debug.performance_monitor"] = true
+		#cvar_overrides["debug.indicators"] = true
 		#cvar_overrides["debug.light_checker"] = true
 
 	var last_cvar_override_idx: int

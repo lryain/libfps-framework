@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bmeqba14dy7ye"]
 
 [ext_resource type="Script" uid="uid://wjp8d03s6gte" path="res://addons/liblast_framework/gui/character_setup/character_setup.gd" id="1_q3xje"]
-[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/bot_01/bot01.gltf" id="2_2tkhh"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="2_2tkhh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5g1kt"]
 metallic = 1.0
@@ -73,19 +73,18 @@ render_target_update_mode = 4
 
 [node name="Full" type="Camera3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.9729052, 0.23120445, 0, -0.23120445, 0.9729052, 0, 1.4488016, 2.0005)
-projection = 1
+transform = Transform3D(1, 0, 0, 0, 0.9729052, 0.23120445, 0, -0.23120445, 0.9729052, 0, 3.3310742, 9.921075)
 current = true
-fov = 45.0
+fov = 15.0
 size = 3.0
 near = 0.01
 far = 300.0
 
 [node name="Head" type="Camera3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]
 unique_name_in_owner = true
-transform = Transform3D(0.864766, 0.0646083, -0.498001, 1.01845e-08, 0.991689, 0.128657, 0.502175, -0.111258, 0.857579, -0.351991, 1.7762, 0.583148)
+transform = Transform3D(0.864766, 0.06460824, -0.4980015, 1.01845e-08, 0.9916892, 0.12865685, 0.502175, -0.11125807, 0.8575791, -0.648774, 1.7774875, 1.0942205)
 current = true
-fov = 45.0
+fov = 25.0
 size = 0.5
 
 [node name="SpotLight3D" type="SpotLight3D" parent="HBoxContainer/Control/CenterContainer/ModelView/SubViewport"]

@@ -24,7 +24,7 @@ func _init():
 	.with(CVar.new(&"enabled", true, "should the game use mitigations to remove flickering after a new game starts?", Variant.Type.TYPE_BOOL))
 
 	client.add(flicker_suppression)
-	
+
 	var focus = CVarDirectory.new(self, &"focus", "current domain of user attention", UUID.new(PackedByteArray([4,2])))\
 			.with([
 			CVar.new(&"current", 0, "where is user's attention currently?", Variant.Type.TYPE_INT),
@@ -36,11 +36,25 @@ func _init():
 			CVar.new(&"inactivity_timeout", 5.0, "what is the time since last input after which the user is declared inactive? (seconds)?", Variant.Type.TYPE_FLOAT),
 			#CVar.new(&"options", [&'menu', &'game', &'chat', &'away'], "can the user freely change focus?", Variant.Type.TYPE_BOOL),
 			])
-	
+
 	client.add(focus)
 
 	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
+
+	# RUNTIME
+
+	var game = CVarDirectory.new(self, &"game", "information about current game", UUID.new(PackedByteArray([6,1]))).with([
+			CVar.new(&"is_active", false, "is there a game loaded at the moment?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"is_server", false, "is the local game peer hosting the current game?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"is_replay", false, "is the game played back from a replay file?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"map_file_path", "", "path to current map scene (if a game is active)", Variant.Type.TYPE_STRING),
+			CVar.new(&"replay_file_path", "", "path to current re4play file (if relevant)", Variant.Type.TYPE_STRING),
+			CVar.new(&"game_peer", null, "node path to the active GamePeer (if a game is active)", Variant.Type.TYPE_NODE_PATH),
+	])
+
+	runtime.add(game)
+
 	var debug = CVarDirectory.new(self, &"debug", "debug cvars",UUID.new(PackedByteArray([7])))
 
 	# DEBUG SWITCHES
@@ -59,12 +73,11 @@ func _init():
 			Variant.Type.TYPE_BOOL)
 	var game_state = CVar.new("game_state", false, "controls the debug display for Game's State display",\
 			Variant.Type.TYPE_BOOL)
-	
+
 	var override = CVarDirectory.new(self, "override", "game state overrides for debugging purposes", UUID.new(PackedByteArray([7,1]))).with(
 			CVar.new("spawnpoint", "", "if used, forces client's actor to spawn at a specific spawnpoint identified by label",\
 			Variant.Type.TYPE_STRING)
 			)
-
 
 
 	debug.add(perf_mon)
@@ -75,8 +88,8 @@ func _init():
 	debug.add(shared_time)
 	debug.add(game_state)
 	debug.add(override)
-	
-	
+
+
 	self.root_dir.add(core)
 	self.root_dir.add(user)
 	self.root_dir.add(server)

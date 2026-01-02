@@ -15,8 +15,8 @@ var debug_render_mode: CVarRef
 
 static func get_metadata_resource_path(map_scene_file_path: String) -> String:
 	return map_scene_file_path.trim_suffix(".tscn") + "_metadata.res"
-	
-	
+
+
 func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 	var available_spawnpoints: Array
 	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").\
@@ -54,7 +54,7 @@ func render_preview_image() -> void:
 		content_metadata.content_uuid = UUID.new()
 		content_metadata.description = "<metadata generated automatically>"
 		content_metadata.authors.append("Liblast Contributors")
-		
+
 	Log.log("Map: rendering preview image", Log.Type.INFO)
 	var start_time = Time.get_ticks_msec()
 	var prev_image : Image
@@ -63,7 +63,7 @@ func render_preview_image() -> void:
 	prev_image.compress(Image.COMPRESS_ASTC, Image.COMPRESS_SOURCE_SRGB, Image.ASTC_FORMAT_8x8)
 	#prev_image.resize(320, 180, Image.INTERPOLATE_LANCZOS)
 	content_metadata.preview_image = prev_image
-	
+
 	# for debugging
 	#prev_image.save_webp(scene_file_path.trim_suffix(".tscn") + "_preview.webp", false, 1.0)
 	ResourceSaver.save(content_metadata, get_metadata_resource_path(scene_file_path), ResourceSaver.FLAG_BUNDLE_RESOURCES & ResourceSaver.FLAG_COMPRESS)

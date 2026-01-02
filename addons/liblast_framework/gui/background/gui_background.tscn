@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkjixadc4s3ae"]
+
+[ext_resource type="PackedScene" uid="uid://cyjcl6scdkka2" path="res://addons/liblast_framework/tests/visual_reference_matching/sub_viewport_scene.tscn" id="1_b7y2r"]
+
+[node name="SubViewportContainer" type="SubViewportContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+msaa_3d = 2
+screen_space_aa = 2
+use_taa = true
+mesh_lod_threshold = 0.0
+texture_mipmap_bias = -0.5
+fsr_sharpness = 0.0
+render_target_clear_mode = 2
+render_target_update_mode = 4
+
+[node name="SubViewport" parent="SubViewport" instance=ExtResource("1_b7y2r")]

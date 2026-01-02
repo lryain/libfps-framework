@@ -170,8 +170,8 @@ func command_play(what: String) -> Variant:
 		Log.log("Cannot play a new game, another game is in progress! Leave game first.",\
 				Log.Type.WARNING)
 		return false
-	Log.log("The play command is temporarily unimplemented. Use [i]host[/i] instead.", Log.Type.PANIC)
-	return false # TODO temporary
+	Log.log("The play command is a stub anbd will run the [i]host[/i] command instead.", Log.Type.WARNING)
+	return command_host(what)
 
 	#var game = Game.new(Game.Role.SINGLE, {
 		#"map_path" : find_map_path_from_string(what),

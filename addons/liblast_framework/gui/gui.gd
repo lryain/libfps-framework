@@ -15,6 +15,8 @@ var mouse_captured = false: ## TODO this logic should probably be moved higher u
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value else Input.MOUSE_MODE_VISIBLE
 		mouse_captured = value
 
+@onready var background: CanvasLayer = $Background
+@export var background_scene: PackedScene
 
 func _input(event):
 	# Toggle mouse capture
@@ -36,8 +38,7 @@ func _set_game(new_game: Node3D):
 
 
 func leave_game(selection):
-	if selection == 0:
-		game.queue_free()
+	Commands.run_command(&"leave", ["user left the game"])
 
 
 func _on_play_index_pressed(selection):
@@ -76,3 +77,7 @@ func _on_network_index_pressed(index: int) -> void:
 
 func _on_console_go_back_requested() -> void:
 	pass # Replace with function body.
+
+
+func _on_game_status_changed(what):
+	Log.log("GUI: game status changed", Log.Type.INFO)
