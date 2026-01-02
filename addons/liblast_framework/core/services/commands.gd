@@ -214,10 +214,12 @@ func command_leave(reason: String = "") -> bool:
 		push_error("Commands.Leave: invalid game peer nodepath! %s" % var_to_str(game_peer))
 		return false
 
-	ScreenFade.fade_out(3, Color.BLACK, func(): pass, "fading out before leaving the game")
-	await ScreenFade.pause(0.001, "pause after fade out to leave the game")
+	ScreenFade.fade_out(0.5, Color.BLACK, func(): pass, "fading out before leaving the game")
+	await services.ScreenFade.queue_cleared
+	#await ScreenFade.pause(0.001, "pause after fade out to leave the game")
 	game_peer.leave(reason)
-	ScreenFade.fade_in(3, Color.BLACK, func(): pass, "fading into the menu after leaving the game")
+	ScreenFade.pause(0.015, "black out") # this helps mitigating stutters during the fade out
+	ScreenFade.fade_in(0.25, Color.BLACK, func(): pass, "fading into the menu after leaving the game")
 	return true
 
 

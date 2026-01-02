@@ -71,9 +71,9 @@ func spawn_client_character() -> void:
 
 	if not is_instance_valid(game.map):
 		await game.game_ready
-	
+
 	var requirements = null
-	
+
 	if CVars.get_cvar_from_path("debug.override.spawnpoint"):
 		var spawnpoint_override = CVars.get_cvar_from_path("debug.override.spawnpoint").get_value()
 		requirements = {"label" : spawnpoint_override}

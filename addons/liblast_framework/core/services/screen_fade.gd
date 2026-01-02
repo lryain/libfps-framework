@@ -169,7 +169,7 @@ static func set_color(color: Color, description: String = ""):
 
 
 static func pause(duration: float, description: String = ""):
-	var order = Order.new(Action.PAUSE, duration, Color.TRANSPARENT, func(): pass,  description)
+	var order = Order.new(Action.PAUSE, duration, Color.BLACK, func(): pass,  description)
 	order_queue.append(order)
 
 
