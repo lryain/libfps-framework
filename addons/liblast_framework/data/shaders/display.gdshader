@@ -43,6 +43,8 @@ uniform sampler2D texture_roughness : hint_roughness_r, filter_nearest, repeat_e
 uniform float specular : hint_range(0.0, 1.0, 0.01) = 0.5;
 uniform float metallic : hint_range(0.0, 1.0, 0.01) = 0.0;
 
+uniform float pixelation_bias : hint_range(-2.0, 2.0, 0.01) = 0.0;
+
 uniform sampler2D texture_emission : source_color, hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec4 emission : source_color = vec4(1);
 uniform float emission_energy : hint_range(0.0, 8.0, 0.01) = 2.0;
@@ -54,6 +56,8 @@ uniform vec2 uv2_offset = vec2(0,0);
 
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
+	UV2 = UV2 * uv2_scale.xy + uv2_offset.xy;
+
 }
 
 // a shortcut for smoothstep that takes threshold/width ratehr than tresh1/thresh2
@@ -71,17 +75,18 @@ float aastrip(float threshold1, float threshold2, float step_width,  float value
 void fragment() {
 	//// This is all StandardShader3D
 	vec2 base_uv = UV; // somehow somewhere we double the UVs ,so let's fix that here... for now
+	vec2 base_uv2 = UV2; // somehow somewhere we double the UVs ,so let's fix that here... for now
 
-	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	vec4 albedo_tex = texture(texture_albedo, base_uv2);
 	ALBEDO = albedo.rgb * albedo_tex.rgb;
 
-	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	float metallic_tex = dot(texture(texture_metallic, base_uv2), metallic_texture_channel);
 	METALLIC = metallic_tex * metallic;
 	SPECULAR = specular;
 
 
 	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
-	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	float roughness_tex = dot(texture(texture_roughness, base_uv2), roughness_texture_channel);
 	ROUGHNESS = roughness_tex * roughness;
 
 	//// The display fun begins here
@@ -109,11 +114,11 @@ void fragment() {
 		/ vec2(resolution);// (vec2(-0.5 / 3.0 , 0.5 ) / vec2(resolution));
 	 //base_uv that firces hard edges between texel
 	base_uv = clamp(base_uv - vec2(0.7 / 3.0, 0.5) / vec2(resolution), vec2(0,0), vec2(1,1));
-	// calculate how much pielation adn raster should be applied based on scren-space UV derivatives
+	// calculate how much pielation and raster should be applied based on scren-space UV derivatives
 	//                          this 0.01 offset prevents pixels from never getting fully black in close-ups
 	float pixelation_factor = 1.05 - clamp(max(
 		fwidth(UV.x) * float(resolution.x),
-		fwidth(UV.y) * float(resolution.y)) * 0.9, 0, 1);
+		fwidth(UV.y) * float(resolution.y)) * 0.9 + pixelation_bias, 0, 1);
 
 	//pixelation_factor = step(mod(TIME / 3.0 , 1), 0.9);
 

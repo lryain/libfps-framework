@@ -1,4 +1,5 @@
 ## A component to handle displays.
+@tool
 class_name Display
 extends Device
 
@@ -7,7 +8,7 @@ extends Device
 
 var resolution : Vector2i = Vector2i(1280,720)
 
-var content : PackedScene:
+var content:
 	set = _set_content
 
 
@@ -15,6 +16,15 @@ var video_signal : SubViewport:
 	set = _set_video_signal
 
 var _viewport_texture : ViewportTexture
+
+#@export var refresh_rate_hz : int = 30:
+	#set(value):
+		#refresh_rate_hz = value
+		#_setup_vblank_timer()
+
+#var _vblank_timer : Tween
+
+#var _last_redraw_at_msec : int = 0
 
 
 func _set_content(value):
@@ -66,9 +76,33 @@ func _set_video_signal(value):
 
 	#$Mesh.mesh.material.set_shader_parameter("texture_emission", _viewport_texture)
 
+#
+#func _redraw_display(frame_index) -> void:
+	#if is_instance_valid(video_signal):
+		#video_signal.render_target_update_mode = SubViewport.UPDATE_ONCE
+		#Log.log("Display: %d frame drawn after %d ms" % [frame_index, Time.get_ticks_msec() - _last_redraw_at_msec])
+	#else:
+		#push_error("Display: frame %d failed to redraw after %d ms" % [frame_index, Time.get_ticks_msec() - _last_redraw_at_msec])
+#
+	#_last_redraw_at_msec = Time.get_ticks_msec()
 
-func _ready():
+
+#func _setup_vblank_timer() -> void:
+	#if _vblank_timer is Tween:
+		#if _vblank_timer.is_playing:
+			#_vblank_timer.kill()
+	#_vblank_timer = create_tween().set_loops(0)
+	#_vblank_timer.loop_finished.connect(_redraw_display)
+	#_vblank_timer.tween_interval(1.0 / refresh_rate_hz)
+	#_vblank_timer.play()
+
+
+func _ready() -> void:
 	_viewport_texture = $Mesh.mesh.material.get_shader_parameter("texture_emission")
+
+	#video_signal = get_node_or_null(_viewport_texture.viewport_path)
+
+	#_setup_vblank_timer()
 
 	#content = content_no_connection.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 

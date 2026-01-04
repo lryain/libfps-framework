@@ -18,8 +18,10 @@ use_taa = true
 mesh_lod_threshold = 0.0
 texture_mipmap_bias = -0.5
 fsr_sharpness = 0.0
+oversampling_override = 1.0
 size = Vector2i(1152, 648)
 render_target_clear_mode = 2
 render_target_update_mode = 4
 
 [node name="SubViewport" parent="SubViewport" instance=ExtResource("1_b7y2r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02624631, 0.008382201, 0.0032176971)
