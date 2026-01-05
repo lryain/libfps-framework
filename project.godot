@@ -226,6 +226,7 @@ environment/screen_space_reflection/roughness_quality=3
 occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_size=16384
 environment/defaults/default_environment="uid://bufqxgi64hsiw"
+environment/screen_space_reflection/half_size=false
 
 [shader_globals]
 
