@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1024"
+   height="262.65646"
+   viewBox="0 0 270.93334 69.494523"
+   version="1.1"
+   id="svg5"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2">
+    <linearGradient
+       id="linearGradient1">
+      <stop
+         style="stop-color:#55e2ff;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#63c5ff;stop-opacity:1;"
+         offset="0.23899049"
+         id="stop7" />
+      <stop
+         style="stop-color:#78aeff;stop-opacity:1;"
+         offset="0.51259708"
+         id="stop5" />
+      <stop
+         style="stop-color:#839bff;stop-opacity:1;"
+         offset="0.75338793"
+         id="stop6" />
+      <stop
+         style="stop-color:#786dff;stop-opacity:1;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient1"
+       id="linearGradient11"
+       gradientUnits="userSpaceOnUse"
+       x1="110.91972"
+       y1="77.72683"
+       x2="124.75861"
+       y2="77.72683"
+       gradientTransform="translate(34.360971,13.096875)" />
+    <linearGradient
+       xlink:href="#linearGradient1"
+       id="linearGradient12"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-0.01252404,0.1380669)"
+       x1="75.673592"
+       y1="78.795631"
+       x2="80.409271"
+       y2="77.146912" />
+  </defs>
+  <g
+     id="layer1"
+     transform="translate(-59.848941,-139.11247)">
+    <g
+       id="g54">
+      <text
+         xml:space="preserve"
+         style="font-weight:bold;font-size:4.49124px;line-height:1.25;font-family:Terminus;-inkscape-font-specification:'Terminus, Bold';text-align:center;text-anchor:middle;fill:url(#linearGradient11);stroke-width:0.280702"
+         x="148.02171"
+         y="92.395645"
+         id="text11"><tspan
+           id="tspan11"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.49124px;font-family:'Science Gothic';-inkscape-font-specification:'Science Gothic, @wght=100,wdth=50';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wdth' 50, 'wght' 100;fill:url(#linearGradient11);fill-opacity:1;stroke-width:0.280702"
+           x="148.02171"
+           y="92.395645"><tspan
+   style="fill:url(#linearGradient11);fill-opacity:1"
+   id="tspan9">LIBLAST</tspan> <tspan
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.49124px;font-family:'Science Gothic';-inkscape-font-specification:'Science Gothic, @wght=300,wdth=50';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wdth' 50, 'wght' 300;fill:url(#linearGradient11);fill-opacity:1;stroke-width:0.280702"
+   id="tspan10">FRAMEWORK</tspan></tspan></text>
+      <g
+         id="use11"
+         style="fill:#ffffff"
+         transform="translate(54.347861,13.096875)">
+        <path
+           id="path11"
+           style="opacity:1;fill:#333333;stroke-width:0.343028;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0.1;paint-order:markers stroke fill"
+           d="m 76.740991,74.578434 c -0.2716,0 -0.527405,0.196012 -0.610257,0.467612 l -1.554158,5.094777 c -0.08285,0.271598 0.05403,0.4693 0.324453,0.4693 h 5.094776 c 0.270424,0 0.529967,-0.198876 0.61246,-0.4693 l 1.554158,-5.094777 c 0.08249,-0.270425 -0.05506,-0.467612 -0.326656,-0.467612 z" />
+        <path
+           id="path12"
+           style="fill:url(#linearGradient12);stroke-width:0.244536px"
+           d="m 79.616211,74.579521 c -0.476454,-0.0015 -0.954999,0.100138 -1.382852,0.312826 -0.442069,0.219755 -0.818357,0.554683 -1.126053,0.937889 -0.278187,0.346455 -0.507073,0.730504 -0.701516,1.129104 -0.267665,0.548701 -0.483516,1.12114 -0.675115,1.700226 -0.03741,0.113067 -0.08056,0.231864 -0.114235,0.345919 l 1.515722,-0.146635 c 0.155507,-0.09788 0.476989,-0.297205 0.476989,-0.297205 l -0.299644,-0.224384 -0.747686,0.07408 c 0.127335,-0.364849 0.253629,-0.730218 0.393629,-1.090453 0.172514,-0.443894 0.364305,-0.882079 0.605288,-1.293309 0.21821,-0.372368 0.479867,-0.726966 0.820172,-0.997141 0.263456,-0.209163 0.579095,-0.353607 0.912198,-0.406373 0.100272,-0.01588 0.201745,-0.02389 0.303251,-0.0248 0,0 0.01584,-0.01576 0.01985,-0.01974 z m 1.196826,1.474328 c 0,0 -1.050708,0.105852 -1.568378,0.15758 l -0.0895,0.143089 c -0.382425,0.588757 -0.630015,1.246188 -0.870237,1.901694 l 0.274986,0.206218 -0.433566,0.269234 -0.316243,0.986025 c -0.10882,0.339295 -0.219186,0.678372 -0.332637,1.016718 -0.06843,0.204044 -0.305289,0.865739 -0.614205,1.236537 -0.127234,0.152722 -0.29057,0.302677 -0.492249,0.325986 -0.01659,0.0019 -0.06319,0.0066 -0.06319,0.0066 0.0542,-0.04215 0.04764,-0.129735 -0.0056,-0.172409 -0.05265,-0.04219 -0.135288,-0.01904 -0.16669,0.04073 -0.03136,0.0597 0.0064,0.142682 0.07263,0.154315 0.0437,0.0077 0.0885,6.92e-4 0.132525,-0.002 0.272992,-0.01655 0.537906,-0.114794 0.762621,-0.269895 0.492763,-0.340095 0.849363,-0.999729 1.063371,-1.465114 0.220275,-0.478995 0.39838,-0.975866 0.571184,-1.473484 0.166101,-0.478316 0.323923,-0.959557 0.499804,-1.434431 l 0.76171,-0.07596 0.389175,-0.316804 -0.162353,-0.206677 -0.789132,0.07592 c 0.06529,-0.163167 0.1376,-0.323892 0.208773,-0.484208 0.279946,-0.02766 0.839775,-0.08423 0.839775,-0.08423 l 0.499726,-0.303774 -0.172292,-0.231672 z" />
+      </g>
+    </g>
+    <use
+       x="0"
+       y="0"
+       xlink:href="#g54"
+       id="use62"
+       transform="matrix(8.9656074,0,0,8.9656074,-1095.8214,-646.94993)" />
+  </g>
+</svg>

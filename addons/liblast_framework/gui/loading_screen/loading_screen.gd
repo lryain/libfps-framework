@@ -91,9 +91,9 @@ func _process(delta: float) -> void:
 ## The LoadingScreen:
 ## 1. starts a fade to black
 ## 2. then hides itself
-## 3. quees itself for deletion in next process frame
-## 4. emits the finished signal that MapLoader is awaiting in the backgroun
-## 5. lastly - schedules a fade IN that will fde from black to the game  
+## 3. queues itself for deletion in next process frame
+## 4. emits the finished signal which MapLoader is awaiting in the background
+## 5. lastly - schedules a fade IN that will fade from black to the game
 func finish():
 	ScreenFade.fade_out(0.5, Color.BLACK,
 			func():

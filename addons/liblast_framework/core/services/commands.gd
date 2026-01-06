@@ -79,7 +79,7 @@ static func run_command_from_string(input: String):
 		return command.description
 
 	# Execute the function with the arguments and pass over it's return value
-	return run_command(command_name, args)
+	return await run_command(command_name, args)
 
 
 func add_base_commands():

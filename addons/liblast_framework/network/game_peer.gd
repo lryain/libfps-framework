@@ -49,6 +49,7 @@ func _init() -> void:
 
 
 func _spawn_game_scene():
+	get_tree().paused = true
 	if CVars.get_cvar_from_path("runtime.game.is_active").value:
 		Log.log("GamePeer: attempting to spawn a game while another one is active. Aborting!", Log.Type.PANIC)
 		queue_free()

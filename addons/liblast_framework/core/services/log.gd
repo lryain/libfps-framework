@@ -1,4 +1,5 @@
 ## Liblast Log Core Service
+@tool
 class_name Log
 extends CoreService
 

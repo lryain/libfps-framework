@@ -1,6 +1,5 @@
-[gd_scene load_steps=6 format=3 uid="uid://7wxearqf6kvw"]
+[gd_scene load_steps=5 format=3 uid="uid://7wxearqf6kvw"]
 
-[ext_resource type="Script" uid="uid://ror6mldk545" path="res://addons/liblast_framework/experiments/entity_state_networking/actor.gd" id="1_1mfkq"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="2_cg41t"]
 [ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/components/mesh.gd" id="2_gt6f6"]
 
@@ -9,8 +8,6 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1mfkq"]
 
 [node name="Actor" type="CharacterBody3D"]
-script = ExtResource("1_1mfkq")
-debug = null
 
 [node name="biped" parent="." instance=ExtResource("2_cg41t")]
 

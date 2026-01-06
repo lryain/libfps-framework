@@ -1,8 +1,9 @@
-[gd_scene load_steps=21 format=3 uid="uid://cen6mftr8o84b"]
+[gd_scene load_steps=22 format=3 uid="uid://cen6mftr8o84b"]
 
 [ext_resource type="Script" uid="uid://rgqtmamnpc1e" path="res://addons/liblast_framework/gui/intro_sequence/intro_sequence.gd" id="1_36cvf"]
 [ext_resource type="Texture2D" uid="uid://0umnoni5csqa" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor_icons.svg" id="2_bkw5v"]
 [ext_resource type="Texture2D" uid="uid://bjfid0l3gkxac" path="res://icon.svg" id="2_n6mrv"]
+[ext_resource type="Texture2D" uid="uid://pq4g7ly5r15g" path="res://addons/liblast_framework/data/textures/liblast_framework_logo/liblast-framework_wordmark_for_dark-bg.png" id="3_q10hj"]
 
 [sub_resource type="Environment" id="Environment_ex6t0"]
 background_mode = 3
@@ -101,7 +102,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:emitting")
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Control/GPUParticles2D:emitting")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -113,7 +114,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:one_shot")
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Control/GPUParticles2D:one_shot")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -122,6 +123,30 @@ tracks/7/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SubViewportContainer/SubViewport/Icon/PointLight2D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(81.51681, -312.1548)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SubViewportContainer/SubViewport/Icon/PointLight2D:texture_scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [24.0]
+}
 
 [sub_resource type="Animation" id="Animation_36cvf"]
 resource_name = "intro"
@@ -129,14 +154,14 @@ length = 6.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Label:label_settings:font_color")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Label:modulate")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(3.03333, 4.03433, 4.99133, 5.65133),
-"transitions": PackedFloat32Array(3.36358, 1, 1, 1),
+"times": PackedFloat32Array(3.03333, 3.9, 4.03433, 4.133333, 4.366667, 5.65133),
+"transitions": PackedFloat32Array(3.36358, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0.452289, 0.130984, 1), Color(1, 0, 0, 1)]
+"values": [Color(1, 1, 1, 1), Color(1.825, 1.825, 1.825, 1), Color(1.8247963, 1.8247963, 1.8247963, 1), Color(1.825, 1.825, 1.825, 1), Color(1.7722507, 3.4281023, 4.8613424, 1), Color(0, 0, 0, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -145,10 +170,10 @@ tracks/1/path = NodePath("SubViewportContainer/SubViewport/Label:scale")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(3.01133, 4.03433, 4.15367, 4.56233, 4.74514, 5.65133),
+"times": PackedFloat32Array(3.01133, 4.03433, 4.15367, 4.5666666, 4.74514, 5.65133),
 "transitions": PackedFloat32Array(0.34151, 1, 1, 1, 1, 0.111906),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(8.495, 8.495)]
+"values": [Vector2(0, 0), Vector2(0.9, 0.9), Vector2(0.9, 0.9), Vector2(0.8, 0.8), Vector2(1, 1), Vector2(8.495, 8.495)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -194,14 +219,14 @@ tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.489563, 1.0595, 2.36667, 2.51357, 2.79124, 3.15658, 4.03341),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 0.9659363, 1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0.0945663, 0.23754, 0.292969, 1), Color(0.163332, 0.189557, 0.292969, 1), Color(0.16625, 0.17675, 0.21875, 1), Color(0.722656, 0.581512, 0.668245, 1), Color(0.722656, 0.285212, 0.252836, 1), Color(1, 0.0757293, 0, 1), Color(0.126, 0.1611, 0.18, 1)]
+"values": [Color(0, 0, 0, 1), Color(0.0945663, 0.23754, 0.292969, 1), Color(0.163332, 0.189557, 0.292969, 1), Color(0.16625, 0.17675, 0.21875, 1), Color(0.6896795, 0.72156864, 0.6976518, 1), Color(0.36325914, 0.645581, 0.72156864, 1), Color(0.2109375, 0.84979945, 1, 1), Color(0.126, 0.1611, 0.18, 1)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:emitting")
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Control/GPUParticles2D:emitting")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -213,7 +238,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("SubViewportContainer/SubViewport/GPUParticles2D:one_shot")
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Control/GPUParticles2D:one_shot")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -235,6 +260,30 @@ tracks/8/keys = {
 "args": [&"intro"],
 "method": &"finish"
 }]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SubViewportContainer/SubViewport/Icon/PointLight2D:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.66, 2.65, 2.89),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1056.034, -11233.709), Vector2(81.51681, -312.1548), Vector2(58.45754, 76.0188), Vector2(58.45754, 76.0188), Vector2(42.63094, 336.5236)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("SubViewportContainer/SubViewport/Icon/PointLight2D:texture_scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.96666664, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 24.0, 24.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_n6mrv"]
@@ -283,11 +332,11 @@ initial_velocity_max = 288.14
 angular_velocity_min = -310.32
 angular_velocity_max = 258.02
 gravity = Vector3(0, 98, 0)
-color = Color(1, 0.861356, 0.769167, 1)
+color = Color(0.6904435, 1, 0.9475017, 1)
 color_ramp = SubResource("GradientTexture1D_rbobh")
 alpha_curve = SubResource("CurveTexture_ex6t0")
-hue_variation_min = -1.0
-hue_variation_max = 1.0
+hue_variation_min = -0.100000024
+hue_variation_max = 0.09999997
 anim_offset_max = 1.0
 turbulence_enabled = true
 turbulence_noise_strength = 0.1
@@ -296,10 +345,6 @@ turbulence_influence_max = 0.03
 turbulence_initial_displacement_min = 7.6
 turbulence_initial_displacement_max = 7.6
 turbulence_influence_over_life = SubResource("CurveTexture_omx1o")
-
-[sub_resource type="LabelSettings" id="LabelSettings_bkw5v"]
-font_size = 76
-font_color = Color(1, 0.452289, 0.130984, 1)
 
 [sub_resource type="Gradient" id="Gradient_ex6t0"]
 interpolation_mode = 2
@@ -315,7 +360,10 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_omx1o"]
-polygon = PackedVector2Array(-60.6776, -48.429, -49.9845, -60.7954, 50.7139, -61.8318, 61.4079, -52.5581, 61.4125, 51.5204, 50.7192, 60.7953, -53.5437, 60.8015, -63.3466, 50.4973)
+polygon = PackedVector2Array(-35.516388, -43.631775, -28.43274, -50.42572, 56.86566, -50.42572, 60.92749, -45.38315, 33.098114, 40.727478, 25.681122, 44.511017, -3.9234314, 45.077393, -13.06543, 60.45688, -20.309082, 69.587524, -27.417297, 72.61307, -34.525513, 74.6301, -38.58734, 72.61307, -36.556396, 69.587524, -31.479126, 72.61307, -24.37091, 67.570496, -21.288513, 63.27234, -14.614197, 43.95288, -58.59323, 45.80432, -62.958313, 41.34912)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rbobh"]
+light_mode = 1
 
 [node name="IntroSequence" type="CanvasLayer"]
 layer = 6
@@ -338,8 +386,11 @@ world_3d = SubResource("World3D_4rup8")
 transparent_bg = true
 handle_input_locally = false
 msaa_2d = 1
+screen_space_aa = 2
 use_hdr_2d = true
+canvas_item_default_texture_filter = 2
 gui_disable_input = true
+positional_shadow_atlas_size = 0
 size = Vector2i(1152, 648)
 render_target_clear_mode = 2
 render_target_update_mode = 4
@@ -362,10 +413,18 @@ size_flags_vertical = 3
 color = Color(0, 0, 0, 1)
 metadata/_edit_lock_ = true
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewportContainer/SubViewport"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewportContainer/SubViewport/Control"]
 material = SubResource("CanvasItemMaterial_q10hj")
-position = Vector2(561, 296)
-scale = Vector2(0.99668, 1)
 emitting = false
 amount = 512
 texture = ExtResource("2_bkw5v")
@@ -376,42 +435,48 @@ use_fixed_seed = true
 seed = 1
 process_material = SubResource("ParticleProcessMaterial_vem61")
 
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport"]
+[node name="Icon" type="TextureRect" parent="SubViewportContainer/SubViewport"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -340.0
-offset_top = -52.5
-offset_right = 340.0
-offset_bottom = 52.5
+offset_top = 4.0
+offset_right = 128.0
+offset_bottom = 132.00037
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
-pivot_offset = Vector2(352.522, 53.5246)
-text = "Liblast Framework"
-label_settings = SubResource("LabelSettings_bkw5v")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Icon" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
-position = Vector2(576, 328)
-scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(62.841187, 61.51941)
 texture = ExtResource("2_n6mrv")
+stretch_mode = 3
 
 [node name="PointLight2D" type="PointLight2D" parent="SubViewportContainer/SubViewport/Icon"]
-position = Vector2(3.70968, -1.4427)
+position = Vector2(81.51681, -312.1548)
 rotation = -0.0171717
 scale = Vector2(0.870106, 1.01298)
-skew = 0.00450349
+skew = 0.0045034885
 energy = 16.0
+shadow_enabled = true
 shadow_filter = 2
-shadow_filter_smooth = 4.0
+shadow_filter_smooth = 2.0
 texture = SubResource("GradientTexture2D_4rup8")
-texture_scale = 8.0
+texture_scale = 24.0
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="SubViewportContainer/SubViewport/Icon"]
-visible = false
+position = Vector2(64.30615, 53.169342)
 scale = Vector2(0.992091, 1)
 occluder = SubResource("OccluderPolygon2D_omx1o")
+
+[node name="Label" type="TextureRect" parent="SubViewportContainer/SubViewport"]
+material = SubResource("CanvasItemMaterial_rbobh")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(627.08344, 355.45197)
+texture = ExtResource("3_q10hj")
+stretch_mode = 5
+metadata/_edit_lock_ = true

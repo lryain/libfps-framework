@@ -11,6 +11,7 @@ config_version=5
 [animation]
 
 warnings/check_invalid_track_paths=false
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
@@ -18,15 +19,15 @@ config/name="Liblast Framework"
 config/tags=PackedStringArray("project")
 run/main_scene="res://addons/liblast_framework/boot.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/fullsize=false
+boot_splash/image="uid://pq4g7ly5r15g"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=250
 
 [bless]
 
 project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
-
-[editor]
-
-run/main_run_args="--cvar debug.screen_fade true"
 
 [editor_plugins]
 
@@ -219,10 +220,10 @@ console_suggest={
 textures/vram_compression/import_etc2_astc=true
 camera/depth_of_field/depth_of_field_bokeh_quality=2
 camera/depth_of_field/depth_of_field_use_jitter=true
+environment/ssao/half_size=false
 anti_aliasing/quality/msaa_3d=2
 anti_aliasing/screen_space_roughness_limiter/amount=0.5
 anti_aliasing/screen_space_roughness_limiter/limit=0.15000000000000002
-environment/screen_space_reflection/roughness_quality=3
 occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_size=16384
 environment/defaults/default_environment="uid://bufqxgi64hsiw"

@@ -113,6 +113,10 @@ func _set_world_state(buf: PackedByteArray):
 
 
 func _physics_process(delta: float) -> void:
+	if not game_peer.game_ready:
+		push_warning("Game processing but GamePeer says it's not ready!")
+		return
+
 	world_state_snapshot = get_world_state()
 
 	## HACK - this takes a lot of memory, because each record uses Strings, but it compresses well after the fact
@@ -128,30 +132,19 @@ func _physics_process(delta: float) -> void:
 
 
 func _ready():
+	tree_exiting.connect(_exiting_tree)
+
 	debug_cvr = CVarRef.new("debug.game_state", null, false)
 	debug_cvr.link_property(self, &"debug")
 
 	game_state = GameState.new(self)
 
-	#characters_root = Node3D.new()
-	#self.add_child(characters_root)
-	#characters_root.name = "Characters"
 	characters_root.set_multiplayer_authority(1)
-	#characters_root.process_mode = Node.PROCESS_MODE_ALWAYS
-
-	#character_spawner = MultiplayerSpawner.new()
-	#self.add_child(character_spawner)
-	#character_spawner.name = "CharacterSpawner"
-	#character_spawner.add_spawnable_scene(character_res_path)
 	character_spawner.set_multiplayer_authority(1)
-	#character_spawner.spawn_path = characters_root.get_path()
+
 	character_spawner.spawn_limit = game_config.player_limit
 	character_spawner.spawn_function = _spawn_character
-	#character_spawner.process_mode = Node.PROCESS_MODE_ALWAYS
 
-#
-	#spawn_light_checker(map)
-#
 	while not is_instance_valid(characters_root):
 		await get_tree().process_frame
 #
@@ -163,6 +156,14 @@ func _ready():
 
 #region WORLD STATE MANAGEMENT
 
+func _exiting_tree() -> void:
+	## We must clean up static variables when freeing the game,
+	## otherwise newly spawned game will have to deal with previously freed entities
+	#for entity_id in _entities_by_id.keys():
+		#delist_entity(_entities_by_id[entity_id])
+	_entities_by_id.clear() # without this any 2nd loaded game crashes trying to process entities that no longer exist
+
+
 func get_world_state() -> Dictionary:
 	var buf = {}
 	buf['what'] = 'world_state_snapshot'
@@ -173,7 +174,9 @@ func get_world_state() -> Dictionary:
 	buf["entity_states_by_id"] = {}
 
 	for id in _entities_by_id.keys():
-		buf["entity_states_by_id"][id] = _entities_by_id[id].create_snapshot()
+		var entity = _entities_by_id[id]
+		var snapshot = entity.create_snapshot()
+		buf["entity_states_by_id"][id] = snapshot
 
 	return buf
 
@@ -236,12 +239,6 @@ func set_world_state(buf : Dictionary) -> void:
 
 
 #region METHODS
-
-func spawn_light_checker(parent: Node3D) -> void:
-	var light_checker_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/core/debug/light_checker.tscn")
-	var light_checker = light_checker_scene.instantiate()
-	parent.add_child.call_deferred(light_checker)
-
 
 func load_and_spawn_map():
 	Log.log("Game: load_and_spawn_map ", Log.Type.INFO)

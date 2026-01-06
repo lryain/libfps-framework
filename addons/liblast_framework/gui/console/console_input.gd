@@ -109,7 +109,7 @@ func _on_text_submitted(new_text: String):
 
 	Log.log(new_text, Log.Type.PROMPT)
 
-	var command_output = Commands.run_command_from_string(new_text)
+	var command_output = await Commands.run_command_from_string(new_text)
 
 	if command_output != null:
 		clear()

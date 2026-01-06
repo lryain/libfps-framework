@@ -22,6 +22,8 @@ var _map_metadata: ContentMetadata = null
 var _map_preview_texture_rect: TextureRect
 var role: GamePeer.Role
 
+var _light_checker: LightChecker
+
 var loading_screen_scene_path: String = "res://addons/liblast_framework/gui/loading_screen/loading_screen.tscn"
 var loading_screen: Node
 
@@ -69,8 +71,8 @@ func _process(delta: float) -> void:
 
 func spawn_light_checker(parent: Node3D) -> void:
 	var light_checker_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/core/debug/light_checker.tscn")
-	var light_checker = light_checker_scene.instantiate()
-	get_tree().root.add_child.call_deferred(light_checker)
+	_light_checker = light_checker_scene.instantiate()
+	parent.call_deferred(&"add_child", _light_checker)
 
 
 func map_name_from_path(path: String) -> String:
@@ -102,7 +104,7 @@ func start(map_path: String):
 	map_loading_state = MapLoadingState.LOADING
 	loading_screen.increment_loading_stage()
 	loading_screen.set_loading_description_string("loading map metadata")
-	
+
 	_map_metadata_path = Map.get_metadata_resource_path(_map_path)
 	ResourceLoader.load_threaded_request(_map_metadata_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
 	await get_tree().process_frame
@@ -198,7 +200,7 @@ func start(map_path: String):
 	Log.log("Spawning LightChecker...", Log.Type.INFO)
 	spawn_light_checker(map)
 	await get_tree().process_frame
-	
+
 	map_loading_state = MapLoadingState.READY
 	loading_screen.set_loading_description_string("finished")
 	Log.log("MapLoader finished", Log.Type.INFO)
