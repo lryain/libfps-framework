@@ -1,28 +1,20 @@
-[gd_scene load_steps=47 format=3 uid="uid://dw4uuuy6j0onr"]
+[gd_scene load_steps=38 format=3 uid="uid://dw4uuuy6j0onr"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_ijmml"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_0rlu4"]
 [ext_resource type="Script" uid="uid://bf3s04uip662k" path="res://addons/liblast_framework/core/uuid.gd" id="2_s3t2t"]
 [ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="3_kkx0f"]
-[ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="3_lb3pa"]
 [ext_resource type="Script" uid="uid://dpg2co3o5jmxc" path="res://addons/liblast_framework/systems/map_metadata.gd" id="3_sj2fn"]
-[ext_resource type="AudioStream" uid="uid://lr1sl3wikum7" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_01.ogg" id="3_uyymx"]
-[ext_resource type="LightmapGIData" uid="uid://w0qr5jrjo72t" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
-[ext_resource type="AudioStream" uid="uid://cv85uaxfgyjcn" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_02.ogg" id="4_lb3pa"]
+[ext_resource type="LightmapGIData" uid="uid://c1jy3swpjsfje" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
 [ext_resource type="PackedScene" uid="uid://cwh10i633mhj4" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.glb" id="5_aa4du"]
-[ext_resource type="AudioStream" uid="uid://cqw3jekbdpma5" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_03.ogg" id="5_kkx0f"]
 [ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_mdn08"]
+[ext_resource type="PackedScene" uid="uid://ca381xximv1u8" path="res://addons/liblast_framework/entity/ambient_sound/ambient_sound.tscn" id="5_y3jab"]
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="6_3g8m8"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="6_46jbx"]
-[ext_resource type="AudioStream" uid="uid://cxr1qxc2nm5a1" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_04.ogg" id="6_stnil"]
-[ext_resource type="Script" uid="uid://b6sjkijvyolw8" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
-[ext_resource type="AudioStream" uid="uid://cq8f1wpf3pccg" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_05.ogg" id="7_rsqj3"]
-[ext_resource type="AudioStream" uid="uid://y7hd3myqdocw" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_06.ogg" id="8_s3t2t"]
+[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
+[ext_resource type="AudioStream" uid="uid://bm1b1y2uib3g4" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01.tres" id="7_y3jab"]
+[ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="8_2jhqv"]
 [ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body_entity.tscn" id="9_n70hp"]
-[ext_resource type="AudioStream" uid="uid://df4wpa8oaytfs" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_07.ogg" id="9_sj2fn"]
-[ext_resource type="AudioStream" uid="uid://dl3fjueyrn14w" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_08.ogg" id="10_45ke2"]
-[ext_resource type="AudioStream" uid="uid://cmlieubjnwy75" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_09.ogg" id="11_7lau4"]
-[ext_resource type="AudioStream" uid="uid://cjkp655i7nm5c" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01/ambient_electric_birdsong_01_slice_10.ogg" id="12_2guat"]
 [ext_resource type="PackedScene" uid="uid://bk1xaph6npvt0" path="res://addons/liblast_framework/entity/geometry/mover_entity.tscn" id="15_61mpe"]
 [ext_resource type="Material" uid="uid://5ei16e0a58g1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_extended_material.tres" id="18_ghs3a"]
 [ext_resource type="Resource" uid="uid://dgnhmtncdjjxn" path="res://addons/liblast_framework/data/materials/physical_materials/metal_02.tres" id="19_lb3pa"]
@@ -34,7 +26,7 @@
 
 [sub_resource type="Resource" id="Resource_sj2fn"]
 script = ExtResource("2_s3t2t")
-uuid = PackedByteArray(138, 127, 122, 182, 91, 242, 198, 233, 107, 45, 48, 165, 153, 141, 206, 179, 87, 166)
+uuid = PackedByteArray(132, 249, 130, 123, 132, 182, 46, 180, 141, 45, 48, 165, 195, 250, 66, 184, 102, 40)
 metadata/_custom_type_script = "uid://bf3s04uip662k"
 
 [sub_resource type="Resource" id="Resource_45ke2"]
@@ -113,21 +105,6 @@ volumetric_fog_detail_spread = 4.0
 adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
-
-[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_xx0i1"]
-shuffle = true
-fade_time = 0.0
-stream_count = 10
-stream_0 = ExtResource("3_uyymx")
-stream_1 = ExtResource("4_lb3pa")
-stream_2 = ExtResource("5_kkx0f")
-stream_3 = ExtResource("6_stnil")
-stream_4 = ExtResource("7_rsqj3")
-stream_5 = ExtResource("8_s3t2t")
-stream_6 = ExtResource("9_sj2fn")
-stream_7 = ExtResource("10_45ke2")
-stream_8 = ExtResource("11_7lau4")
-stream_9 = ExtResource("12_2guat")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mqd6h"]
 
@@ -323,40 +300,21 @@ environment = SubResource("Environment_ijmml")
 [node name="Entities" type="Node3D" parent="World" index="0"]
 metadata/_edit_lock_ = true
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="World/Entities" index="0"]
-transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 8.57783, 2.19959, -27.7287)
+[node name="AmbientSound" parent="World/Entities" index="0" instance=ExtResource("5_y3jab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0734103, 2.6977353, 39.908028)
 stream = ExtResource("3_kkx0f")
-attenuation_model = 2
-volume_db = -16.339
-max_db = -9.254
-autoplay = true
-max_distance = 32.0
-panning_strength = 0.34
-bus = &"Ambient"
-parameters/looping = true
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="World/Entities" index="1"]
-transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 8.57783, 2.44959, 30.1213)
-stream = ExtResource("3_lb3pa")
-attenuation_model = 2
-volume_db = -16.339
-max_db = -9.254
-autoplay = true
-max_distance = 32.0
-panning_strength = 0.34
-bus = &"Ambient"
-parameters/looping = true
+[node name="AmbientSound3" parent="World/Entities" index="1" instance=ExtResource("5_y3jab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1753502, 19.378517, 10.396875)
+stream = ExtResource("7_y3jab")
 
-[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="World/Entities" index="2"]
-transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 0.477825, 8.09959, 0.771243)
-stream = SubResource("AudioStreamPlaylist_xx0i1")
-attenuation_model = 2
-volume_db = -16.339
-max_db = -12.0
-autoplay = true
-max_distance = 32.0
-panning_strength = 0.34
-bus = &"Ambient"
+[node name="AmbientSound2" parent="World/Entities" index="2" instance=ExtResource("5_y3jab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.275116, 1.1578856, -31.176987)
+stream = ExtResource("8_2jhqv")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="World/Entities/AmbientSound2" index="2"]
+light_color = Color(0.8767005, 0.84433705, 1, 1)
+light_energy = 4.0
 
 [node name="LiftEntity" parent="World/Entities" index="3" instance=ExtResource("15_61mpe")]
 transform = Transform3D(1.94707e-07, 0, -1, 0, 1, 0, 1, 0, 1.94707e-07, -16.3581, 0.219102, 0.999996)
