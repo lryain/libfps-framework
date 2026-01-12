@@ -113,8 +113,8 @@ func _set_world_state(buf: PackedByteArray):
 
 
 func _physics_process(delta: float) -> void:
-	if not game_peer.game_ready:
-		push_warning("Game processing but GamePeer says it's not ready!")
+	if not game_peer.game_ready and not get_tree().paused:
+		push_warning("Not paused and Game is processing but GamePeer says it's not ready!")
 		return
 
 	world_state_snapshot = get_world_state()

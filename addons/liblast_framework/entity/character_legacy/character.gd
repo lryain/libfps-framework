@@ -77,7 +77,7 @@ func _init():
 
 
 func _ready():
-	$WorldModel/bot01/AnimationPlayer.play("AimVertically")
+	$WorldModel/bot01/AnimationPlayer.play("aim_vertical_act")
 	$WorldModel/bot01/AnimationPlayer.seek(1)
 	$WorldModel/bot01/AnimationPlayer.pause()
 	feet_audio.character = self
