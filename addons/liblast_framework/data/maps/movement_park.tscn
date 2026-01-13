@@ -1,11 +1,11 @@
-[gd_scene load_steps=38 format=3 uid="uid://dw4uuuy6j0onr"]
+[gd_scene load_steps=41 format=3 uid="uid://dw4uuuy6j0onr"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_ijmml"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_0rlu4"]
 [ext_resource type="Script" uid="uid://bf3s04uip662k" path="res://addons/liblast_framework/core/uuid.gd" id="2_s3t2t"]
 [ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="3_kkx0f"]
 [ext_resource type="Script" uid="uid://dpg2co3o5jmxc" path="res://addons/liblast_framework/systems/map_metadata.gd" id="3_sj2fn"]
-[ext_resource type="LightmapGIData" uid="uid://c1jy3swpjsfje" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
+[ext_resource type="LightmapGIData" uid="uid://w0qr5jrjo72t" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.lmbake" id="3_wo4ix"]
 [ext_resource type="PackedScene" uid="uid://cwh10i633mhj4" path="res://addons/liblast_framework/data/maps/movement_park/movement_park.glb" id="5_aa4du"]
 [ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_mdn08"]
 [ext_resource type="PackedScene" uid="uid://ca381xximv1u8" path="res://addons/liblast_framework/entity/ambient_sound/ambient_sound.tscn" id="5_y3jab"]
@@ -14,8 +14,10 @@
 [ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
 [ext_resource type="AudioStream" uid="uid://bm1b1y2uib3g4" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01.tres" id="7_y3jab"]
 [ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="8_2jhqv"]
+[ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="9_2jhqv"]
 [ext_resource type="PackedScene" uid="uid://di8l26jptbks8" path="res://addons/liblast_framework/data/rigid_body_entity.tscn" id="9_n70hp"]
 [ext_resource type="PackedScene" uid="uid://bk1xaph6npvt0" path="res://addons/liblast_framework/entity/geometry/mover_entity.tscn" id="15_61mpe"]
+[ext_resource type="Texture2D" uid="uid://ct16kgdupg0aw" path="res://addons/liblast_framework/data/textures/materials/distress_masks/distress_masks_01.png" id="17_uyymx"]
 [ext_resource type="Material" uid="uid://5ei16e0a58g1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_extended_material.tres" id="18_ghs3a"]
 [ext_resource type="Resource" uid="uid://dgnhmtncdjjxn" path="res://addons/liblast_framework/data/materials/physical_materials/metal_02.tres" id="19_lb3pa"]
 [ext_resource type="Material" uid="uid://dl2vylgjgjita" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_metal_01.tres" id="19_rsqj3"]
@@ -26,7 +28,7 @@
 
 [sub_resource type="Resource" id="Resource_sj2fn"]
 script = ExtResource("2_s3t2t")
-uuid = PackedByteArray(132, 249, 130, 123, 132, 182, 46, 180, 141, 45, 48, 165, 195, 250, 66, 184, 102, 40)
+uuid = PackedByteArray(96, 231, 216, 219, 217, 146, 207, 188, 142, 45, 48, 165, 71, 74, 126, 108, 102, 40)
 metadata/_custom_type_script = "uid://bf3s04uip662k"
 
 [sub_resource type="Resource" id="Resource_45ke2"]
@@ -105,6 +107,16 @@ volumetric_fog_detail_spread = 4.0
 adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2jhqv"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.44044712, 0.887035, 1, 0.24400002)
+roughness = 0.82
+roughness_texture = ExtResource("17_uyymx")
+roughness_texture_channel = 1
+refraction_enabled = true
+refraction_scale = 0.0
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mqd6h"]
 
@@ -312,86 +324,92 @@ stream = ExtResource("7_y3jab")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.275116, 1.1578856, -31.176987)
 stream = ExtResource("8_2jhqv")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="World/Entities/AmbientSound2" index="2"]
+[node name="OmniLight3D" type="OmniLight3D" parent="World/Entities" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.275116, 1.1578856, -31.176987)
 light_color = Color(0.8767005, 0.84433705, 1, 1)
 light_energy = 4.0
+light_bake_mode = 1
+script = ExtResource("9_2jhqv")
 
-[node name="LiftEntity" parent="World/Entities" index="3" instance=ExtResource("15_61mpe")]
+[node name="Node" type="Node" parent="World/Entities/OmniLight3D" index="0"]
+script = ExtResource("9_2jhqv")
+
+[node name="LiftEntity" parent="World/Entities" index="4" instance=ExtResource("15_61mpe")]
 transform = Transform3D(1.94707e-07, 0, -1, 0, 1, 0, 1, 0, 1.94707e-07, -16.3581, 0.219102, 0.999996)
 
-[node name="LiftEntity2" parent="World/Entities" index="4" instance=ExtResource("15_61mpe")]
+[node name="LiftEntity2" parent="World/Entities" index="5" instance=ExtResource("15_61mpe")]
 transform = Transform3D(1.94707e-07, 0, -1, 1, -4.37114e-08, 1.94707e-07, -4.37114e-08, -1, -8.51092e-15, -21.3734, 2.20825, 6.99636)
 
-[node name="RigidBody" parent="World/Entities" index="5" instance=ExtResource("9_n70hp")]
+[node name="RigidBody" parent="World/Entities" index="6" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.248824, -0.267841)
 
-[node name="RigidBody2" parent="World/Entities" index="6" instance=ExtResource("9_n70hp")]
+[node name="RigidBody2" parent="World/Entities" index="7" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.890855, -0.267841)
 
-[node name="RigidBody3" parent="World/Entities" index="7" instance=ExtResource("9_n70hp")]
+[node name="RigidBody3" parent="World/Entities" index="8" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 1.52337, -0.267841)
 
-[node name="RigidBody4" parent="World/Entities" index="8" instance=ExtResource("9_n70hp")]
+[node name="RigidBody4" parent="World/Entities" index="9" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.14959, -0.267841)
 
-[node name="RigidBody5" parent="World/Entities" index="9" instance=ExtResource("9_n70hp")]
+[node name="RigidBody5" parent="World/Entities" index="10" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.76955, -0.267841)
 
-[node name="RigidBody6" parent="World/Entities" index="10" instance=ExtResource("9_n70hp")]
+[node name="RigidBody6" parent="World/Entities" index="11" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.34751, -0.267841)
 
-[node name="RigidBody7" parent="World/Entities" index="11" instance=ExtResource("9_n70hp")]
+[node name="RigidBody7" parent="World/Entities" index="12" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.96118, -0.267841)
 
-[node name="RigidBody8" parent="World/Entities" index="12" instance=ExtResource("9_n70hp")]
+[node name="RigidBody8" parent="World/Entities" index="13" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 4.58322, -0.267841)
 
-[node name="RigidBody9" parent="World/Entities" index="13" instance=ExtResource("9_n70hp")]
+[node name="RigidBody9" parent="World/Entities" index="14" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.248824, 3.3184)
 
-[node name="RigidBody10" parent="World/Entities" index="14" instance=ExtResource("9_n70hp")]
+[node name="RigidBody10" parent="World/Entities" index="15" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 0.890855, 3.3184)
 
-[node name="RigidBody11" parent="World/Entities" index="15" instance=ExtResource("9_n70hp")]
+[node name="RigidBody11" parent="World/Entities" index="16" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 1.52337, 3.3184)
 
-[node name="RigidBody12" parent="World/Entities" index="16" instance=ExtResource("9_n70hp")]
+[node name="RigidBody12" parent="World/Entities" index="17" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.14959, 3.3184)
 
-[node name="RigidBody13" parent="World/Entities" index="17" instance=ExtResource("9_n70hp")]
+[node name="RigidBody13" parent="World/Entities" index="18" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 2.76955, 3.3184)
 
-[node name="RigidBody14" parent="World/Entities" index="18" instance=ExtResource("9_n70hp")]
+[node name="RigidBody14" parent="World/Entities" index="19" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.34751, 3.3184)
 
-[node name="RigidBody15" parent="World/Entities" index="19" instance=ExtResource("9_n70hp")]
+[node name="RigidBody15" parent="World/Entities" index="20" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 3.96118, 3.3184)
 
-[node name="RigidBody16" parent="World/Entities" index="20" instance=ExtResource("9_n70hp")]
+[node name="RigidBody16" parent="World/Entities" index="21" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -21.4629, 4.58322, 3.3184)
 
-[node name="RigidBody17" parent="World/Entities" index="21" instance=ExtResource("9_n70hp")]
+[node name="RigidBody17" parent="World/Entities" index="22" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 0.517039, 0.994296)
 
-[node name="RigidBody18" parent="World/Entities" index="22" instance=ExtResource("9_n70hp")]
+[node name="RigidBody18" parent="World/Entities" index="23" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 1.15907, 0.994296)
 
-[node name="RigidBody19" parent="World/Entities" index="23" instance=ExtResource("9_n70hp")]
+[node name="RigidBody19" parent="World/Entities" index="24" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 1.79158, 0.994296)
 
-[node name="RigidBody20" parent="World/Entities" index="24" instance=ExtResource("9_n70hp")]
+[node name="RigidBody20" parent="World/Entities" index="25" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 2.4178, 0.994296)
 
-[node name="RigidBody21" parent="World/Entities" index="25" instance=ExtResource("9_n70hp")]
+[node name="RigidBody21" parent="World/Entities" index="26" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 3.03777, 0.994296)
 
-[node name="RigidBody22" parent="World/Entities" index="26" instance=ExtResource("9_n70hp")]
+[node name="RigidBody22" parent="World/Entities" index="27" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 3.61573, 0.994296)
 
-[node name="RigidBody23" parent="World/Entities" index="27" instance=ExtResource("9_n70hp")]
+[node name="RigidBody23" parent="World/Entities" index="28" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 4.22939, 0.994296)
 
-[node name="RigidBody24" parent="World/Entities" index="28" instance=ExtResource("9_n70hp")]
+[node name="RigidBody24" parent="World/Entities" index="29" instance=ExtResource("9_n70hp")]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, -16.5363, 4.85143, 0.994296)
 debug = true
 
@@ -417,6 +435,18 @@ size = Vector3(4.20234, 0.2, 5.555)
 
 [node name="Floor_001" parent="World/movement_test_map/Floor_001Body" index="1"]
 surface_material_override/0 = ExtResource("18_ghs3a")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/movement_test_map/Floor_001Body/Floor_001" index="0"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38.9, 1.7999998, -34.825)
+use_collision = true
+size = Vector3(0.05, 3.6000001, 4.65)
+material = SubResource("StandardMaterial3D_2jhqv")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/movement_test_map/Floor_001Body/Floor_001/CSGBox3D" index="0"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.300003, 0, 3)
+use_collision = true
+size = Vector3(1.35, 3.6000001, 4.65)
+material = SubResource("StandardMaterial3D_2jhqv")
 
 [node name="Floor_002" parent="World/movement_test_map/Floor_002Body" index="1"]
 surface_material_override/0 = SubResource("ShaderMaterial_rsqj3")
@@ -664,6 +694,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0107241, 0.0896453, -0.0105
 layers = 1048575
 quality = 2
 supersampling = true
+supersampling_factor = 4.0
 bounce_indirect_energy = 2.0
 directional = true
 shadowmask_mode = 1
@@ -2116,7 +2147,63 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel02" type="Label3D" parent="World/movement_test_map" index="61"]
+[node name="GlassLabel" type="Label3D" parent="World/movement_test_map" index="61"]
+transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 43.138, 0.006, -32.484997)
+shaded = true
+double_sided = false
+alpha_cut = 1
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.25
+modulate = Color(0.8, 0.66848487, 0.037346315, 1)
+outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
+text = "thick glass"
+font = SubResource("FontVariation_0rlu4")
+font_size = 78
+line_spacing = -18.785
+
+[node name="GlassLabel2" type="Label3D" parent="World/movement_test_map" index="62"]
+transform = Transform3D(-1, 8.742279e-08, 3.8213756e-15, 0, -4.37114e-08, 1, 8.742279e-08, 1, 4.37114e-08, 38.788002, 0.006, -35.235)
+shaded = true
+double_sided = false
+alpha_cut = 1
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.25
+modulate = Color(0.078914054, 0.60149616, 0.875, 1)
+outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
+text = "thin glass"
+font = SubResource("FontVariation_0rlu4")
+font_size = 78
+line_spacing = -18.785
+
+[node name="GlassLabel3" type="Label3D" parent="World/movement_test_map" index="63"]
+transform = Transform3D(1.3113417e-07, 1, -4.37114e-08, 3.8213646e-15, 4.37114e-08, 1, 1, -1.3113417e-07, 1.9106895e-15, 40.938, 0.0059999037, -32.484997)
+shaded = true
+double_sided = false
+alpha_cut = 1
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.25
+modulate = Color(0.8, 0.66848487, 0.037346315, 1)
+outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
+text = "thick glass"
+font = SubResource("FontVariation_0rlu4")
+font_size = 78
+line_spacing = -18.785
+
+[node name="GlassLabel4" type="Label3D" parent="World/movement_test_map" index="64"]
+transform = Transform3D(1, -1.7484557e-07, 3.821376e-15, 3.821366e-15, 4.37114e-08, 1, -1.7484557e-07, -1, 4.37114e-08, 38.788002, 0.0059999693, -34.535)
+shaded = true
+double_sided = false
+alpha_cut = 1
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.25
+modulate = Color(0.078914054, 0.60149616, 0.875, 1)
+outline_modulate = Color(0.101562, 0.101562, 0.101562, 1)
+text = "thin glass"
+font = SubResource("FontVariation_0rlu4")
+font_size = 78
+line_spacing = -18.785
+
+[node name="StaircaseLabel02" type="Label3D" parent="World/movement_test_map" index="65"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, 3)
 shaded = true
 double_sided = false
@@ -2131,7 +2218,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel03" type="Label3D" parent="World/movement_test_map" index="62"]
+[node name="StaircaseLabel03" type="Label3D" parent="World/movement_test_map" index="66"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -1.90735e-06)
 shaded = true
 double_sided = false
@@ -2146,7 +2233,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel04" type="Label3D" parent="World/movement_test_map" index="63"]
+[node name="StaircaseLabel04" type="Label3D" parent="World/movement_test_map" index="67"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -3)
 shaded = true
 double_sided = false
@@ -2161,7 +2248,7 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="StaircaseLabel05" type="Label3D" parent="World/movement_test_map" index="64"]
+[node name="StaircaseLabel05" type="Label3D" parent="World/movement_test_map" index="68"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 4.38271, 0.00562634, -6)
 shaded = true
 double_sided = false
@@ -2176,11 +2263,12 @@ font_size = 78
 line_spacing = -18.785
 metadata/_edit_lock_ = true
 
-[node name="SpotLight3D" type="SpotLight3D" parent="World/movement_test_map" index="65"]
+[node name="SpotLight3D" type="SpotLight3D" parent="World/movement_test_map" index="69"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 7.21312, 3.11853)
 light_color = Color(0.757309, 0.865798, 1, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2190,11 +2278,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="World/movement_test_map" index="66"]
+[node name="SpotLight3D2" type="SpotLight3D" parent="World/movement_test_map" index="70"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 7.21312, -4.38566)
 light_color = Color(0.66625, 1, 0.680568, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2204,11 +2293,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="World/movement_test_map" index="67"]
+[node name="SpotLight3D3" type="SpotLight3D" parent="World/movement_test_map" index="71"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -1.2985, 17.6265, 0.123503)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2218,11 +2308,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="World/movement_test_map" index="68"]
+[node name="SpotLight3D4" type="SpotLight3D" parent="World/movement_test_map" index="72"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 11.1026)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2232,11 +2323,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D8" type="SpotLight3D" parent="World/movement_test_map" index="69"]
+[node name="SpotLight3D8" type="SpotLight3D" parent="World/movement_test_map" index="73"]
 transform = Transform3D(-3.10362e-08, 1, 7.44919e-08, 0.704176, -3.10362e-08, 0.710026, 0.710026, 7.44919e-08, -0.704176, -18.5815, 6.59357, -5.4474)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2246,11 +2338,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D10" type="SpotLight3D" parent="World/movement_test_map" index="70"]
+[node name="SpotLight3D10" type="SpotLight3D" parent="World/movement_test_map" index="74"]
 transform = Transform3D(-3.10362e-08, 1, 7.44919e-08, -0.00413659, -7.46196e-08, 0.999991, 0.999991, 3.07278e-08, 0.00413659, -20.3315, 10.3436, -10.2474)
 light_color = Color(0.894894, 1, 0.926448, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2260,11 +2353,12 @@ distance_fade_length = 25.0
 spot_range = 25.0
 spot_angle = 45.65
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="World/movement_test_map" index="71"]
+[node name="SpotLight3D5" type="SpotLight3D" parent="World/movement_test_map" index="75"]
 transform = Transform3D(0.710026, 3.07805e-08, -0.704176, 0.704176, -3.10362e-08, 0.710026, 0, -1, -4.37114e-08, -27.9815, 6.59357, 17.9118)
 light_color = Color(1, 0.972733, 0.657584, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2274,11 +2368,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D6" type="SpotLight3D" parent="World/movement_test_map" index="72"]
+[node name="SpotLight3D6" type="SpotLight3D" parent="World/movement_test_map" index="76"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 17.9118)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2288,11 +2383,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D7" type="SpotLight3D" parent="World/movement_test_map" index="73"]
+[node name="SpotLight3D7" type="SpotLight3D" parent="World/movement_test_map" index="77"]
 transform = Transform3D(-0.710026, 5.66423e-08, 0.704176, 0.704176, -3.10362e-08, 0.710026, 6.20724e-08, 1, -1.78496e-08, -8.98152, 6.59357, 11.1026)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true
@@ -2302,11 +2398,12 @@ distance_fade_length = 25.0
 spot_range = 20.0
 spot_angle = 45.65
 
-[node name="SpotLight3D9" type="SpotLight3D" parent="World/movement_test_map" index="74"]
+[node name="SpotLight3D9" type="SpotLight3D" parent="World/movement_test_map" index="78"]
 transform = Transform3D(-3.10361e-08, -1, -1.29308e-08, 0.704176, -3.10361e-08, 0.710026, -0.710026, 1.29309e-08, 0.704176, -19.4815, 6.59357, 7.7026)
 light_color = Color(0.640625, 1, 1, 1)
 light_energy = 15.0
 light_size = 0.665
+light_bake_mode = 1
 shadow_enabled = true
 shadow_blur = 2.0
 distance_fade_enabled = true

@@ -21,6 +21,9 @@ extends Entity
 @export var max_distance: float = 32.0:
 	set(value): max_distance = value; dry.max_distance = max_distance; wet.max_distance = max_distance
 
+@export var dry_distance_factor: float = 0.25 ## the wet steream will be paused if the ear is closer than max_distance * dry_distance_factor
+
+
 @export var autoplay: bool = true:
 	set(value): autoplay = value; dry.autoplay = autoplay; wet.autoplay = autoplay
 
@@ -33,6 +36,7 @@ extends Entity
 			wet.playing = playing
 
 var ear: Node3D
+var ear_distance: float = INF
 var is_occluded: bool = true
 var is_out_of_range: bool = true
 
@@ -74,24 +78,36 @@ func _physics_process(delta : float) -> void:
 	if not is_instance_valid(ear):
 		ear = get_viewport().get_camera_3d()
 
-	is_out_of_range = self.global_position.distance_to(ear.global_position) > max_distance
+	ear_distance = self.global_position.distance_to(ear.global_position)
+	is_out_of_range = ear_distance > max_distance
 
 	# the following avoids updating audio stream players unless there is a change needed
 	if is_out_of_range and not dry.stream_paused:
+		# check if we're playing sound while out of range
 		dry.stream_paused = true
 		wet.stream_paused = true
-		raycast.target_position = Vector3.ZERO
 		#return
 	elif not is_out_of_range and dry.stream_paused:
 		dry.stream_paused = false
 		wet.stream_paused = false
+	elif not is_out_of_range and not is_occluded:
+		if wet.stream_paused and ear_distance > max_distance * dry_distance_factor:
+			wet.stream_paused =  false
+		elif not wet.stream_paused and ear_distance <= max_distance * dry_distance_factor:
+			wet.stream_paused =  true
+
+	elif not is_out_of_range and not is_occluded and wet.stream_paused:
+		wet.stream_paused =  ear_distance <= max_distance * dry_distance_factor
 
 	if is_out_of_range:
+		# only check for occlusion if the sound in in hearing range
+		raycast.target_position = Vector3.ZERO
 		raycast.enabled = false
 		return
 	else:
 		raycast.enabled = true
 
+	# still here? let's check for occlusion
 	raycast.target_position = ear.global_position - self.global_position
 	is_occluded = raycast.is_colliding()
 
