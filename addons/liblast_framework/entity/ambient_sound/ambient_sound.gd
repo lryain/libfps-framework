@@ -7,45 +7,48 @@ extends Entity
 @onready var raycast: RayCast3D = $RayCast3D
 
 @export var stream: AudioStream: #check for nulls before assigning, some orphenned node caused issues otherwise
-	set (value): stream = value; if dry: dry.stream = stream; if wet: wet.stream = stream
+	set(value): stream = value; if dry: dry.stream = stream; if wet: wet.stream = stream
 
 @export var pitch_scale: float = 1.0:
-	set (value): pitch_scale = value; dry.pitch_scale = pitch_scale; wet.pitch_scale = pitch_scale
+	set(value): pitch_scale = value; dry.pitch_scale = pitch_scale; wet.pitch_scale = pitch_scale
 
 @export var volume_db: float = -12.0:
-	set (value): volume_db = value; dry.volume_db = volume_db; wet.volume_db = volume_db
+	set(value): volume_db = value; dry.volume_db = volume_db; wet.volume_db = volume_db
 
 @export var unit_size: float = 4.0:
-	set (value): pitch_scale = value; dry.pitch_scale = pitch_scale; wet.pitch_scale = pitch_scale
+	set(value): pitch_scale = value; dry.pitch_scale = pitch_scale; wet.pitch_scale = pitch_scale
 
 @export var max_distance: float = 32.0:
-	set (value): max_distance = value; dry.max_distance = max_distance; wet.max_distance = max_distance
+	set(value): max_distance = value; dry.max_distance = max_distance; wet.max_distance = max_distance
 
 @export var autoplay: bool = true:
-	set (value): autoplay = value; dry.autoplay = autoplay; wet.autoplay = autoplay
+	set(value): autoplay = value; dry.autoplay = autoplay; wet.autoplay = autoplay
 
 @export var playing: bool = false:
-	set (value): playing = value; dry.playing = playing; wet.playing = playing
-
+	set(value):
+		playing = value
+		if dry:
+			dry.playing = playing
+		if wet:
+			wet.playing = playing
 
 var ear: Node3D
-
 var is_occluded: bool = true
 var is_out_of_range: bool = true
 
 
+func _init():
+	playing = playing or autoplay
+
+
 func _ready() -> void:
+
 	if Engine.is_editor_hint():
 		return
 	if not is_instance_valid(stream):
 		push_error("AmbientSound: starting without valid audio stream set!")
 
 	# inititalizing audio stream players
-
-	while not is_instance_valid(dry):
-		await get_tree().process_frame
-	while not is_instance_valid(wet):
-		await get_tree().process_frame
 
 	dry.stream = stream;
 	wet.stream = stream
@@ -59,8 +62,8 @@ func _ready() -> void:
 	wet.max_distance = max_distance
 	dry.autoplay = autoplay
 	wet.autoplay = autoplay
-	dry.playing = playing or autoplay
-	wet.playing = playing or autoplay
+	dry.playing = playing
+	wet.playing = playing
 
 
 func _physics_process(delta : float) -> void:
