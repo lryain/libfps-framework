@@ -1,9 +1,16 @@
-[gd_scene load_steps=32 format=3 uid="uid://xbk02oadpiia"]
+[gd_scene load_steps=35 format=3 uid="uid://xbk02oadpiia"]
 
 [ext_resource type="Script" uid="uid://do0hvp3t1e2sw" path="res://addons/liblast_framework/gui/loading_screen/loading_screen.gd" id="1_04xxe"]
+[ext_resource type="Shader" uid="uid://bc7ujtsrm4vut" path="res://addons/liblast_framework/gui/loading_screen/loading_screen_preview_shader.tres" id="2_0ph23"]
 [ext_resource type="Material" uid="uid://c8qe0qgcv8uf3" path="res://addons/liblast_framework/gui/loading_screen/warped_glow_effect_material.tres" id="2_lw0dq"]
 [ext_resource type="Shader" uid="uid://pmonffh8vrui" path="res://addons/liblast_framework/gui/loading_screen/loading_screen_animation_postprocess_shader.tres" id="2_ybijp"]
 [ext_resource type="Theme" uid="uid://day466d6yrv6o" path="res://addons/liblast_framework/gui/console/console_theme.tres" id="4_ywmkb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5nl4k"]
+shader = ExtResource("2_0ph23")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0ph23"]
+size = Vector2(1920, 1080)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ywmkb"]
 shader = ExtResource("2_ybijp")
@@ -673,6 +680,7 @@ process_mode = 3
 layer = 5
 script = ExtResource("1_04xxe")
 loading_stages_colors = Array[Color]([Color(1, 0.98895144, 0.99723786, 1), Color(0.104388505, 0.60073847, 0.8745098, 1), Color(0.19217147, 0.90588236, 0.5445171, 1), Color(1, 0.75032306, 0.17018157, 1), Color(0.9019608, 0.2549896, 0.112839505, 1)])
+animation_target_framerate = 60
 metadata/_edit_vertical_guides_ = [576.0]
 metadata/_edit_horizontal_guides_ = [320.0]
 
@@ -697,11 +705,13 @@ color = Color(0, 0, 0, 1)
 
 [node name="PreviewImage" type="TextureRect" parent="."]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_5nl4k")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_0ph23")
 expand_mode = 1
 stretch_mode = 6
 

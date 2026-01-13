@@ -1,0 +1,66 @@
+[gd_resource type="VisualShader" load_steps=6 format=3 uid="uid://bc7ujtsrm4vut"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_njkew"]
+source = 5
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_q4cgd"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_fi7tx"]
+input_name = "texture"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_h0of8"]
+parameter_name = "LOD"
+hint = 1
+min = 2.0
+max = 5.0
+default_value_enabled = true
+default_value = 3.5
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_njkew"]
+constant = 3.0
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix, unshaded;
+
+
+
+
+void fragment() {
+// Input:3
+	vec2 n_out3p0 = UV;
+
+
+// FloatConstant:7
+	float n_out7p0 = 3.000000;
+
+
+	vec4 n_out2p0;
+// Texture2D:2
+	n_out2p0 = textureLod(TEXTURE, n_out3p0, n_out7p0);
+
+
+// Output:0
+	COLOR.rgb = vec3(n_out2p0.xyz);
+
+
+}
+"
+mode = 1
+flags/unshaded = true
+flags/light_only = false
+nodes/vertex/0/position = Vector2(580, 180)
+nodes/fragment/0/position = Vector2(420, 120)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_njkew")
+nodes/fragment/2/position = Vector2(60, 80)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_q4cgd")
+nodes/fragment/3/position = Vector2(-540, 160)
+nodes/fragment/4/node = SubResource("VisualShaderNodeInput_fi7tx")
+nodes/fragment/4/position = Vector2(-440, 360)
+nodes/fragment/6/node = SubResource("VisualShaderNodeFloatParameter_h0of8")
+nodes/fragment/6/position = Vector2(-380, -160)
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatConstant_njkew")
+nodes/fragment/7/position = Vector2(-240, 220)
+nodes/fragment/connections = PackedInt32Array(3, 0, 2, 0, 4, 0, 2, 2, 2, 0, 0, 0, 7, 0, 2, 1)

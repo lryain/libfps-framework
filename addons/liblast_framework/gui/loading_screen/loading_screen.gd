@@ -104,6 +104,8 @@ func _process(delta: float) -> void:
 	%ConsoleLogLastLine.push_mono()
 	%ConsoleLogLastLine.append_text(Log._log_history.back()['styled_message'])
 
+	%PreviewImage.material["shader_parameter/LOD"] = clamp(5.0 - loading_stage + _max_progress_since_last_stage_change, 0.5, 5)
+
 ## MapLoader calls this function, when it's done with it's stuff and is ready to un-pause the game and start it up
 ## This hook lets the loading screen nicely disappear with smooth animation (MapLoader should not cause high system load at this point)
 ## The LoadingScreen:

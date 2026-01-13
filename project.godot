@@ -20,14 +20,17 @@ config/tags=PackedStringArray("project")
 run/main_scene="res://addons/liblast_framework/boot.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
-boot_splash/fullsize=false
-boot_splash/image="uid://pq4g7ly5r15g"
+boot_splash/image="uid://b6xqblocro0sj"
 config/icon="res://icon.svg"
 boot_splash/minimum_display_time=250
 
 [bless]
 
 project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
+
+[editor]
+
+run/main_run_args="--fullscreen --cvar debug.indicators true --host park --cvar debug.override.spawnpoint \"ZED\" --cvar debug.performance_monitor true"
 
 [editor_plugins]
 

@@ -58,8 +58,10 @@ func render_preview_image() -> void:
 	var start_time = Time.get_ticks_msec()
 	var prev_image : Image
 	prev_image = await _get_preview_image()
-	prev_image.resize(720, 480, Image.INTERPOLATE_LANCZOS)
-	prev_image.compress(Image.COMPRESS_ASTC, Image.COMPRESS_SOURCE_SRGB, Image.ASTC_FORMAT_8x8)
+	#prev_image.resize(1920, 1080, Image.INTERPOLATE_LANCZOS)
+	prev_image.detect_used_channels(Image.COMPRESS_SOURCE_SRGB)
+	Log.log("Generate Map Preview mipmaps: %s" % error_string(prev_image.generate_mipmaps()))
+	prev_image.compress(Image.COMPRESS_BPTC, Image.COMPRESS_SOURCE_SRGB)
 	#prev_image.resize(320, 180, Image.INTERPOLATE_LANCZOS)
 	content_metadata.preview_image = prev_image
 
@@ -79,7 +81,7 @@ func _get_preview_image() -> Image:
 	var taa = vp.use_taa
 	vp.use_taa = true
 	var size = vp.size
-	vp.size = Vector2i(1280,720)
+	vp.size = Vector2i(1920,1080)
 	vp.debug_draw = Viewport.DEBUG_DRAW_DISABLED
 	# give TAA some time to do it's magic
 	for i in range(0, 4):
