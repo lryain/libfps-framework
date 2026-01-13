@@ -29,6 +29,8 @@ func _ready():
 
 
 func _read_data():
+	if OS.has_feature("mobile"):
+		return
 	while godot_log.get_position() < godot_log.get_length():
 		var new_line = godot_log.get_line()
 		if new_line.begins_with(Log.INVISIBLE_PREFIX):

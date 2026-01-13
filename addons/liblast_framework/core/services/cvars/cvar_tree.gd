@@ -69,6 +69,10 @@ func get_from_uuid(uuid: UUID):
 
 
 func save_to_file(file_path : String = file_path):
+	if OS.has_feature("android"):
+		push_warning("CVarTree: saving files not supported on Android")
+		return
+
 	if is_loading:
 		push_error("CVarTree: cannot be saved to file, while it has not finished loading yet!")
 		return

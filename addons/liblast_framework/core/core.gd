@@ -64,8 +64,8 @@ func _init() -> void:
 	var game_ver: String = ProjectSettings.get_setting_with_override("application/config/version")
 	var game_name: String = ProjectSettings.get_setting_with_override("application/config/name")
 
-	if game_ver.is_empty():
-		game_ver = _get_git_commit_string()
+	if OS.has_feature("editor"):
+		game_ver += " - " + _get_git_commit_string()
 
 	print_rich("[b]Liblast Framework[/b] (%s)" % [lf_ver])
 	print_rich("[b]%s[/b] (%s)" % [game_name, game_ver])
@@ -104,13 +104,38 @@ func _init() -> void:
 
 	await ready
 
-	%VersionLabel.text = "Godot (%s) · Liblast Framework (%s) · %s (%s)" %\
-		[
-			Engine.get_version_info()['string'],
-			lf_ver,
-			game_name,
-			game_ver,
-		]
+	#region VERSION STRING
+
+	var version_string: String
+	if OS.has_feature("editor"):
+		var build_date = Time.get_datetime_string_from_system(true, true)
+		version_string = "Godot (%s) · Liblast Framework (%s) · %s (%s) · %s UTC" %\
+			[
+				Engine.get_version_info()['string'],
+				lf_ver,
+				game_name,
+				game_ver,
+				build_date,
+			]
+		var version_file = FileAccess.open("res://.version", FileAccess.WRITE)
+		if version_file.get_error() == Error.OK:
+			version_file.store_line(version_string)
+			version_file.close()
+		else:
+			push_error("Core: cannot save version_string: %s" % error_string(version_file.get_error()))
+	else:
+		var version_file = FileAccess.open("res://.version", FileAccess.READ)
+		if version_file:
+			if version_file.get_error() == Error.OK:
+				version_string = version_file.get_line()
+				version_file.close()
+			else:
+				push_error("Core: cannot save version_string: %s" % error_string(version_file.get_error()))
+
+
+	%VersionLabel.text = version_string
+
+	#endregion
 
 	await get_tree().process_frame
 
