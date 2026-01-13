@@ -7,7 +7,7 @@ var _queue_cleared_emitted: bool = false
 
 static var card: ColorRect
 
-static var transition: Tween.TransitionType = Tween.TransitionType.TRANS_SINE
+static var transition: Tween.TransitionType = Tween.TransitionType.TRANS_CIRC
 
 static var tween: Tween
 
@@ -151,32 +151,33 @@ static func clear_queue():
 static func fade_in(duration: float = 1, color: Color = Color.BLACK, call_on_finished: Callable = func(): pass, description: String = ""):
 	var order = Order.new(Action.FADE_IN, duration, color, call_on_finished, description)
 	order_queue.append(order)
-
+	return order
 
 static func fade_out(duration: float = 1, color: Color = Color.BLACK, call_on_finished: Callable = func(): pass,  description: String = ""):
 	var order = Order.new(Action.FADE_OUT, duration, color, call_on_finished, description)
 	order_queue.append(order)
-
+	return order
 
 static func fade_color(color: Color, duration: float = 1, call_on_finished: Callable = func(): pass, description: String = ""):
 	var order = Order.new(Action.FADE_COLOR, duration, color, call_on_finished, description)
 	order_queue.append(order)
-
+	return order
 
 static func set_color(color: Color, description: String = ""):
 	var order = Order.new(Action.SET_COLOR, 0, color, func(): pass,  description)
 	order_queue.append(order)
-
+	return order
 
 static func pause(duration: float, description: String = ""):
 	var order = Order.new(Action.PAUSE, duration, Color.BLACK, func(): pass,  description)
 	order_queue.append(order)
+	return order
 
 
 func _fade_in(duration: float = 1):
 	_init_tween()
 	tween.tween_property(card, "modulate", Color(1, 1, 1, 0), duration).\
-			set_ease(Tween.EASE_OUT).set_trans(transition)
+			set_ease(Tween.EASE_IN_OUT).set_trans(transition)
 	tween.play()
 	await tween.finished
 	card.hide()
@@ -186,7 +187,7 @@ func _fade_out(duration: float = 1):
 	card.show()
 	_init_tween()
 	tween.tween_property(card, "modulate", Color(1, 1, 1, 1), duration).\
-			set_ease(Tween.EASE_IN).set_trans(transition)
+			set_ease(Tween.EASE_IN_OUT).set_trans(transition)
 	tween.play()
 	await tween.finished
 
@@ -223,14 +224,17 @@ func _process_order(order: Order):
 			if debug:
 				Log.log("Screen Fade: applying fade IN")
 			await _fade_in(order.duration)
+			order.finished.emit()
 		Action.FADE_OUT:
 			if debug:
 				Log.log("Screen Fade: applying fade OUT")
 			await _fade_out(order.duration)
+			order.finished.emit()
 		Action.FADE_COLOR:
 			if debug:
 				Log.log("Screen Fade: applying fade COLOR")
 			await _fade_color(order.color, order.duration)
+			order.finished.emit()
 		Action.SET_COLOR:
 			if debug:
 				Log.log("Screen Fade: applying SET color")
@@ -238,7 +242,8 @@ func _process_order(order: Order):
 		Action.PAUSE:
 			if debug:
 				Log.log("Screen Fade: applying PAUSE")
-			_pause(order.duration)
+			await _pause(order.duration)
+			order.finished.emit()
 	if order.call_on_finished.is_valid():
 		if debug:
 			Log.log("Screen Fade: calling %s because the order finished" % str(order.call_on_finished))
@@ -279,6 +284,8 @@ class Order:
 	var color: Color
 	var call_on_finished: Callable
 	var description: String
+
+	signal finished
 
 	func _init(_action: Action, _duration: float, _color: Color, _call_on_finished: Callable, _description: String):
 		action = _action

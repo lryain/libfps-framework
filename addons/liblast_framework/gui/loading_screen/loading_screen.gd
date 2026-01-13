@@ -115,11 +115,11 @@ func _process(delta: float) -> void:
 ## 4. emits the finished signal which MapLoader is awaiting in the background
 ## 5. lastly - schedules a fade IN that will fade from black to the game
 func finish():
-	ScreenFade.fade_out(0.5, Color.BLACK,
-			func():
-			self.hide()
-			self.finished.emit()
-			self.queue_free()
-			, "loading screen fade OUT")
-	ScreenFade.pause(0.015, "black out") # this helps mitigating stutters during the fade out
-	ScreenFade.fade_in(0.25, Color.BLACK, func(): pass, "post-loading screen game fade IN")
+	ScreenFade.fade_out(0.5, Color.BLACK, func(): pass, "loading screen fade OUT")
+	var black_out = ScreenFade.pause(0.01, "black out") # make sure we're on a fully black frame
+	# before proceeding, because the following will cause a lag spike
+	await black_out.finished
+	self.hide()
+	self.queue_free()
+	ScreenFade.fade_in(1.0, Color.BLACK, func(): pass, "post-loading screen game fade IN")
+	self.finished.emit()

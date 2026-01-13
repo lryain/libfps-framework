@@ -26,7 +26,7 @@ var service_paths: Array = [
 	#"user.gd", # STUB
 ]
 
-var services: Dictionary
+static var services: Dictionary
 
 var console: Console
 
@@ -42,6 +42,7 @@ var default_bg_color: Color
 
 ## Color that shows up after Splash Screen and from which the first fade-in is going to happen
 var blank_color := Color.BLACK
+
 
 func _init() -> void:
 	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
@@ -60,11 +61,16 @@ func _init() -> void:
 		LF_VERSION.patch,
 		]
 
-	var game_ver = ProjectSettings.get_setting_with_override("application/config/version")
-	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
+	var game_ver: String = ProjectSettings.get_setting_with_override("application/config/version")
+	var game_name: String = ProjectSettings.get_setting_with_override("application/config/name")
 
-	print_rich("[b]Liblast Framework[/b] v. %s" % [lf_ver])
+	if game_ver.is_empty():
+		game_ver = _get_git_commit_string()
+
+	print_rich("[b]Liblast Framework[/b] (%s)" % [lf_ver])
+	print_rich("[b]%s[/b] (%s)" % [game_name, game_ver])
 	Log.log("loading core services...", Log.Type.INFO)
+
 
 	var errors : int = 0
 
@@ -98,6 +104,16 @@ func _init() -> void:
 
 	await ready
 
+	%VersionLabel.text = "Godot (%s) · Liblast Framework (%s) · %s (%s)" %\
+		[
+			Engine.get_version_info()['string'],
+			lf_ver,
+			game_name,
+			game_ver,
+		]
+
+	await get_tree().process_frame
+
 	command_text = await process_commandline_arguments()
 
 	if not cvar_overrides.is_empty():
@@ -109,13 +125,19 @@ func _init() -> void:
 	Log.log("instantiating performance monitor...", Log.Type.INFO)
 	spawn_perf_monitor()
 
+	var fade_out
+
 	if not skip_intro_sequence:
 		Log.log("instantiating intro sequence...", Log.Type.INFO)
 		ScreenFade.fade_in(0) # intro needs to start from an "open" state
 		await spawn_intro_sequence()
 		Log.log("intro sequence finished...", Log.Type.INFO)
 	else:
-		ScreenFade.fade_out(0) # necessary to prepare for an incoming fade out
+		fade_out = ScreenFade.fade_out(0) # necessary to prepare for an incoming fade out
+
+	await fade_out.finished
+
+	%SplashScreen.queue_free()
 
 	spawn_gui()
 
@@ -129,6 +151,25 @@ func _init() -> void:
 		RenderingServer.set_default_clear_color(default_bg_color)
 		ScreenFade.fade_in(0.25, blank_color, func(): pass, "core fade IN after intro is over")
 
+
+func _get_git_commit_string() -> String:
+	var dir_acc = DirAccess.open("res://.git")
+	dir_acc.include_hidden = true
+	if not dir_acc:
+		return "no git info"
+	var head = FileAccess.get_file_as_string("res://.git/HEAD")
+	var branch: String
+	var branch_ref: String
+	var commit_hash: String
+	if head.begins_with("ref:"):
+		branch_ref = head.split(': ')[1].strip_edges()
+		if not branch_ref.is_empty():
+			var hash_file_name = "res://.git/%s" % branch_ref
+			Log.log("Core: getting git info - commit hash file path is \"%s\"" % hash_file_name)
+			if FileAccess.file_exists(hash_file_name):
+				commit_hash = FileAccess.get_file_as_string(hash_file_name)
+		branch = branch_ref.split('/')[-1]
+	return "%s : %s" % [branch, commit_hash.left(10)]
 
 func spawn_intro_sequence() -> void:
 	var intro_sequence = ResourceLoader.load("res://addons/liblast_framework/gui/intro_sequence/intro_sequence.tscn").instantiate()

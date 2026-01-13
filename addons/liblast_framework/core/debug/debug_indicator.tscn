@@ -12,10 +12,13 @@ layers = 524288
 offset = Vector2(0, 23.355)
 billboard = 1
 no_depth_test = true
+render_priority = 3
 texture = ExtResource("2_j4giv")
 
 [node name="Label3D" type="Label3D" parent="."]
 layers = 524288
 billboard = 1
 no_depth_test = true
+render_priority = 3
+outline_render_priority = 2
 text = "DebugIndicator"

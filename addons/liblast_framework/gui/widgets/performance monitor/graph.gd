@@ -103,8 +103,8 @@ func draw_graph(data: Array) -> void:
 	$Avg.modulate = val_to_color(avg_val)
 	$Value.text = format_string % data.back() + " FPS"
 	$Value.modulate = val_to_color(data.back())
-	
+
 	$Cap.text = "no cap" if Engine.max_fps <= 0 else "capped at %d" % Engine.max_fps
-	# 
+	#
 	$Vsync.text = ["no vsync", "vsync", "vsync adaptive", "vsync mailbox (fast)"]\
 			[DisplayServer.window_get_vsync_mode()]
