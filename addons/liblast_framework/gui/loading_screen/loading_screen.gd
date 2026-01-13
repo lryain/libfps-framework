@@ -15,26 +15,36 @@ var loading_stage: int = -1:
 var _animation_last_frame_update_time: float = 0
 
 
+func _ready() -> void:
+	%ProgressBar.value = -1
+
+
 func _set_progress(value):
 	progress = value
 	_max_progress_since_last_stage_change = max(_max_progress_since_last_stage_change, value)
 
-	if value >= 0:
-		%ProgressBar.value = _max_progress_since_last_stage_change
+	if value > 0:
+		# snap down
 		%ProgressBar.indeterminate = false
-		%Particles.emitting = true
-		%Particles.process_material.set_shader_parameter(&"emission_box_extents",\
-				Vector3(%ProgressBar.size.x * _max_progress_since_last_stage_change / 2.0, %ProgressBar.size.y, 0))
-		%Particles.amount_ratio = _max_progress_since_last_stage_change
-		%Particles.process_material.set_shader_parameter(&"emission_shape_offset",\
-				Vector3(%ProgressBar.position.x - (%ProgressBar.size.x * (1 - _max_progress_since_last_stage_change)) / 2.0, 0, 0))
-		#%Particles.set_instance_shader_parameter(&"initial_color_pos") = loading_stage
-		%Particles.process_material.set_shader_parameter(&"initial_color", loading_stages_colors[loading_stage])
+		if _max_progress_since_last_stage_change < %ProgressBar.value:
+			%ProgressBar.value = _max_progress_since_last_stage_change
+
+		if $AnimationSubViewportContainer.visible:
+			%Particles.emitting = true
+			%Particles.process_material.set_shader_parameter(&"emission_box_extents",\
+					Vector3(%ProgressBar.size.x * _max_progress_since_last_stage_change / 2.0, %ProgressBar.size.y, 0))
+			%Particles.amount_ratio = _max_progress_since_last_stage_change
+			%Particles.process_material.set_shader_parameter(&"emission_shape_offset",\
+					Vector3(%ProgressBar.position.x - (%ProgressBar.size.x * (1 - _max_progress_since_last_stage_change)) / 2.0, 0, 0))
+			#%Particles.set_instance_shader_parameter(&"initial_color_pos") = loading_stage
+			%Particles.process_material.set_shader_parameter(&"initial_color", loading_stages_colors[loading_stage])
 	else:
 		%ProgressBar.indeterminate = true
-		%Particles.emitting = false
+		if $AnimationSubViewportContainer.visible:
+			%Particles.emitting = false
 
-	%ProgressBar2.value = %ProgressBar.value
+	if $AnimationSubViewportContainer.visible:
+		%ProgressBar2.value = %ProgressBar.value
 
 
 func _set_loading_stage(value):
@@ -57,7 +67,8 @@ func increment_loading_stage():
 
 func _set_progress_bar_color_from_stage():
 	%ProgressBar.modulate = loading_stages_colors[loading_stage]
-	%ProgressBar2.modulate = loading_stages_colors[loading_stage]
+	if $AnimationSubViewportContainer.visible:
+		%ProgressBar2.modulate = loading_stages_colors[loading_stage]
 
 
 #func _init() -> void:
@@ -74,13 +85,20 @@ func _set_progress_bar_color_from_stage():
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	if not $AnimationSubViewportContainer.visible:
+	if %ProgressBar.indeterminate:
 		return
-	_animation_last_frame_update_time += delta
-	if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
-		_animation_last_frame_update_time -= 1.0 / animation_target_framerate
-		%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+	# lerp up
+	if _max_progress_since_last_stage_change > %ProgressBar.value:
+		%ProgressBar.value = lerp(%ProgressBar.value, _max_progress_since_last_stage_change, delta * 16.0)
+
+	if not $AnimationSubViewportContainer.visible:
+		%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	else:
+		_animation_last_frame_update_time += delta
+		if _animation_last_frame_update_time >= (1.0 / animation_target_framerate):
+			_animation_last_frame_update_time -= 1.0 / animation_target_framerate
+			%AnimationSubViewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 	%ConsoleLogLastLine.clear()
 	%ConsoleLogLastLine.push_mono()

@@ -18,18 +18,32 @@ adjustment_brightness = 0.31
 environment = SubResource("Environment_lw0dq")
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lw0dq"]
-blend_mode = 1
 light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lw0dq"]
 bg_color = Color(0.234375, 0.234375, 0.234375, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_blend = true
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ybijp"]
 bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 4
 
 [sub_resource type="Gradient" id="Gradient_ybijp"]
 interpolation_mode = 2
@@ -672,9 +686,7 @@ grow_vertical = 2
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 unique_name_in_owner = true
 handle_input_locally = false
-scaling_3d_mode = 0
 scaling_3d_scale = 0.25
-anisotropic_filtering_level = 2
 positional_shadow_atlas_size = 512
 oversampling = false
 size = Vector2i(160, 90)
@@ -733,7 +745,7 @@ size = Vector2i(576, 324)
 render_target_clear_mode = 1
 render_target_update_mode = 0
 
-[node name="ProgressBar" type="ProgressBar" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="ProgressBar2" type="ProgressBar" parent="AnimationSubViewportContainer/AnimationSubViewport"]
 unique_name_in_owner = true
 modulate = Color(1, 0.6, 0, 1)
 self_modulate = Color(1, 1, 1, 0.6)
@@ -757,7 +769,7 @@ max_value = 1.0
 step = 0.0
 show_percentage = false
 
-[node name="Control" type="Control" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar"]
+[node name="Control" type="Control" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar2"]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = 12
@@ -771,7 +783,7 @@ offset_bottom = -4.85001
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Particles" type="GPUParticles2D" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar/Control"]
+[node name="Particles" type="GPUParticles2D" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar2/Control"]
 unique_name_in_owner = true
 modulate = Color(2.0002677, 2.0002677, 2.0002677, 1)
 amount = 500
@@ -880,7 +892,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CurveTexture_fk37u")
 
-[node name="ProgressBar2" type="ProgressBar" parent="."]
+[node name="ProgressBar" type="ProgressBar" parent="."]
 unique_name_in_owner = true
 modulate = Color(1, 0.6, 0, 1)
 self_modulate = Color(1, 1, 1, 0.6)
@@ -901,6 +913,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_lw0dq")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ybijp")
 max_value = 1.0
 step = 0.0
+value = 0.5
 show_percentage = false
 
 [node name="LoadingLabel" type="RichTextLabel" parent="."]
