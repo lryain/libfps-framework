@@ -8,6 +8,11 @@ signal landed(y_velocity_loss : float)
 
 @export_group("General")
 @export var camera: Camera3D
+@export var camera_alt: Camera3D
+@onready var camera_base_fov = camera.fov
+@onready var camera_alt_base_fov = camera_alt.fov
+@export var camera_zoom_factor: float = 3.0
+@export var camera_zoom_speed: float = 300.0
 @export var head: Node3D
 @export var collision: Array [CollisionShape3D]
 @export var height := 2.0 #m
@@ -127,6 +132,17 @@ func _input(event):
 		look(-event.screen_relative.x * mouse_sensitivity, -event.screen_relative.y * mouse_sensitivity)
 
 	process_control_signals()
+
+	if Input.is_action_just_pressed("camera_switch"):
+		if camera.current:
+			camera_alt.make_current()
+		elif camera_alt.current:
+			camera.make_current()
+
+
+func _process(delta: float) -> void:
+	camera.fov = move_toward(camera.fov, camera_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_base_fov, delta * camera_zoom_speed)
+	camera_alt.fov = move_toward(camera_alt.fov, camera_alt_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_alt_base_fov, delta * camera_zoom_speed)
 
 
 func _physics_process(delta: float) -> void:

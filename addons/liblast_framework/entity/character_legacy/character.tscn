@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene load_steps=31 format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character_legacy/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
@@ -26,6 +26,9 @@ properties/3/replication_mode = 1
 properties/4/path = NodePath(".:rotation:y")
 properties/4/spawn = true
 properties/4/replication_mode = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kaloc"]
+radius = 0.25
 
 [sub_resource type="Curve" id="Curve_6vo1u"]
 _data = [Vector2(0.0414414, 0), 0.0, 0.0, 0, 0, Vector2(0.10991, 0), 0.0, 0.0, 0, 0, Vector2(0.302703, 1), 0.0, 0.0, 0, 0, Vector2(0.609009, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -128,13 +131,14 @@ height = 1.8
 height = 0.15
 radius = 0.25
 
-[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "head", "collision", "feet_audio")]
+[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio")]
 physics_interpolation_mode = 1
 collision_layer = 256
 collision_mask = 69911
 floor_constant_speed = true
 script = ExtResource("1_ldby3")
 camera = NodePath("Head/Camera")
+camera_alt = NodePath("Head/CameraAltSpringArm/CameraAlt")
 head = NodePath("Head")
 collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
 feet_audio = NodePath("FeetAudioComponent")
@@ -154,7 +158,19 @@ unique_name_in_owner = true
 
 [node name="Camera" type="Camera3D" parent="Head"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0489808, -0.0869435)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049000025, -0.099999994)
+cull_mask = 623843
+fov = 90.0
+
+[node name="CameraAltSpringArm" type="SpringArm3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0.049000025, -0.099999994)
+collision_mask = 259
+shape = SubResource("SphereShape3D_kaloc")
+spring_length = 1.25
+
+[node name="CameraAlt" type="Camera3D" parent="Head/CameraAltSpringArm"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.99619484, 0.0871557, 0, -0.0871557, 0.99619484, 0, 0, 1.25)
 cull_mask = 623843
 fov = 90.0
 
@@ -212,12 +228,22 @@ script = ExtResource("5_t0v7t")
 
 [node name="WorldModel" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0, 0)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
 
 [node name="bot01" parent="WorldModel" instance=ExtResource("6_ocwt8")]
+metadata/_edit_lock_ = true
+
+[node name="Rig" parent="WorldModel/bot01" index="0"]
+metadata/_edit_lock_ = true
+
+[node name="WorldModel" parent="WorldModel/bot01/Rig" index="0"]
+metadata/_edit_lock_ = true
+
+[node name="Skeleton3D" parent="WorldModel/bot01/Rig" index="1"]
+metadata/_edit_lock_ = true
 
 [node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.061066877, -0.006716132, 0.036622263)
+metadata/_edit_lock_ = true
 
 [node name="BodyCollision" type="CollisionShape3D" parent="."]
 unique_name_in_owner = true
