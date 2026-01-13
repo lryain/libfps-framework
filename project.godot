@@ -15,7 +15,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Liblast Framework"
+config/name="Liblast Framework demo project"
+config/version="0.1.0"
 config/tags=PackedStringArray("project")
 run/main_scene="res://addons/liblast_framework/boot.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")

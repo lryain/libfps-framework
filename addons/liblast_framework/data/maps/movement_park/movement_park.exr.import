@@ -1,0 +1,30 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://xewvjrkiygm0"
+path.bptc="res://.godot/imported/movement_park.exr-f9706d1e098c10bb092beb71e9a6b92b.bptc.ctexarray"
+path.astc="res://.godot/imported/movement_park.exr-f9706d1e098c10bb092beb71e9a6b92b.astc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://addons/liblast_framework/data/maps/movement_park/movement_park.exr"
+dest_files=["res://.godot/imported/movement_park.exr-f9706d1e098c10bb092beb71e9a6b92b.bptc.ctexarray", "res://.godot/imported/movement_park.exr-f9706d1e098c10bb092beb71e9a6b92b.astc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=12
