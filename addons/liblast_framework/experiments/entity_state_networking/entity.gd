@@ -1,7 +1,7 @@
 ## Entity is an object that exists in the game world and posesses a variable state comprised of properties called attributes
 
 @abstract class_name Entity
-extends Node
+extends Node3D
 
 ## Entity Multiplayer Role
 #enum Role {
@@ -33,12 +33,17 @@ var id : int # unique ID of every instance of the Entity class, consistent acros
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
 ## Concrete Entity classes must initialize their state in _init()
-var state : Entity.State
+var state: Entity.State
 
-@export var debug : bool = false
+## at runtime the Entity's children are filtered and components are listed here.
+## This way EntityComponents can interact with one another and the parent entity
+var components: Array[EntityComponent]
+
+## Include this entity's state in game state debug display
+@export var debug: bool = false
 
 ## Define what attributes this entity class posesses
-func _init_state(state : Entity.State):
+func _init_state(state: Entity.State):
 	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
 
 
@@ -46,6 +51,16 @@ func _init():
 	id = await Game.enlist_entity(self)
 	state = Entity.State.new(self)
 	_init_state(state)
+
+
+func _ready() -> void:
+	for child in get_children(true):
+		if child is EntityComponent:
+			components.append(child)
+			Log.log("Entity %s (%s), found component %s of type %s" % [self.name, self.script.get_global_name(), child.name, child.script.get_global_name()], Log.Type.INFO)
+	if not components.is_empty():
+		Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
+
 
 
 func create_snapshot() -> Dictionary:

@@ -134,8 +134,18 @@ shader_parameter/debug_vertex_colors = false
 shader_parameter/debug_vertex_color_channel = -1
 shader_parameter/debug_uv = false
 shader_parameter/debug_uv_channel = 0
+shader_parameter/debug_normal_map = false
+shader_parameter/debug_normal_map_depth = false
+shader_parameter/debug_normal = false
+shader_parameter/debug_tangent = false
+shader_parameter/debug_binormal = false
 shader_parameter/debug_world_noise = false
 shader_parameter/debug_world_noise_channel = -1
+shader_parameter/debug_base_color = false
+shader_parameter/debug_metallic = false
+shader_parameter/debug_roughness = false
+shader_parameter/debug_ambient_occlusion = false
+shader_parameter/debug_curvature = false
 shader_parameter/debug_edge_mask = false
 shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false
@@ -186,6 +196,7 @@ attenuation_filter_db = -12.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 material_override = SubResource("ShaderMaterial_daim8")
+gi_mode = 2
 instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.057827722, 0.25141403, -0.5986838)
 instance_shader_parameters/world_noise_dynamic_object = true
 mesh = SubResource("BoxMesh_y3jab")
