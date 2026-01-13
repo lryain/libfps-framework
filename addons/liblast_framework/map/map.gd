@@ -58,8 +58,7 @@ func render_preview_image() -> void:
 	var start_time = Time.get_ticks_msec()
 	var prev_image : Image
 	prev_image = await _get_preview_image()
-	#prev_image.resize(2048, 1024, Image.INTERPOLATE_LANCZOS)
-	prev_image.resize_to_po2(false, Image.INTERPOLATE_LANCZOS)
+	prev_image.resize(1920, 1080, Image.INTERPOLATE_LANCZOS)
 	await get_tree().process_frame
 	Log.log("Generate Map Preview mipmaps: %s" % error_string(prev_image.generate_mipmaps()))
 	await get_tree().process_frame

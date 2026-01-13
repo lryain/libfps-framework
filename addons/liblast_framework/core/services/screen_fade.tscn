@@ -1,15 +1,15 @@
-[gd_scene format=3 uid="uid://j72fudr8h6df"]
+[gd_scene load_steps=3 format=3 uid="uid://j72fudr8h6df"]
 
 [ext_resource type="Script" uid="uid://cx2fqp3nk2wjb" path="res://addons/liblast_framework/core/services/screen_fade.gd" id="1_2de1w"]
 [ext_resource type="Texture2D" uid="uid://bjfid0l3gkxac" path="res://icon.svg" id="2_kpkp6"]
 
-[node name="ScreenFade" type="CanvasLayer" unique_id=206620735 node_paths=PackedStringArray("debug_label")]
+[node name="ScreenFade" type="CanvasLayer" node_paths=PackedStringArray("debug_label")]
 layer = 8
 follow_viewport_enabled = true
 script = ExtResource("1_2de1w")
 debug_label = NodePath("DebugLabel")
 
-[node name="Card" type="ColorRect" parent="." unique_id=1604162265]
+[node name="Card" type="ColorRect" parent="."]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ grow_vertical = 2
 mouse_filter = 1
 color = Color(0.0754383, 0.671875, 0, 1)
 
-[node name="Logo" type="TextureRect" parent="Card" unique_id=1349884067]
+[node name="Logo" type="TextureRect" parent="Card"]
 visible = false
 modulate = Color(1, 1, 1, 0.135)
 layout_mode = 1
@@ -32,7 +32,7 @@ texture = ExtResource("2_kpkp6")
 expand_mode = 1
 stretch_mode = 3
 
-[node name="DebugLabel" type="RichTextLabel" parent="." unique_id=417198038]
+[node name="DebugLabel" type="RichTextLabel" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

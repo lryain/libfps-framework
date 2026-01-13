@@ -170,8 +170,8 @@ func start(map_path: String):
 		loading_screen.increment_loading_stage()
 		loading_screen.set_loading_description_string("precaching lighting")
 
-		loading_screen.subviewport.size = get_viewport().size
-		loading_screen.subviewport.scaling_3d_scale = 0.15
+		loading_screen.subviewport.size = get_viewport().size / 3.0
+		loading_screen.subviewport.scaling_3d_scale = 0.25
 
 		flicker_suppresion_vp_texture = get_viewport().get_texture()
 
@@ -182,7 +182,7 @@ func start(map_path: String):
 			fs_2nd_pass_total_frames += 1
 
 		var world_3d: World3D = loading_screen.subviewport.find_world_3d()
-		#RenderingServer.viewport_set_scenario(get_viewport().get_viewport_rid(), world_3d.scenario)
+		RenderingServer.viewport_set_scenario(get_viewport().get_viewport_rid(), world_3d.scenario)
 		get_viewport().own_world_3d = true
 		get_viewport().world_3d = world_3d
 		map.reparent(self, true)
@@ -233,7 +233,8 @@ func update_loading_screen() -> void:
 	if map_loading_state == MapLoadingState.LOADING:
 		var progress: Array
 		ResourceLoader.load_threaded_get_status(_map_path, progress)
-		loading_screen.progress = progress[0]
+		loading_screen.progress = float(progress[0])
+		#Log.log("MapLoader progress: %s" % var_to_str(progress).strip_escapes(), Log.Type.PASSTHROUGH)
 		loading_screen.set_loading_description_string("loading map")
 		#print("Map loading progress: ", progress)
 	elif map_loading_state in [

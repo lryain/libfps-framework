@@ -8,9 +8,12 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5nl4k"]
 shader = ExtResource("2_0ph23")
+shader_parameter/LOD = 10.0
+shader_parameter/maximum_distortion = 0.1
+shader_parameter/maximum_blur = 6.0
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0ph23"]
-size = Vector2(1920, 1080)
+size = Vector2(640, 380)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ywmkb"]
 shader = ExtResource("2_ybijp")
@@ -705,6 +708,8 @@ color = Color(0, 0, 0, 1)
 
 [node name="PreviewImage" type="TextureRect" parent="."]
 unique_name_in_owner = true
+texture_filter = 4
+texture_repeat = 3
 material = SubResource("ShaderMaterial_5nl4k")
 anchors_preset = 15
 anchor_right = 1.0
@@ -712,12 +717,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("PlaceholderTexture2D_0ph23")
-expand_mode = 1
+expand_mode = 4
 stretch_mode = 6
 
 [node name="AnimationSubViewportContainer" type="SubViewportContainer" parent="."]
 visible = false
-modulate = Color(1, 1, 1, 0.95000005)
+modulate = Color(1, 1, 1, 0.514)
 texture_filter = 2
 material = SubResource("ShaderMaterial_ywmkb")
 anchors_preset = 15

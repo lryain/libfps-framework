@@ -23,7 +23,7 @@ func _set_progress(value):
 	progress = value
 	_max_progress_since_last_stage_change = max(_max_progress_since_last_stage_change, value)
 
-	if value > 0:
+	if value >= 0:
 		# snap down
 		%ProgressBar.indeterminate = false
 		if _max_progress_since_last_stage_change < %ProgressBar.value:
@@ -104,7 +104,8 @@ func _process(delta: float) -> void:
 	%ConsoleLogLastLine.push_mono()
 	%ConsoleLogLastLine.append_text(Log._log_history.back()['styled_message'])
 
-	%PreviewImage.material["shader_parameter/LOD"] = clamp(5.0 - loading_stage + _max_progress_since_last_stage_change, 0.5, 5)
+	var lod = %PreviewImage.material.get_shader_parameter(&"LOD")
+	%PreviewImage.material.set_shader_parameter(&"LOD", min(lod, lerp(lod, clamp(4.0 - (loading_stage as float / 1.5) - %ProgressBar.value * 1.25, 0, 4.0), delta * 1.0)))
 
 ## MapLoader calls this function, when it's done with it's stuff and is ready to un-pause the game and start it up
 ## This hook lets the loading screen nicely disappear with smooth animation (MapLoader should not cause high system load at this point)
@@ -121,5 +122,5 @@ func finish():
 	await black_out.finished
 	self.hide()
 	self.queue_free()
-	ScreenFade.fade_in(1.0, Color.BLACK, func(): pass, "post-loading screen game fade IN")
+	ScreenFade.fade_in(2.0, Color.BLACK, func(): pass, "post-loading screen game fade IN")
 	self.finished.emit()

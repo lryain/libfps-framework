@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://di8l26jptbks8"]
+[gd_scene load_steps=13 format=3 uid="uid://di8l26jptbks8"]
 
 [ext_resource type="Script" uid="uid://372nkks0y7j3" path="res://addons/liblast_framework/data/rigid_body_entity.gd" id="1_ajehq"]
 [ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_0w6d8"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="4_5scp8"]
 [ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_rc6b7"]
 [ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/components/mesh.gd" id="7_ce38x"]
+[ext_resource type="PackedScene" uid="uid://ea48je66so5g" path="res://addons/liblast_framework/components/rigid_body/rigid_body_sfx.tscn" id="8_b3li8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0w6d8"]
 friction = 0.65
@@ -37,7 +38,6 @@ shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_scale = 7.6e-07
 shader_parameter/edge_effects = false
-shader_parameter/edge_effects_height_scale = 1.0
 shader_parameter/texture_edge_effects_uv_channel = 2
 shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 1.0
@@ -128,8 +128,18 @@ shader_parameter/debug_vertex_colors = false
 shader_parameter/debug_vertex_color_channel = -1
 shader_parameter/debug_uv = false
 shader_parameter/debug_uv_channel = 0
+shader_parameter/debug_normal_map = false
+shader_parameter/debug_normal_map_depth = false
+shader_parameter/debug_normal = false
+shader_parameter/debug_tangent = false
+shader_parameter/debug_binormal = false
 shader_parameter/debug_world_noise = false
 shader_parameter/debug_world_noise_channel = -1
+shader_parameter/debug_base_color = false
+shader_parameter/debug_metallic = false
+shader_parameter/debug_roughness = false
+shader_parameter/debug_ambient_occlusion = false
+shader_parameter/debug_curvature = false
 shader_parameter/debug_edge_mask = false
 shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false
@@ -154,7 +164,7 @@ script = ExtResource("1_ajehq")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 gi_mode = 2
 instance_shader_parameters/lod = 0.0
-instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.0578277, 0.251414, -0.598684)
+instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.057827722, 0.25141403, -0.5986838)
 instance_shader_parameters/texture_world_noise_uvw_scale = Vector3(0.1, 0.1, 0.1)
 instance_shader_parameters/world_noise_dynamic_object = true
 mesh = SubResource("BoxMesh_7lsck")
@@ -163,3 +173,12 @@ randomize_world_noise_uvw_offset = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="RigidBodySfx" parent="." instance=ExtResource("8_b3li8")]
+stream = null
+attenuation_model = 0
+volume_db = -12.0
+unit_size = 3.0
+max_db = -6.0
+attenuation_filter_cutoff_hz = 16000.0
+script = null

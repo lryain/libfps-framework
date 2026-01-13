@@ -29,7 +29,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor]
 
-run/main_run_args="--fullscreen --cvar debug.indicators true --host park --cvar debug.override.spawnpoint \"ZED\" --cvar debug.performance_monitor true"
+run/main_run_args="--cvar debug.indicators true --host park --cvar debug.override.spawnpoint \"ZED\" --cvar debug.performance_monitor true"
 
 [editor_plugins]
 
@@ -230,6 +230,10 @@ camera_zoom={
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/size.mobile=1024
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
 camera/depth_of_field/depth_of_field_bokeh_quality=2
 camera/depth_of_field/depth_of_field_use_jitter=true
 environment/ssao/half_size=false
@@ -237,7 +241,9 @@ anti_aliasing/quality/msaa_3d=2
 anti_aliasing/screen_space_roughness_limiter/amount=0.5
 anti_aliasing/screen_space_roughness_limiter/limit=0.15000000000000002
 occlusion_culling/use_occlusion_culling=true
-lights_and_shadows/positional_shadow/atlas_size=16384
+lights_and_shadows/positional_shadow/atlas_size=2048
+lights_and_shadows/positional_shadow/atlas_size.mobile=1024
+lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=1
 environment/defaults/default_environment="uid://bufqxgi64hsiw"
 environment/screen_space_reflection/half_size=false
 

@@ -28,7 +28,7 @@
 
 [sub_resource type="Resource" id="Resource_sj2fn"]
 script = ExtResource("2_s3t2t")
-uuid = PackedByteArray(96, 231, 216, 219, 217, 146, 207, 188, 142, 45, 48, 165, 71, 74, 126, 108, 102, 40)
+uuid = PackedByteArray(138, 125, 235, 181, 82, 101, 0, 187, 142, 45, 48, 165, 65, 170, 63, 101, 102, 40)
 metadata/_custom_type_script = "uid://bf3s04uip662k"
 
 [sub_resource type="Resource" id="Resource_45ke2"]
@@ -305,6 +305,15 @@ label = "QQX"
 [node name="Spawnpoint" parent="Spawnpoints" index="5"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.1589, 0, 0)
 label = "VRS"
+
+[node name="RigidBodyEntity" parent="Spawnpoints" index="6" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.15, 15.65, 37.25)
+
+[node name="RigidBodyEntity2" parent="Spawnpoints" index="7" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.15, 24.45, 37.25)
+
+[node name="RigidBodyEntity3" parent="Spawnpoints" index="8" instance=ExtResource("9_n70hp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.15, 31.1, 37.25)
 
 [node name="WorldEnvironment" parent="Environment" index="0"]
 environment = SubResource("Environment_ijmml")

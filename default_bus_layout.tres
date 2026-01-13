@@ -1,4 +1,25 @@
-[gd_resource type="AudioBusLayout" load_steps=2 format=3 uid="uid://rsh0bafvwxn7"]
+[gd_resource type="AudioBusLayout" load_steps=12 format=3 uid="uid://rsh0bafvwxn7"]
+
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_j3pel"]
+resource_name = "Limiter"
+ceiling_db = -0.2
+threshold_db = -6.0
+soft_clip_ratio = 5.0
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_dqt2m"]
+resource_name = "Compressor"
+threshold = -12.0
+ratio = 2.0
+attack_us = 100.0
+release_ms = 50.0
+sidechain = &"Dialogue"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_2g6t7"]
+resource_name = "Compressor"
+threshold = -4.0
+ratio = 6.0
+attack_us = 50.0
+release_ms = 25.0
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
 resource_name = "Reverb"
@@ -11,18 +32,133 @@ hipass = 0.01
 dry = 0.0
 wet = 1.0
 
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_cenje"]
+resource_name = "Compressor"
+threshold = -24.0
+ratio = 2.0
+attack_us = 100.0
+release_ms = 50.0
+sidechain = &"SFX/Priority"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_7kkex"]
+resource_name = "Compressor"
+threshold = -36.0
+ratio = 3.0
+attack_us = 250.0
+release_ms = 50.0
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_j3pel"]
+resource_name = "Compressor"
+threshold = -24.0
+ratio = 2.0
+attack_us = 100.0
+release_ms = 50.0
+mix = 0.5
+sidechain = &"SFX/Priority"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_g28q7"]
+resource_name = "Compressor"
+threshold = -12.0
+attack_us = 50.0
+release_ms = 100.0
+sidechain = &"SFX/Normal"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_n8wo2"]
+resource_name = "Compressor"
+threshold = -24.0
+ratio = 6.0
+attack_us = 50.0
+release_ms = 30.0
+sidechain = &"SFX/Priority"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_5t1r3"]
+resource_name = "Compressor"
+threshold = -12.0
+attack_us = 500.0
+release_ms = 150.0
+sidechain = &"Dialogue"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_k2ilm"]
+resource_name = "Compressor"
+threshold = -24.0
+ratio = 2.0
+attack_us = 150.0
+release_ms = 50.0
+
 [resource]
-bus/1/name = &"Reverb"
+bus/0/effect/0/effect = SubResource("AudioEffectLimiter_j3pel")
+bus/0/effect/0/enabled = true
+bus/1/name = &"UI"
 bus/1/solo = false
 bus/1/mute = false
 bus/1/bypass_fx = false
 bus/1/volume_db = 0.0
 bus/1/send = &"Master"
-bus/1/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
-bus/1/effect/0/enabled = true
-bus/2/name = &"Ambient"
+bus/2/name = &"Music"
 bus/2/solo = false
 bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = 0.0
 bus/2/send = &"Master"
+bus/3/name = &"Dialogue"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/4/name = &"SFX"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.26501846
+bus/4/send = &"Master"
+bus/4/effect/0/effect = SubResource("AudioEffectCompressor_dqt2m")
+bus/4/effect/0/enabled = true
+bus/4/effect/1/effect = SubResource("AudioEffectCompressor_2g6t7")
+bus/4/effect/1/enabled = true
+bus/5/name = &"SFX/Reverb"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"SFX"
+bus/5/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
+bus/5/effect/0/enabled = true
+bus/5/effect/1/effect = SubResource("AudioEffectCompressor_cenje")
+bus/5/effect/1/enabled = true
+bus/5/effect/2/effect = SubResource("AudioEffectCompressor_7kkex")
+bus/5/effect/2/enabled = true
+bus/6/name = &"SFX/Priority"
+bus/6/solo = false
+bus/6/mute = false
+bus/6/bypass_fx = false
+bus/6/volume_db = 0.0
+bus/6/send = &"SFX"
+bus/7/name = &"SFX/Normal"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = 0.0
+bus/7/send = &"SFX"
+bus/7/effect/0/effect = SubResource("AudioEffectCompressor_j3pel")
+bus/7/effect/0/enabled = true
+bus/8/name = &"SFX/Background"
+bus/8/solo = false
+bus/8/mute = false
+bus/8/bypass_fx = false
+bus/8/volume_db = 0.0
+bus/8/send = &"SFX"
+bus/8/effect/0/effect = SubResource("AudioEffectCompressor_g28q7")
+bus/8/effect/0/enabled = true
+bus/8/effect/1/effect = SubResource("AudioEffectCompressor_n8wo2")
+bus/8/effect/1/enabled = true
+bus/9/name = &"SFX/Ambient"
+bus/9/solo = false
+bus/9/mute = false
+bus/9/bypass_fx = false
+bus/9/volume_db = 0.0
+bus/9/send = &"SFX"
+bus/9/effect/0/effect = SubResource("AudioEffectCompressor_5t1r3")
+bus/9/effect/0/enabled = true
+bus/9/effect/1/effect = SubResource("AudioEffectCompressor_k2ilm")
+bus/9/effect/1/enabled = true
