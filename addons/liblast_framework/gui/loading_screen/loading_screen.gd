@@ -17,6 +17,8 @@ var _animation_last_frame_update_time: float = 0
 
 func _ready() -> void:
 	%ProgressBar.value = -1
+	# mute SFX during loading
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), true)
 
 
 func _set_progress(value):
@@ -120,6 +122,7 @@ func finish():
 	var black_out = ScreenFade.pause(0.01, "black out") # make sure we're on a fully black frame
 	# before proceeding, because the following will cause a lag spike
 	await black_out.finished
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), false)
 	self.hide()
 	self.queue_free()
 	ScreenFade.fade_in(2.0, Color.BLACK, func(): pass, "post-loading screen game fade IN")
