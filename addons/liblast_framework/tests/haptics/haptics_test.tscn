@@ -1,0 +1,161 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgu1c4igfnquu"]
+
+[ext_resource type="Script" uid="uid://d0ljh56sf4ig3" path="res://addons/liblast_framework/tests/haptics/haptics_test.gd" id="1_j502s"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j502s")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Dual-shock style vibration tester"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Weak motor magnitude"
+
+[node name="WeakA" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.05
+value = 0.5
+tick_count = 9
+ticks_on_borders = true
+
+[node name="Label2" type="Label" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Strong motor magnitude"
+
+[node name="StrongA" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.05
+value = 0.5
+tick_count = 9
+ticks_on_borders = true
+
+[node name="Label3" type="Label" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Duration"
+
+[node name="Duration" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 0.01
+max_value = 1.0
+step = 0.01
+value = 0.5
+tick_count = 9
+ticks_on_borders = true
+
+[node name="Label4" type="Label" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+visible = false
+layout_mode = 2
+text = "Strong motor duration"
+
+[node name="StrongT" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/GridContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.05
+value = 0.5
+tick_count = 9
+ticks_on_borders = true
+
+[node name="GridContainer2" type="GridContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 3
+
+[node name="TriggerButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/GridContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TEST VIBRATION"
+
+[node name="TriggerEventLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/GridContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "bound trigger event is [ %s ]"
+
+[node name="LearnTriggerButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/GridContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "LEARN TRIGGER CONTROL"
+
+[node name="VSeparator" type="VSeparator" parent="Panel/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+
+[node name="ControllerLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/GridContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "detected controller is [ %s ]"
+
+[node name="VSeparator2" type="VSeparator" parent="Panel/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Log" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 0
+scroll_active = false
+scroll_following = true
+scroll_following_visible_characters = true
+
+[node name="FindControllerTimer" type="Timer" parent="."]
+autostart = true
+ignore_time_scale = true
+
+[connection signal="pressed" from="Panel/MarginContainer/VBoxContainer/GridContainer2/TriggerButton" to="." method="_on_trigger_button_pressed"]
+[connection signal="toggled" from="Panel/MarginContainer/VBoxContainer/GridContainer2/LearnTriggerButton" to="." method="_on_learn_trigger_button_toggled"]
+[connection signal="timeout" from="FindControllerTimer" to="." method="_on_find_controller_timer_timeout"]
