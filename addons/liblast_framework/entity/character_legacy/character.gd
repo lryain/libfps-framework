@@ -28,9 +28,14 @@ signal landed(y_velocity_loss : float)
 @export var joypad_deadzone := 0.1
 @export var step_height := 0.4
 @export var step_depth := 0.3
-@export var footstep_frequency_bpm : float = 130
+@export var footstep_frequency_bpm: float = 130
 
 @export var feet_audio : Node
+
+var is_current: bool = false: ## tracks if the character is currently controlled / spectated
+	set = _set_is_current
+var is_first_person: bool = true: ## tracks if character uses a 1st person view (alternative is 3rd person):
+	set = _set_is_first_person
 
 var aim: Vector2:
 	set(value):
@@ -47,11 +52,13 @@ var aim: Vector2:
 var seated := false # the character is sitting in a Seat
 var input_active := false
 
-var current_speed: float
-var input_dir : Vector2
-var direction : Vector3
-var jump_active : bool = false
-var previous_velocity : Vector3
+var current_speed: float ## currently used movement speed - depends on movement mode (walk, run, swim) and medium (ground, air, water)
+var floor_plane := Plane.PLANE_XZ
+var speedometer: float ## length of current lateral physical velocity vector along the ground
+var input_dir: Vector2
+var direction: Vector3
+var jump_active: bool = false
+var previous_velocity: Vector3
 
 @export var medium_accel: Dictionary[Medium, float] = {
 	Medium.GROUND : 8.0,
@@ -95,13 +102,31 @@ func _ready():
 			#set_current(false)
 
 
-# switch the character from being viewed from 1st of 3rd person perspective
-func set_current(current: bool):
-	Log.log("Character: set_current - %s" % str(current))
+func _set_is_first_person(value: bool):
+	is_first_person = value
+
+	Log.log("Character: _set_is_first_person- %s" % str(is_first_person))
 	if not is_node_ready():
 		await ready
 
-	if current: # 1st person view
+	_update_current_and_camera()
+
+
+# switch the character from being viewed from 1st of 3rd person perspective
+func _set_is_current(value: bool):
+	is_current = value
+	Log.log("Character: _set_is_current - %s" % str(is_current))
+	if not is_node_ready():
+		await ready
+
+	_update_current_and_camera()
+#func _ready():
+	#pass
+
+
+func _update_current_and_camera():
+	if is_current and is_first_person: # controlled 1st person view
+		camera_alt.set_current(false)
 		camera.set_current(true)
 		input_active = true
 		#camera.set_cull_mask_value(10, true) # Current World Model
@@ -110,8 +135,19 @@ func set_current(current: bool):
 		%ViewModel.show()
 		for model in %WorldModel.find_children("", "MeshInstance3D"):
 			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	else: # 3rd person view
+	elif is_current and not is_first_person: # controlled 3rd person
 		camera.set_current(false)
+		camera_alt.set_current(true)
+		input_active = true
+		#camera.set_cull_mask_value(10, false) # Current World Model
+		#camera.get_cull_mask_value(10) # Current World Model
+		#%WorldModel.hide()
+		%ViewModel.hide()
+		for model in %WorldModel.find_children("", "MeshInstance3D"):
+			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
+	else: # not controled, 3rd person
+		camera.set_current(false)
+		camera_alt.set_current(false)
 		input_active = false
 		#camera.set_cull_mask_value(10, false) # Current World Model
 		#camera.get_cull_mask_value(10) # Current World Model
@@ -119,9 +155,6 @@ func set_current(current: bool):
 		%ViewModel.hide()
 		for model in %WorldModel.find_children("", "MeshInstance3D"):
 			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
-
-#func _ready():
-	#pass
 
 
 func _input(event):
@@ -133,11 +166,9 @@ func _input(event):
 
 	process_control_signals()
 
-	if Input.is_action_just_pressed("camera_switch"):
-		if camera.current:
-			camera_alt.make_current()
-		elif camera_alt.current:
-			camera.make_current()
+	# if this character is currently viewed, react to camera switching
+	if is_current and Input.is_action_just_pressed("camera_switch"):
+		is_first_person = not is_first_person
 
 
 func _process(delta: float) -> void:
@@ -200,6 +231,9 @@ func _physics_process(delta: float) -> void:
 				#print("STEP TOO HIGH or TOO SHALLOW")
 	previous_velocity = velocity
 	move_and_slide()
+	if is_on_floor():
+		floor_plane = Plane(get_floor_normal())
+	speedometer = floor_plane.project(velocity).length()
 	#if not seated:
 
 

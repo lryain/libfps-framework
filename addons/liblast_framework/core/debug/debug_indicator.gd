@@ -122,7 +122,7 @@ func _poll_property(_idx: int) -> void:
 	elif typeof(value) == TYPE_INT:
 		dot_color = Color.BLUE if value != 0 else Color.GRAY
 	elif typeof(value) == TYPE_FLOAT:
-		dot_color = Color.DARK_VIOLET if not value.is_zero_approx() else Color.GRAY
+		dot_color = Color.DARK_VIOLET if not is_zero_approx(value) else Color.GRAY
 	elif typeof(value) == TYPE_STRING:
 		dot_color = Color.LIGHT_SALMON if not value.is_empty() else Color.GRAY
 	else:

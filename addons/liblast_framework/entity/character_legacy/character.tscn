@@ -243,6 +243,7 @@ metadata/_edit_lock_ = true
 metadata/_edit_lock_ = true
 
 [node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" index="0"]
+instance_shader_parameters/world_noise_dynamic_object = true
 metadata/_edit_lock_ = true
 
 [node name="BodyCollision" type="CollisionShape3D" parent="."]
@@ -258,7 +259,12 @@ shape = SubResource("CylinderShape3D_d81bp")
 [node name="DebugIndicator" parent="." instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, 1.23527, -2.41856)
 visible = false
-property_name = &"velocity"
+property_name = &"speedometer"
+
+[node name="DebugIndicator4" parent="." instance=ExtResource("7_8vqe5")]
+transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, 1.38527, -2.41856)
+visible = false
+property_name = &"floor_plane"
 
 [node name="DebugIndicator3" parent="." instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0.00451875, 0.825219, -2.41856)
