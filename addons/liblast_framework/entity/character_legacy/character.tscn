@@ -260,6 +260,8 @@ shape = SubResource("CylinderShape3D_d81bp")
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, 1.23527, -2.41856)
 visible = false
 property_name = &"speedometer"
+property_format_string = "%0.2f"
+update_frequency = 60
 
 [node name="DebugIndicator4" parent="." instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, 1.38527, -2.41856)
