@@ -1,39 +1,67 @@
+image::https://codeberg.org/Liblast/liblast-framework/raw/commit/74f7d3bb08e38a7561f98ca03f3979eb176a32b6/addons/liblast_framework/data/textures/liblast_framework_logo/liblast-framework_logo_for_dark-bg.png[]
+
 [WARNING]
 ====
-**HEAVY DEVELOPMENT** - document under construction!
-The following document describes the vision for Liblast Framework, but many features are not yet implemented and/or integrated yet. Most of the technology has been prototyped and at least partially proven, but at the time of reading expect large voids.
+**HEAVY DEVELOPMENT** - until a 1.0. release, the Framework must be considered experimental, and key aspects might change. If you want to make games on Liblast Framework, be aware that thigs _will_ break _a lot_ until we reach 1.0.
+This document describes the vision for Liblast Framework, but many features are still incomplete or missing. Most of the key systems are in place, but not everything is properly structured yet. Expect inconsistency and oddities.
 ====
 
 = Liblast Framework
 
-**Liblast Framework** is a Godot addon that provides core systems and components used in the open-source multiplayer first-person shooter game **Liblast**. The (Liblast) Framework is meant to hold all the reusable technology that Liblast (the game) needs to function, but in the long run to provide a great starting point for other FPS games.
+**Liblast Framework** is a Godot template addon tht provides an integrated high-level system of tools and components that can be used to build FPS games.
+The direct motivation to develop the Framework is Liblast (https://libla.st). A libre multiplayer FPS game inspired by classic arena shoters, but integrating more modern game design elements to broaden the game's audiene and make the experience more casual.
+We decided that using our tech in just one game and marrying it to the game data will greatly limit it's usefulness for the community.
+Henece the Framework. It's meant to be game-agnostic and allow game developers to easily build great experiences with it.
+I (unfa) personally plan to use the Framework as a basis for my own short commercial game projects in the future. 
+
+
 
 == Key goals and features
 
-* **High Level FPS-focused tooling** - FPS games are complicated. Godot has all the basic tools, but there's a lot that's missing. We aim to provide an integrated set of high level tools that elevate Godot from a low-level general-purpose engine to a specialized FPS-focused engine. Liblast (the game) is going to be a proper demonstration of the framework, and hopefully a starting point for many young game developers.
-* **Networking comes first** - your game is either designed to play well over the Internet or you will suffer trying to bolt multipler on. Liblast framework takes from the popular networking models and uses Godot tools to make networking integral to everything you do. You want your game to work online now? Sure. As long as you have been sticking to the framework's way - it'll just work.
-* **Brilliant 3D asset workflow and pipeline** - the chase of highest fidelity is the bane of modern gaming industry. File sizes, loading times, disk speed & memory requirements, artist workloads and asset budgets are out of control. This not only stretches production time and cost, but also alienates budget gamers. A common reaction is to go back to the retro aesthetic. We believe there is a sweetspot that's being overlooked though. Our custom workflow and technology enables great balance between quality and production cost while maintaing low file size and memory footprint and providing high variety and asset reusability.
+* **High Level FPS-focused tooling** - FPS games are complicated. Godot has all the building blocks, but nothing more. Framework will provide high-level, integrated and orthagonal systems and components to make games fast, without compromising on quality, 
+* **Networking comes first** - your game is either designed to play well over the Internet or you will suffer trying to bolt multipler on. Liblast Framework takes lessons from the online FPS history and implements a generic game world state and replication system that will make things "just work" if you decide to use online multiplayer. Split-screen should also be possible in the future if desired.
+* **Brilliant 3D asset workflow / pipeline** - The Framework comes with an integrated set of textures, shaders and 3D asset templates to let you make beautiful models really fast. Our modelling, texture mapping, vertex color baking and ubershader provide instant edge wear, dirt and fake bevels for blocky models, bringing AA qality to very simple geometry.
+* **Performance vs Fidelity** - we like our games to look good, butt we can't enjoy fast-paced games at 15 FPS. Retro games are still so popular, because *anyone* can run them, and run them well. Not so much with the latest-and-greatest. Try running *any* UE5-based game on a 10-year old laptop. Thanks to the integrated asset pipeline, entity and component systems we can easily scale the fidelity up and down to facilitate both "beast" and "potato" rigs.     
 * **Break out from the golden cage** - proprietary technology is still industy-standard in the gaming space. We want to prove that free (as in freedom) and open-source software ecosystem is a viable alternative to vendor lock-in and can be a solution to the shifting sands of corporate-owned engines, platforms and tools.
-* **Facilitate player's creativity** - modding is something that makes our favourite games evergreen, because decades after release, there's still stories to be told and experiences to be created in the worlds we lived through. FPS games rarely ship with fully-fledged editors. Liblast framework aims to make modding easy and powerful. Players want to run custom servers with altered game balance, custom maps, weapons, characters and game modes? Ok!
+* **Facilitate player's creativity** - modding and extendability is something that make our favourite retro games evergreen, because decades after release, there's still stories to be told and new experiences to be created in the worlds we lived through. Games rarely ship with fully-fledged editors nowadays though. Liblast Framework aims to provide a platform where modding is supported from the get-go.
+* **Provide a complete and libre technology and asset package** - games like Doom, Quake, Unreal and Half-Life have been a source of assets often used in non-commercial games and mods. The issue is the assets are proprietary. You can't easily make a commercial game with these assets, even if they "feel" like public domain. We want to provide an alternative, with all assets coming under CC0, with complete asset souorce files available. You can take this and make a commercial game. Let us know how it sells!
+* **Accesibility** - the Framework allows us to make it easy to implement accesibility features. Reduced flashing, camera shake, audio dynamic range, simplified textures, prioritising audio cues, subtitles, extremely varied input configurations etc. We can do it once in the Framework and have all games based on it benefit. All you have is an Android phone? Maybe with a Bluetooth mouse or a USB controller? We can make it work for you!
 
 == Subsystems
 
-=== Core Services
+=== Framework's design
 
-The framework is made up of a Core and a set of Core Services that provide high-level interfaces for various game systems. These are like singletons, only we use dependency injection and police access to these services to avoid tight coupling and limit the impact of rowdy game mods.
+The Framework is made up of:
+- Core - bootstraps the Framework, manages services and handles commandline arguments
+- Core Services - provide high-level interfaces for various game systems
+    - Log - handles logging, lets you specify game instance IDs (or makes random ones) to let you differentiate between multiple clients and server all dumping into Godot Editor's log window.
+    - Commands - provides a single universal way to control game servers, clients and otehr functionality. UI, Console, commandline parameters and scripts all use this gate. It helps reduce code duplication and provides a clean internal API
+    - CVars - a hierarchical, layered database of named parameters that control everything and anything in the Framework and your game
+- Console - a text interface that lets you track what's going, run Commands, inspect and modify CVars
+- CVar Editor - a GUI for exploring and modifying the CVar database visually. Easier to use than Console, also lets you create new CVars
+- Entities - a hierarchy of Entity classes that fulfill different roles. Entities make up the dynamic part of the game world
+    - Actor - a base class for all autonomous entities
+        - Biped - a base class for bipedal (humanoid) actors 
+- Components - a set of optional parts that can be attached to Entities to expand base funcionality
+- Game Peer - a parent class for both Client and Server classes. Spawns a game and handles networking handshakes and connections
+- Game - manages a Map, spawning and destroying characters and managing and replicating all Entity states.
+    - GameState - holds information about the match played and holds a...
+        - WorldState - keeps complete state of all entities in the GameWorld
+- Map - base class for all maps. Using it allows the FRamework to have an integrated Map Discovery service, MapLoader, auto-generate map preview images and provide a nice LoadingScreen when entering a map
 
 === CVars
 
-A specialized database made to hold your game's configuration. Liblast framework features a hierarchical, modular configuration variable tree system. The system allows easily and dynamically applying layers of overrides - be it in form of mutators, mods, user configurations or total conversions. CVars allow for A/B testing and tweaking game balance live during an online session, because all game variables are accessible through the in-game console. As a game host you are allowed to change all the rules, save your overrides to a file and load it later or make it into a mutator, mod or just a custom server config.
+A specialized database made to hold your game's configuration. Liblast framework features a hierarchical, modular configuration variable tree system. The system allows easily and dynamically applying layers of overrides - be it in form of mutators, mods, user configurations or total conversions. CVars will allow for A/B testing and tweaking game balance live during an online session, because all game variables are stored as CVars, and these cna be replicated over network. As a game host you are allowed to change all the rules, save your overrides to a file and load it later or make it into a mutator, mod or just a custom server config.
 
 === Entities Components and Attributes
 
-Entities are simply objects present in 3D space that make up the game world. Components add behaviours to entities they are attached to. Attributes are variable properties of Entities and Components that contribute to the World State.
+Entities are simply objects present in 3D space that make up the variable part of the game world. Components add behaviours to entities they are attached to. Attributes are variable properties of Entities and Components that contribute to the World State and can be replicated over the network, saved to a gmae save file or recorded into a replay file.
 
 ==== Entities
 
 * **Geometry** - extends StaticBody3D facilitates basic static geometry, as well as props
-* **Character** - extends CharacterBody3D, autonomous entity that can use Interactables
+* **Prop** - a (usually) static piece of reusable geometry
+* **Actor** - extends CharacterBody3D, autonomous entity that can use Interactables,
 * **Interactable** - extends Area3D and lets Characters control Devices, Vehicles or other entities
 * **Mover** - similar to Geometry, but instead extends AnimatableBody3D - used for doors, lifts, buttons, levers, crushers and moving decoration
 * **Projectile** - transient object that facilitates Affector Components. Projectiles may or may not be handled in batches by a Projectile System (ECS-style)
@@ -48,11 +76,11 @@ Entities are simply objects present in 3D space that make up the game world. Com
 ==== Components
 
 * **Trigger** - detects certain events and sends signals to specified entities to make them react
-* **Affector** - alters Entity Attributes - applies damage, healing etc.
+* **Affector** - alters Entity Attributes - applies damage, healing etc to Actors
 
 ==== Attributes
 
-* **Health** - basic attribute of all Characters.
+* **Health** - basic attribute of all Actors
 
 === Virtual Devices
 A set of scripts that can be attached to any `Node3D`, allowing for the creation of interactive objects in the game world.
