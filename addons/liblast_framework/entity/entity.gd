@@ -1,7 +1,7 @@
 ## Entity is an object that exists in the game world and posesses a variable state comprised of properties called attributes
 
 @abstract class_name Entity
-extends Node3D
+extends Node
 
 ## Entity Multiplayer Role
 #enum Role {
@@ -12,24 +12,9 @@ extends Node3D
 	#AUTHORITATIVE_PROXY,
 #}
 
-#var local_multiplayer_role := Role.NONE
-#var remote_multiplayer_role := Role.NONE
-
 signal state_changed(new_state: Entity.State)
 
 var id : int # unique ID of every instance of the Entity class, consistent across network peers
-#var game : Game # game that this entity belongs to
-
-#var components : Array [EntityComponent]
-
-#@export var is_static: bool = false
-#@export_category("Networking")
-#@export var is_networked: bool = true
-#@export_range(0, 64) var networking_priority : int
-
-#var state_timeline_length: int = 128
-#var state_timeline: Dictionary[int, Array] # entity state history by server tick number
-
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
 ## Concrete Entity classes must initialize their state in _init()
@@ -43,14 +28,16 @@ var components: Array[EntityComponent]
 @export var debug: bool = false
 
 ## Define what attributes this entity class posesses
-func _init_state(state: Entity.State):
-	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
+@abstract func _init_state(state)#:
+	#state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
 
 
 func _init():
 	id = await Game.enlist_entity(self)
 	state = Entity.State.new(self)
 	_init_state(state)
+	var success = _verify_state(state)
+	assert(success)
 
 
 func _ready() -> void:
@@ -62,7 +49,6 @@ func _ready() -> void:
 		Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
 
 
-
 func create_snapshot() -> Dictionary:
 	return state.create_snapshot()
 
@@ -71,24 +57,25 @@ func apply_snapshot(entity_state_snapshot : Dictionary):
 	state.apply_snapshot(entity_state_snapshot)
 
 
-#func _ready() -> void:
-	#if not multiplayer.has_multiplayer_peer():
-		#return
-	##set_multiplayer_authority(1) # server always has authority over all entities
-
-
 func _physics_process(delta : float) -> void:
 	state.update_attributes()
-	#if is_multiplayer_authority():
-	#_entity_apply_state()
-	#_entity_pull_properties()
 	_process_tick(delta, Game.server_tick)
 
-#
-### Overload in child classes
-func _process_tick(delta : float, tick : int):
-	pass
 
+## processes entity state for a given tick. Process sensors, actuators, logic and physics
+@abstract func _process_tick(delta : float, tick : int);
+
+## some consistency checks to make sure entity classes are initialize with sane states
+func _verify_state(state: Entity.State) -> bool:
+	# check if there are no collisions in attribute short names
+	var attribute_short_names: Array
+	for a in state.attributes:
+		if attribute_short_names.has(a.id):
+			push_error("Entity class %s has a short name collisions (%s) in it's initial state"\
+					% [self.script.get_global_name(), a.id])
+			return false
+	return true
+	 
 
 ### INLINE CLASSES
 
@@ -105,6 +92,7 @@ class State:
 		attributes.append(
 			Entity.Attribute.new(entity, attribute_id, linked_property, type)
 			)
+
 
 	func update_attributes() -> void:
 		for attribute in attributes:
@@ -124,8 +112,11 @@ class State:
 		for attribute in attributes:
 			buf.attributes[attribute.id] = attribute.encode_value()
 
-		#for component in owner.components:
-			#buf.components[component.component_id] = component.get_snapshot()
+		if entity.components.is_empty():
+			return buf
+		
+		for component in entity.components:
+			buf.components[component.component_id] = component.get_snapshot()
 
 		return buf
 
@@ -138,11 +129,13 @@ class State:
 		for i in range(0,buf.attributes.size()):
 			attributes[i].decode_value(buf.attributes[attributes[i].
 			id])
-
-		#for component in owner.components:
-			#buf.components[component.component_id] = component.get_snapshot()
-
-
+		
+		
+		if entity.components.is_empty():
+			return
+			
+		for component in entity.components:
+			buf.components[component.component_id] = component.get_snapshot()
 
 
 ## Attributes are the building blocks of Entity States
@@ -178,30 +171,19 @@ class Attribute:
 	#}
 
 	var entity : Entity
-	var id : String # exactly 3 characters long
+	var id : String:
+		set(value):
+			id = value.left(3) # exactly 3 bytes long
 	var linked_property : StringName # for example &"position"
 	var value : Variant:
 		set = _set_value, get = _get_value
 	var type : Type # bool, int, vector3
-	#var value_min : float
-	#var value_max : float
-	#var precision : Precision
-	#var precision_bias : PrecisionBias
-	#var string_max_length : int
-	#var transient : bool # for weapon triggers, reload, interaction, jump etc.
-	#var is_dirty : bool = false # has the attribute changed since the last update?
 
 
 	func _init(entity : Entity,
 		id : String,
 		linked_property : StringName,
-		#default_value : Variant,
 		type : Entity.Attribute.Type,
-		#precision := Entity.Attribute.Precision.FULL,
-		#precision_bias := Entity.Attribute.PrecisionBias.NONE,
-		#value_min : float = 0,
-		#value_max : float = 0,
-		#transient : bool = false
 		):
 
 		self.entity = entity
@@ -211,12 +193,6 @@ class Attribute:
 		self.type = type
 
 		_update_value_from_linked_property()
-
-		#self.transient = transient
-		#self.precision = precision
-		#self.precision_bias = precision_bias
-		#self.value_min = value_min
-		#self.value_max = value_max
 
 
 	func _set_value(_value : Variant) -> void:
@@ -246,8 +222,7 @@ class Attribute:
 	##var component_id : int
 	#var tick : int
 	#var value : Variant
-#
-#
+
 	#func _init(attribute: Entity.Attribute, entity_id : int, component_id : int, tick : int, value : Variant):
 		#self.attribute = attribute
 		#self.entity_id = entity_id

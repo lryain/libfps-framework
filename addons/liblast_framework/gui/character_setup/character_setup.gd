@@ -9,8 +9,8 @@ func _process(delta):
 	if rotate_world:
 		%World.rotation.y += rotation_speed
 ##TODO what the feck.
-@export var anim = $HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/AnimationPlayer
-@export var body_mesh = $HBoxContainer/Control/CenterContainer/ModelView/SubViewport/World/bot01/bot_01/Skeleton3D/Body
+@export var anim: AnimationPlayer
+@export var body_mesh: MeshInstance3D
 @onready var color_picker_scene = preload("res://addons/liblast_framework/gui/character_setup/color_picker.tscn")
 var body_material: ExtendedMaterial
 

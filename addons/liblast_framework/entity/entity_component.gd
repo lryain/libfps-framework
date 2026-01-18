@@ -1,10 +1,10 @@
 ## An Entity Component is a reusable piece of functionality that can be attached to any Entity
-## to extend it's capabilities and behaviors
+## to extend it's capabilities and behaviors. Components are similar to Entities, but cannot operate without a host Entity
 @abstract
 class_name EntityComponent
-extends Node
+extends Entity
 
-var entity
+var host_entity
 #
 #func _init() -> void:
 	#entity = get_parent()

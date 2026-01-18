@@ -3,8 +3,9 @@ extends EntityComponent
 
 var light : Light3D
 
+
 func _init():
-	light = entity as Light3D
+	light = host_entity as Light3D
 	if not is_instance_valid(light):
 		light = get_parent() as Light3D
 	if not is_instance_valid(light):
@@ -16,3 +17,4 @@ func _init():
 		push_error("FlickerComponent couldn't find suitable Light3D to control!")
 	else:
 		Log.log("FlickerComponent is controlling %s" % light.name, Log.Type.SUCCESS)
+	

@@ -30,7 +30,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("3_pt8kf")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 9
@@ -39,7 +39,7 @@ layer = 9
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.33)
 z_index = 100
-anchors_preset = -1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
