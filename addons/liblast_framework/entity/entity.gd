@@ -49,21 +49,21 @@ func _ready() -> void:
 		Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
 
 
+## Put all attributes into a dict and ship
 func create_snapshot() -> Dictionary:
 	return state.create_snapshot()
 
 
+## Get all attributes from a dict and apply
 func apply_snapshot(entity_state_snapshot : Dictionary):
 	state.apply_snapshot(entity_state_snapshot)
 
 
-func _physics_process(delta : float) -> void:
-	state.update_attributes()
-	_process_tick(delta, Game.server_tick)
-
+#func _physics_process(delta : float) -> void:
 
 ## processes entity state for a given tick. Process sensors, actuators, logic and physics
-@abstract func _process_tick(delta : float, tick : int);
+@abstract func _process_tick(delta : float, tick : int, tick_msec: int)#:
+
 
 ## some consistency checks to make sure entity classes are initialize with sane states
 func _verify_state(state: Entity.State) -> bool:
@@ -75,7 +75,7 @@ func _verify_state(state: Entity.State) -> bool:
 					% [self.script.get_global_name(), a.id])
 			return false
 	return true
-	 
+
 
 ### INLINE CLASSES
 
@@ -106,7 +106,7 @@ class State:
 			'entity_id' = entity.id,
 			#'tick' = entity.game.server_tick,
 			'attributes' = {},
-			#'components' = {},
+			'components' = {},
 		}
 
 		for attribute in attributes:
@@ -114,9 +114,9 @@ class State:
 
 		if entity.components.is_empty():
 			return buf
-		
+
 		for component in entity.components:
-			buf.components[component.component_id] = component.get_snapshot()
+			buf.components[component.id] = component.state.create_snapshot()
 
 		return buf
 
@@ -129,11 +129,11 @@ class State:
 		for i in range(0,buf.attributes.size()):
 			attributes[i].decode_value(buf.attributes[attributes[i].
 			id])
-		
-		
+
+
 		if entity.components.is_empty():
 			return
-			
+
 		for component in entity.components:
 			buf.components[component.component_id] = component.get_snapshot()
 

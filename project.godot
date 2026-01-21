@@ -30,7 +30,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor]
 
-run/main_run_args="--cvar debug.indicators true --host park --cvar debug.override.spawnpoint \"ZED\" --cvar debug.performance_monitor true"
+run/main_run_args="--cvar debug.indicators true --host park --cvar debug.override.spawnpoint \"ZED\" --cvar debug.game_state true"
 
 [editor_plugins]
 

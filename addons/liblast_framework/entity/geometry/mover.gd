@@ -135,9 +135,7 @@ func _applied_speed(move_progress : float):
 				1, move_progress)
 
 
-func _physics_process(delta: float) -> void:
-	super(delta)
-
+func _process_tick(delta: float, tick: int, tick_msec: int) -> void:
 	if direction == 1 and move_progress < 1:
 		$AudioLoop.stream_paused = false
 		#$AudioLoop.pitch_scale = clamp(0.001, 2, speed)

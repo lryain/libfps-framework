@@ -38,11 +38,11 @@ func deactivate(_body):
 			active = false
 
 
-func _ready():
-	if not debug_indicator:
-		return
-	debug_indicator.global_position = get_parent().global_position + Vector3.DOWN * 1.0
-	debug_indicator.label_text = "Trigger"
+func _init_state(state: Entity.State):
+	state.add_attribute("acv", "active", Entity.Attribute.Type.BOOL)
+	if debug_indicator:
+		debug_indicator.global_position = get_parent().global_position + Vector3.DOWN * 1.0
+		debug_indicator.label_text = "Trigger"
 
 	parent_zone = host_entity as Zone
 	if not parent_zone:

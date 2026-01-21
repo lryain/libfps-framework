@@ -26,7 +26,8 @@ var label_text : String = "? : ?":
 		if label_text == value:
 			return
 		label_text = value
-		$Label3D.text = label_text
+		if get_node_or_null("Label3D"):
+			$Label3D.text = label_text
 
 		# Animate dot to indicate momentary change
 
@@ -34,12 +35,14 @@ var label_text : String = "? : ?":
 			if dot_tween.is_running():
 				dot_tween.kill()
 
-		$Sprite3D.texture = dot_textures[1] # set texture that indicates change
+		if get_node_or_null("Sprite3D"):
+			$Sprite3D.texture = dot_textures[1] # set texture that indicates change
 
 		dot_tween = create_tween()
 		dot_tween.tween_interval(1.0 / float(update_frequency))
 		dot_tween.chain()
-		dot_tween.tween_property($Sprite3D, "texture", dot_textures[0], 0) # reset to base texture
+		if get_node_or_null("Sprite3D"):
+			dot_tween.tween_property($Sprite3D, "texture", dot_textures[0], 0) # reset to base texture
 		dot_tween.play()
 
 var dot_color: Color = Color.WHITE:
@@ -47,7 +50,8 @@ var dot_color: Color = Color.WHITE:
 		if value == dot_color:
 			return
 		dot_color = value
-		$Sprite3D.modulate = dot_color
+		if get_node_or_null("Sprite3D"):
+			$Sprite3D.modulate = dot_color
 
 
 func _set_enabled(value: bool):
@@ -76,7 +80,8 @@ func _ready() -> void:
 	self.visible = enabled
 
 	property_name = property_name # trigger the setter
-	$Sprite3D.texture = dot_textures[0] # set base texture
+	if get_node_or_null("Sprite3D"):
+		$Sprite3D.texture = dot_textures[0] # set base texture
 
 
 func _set_property_name(value):
