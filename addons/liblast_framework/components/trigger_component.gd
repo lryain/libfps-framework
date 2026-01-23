@@ -38,6 +38,11 @@ func deactivate(_body):
 			active = false
 
 
+func _process_tick(delta : float, tick : int, tick_msec: int):
+	pass
+
+
+
 func _init_state(state: Entity.State):
 	state.add_attribute("acv", "active", Entity.Attribute.Type.BOOL)
 	if debug_indicator:

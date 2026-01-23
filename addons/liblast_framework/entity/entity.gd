@@ -22,7 +22,9 @@ var state: Entity.State
 
 ## at runtime the Entity's children are filtered and components are listed here.
 ## This way EntityComponents can interact with one another and the parent entity
-var components: Array[EntityComponent]
+static var _components_by_id : Dictionary[int, EntityComponent]
+static var _next_component_id : int = 0
+
 
 ## Include this entity's state in game state debug display
 @export var debug: bool = false
@@ -41,12 +43,28 @@ func _init():
 
 
 func _ready() -> void:
-	for child in get_children(true):
-		if child is EntityComponent:
-			components.append(child)
-			Log.log("Entity %s (%s), found component %s of type %s" % [self.name, self.script.get_global_name(), child.name, child.script.get_global_name()], Log.Type.INFO)
-	if not components.is_empty():
-		Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
+	pass
+	#for child in get_children(true):
+		#if child is EntityComponent:
+			#components.append(child)
+			#Log.log("Entity %s (%s), found component %s of type %s" % [self.name, self.script.get_global_name(), child.name, child.script.get_global_name()], Log.Type.INFO)
+	#if not components.is_empty():
+		#Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
+
+
+func enlist_component(component : EntityComponent) -> int:
+	#enlist_lock.wait()
+	var id = _next_component_id
+	_next_entity_id += 1
+	_components_by_id[id] = component
+	component.id = id
+	Log.log("Entity %d: Enlisted Component #%d\t name\t \"%s\" type \t%s" % [self.id, id, component.name, component.get_class()], Log.Type.INFO)
+	#enlist_lock.post(1)
+	return id
+
+
+func delist_component(entity : Entity):
+	pass
 
 
 ## Put all attributes into a dict and ship

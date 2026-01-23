@@ -65,6 +65,7 @@ static func enlist_entity(entity : Entity) -> int:
 	var id = _next_entity_id
 	_next_entity_id += 1
 	_entities_by_id[id] = entity
+	entity.id = id
 	Log.log("Game: Enlisted Entity #%d\t name\t \"%s\" type \t%s" % [id, entity.name, entity.get_class()], Log.Type.INFO)
 	#enlist_lock.post(1)
 	return id

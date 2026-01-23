@@ -31,8 +31,8 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	if not enabled:
 		return
 
-	playhead += delta
-	enabled = (sin(playhead) + sin(playhead * 1.34) + cos(playhead * 0.73) + cos(playhead * 0.32) + sin(playhead* 2.6) + sin(playhead * 1.8)) > 0.5
+	playhead = float(tick_msec) / 50.0
+	enabled = (sin(playhead) + sin(playhead * 1.34) * 0.4 + cos(playhead * 0.73) * 0.7 + cos(playhead * 0.32) + sin(playhead* 2.6) * 0.15 + sin(playhead * 1.8) * 0.23) > 0.5
 
 	if light:
 		light.visible = enabled
