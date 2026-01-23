@@ -79,6 +79,7 @@ func _init():
 			Variant.Type.TYPE_STRING)
 			)
 
+	var fast_load = CVar.new("fast_load", false, "skips flicker suppression and rendering map preview during loading to speed up test cycles", Variant.Type.TYPE_BOOL)
 
 	debug.add(perf_mon)
 	debug.add(indicators)
@@ -88,6 +89,7 @@ func _init():
 	debug.add(shared_time)
 	debug.add(game_state)
 	debug.add(override)
+	debug.add(fast_load)
 
 
 	self.root_dir.add(core)
