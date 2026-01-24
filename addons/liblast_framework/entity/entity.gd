@@ -55,9 +55,10 @@ func _ready() -> void:
 func enlist_component(component : EntityComponent) -> int:
 	#enlist_lock.wait()
 	var id = _next_component_id
-	_next_entity_id += 1
+	_next_component_id += 1
 	_components_by_id[id] = component
 	component.id = id
+	component.host_entity = self
 	Log.log("Entity %d: Enlisted Component #%d\t name\t \"%s\" type \t%s" % [self.id, id, component.name, component.get_class()], Log.Type.INFO)
 	#enlist_lock.post(1)
 	return id
@@ -130,10 +131,11 @@ class State:
 		for attribute in attributes:
 			buf.attributes[attribute.id] = attribute.encode_value()
 
-		if entity.components.is_empty():
+		if entity._components_by_id.is_empty():
 			return buf
 
-		for component in entity.components:
+		for component_id in entity._components_by_id.keys():
+			var component = entity._components_by_id[component_id]
 			buf.components[component.id] = component.state.create_snapshot()
 
 		return buf

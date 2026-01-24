@@ -119,8 +119,11 @@ func _set_world_state(buf: PackedByteArray):
 func _process_tick(delta:float, tick:int, tick_msec: int):
 	for entity_id in _entities_by_id.keys():
 		_entities_by_id[entity_id].state.update_attributes()
-		for component in _entities_by_id[entity_id].components:
+		# first process all components
+		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
+			var component = _entities_by_id[entity_id]._components_by_id[component_id]
 			component._process_tick(delta, tick, tick_msec)
+		# then process host entity
 		_entities_by_id[entity_id]._process_tick(delta, tick, tick_msec)
 	world_state_snapshot = get_world_state()
 
