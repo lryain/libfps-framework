@@ -1,7 +1,7 @@
 ## Zone designates part of the game world to keep track of bodies within and process components on them
 ## Zone is an area in which Sensor can measure things.
 class_name Zone
-extends Area3D
+extends Entity
 @onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
 
 @export var affects_characters_only : bool = true
@@ -20,6 +20,14 @@ var bodies_count : int = 0:
 			debug_indicator.dot_color = Color.RED
 
 var bodies : Array[PhysicsBody3D]
+
+
+func _init_state(state):
+	state.add_attribute("bct", bodies_count, Entity.Attribute.Type.INTEGER)
+
+
+func _process_tick(delta : float, tick : int, tick_msec: int):
+	pass
 
 
 func _on_body_entered(body: PhysicsBody3D):

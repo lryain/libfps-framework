@@ -214,14 +214,14 @@ collision_layer = 256
 collision_mask = 256
 monitorable = false
 script = ExtResource("6_daim8")
+affects_characters_only = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.403056, 0)
 shape = SubResource("BoxShape3D_uyymx")
 
-[node name="TriggerComponent" type="Node" parent="Area3D" node_paths=PackedStringArray("target_entities")]
+[node name="TriggerComponent" type="Node" parent="Area3D"]
 script = ExtResource("7_tl16j")
-target_entities = [NodePath("../..")]
 
 [node name="DebugIndicator" parent="Area3D/TriggerComponent" instance=ExtResource("3_tawj1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.887, 0)
