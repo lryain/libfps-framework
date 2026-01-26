@@ -38,7 +38,32 @@ func _init():
 			])
 
 	client.add(focus)
-
+	
+	var fidelity = CVarDirectory.new(self, &"fidelity", "Audiovisual wuality and performance preferences", UUID.new(PackedByteArray([4,3]))).with([
+		CVarDirectory.new(self, &"render", "3D visuals").with([
+			CVarDirectory.new(self, &"shadows", "shadow rendering").with([
+				CVarDirectory.new(self, &"positional", "dynamic positional shadow rendering").with([
+					CVar.new(&"enabled", true, "dynamic positional shadow rendering"),
+					CVar.new(&"size", 2048, "dynamic shadow atlas resolution"),
+					CVar.new(&"16-bit", true, "use lower Z-buffer bit depth"),
+					CVar.new(&"quality", 3, "enable or disable dynamic positional shadow rendering")]),
+				CVarDirectory.new(self, &"directional", "dynamic directional shadow rendering").with([
+					CVar.new(&"enabled", true, "dynamic directional shadow rendering"),
+					CVar.new(&"size", 2048, "dynamic shadow atlas resolution"),
+					CVar.new(&"16-bit", true, "use lower Z-buffer bit depth"),
+					CVar.new(&"quality", 3, "quality of shadow rendering"),
+					]),
+					]),
+			CVarDirectory.new(self, &"scale", "3D rendering scale").with([
+				CVar.new(&"enabled", false, "if disabled, overrides render scale to 1.0"),
+				CVar.new(&"factor", 1.0, "3D render scale below 1.0 is subsampling, above 1.0 is supersampling"),
+				CVar.new(&"mode", 0, "mode of 3D scaling. Bilinear, FSR 1.0 or FSR 2.2"),
+				]),
+				]), 
+			])
+	
+	client.add(fidelity)
+	
 	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
 
