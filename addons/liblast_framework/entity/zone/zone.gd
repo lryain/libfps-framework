@@ -48,5 +48,7 @@ func _on_body_exited(body: PhysicsBody3D):
 
 
 func _init():
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
+	var node = self
+	if node is Area3D:
+		node.body_entered.connect(_on_body_entered)
+		node.body_exited.connect(_on_body_exited)

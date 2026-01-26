@@ -16,6 +16,7 @@ var host_entity
 func _init() -> void:
 	pass
 
+
 func _ready() -> void:
 	host_entity = get_parent() as Entity
 	if not host_entity:
@@ -43,3 +44,48 @@ func _ready() -> void:
 ## This is a fallback that should not be used in release, it's only a stub to make development easier before we make all the entities we need
 func _physics_process(delta: float) -> void:
 	_process_tick(delta, Game.server_tick, Game.server_tick_msec)
+
+
+class State extends Entity.State:
+	var component: EntityComponent
+
+	func _init(component : EntityComponent):
+		self.component = component
+		self.attributes = attributes
+
+	func create_snapshot() -> Dictionary:
+		var buf = {
+			'what' = 'component_state_snapshot',
+			'debug' = entity.debug,
+			'component_id' = component.id,
+			#'tick' = entity.game.server_tick,
+			'attributes' = {},
+			#'components' = {},
+		}
+
+		for attribute in attributes:
+			buf.attributes[attribute.id] = attribute.encode_value()
+
+		#if entity._components_by_id.is_empty():
+			#return buf
+
+		#for component_id in entity._components_by_id.keys():
+			#var component = entity._components_by_id[component_id]
+			#buf.components[component.id] = component.state.create_snapshot()
+
+		return buf
+
+	func apply_snapshot(buf: Dictionary) -> void:
+		assert(buf.keys().has('what'), "Component state snapshot is missing \"what\" header")
+		assert(buf.what == 'component_state_snapshot', "Component state snapshot unexpected header: %s" % buf.what)
+		assert(buf.component_id == component.id, "Component state snapshot component_id mismatch. Expected: %d, got: %d" % [component.id, buf.component_id])
+
+		for i in range(0,buf.attributes.size()):
+			attributes[i].decode_value(buf.attributes[attributes[i].
+			id])
+
+		#if entity.components.is_empty():
+			#return
+#
+		#for component in entity.components:
+			#buf.components[component.component_id] = component.get_snapshot()
