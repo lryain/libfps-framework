@@ -28,9 +28,10 @@ func interact(who : Character):
 func enter_seat(who : Character):
 	occupant = who
 	if occupant: 
-
 		occupant.seated = true
-		occupant.collision.disabled = collision_disabled
+		# disable all of Character's collision shapes
+		for collision_shape in occupant.collision:
+			collision_shape.disabled = collision_disabled
 		occupied = true
 		seat_entered.emit(occupant)
 		# Store the local exit transform relative to the seat
@@ -70,5 +71,7 @@ func exit_seat():
 		seat_exited.emit(occupant)
 		occupant.disconnect("use_released", exit_seat)
 		occupant.interaction.enabled = true
-		occupant.collision.disabled = false
+		# re-enabling Character's collision shapes
+		for collision_shape in occupant.collision:
+			collision_shape.disabled = false
 		occupant = null
