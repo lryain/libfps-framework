@@ -42,7 +42,9 @@ func _set_render_scale_mode(value):
 	get_viewport().scaling_3d_mode = value
 	ProjectSettings.set_setting("rendering/scaling_3d/scale", value)
 
+
 func _set_render_scale_factor(value):
 	Log.log("Fidelity: setting Viewport Render Scale Factor to %s " %\
 			var_to_str(value), Log.Type.INFO)
 	get_viewport().scaling_3d_scale = value
+	ProjectSettings.set_setting("rendering/scaling_3d/scale", get_viewport().scaling_3d_scale)
