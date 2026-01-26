@@ -100,16 +100,16 @@ func _verify_state(state: Entity.State) -> bool:
 
 ## Entity State - holds entity attributes and helps manage them
 class State:
-	var entity : Entity
+	var instance : Entity
 	var attributes : Array [Entity.Attribute]
-	func _init(entity : Entity):
-		self.entity = entity
+	func _init(instance : Entity):
+		self.instance = instance
 		self.attributes = attributes
 
 
 	func add_attribute(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
 		attributes.append(
-			Entity.Attribute.new(entity, attribute_id, linked_property, type)
+			Entity.Attribute.new(instance, attribute_id, linked_property, type)
 			)
 
 
@@ -120,10 +120,10 @@ class State:
 
 	func create_snapshot() -> Dictionary:
 		var buf = {
-			'what' = 'entity_state_snapshot',
-			'debug' = entity.debug,
-			'entity_id' = entity.id,
-			#'tick' = entity.game.server_tick,
+			'what' = 'instance_state_snapshot',
+			'debug' = instance.debug,
+			'instance_id' = instance.id,
+			#'tick' = instance.game.server_tick,
 			'attributes' = {},
 			'components' = {},
 		}
@@ -131,11 +131,11 @@ class State:
 		for attribute in attributes:
 			buf.attributes[attribute.id] = attribute.encode_value()
 
-		if entity._components_by_id.is_empty():
+		if instance._components_by_id.is_empty():
 			return buf
 
-		for component_id in entity._components_by_id.keys():
-			var component = entity._components_by_id[component_id]
+		for component_id in instance._components_by_id.keys():
+			var component = instance._components_by_id[component_id]
 			buf.components[component.id] = component.state.create_snapshot()
 
 		return buf
@@ -143,18 +143,18 @@ class State:
 
 	func apply_snapshot(buf: Dictionary) -> void:
 		assert(buf.keys().has('what'), "Entity state snapshot is missing \"what\" header")
-		assert(buf.what == 'entity_state_snapshot', "Entity state snapshot unexpected header: %s" % buf.what)
-		assert(buf.entity_id == entity.id, "Entity state snapshot entity_id mismatch. Expected: %d, got: %d" % [entity.id, buf.entity_id])
+		assert(buf.what == 'instance_state_snapshot', "Entity state snapshot unexpected header: %s" % buf.what)
+		assert(buf.instance_id == instance.id, "Entity state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, buf.instance_id])
 
 		for i in range(0,buf.attributes.size()):
 			attributes[i].decode_value(buf.attributes[attributes[i].
 			id])
 
 
-		if entity.components.is_empty():
+		if instance.components.is_empty():
 			return
 
-		for component in entity.components:
+		for component in instance.components:
 			buf.components[component.component_id] = component.get_snapshot()
 
 
@@ -190,7 +190,7 @@ class Attribute:
 		#HIGH_RANGE,
 	#}
 
-	var entity : Entity
+	var instance : Entity
 	var id : String:
 		set(value):
 			id = value.left(3) # exactly 3 bytes long
@@ -200,13 +200,13 @@ class Attribute:
 	var type : Type # bool, int, vector3
 
 
-	func _init(entity : Entity,
+	func _init(instance : Entity,
 		id : String,
 		linked_property : StringName,
 		type : Entity.Attribute.Type,
 		):
 
-		self.entity = entity
+		self.instance = instance
 		self.id = id
 
 		self.linked_property = linked_property
@@ -217,7 +217,7 @@ class Attribute:
 
 	func _set_value(_value : Variant) -> void:
 		value = _value
-		entity.set(linked_property, value)
+		instance.set(linked_property, value)
 
 
 	func _get_value() -> Variant:
@@ -225,7 +225,7 @@ class Attribute:
 
 
 	func _update_value_from_linked_property() -> void:\
-		self.value = entity.get(linked_property)
+		self.value = instance.get(linked_property)
 
 
 	func encode_value() -> PackedByteArray:
@@ -238,7 +238,7 @@ class Attribute:
 
 #class AttributeSnapshot:
 	#var attribute : Entity.Attribute
-	#var entity_id : int
+	#var instance_id : int
 	##var component_id : int
 	#var tick : int
 	#var value : Variant

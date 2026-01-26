@@ -9,7 +9,7 @@ extends Entity
 ## Parenting Entities can be used, but the Entities will not "automatically" talk to each other. Components on the otehr hand are designed to
 ## live under a host Entity, and to communicate with it and with each other. In Unreal Engine 3 this concept was called "orthagonality" of systems.
 ## Components should work reasonably with any kind of entity you can think of, unless it makes really no sense and in such case
-## the Framework should make it clear and easy to avoid, or rethink what the component is meant to represent...
+## the Framework should make it clear and easy to avoid, or rethink what the instance is meant to represent...
 
 var host_entity
 
@@ -47,17 +47,15 @@ func _physics_process(delta: float) -> void:
 
 
 class State extends Entity.State:
-	var component: EntityComponent
-
-	func _init(component : EntityComponent):
-		self.component = component
+	func _init(instance : EntityComponent):
+		self.instance = instance
 		self.attributes = attributes
 
 	func create_snapshot() -> Dictionary:
 		var buf = {
 			'what' = 'component_state_snapshot',
-			'debug' = entity.debug,
-			'component_id' = component.id,
+			'debug' = instance.debug,
+			'instance_id' = instance.id,
 			#'tick' = entity.game.server_tick,
 			'attributes' = {},
 			#'components' = {},
@@ -75,17 +73,29 @@ class State extends Entity.State:
 
 		return buf
 
+	#func _set_value(_value : Variant) -> void:
+		#value = _value
+		#component.set(linked_property, value)
+
+
+	#func _get_value() -> Variant:
+		#return value
+
+
+	#func _update_value_from_linked_property() -> void:\
+		#self.value = component.get(linked_property)
+
 	func apply_snapshot(buf: Dictionary) -> void:
 		assert(buf.keys().has('what'), "Component state snapshot is missing \"what\" header")
 		assert(buf.what == 'component_state_snapshot', "Component state snapshot unexpected header: %s" % buf.what)
-		assert(buf.component_id == component.id, "Component state snapshot component_id mismatch. Expected: %d, got: %d" % [component.id, buf.component_id])
+		assert(buf.instance_id == instance.id, "Component state snapshot component_id mismatch. Expected: %d, got: %d" % [instance.id, buf.instance_id])
 
 		for i in range(0,buf.attributes.size()):
 			attributes[i].decode_value(buf.attributes[attributes[i].
 			id])
 
-		#if entity.components.is_empty():
+		#if instance.instances.is_empty():
 			#return
 #
-		#for component in entity.components:
-			#buf.components[component.component_id] = component.get_snapshot()
+		#for instance in entity.instances:
+			#buf.instances[instance.instance_id] = instance.get_snapshot()
