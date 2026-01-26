@@ -10,7 +10,6 @@ class_name Map
 
 var global_radio = RadioChannel.new()
 
-var debug_render_mode: CVarRef
 
 
 static func get_metadata_resource_path(map_scene_file_path: String) -> String:
@@ -28,17 +27,8 @@ func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 	return available_spawnpoints.pick_random().get_global_transform()
 
 
-func _set_debug_render_mode(value):
-	get_viewport().debug_draw = value
-	Log.log("Map: setting Viewport Debug Draw mode to %s " %\
-			str(value as RenderingServer.ViewportDebugDraw), Log.Type.INFO)
-
-
 func _ready():
 	#if Engine.is_editor_hint():
-
-	debug_render_mode = CVarRef.new("debug.render_mode", null, RenderingServer.ViewportDebugDraw.VIEWPORT_DEBUG_DRAW_DISABLED)
-	debug_render_mode.setter = _set_debug_render_mode
 	for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
 		Log.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Log.Type.INFO)
 

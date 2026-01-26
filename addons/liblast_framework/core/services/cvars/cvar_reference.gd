@@ -90,3 +90,13 @@ func _init(cvar_path: String, uuid = null, placeholder_value = null):
 	if not is_instance_valid(cvar) and placeholder_value != null:
 		_placeholder_value = placeholder_value
 		_value_type = typeof(placeholder_value)
+
+
+func with_setter(setter: Callable) -> CVarRef:
+	self.setter = setter
+	return self
+
+
+func with_linked_property(linked_object: Node, linked_property: StringName) -> CVarRef:
+	self.link_property(linked_object, linked_property)
+	return self

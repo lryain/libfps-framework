@@ -20,6 +20,7 @@ var service_paths: Array = [
 	"cvars.gd",
 	"map_discovery.gd",
 	"commands.gd",
+	"fidelity.gd"
 	#"pool.gd", # STUB
 	#"stats.gd", # STUB
 	#"storage.gd", # STUB

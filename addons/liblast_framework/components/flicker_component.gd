@@ -6,7 +6,9 @@ var light : Light3D
 #@export var noise : FastNoiseLite
 
 @export var enabled: bool = true
-@export var playhead: float = 0.0
+@export var playhead_offset: float = 0.0
+@export var time_factor: float = 50.0
+var playhead: float = 0.0
 
 var on: bool = true
 
@@ -35,7 +37,7 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	if not enabled:
 		return
 
-	playhead = float(tick_msec) / 50.0
+	playhead = float(tick_msec) / time_factor + playhead_offset
 	on = (sin(playhead) + sin(playhead * 1.34) * 0.4 + cos(playhead * 0.73) * 0.7 + cos(playhead * 0.32) + sin(playhead* 2.6) * 0.15 + sin(playhead * 1.8) * 0.23) > 0.5
 	
 	if not is_instance_valid(light):
