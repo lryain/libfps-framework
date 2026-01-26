@@ -142,6 +142,11 @@ camera_alt = NodePath("Head/CameraAltSpringArm/CameraAlt")
 head = NodePath("Head")
 collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
 feet_audio = NodePath("FeetAudioComponent")
+medium_accel = Dictionary[int, float]({
+0: 80.0,
+1: 10.0,
+2: 30.0
+})
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_8vqe5")

@@ -1,9 +1,11 @@
-[gd_scene load_steps=38 format=3 uid="uid://xbk02oadpiia"]
+[gd_scene load_steps=39 format=3 uid="uid://xbk02oadpiia"]
 
 [ext_resource type="Script" uid="uid://do0hvp3t1e2sw" path="res://addons/liblast_framework/gui/loading_screen/loading_screen.gd" id="1_04xxe"]
 [ext_resource type="Shader" uid="uid://bc7ujtsrm4vut" path="res://addons/liblast_framework/gui/loading_screen/loading_screen_preview_shader.tres" id="2_0ph23"]
 [ext_resource type="Material" uid="uid://c8qe0qgcv8uf3" path="res://addons/liblast_framework/gui/loading_screen/warped_glow_effect_material.tres" id="2_lw0dq"]
 [ext_resource type="Shader" uid="uid://pmonffh8vrui" path="res://addons/liblast_framework/gui/loading_screen/loading_screen_animation_postprocess_shader.tres" id="2_ybijp"]
+[ext_resource type="Texture2D" uid="uid://bb2n76kpusheb" path="res://addons/liblast_framework/data/textures/loading_screen_preview_noise/loading_screen_preview_glitch_01.png" id="3_tgggu"]
+[ext_resource type="Texture2D" uid="uid://b6xqblocro0sj" path="res://addons/liblast_framework/data/textures/liblast_framework_logo/game_splash_screen.png" id="4_5nl4k"]
 [ext_resource type="Theme" uid="uid://day466d6yrv6o" path="res://addons/liblast_framework/gui/console/console_theme.tres" id="4_ywmkb"]
 
 [sub_resource type="Gradient" id="Gradient_0ph23"]
@@ -40,16 +42,14 @@ seamless_blend_skirt = 0.25
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5nl4k"]
 shader = ExtResource("2_0ph23")
-shader_parameter/wobble_amount = 0.15
-shader_parameter/noise_scale = 3.0
+shader_parameter/progress = 0.0
+shader_parameter/wobble_amount = 0.57
+shader_parameter/noise_scale = 0.47
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_0ph23")
-shader_parameter/noise_warp_amount = 0.25
-shader_parameter/LOD = 10.0
-shader_parameter/maximum_distortion = 0.5
-shader_parameter/maximum_blur = 10.0
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0ph23"]
-size = Vector2(640, 380)
+shader_parameter/noise_warp_amount = 0.03
+shader_parameter/maximum_distortion = 0.01
+shader_parameter/noise_texture2 = ExtResource("3_tgggu")
+shader_parameter/maximum_blur = 2.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ywmkb"]
 shader = ExtResource("2_ybijp")
@@ -752,7 +752,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("PlaceholderTexture2D_0ph23")
+texture = ExtResource("4_5nl4k")
 expand_mode = 4
 stretch_mode = 6
 

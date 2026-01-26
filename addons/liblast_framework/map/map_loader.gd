@@ -147,7 +147,8 @@ func start(map_path: String):
 	map.name = "Map"
 	get_tree().paused = true
 
-	if CVars.get_cvar_from_path("client.flicker_suppression.enabled").value == false:
+	if CVars.get_cvar_from_path("client.flicker_suppression.enabled").value == false or\
+			CVars.get_cvar_from_path("debug.fast_load").value == true:
 		add_child(map)
 	else:
 		if not loading_screen.is_node_ready():

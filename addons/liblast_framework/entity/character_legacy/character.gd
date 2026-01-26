@@ -194,7 +194,9 @@ func _physics_process(delta: float) -> void:
 			jump_active = true
 			velocity.y += jump_velocity
 			jumped.emit()
-		current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
+		if is_on_floor(): # without this check one can change movement speed in mid-air
+			# character speed changes gradually according to current medium acceleration
+			current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	else:
 		input_dir = Vector2.ZERO
@@ -203,12 +205,13 @@ func _physics_process(delta: float) -> void:
 			(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),\
 			delta * medium_accel[medium])
 
-	if direction:
-		velocity.x = direction.x * current_speed
-		velocity.z = direction.z * current_speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, current_speed)
-		velocity.z = move_toward(velocity.z, 0, current_speed)
+	var vel_xz = Vector2(velocity.x, velocity.z)
+	vel_xz = vel_xz.move_toward(Vector2(direction.x, direction.z) * current_speed if direction else Vector2.ZERO, delta * medium_accel[medium])
+	velocity.x = vel_xz.x
+	velocity.z = vel_xz.y
+	#velocity.z = move_toward(velocity.z, direction.z * current_speed, delta * medium_accel[medium])
+	#velocity.x = move_toward(velocity.x, 0, delta * medium_accel[medium])
+	#velocity.z = move_toward(velocity.z, 0, delta * medium_accel[medium])
 
 	if not jump_active:
 		pass#apply_floor_snap()

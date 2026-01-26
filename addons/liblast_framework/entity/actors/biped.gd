@@ -15,7 +15,7 @@ func _init_state(state):
 	state.add_attribute("ave", &"alive", Entity.Attribute.Type.BOOL)
 	state.add_attribute("inv", &"invulnerable", Entity.Attribute.Type.BOOL) # damage and pushback is nullified
 	state.add_attribute("etl", &"ethereal", Entity.Attribute.Type.BOOL) # physics don't apply
-	
+
 	## ACTUATORS
 	# locomotion
 	state.add_attribute("mwd", &"wish_direction", Actor.Actuator.Type.VECTOR3)
@@ -44,5 +44,5 @@ func _init_state(state):
 	state.add_attribute("lbf", &"locomotion_blocked_above", Actor.Sensor.Type.BOOL) ## can't jump or stand up
 
 
-func _process_tick(delta : float, tick : int):
+func _process_tick(delta : float, tick : int, tick_msec: int):
 	pass

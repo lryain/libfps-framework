@@ -22,7 +22,9 @@ var state: Entity.State
 
 ## at runtime the Entity's children are filtered and components are listed here.
 ## This way EntityComponents can interact with one another and the parent entity
-var components: Array[EntityComponent]
+static var _components_by_id : Dictionary[int, EntityComponent]
+static var _next_component_id : int = 0
+
 
 ## Include this entity's state in game state debug display
 @export var debug: bool = false
@@ -41,29 +43,46 @@ func _init():
 
 
 func _ready() -> void:
-	for child in get_children(true):
-		if child is EntityComponent:
-			components.append(child)
-			Log.log("Entity %s (%s), found component %s of type %s" % [self.name, self.script.get_global_name(), child.name, child.script.get_global_name()], Log.Type.INFO)
-	if not components.is_empty():
-		Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
+	pass
+	#for child in get_children(true):
+		#if child is EntityComponent:
+			#components.append(child)
+			#Log.log("Entity %s (%s), found component %s of type %s" % [self.name, self.script.get_global_name(), child.name, child.script.get_global_name()], Log.Type.INFO)
+	#if not components.is_empty():
+		#Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
 
 
+func enlist_component(component : EntityComponent) -> int:
+	#enlist_lock.wait()
+	var id = _next_component_id
+	_next_component_id += 1
+	_components_by_id[id] = component
+	component.id = id
+	component.host_entity = self
+	Log.log("Entity %d: Enlisted Component #%d\t name\t \"%s\" type \t%s" % [self.id, id, component.name, component.get_class()], Log.Type.INFO)
+	#enlist_lock.post(1)
+	return id
+
+
+func delist_component(entity : Entity):
+	pass
+
+
+## Put all attributes into a dict and ship
 func create_snapshot() -> Dictionary:
 	return state.create_snapshot()
 
 
+## Get all attributes from a dict and apply
 func apply_snapshot(entity_state_snapshot : Dictionary):
 	state.apply_snapshot(entity_state_snapshot)
 
 
-func _physics_process(delta : float) -> void:
-	state.update_attributes()
-	_process_tick(delta, Game.server_tick)
-
+#func _physics_process(delta : float) -> void:
 
 ## processes entity state for a given tick. Process sensors, actuators, logic and physics
-@abstract func _process_tick(delta : float, tick : int);
+@abstract func _process_tick(delta : float, tick : int, tick_msec: int)#:
+
 
 ## some consistency checks to make sure entity classes are initialize with sane states
 func _verify_state(state: Entity.State) -> bool:
@@ -75,7 +94,7 @@ func _verify_state(state: Entity.State) -> bool:
 					% [self.script.get_global_name(), a.id])
 			return false
 	return true
-	 
+
 
 ### INLINE CLASSES
 
@@ -106,17 +125,18 @@ class State:
 			'entity_id' = entity.id,
 			#'tick' = entity.game.server_tick,
 			'attributes' = {},
-			#'components' = {},
+			'components' = {},
 		}
 
 		for attribute in attributes:
 			buf.attributes[attribute.id] = attribute.encode_value()
 
-		if entity.components.is_empty():
+		if entity._components_by_id.is_empty():
 			return buf
-		
-		for component in entity.components:
-			buf.components[component.component_id] = component.get_snapshot()
+
+		for component_id in entity._components_by_id.keys():
+			var component = entity._components_by_id[component_id]
+			buf.components[component.id] = component.state.create_snapshot()
 
 		return buf
 
@@ -129,11 +149,11 @@ class State:
 		for i in range(0,buf.attributes.size()):
 			attributes[i].decode_value(buf.attributes[attributes[i].
 			id])
-		
-		
+
+
 		if entity.components.is_empty():
 			return
-			
+
 		for component in entity.components:
 			buf.components[component.component_id] = component.get_snapshot()
 

@@ -65,6 +65,7 @@ static func enlist_entity(entity : Entity) -> int:
 	var id = _next_entity_id
 	_next_entity_id += 1
 	_entities_by_id[id] = entity
+	entity.id = id
 	Log.log("Game: Enlisted Entity #%d\t name\t \"%s\" type \t%s" % [id, entity.name, entity.get_class()], Log.Type.INFO)
 	#enlist_lock.post(1)
 	return id
@@ -101,6 +102,9 @@ func _process(delta: float) -> void:
 							world_state_snapshot.entity_states_by_id[entity_id].attributes[attribute_id])))
 				$Debug.newline()
 
+	if is_multiplayer_authority():
+		$Debug.newline()
+		$Debug.append_text("[b]BANDWIDTH[/b]. raw game state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state_snapshot).size() * 8) / 1000.0) * 60.0])
 
 @rpc("authority", "unreliable", "call_remote")
 func _set_world_state(buf: PackedByteArray):
@@ -112,23 +116,34 @@ func _set_world_state(buf: PackedByteArray):
 		_entities_by_id[eid].apply_snapshot(snap)
 
 
+func _process_tick(delta:float, tick:int, tick_msec: int):
+	for entity_id in _entities_by_id.keys():
+		_entities_by_id[entity_id].state.update_attributes()
+		# first process all components
+		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
+			var component = _entities_by_id[entity_id]._components_by_id[component_id]
+			component._process_tick(delta, tick, tick_msec)
+		# then process host entity
+		_entities_by_id[entity_id]._process_tick(delta, tick, tick_msec)
+	world_state_snapshot = get_world_state()
+
+	if multiplayer.is_server():
+		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
+
+
 func _physics_process(delta: float) -> void:
 	if not game_peer.game_ready and not get_tree().paused:
 		push_warning("Not paused and Game is processing but GamePeer says it's not ready!")
 		return
 
-	world_state_snapshot = get_world_state()
+	_process_tick(delta, server_tick, server_tick_msec)
 
+	return
 	## HACK - this takes a lot of memory, because each record uses Strings, but it compresses well after the fact
 	if RECORD_GAME_STATE_HISTORY:
 		world_state_history[server_tick] = world_state_snapshot
 
-	if multiplayer.is_server():
-		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
 
-	if Game.server_tick % 60 == 0 and is_multiplayer_authority():
-		pass
-		#print("Raw world state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state_snapshot).size() * 8) / 1000.0) * 60.0])
 
 
 func _ready():

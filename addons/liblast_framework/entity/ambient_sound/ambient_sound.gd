@@ -23,7 +23,6 @@ extends Entity
 
 @export var dry_distance_factor: float = 0.25 ## the wet steream will be paused if the ear is closer than max_distance * dry_distance_factor
 
-
 @export var autoplay: bool = true:
 	set(value): autoplay = value; dry.autoplay = autoplay; wet.autoplay = autoplay
 
@@ -41,12 +40,10 @@ var is_occluded: bool = true
 var is_out_of_range: bool = true
 
 
-func _init():
-	playing = playing or autoplay
+#func _init():
+#
 
-
-func _ready() -> void:
-
+func _init_state(state):
 	if Engine.is_editor_hint():
 		return
 	if not is_instance_valid(stream):
@@ -54,6 +51,10 @@ func _ready() -> void:
 
 	# inititalizing audio stream players
 
+	playing = playing or autoplay
+
+
+func _ready():
 	dry.stream = stream;
 	wet.stream = stream
 	dry.pitch_scale = pitch_scale
@@ -70,7 +71,7 @@ func _ready() -> void:
 	wet.playing = playing
 
 
-func _physics_process(delta : float) -> void:
+func _process_tick(delta : float, tick : int, tick_msec: int):
 	if Engine.is_editor_hint():
 		return
 

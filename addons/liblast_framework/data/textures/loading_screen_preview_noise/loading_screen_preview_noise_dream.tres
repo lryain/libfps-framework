@@ -1,0 +1,33 @@
+[gd_resource type="NoiseTexture2D" load_steps=3 format=3 uid="uid://cq8hvgorpnkhq"]
+
+[sub_resource type="Gradient" id="Gradient_0ph23"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.26086956, 0.54202896, 0.773913, 1)
+colors = PackedColorArray(0.50390625, 0.50390625, 0.50390625, 1, 0.44598243, 0.65625, 0.49854934, 1, 0.51164335, 0.546875, 0.53863305, 1, 0.50390625, 0.3134708, 0.33608514, 1, 0.52734375, 0.52734375, 0.52734375, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q4cgd"]
+frequency = 0.0091
+fractal_octaves = 2
+fractal_lacunarity = 1.53
+fractal_gain = -0.045
+fractal_weighted_strength = 0.6
+cellular_distance_function = 3
+cellular_jitter = 0.585
+cellular_return_type = 2
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_amplitude = 77.125
+domain_warp_frequency = 0.01
+domain_warp_fractal_type = 2
+domain_warp_fractal_octaves = 3
+domain_warp_fractal_lacunarity = 1.885
+domain_warp_fractal_gain = 0.93
+
+[resource]
+width = 256
+height = 128
+noise = SubResource("FastNoiseLite_q4cgd")
+color_ramp = SubResource("Gradient_0ph23")
+seamless = true
+seamless_blend_skirt = 0.25

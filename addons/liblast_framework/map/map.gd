@@ -42,7 +42,7 @@ func _ready():
 	for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
 		Log.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Log.Type.INFO)
 
-	if OS.has_feature("editor"):
+	if OS.has_feature("editor") and not CVars.get_cvar_from_path("debug.fast_load").value:
 		await render_preview_image()
 
 
