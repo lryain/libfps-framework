@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ca381xximv1u8" path="res://addons/liblast_framework/entity/ambient_sound/ambient_sound.tscn" id="5_y3jab"]
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="6_3g8m8"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="6_46jbx"]
-[ext_resource type="Script" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
+[ext_resource type="Script" uid="uid://b6sjkijvyolw8" path="res://addons/liblast_framework/data/maps/movement_park/step_label_spawner.gd" id="7_b0a23"]
 [ext_resource type="AudioStream" uid="uid://bm1b1y2uib3g4" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_birdsong_01.tres" id="7_y3jab"]
 [ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="8_2jhqv"]
 [ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="9_2jhqv"]
@@ -29,7 +29,7 @@
 
 [sub_resource type="Resource" id="Resource_sj2fn"]
 script = ExtResource("2_s3t2t")
-uuid = PackedByteArray(226, 203, 109, 60, 44, 68, 112, 237, 175, 45, 48, 165, 121, 183, 231, 40, 102, 40)
+uuid = PackedByteArray(32, 198, 9, 255, 251, 149, 172, 126, 178, 45, 48, 165, 101, 201, 228, 119, 87, 166)
 metadata/_custom_type_script = "uid://bf3s04uip662k"
 
 [sub_resource type="Resource" id="Resource_45ke2"]
@@ -337,8 +337,11 @@ stream = ExtResource("8_2jhqv")
 [node name="OmniLight3D" type="OmniLight3D" parent="World/Entities" index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.625114, 1.8578856, -32.726986)
 light_color = Color(0.8767005, 0.84433705, 1, 1)
-light_energy = 4.0
+light_energy = 8.0
 light_bake_mode = 1
+shadow_enabled = true
+omni_range = 25.0
+omni_shadow_mode = 0
 
 [node name="Flicker" type="Node3D" parent="World/Entities/OmniLight3D" index="0"]
 script = ExtResource("9_2jhqv")
@@ -352,6 +355,11 @@ update_frequency = 60
 [node name="DebugIndicator4" parent="World/Entities/OmniLight3D/Flicker" index="1" instance=ExtResource("11_lb3pa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45000005, 0)
 property_name = &"enabled"
+
+[node name="DebugIndicator5" parent="World/Entities/OmniLight3D/Flicker" index="2" instance=ExtResource("11_lb3pa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85, 0)
+property_name = &"on"
+update_frequency = 60
 
 [node name="LiftEntity" parent="World/Entities" index="4" instance=ExtResource("15_61mpe")]
 transform = Transform3D(1.94707e-07, 0, -1, 0, 1, 0, 1, 0, 1.94707e-07, -16.3581, 0.219102, 0.999996)
