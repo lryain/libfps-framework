@@ -1,0 +1,95 @@
+[gd_resource type="VisualShader" format=3 uid="uid://ce0qnestf6wd0"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_xuc5x"]
+
+[sub_resource type="VisualShaderNodeRemap" id="VisualShaderNodeRemap_8qpqg"]
+default_input_values = [1, 0.0, 2, 1.0, 3, -0.02, 4, 0.02]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_v5bfj"]
+default_input_values = [0, 0.0, 1, 4.0]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_0va4e"]
+default_input_values = [0, 0.0, 1, 0.5]
+operator = 2
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_aqxp5"]
+default_input_values = [0, -0.695, 1, 1.0, 2, 0.5]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_aqxp5"]
+default_input_values = [0, 0.0, 1, 1.0]
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_6nj0i"]
+function = 0
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_xuc5x"]
+default_input_values = [0, 0.0, 1, 0.256, 2, 0.0]
+linked_parent_graph_frame = 27
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_8qpqg"]
+linked_parent_graph_frame = 27
+size = Vector2(660, 300)
+expression = "// code based on https://github.com/fractilegames/godot-gles2-debanding-materialb
+// used under MIT license ( -unfa 2026-01-28)
+
+const vec3 noise_magic = vec3(0.06711056, 0.00583715, 52.9829189);
+
+noise = fract(noise_magic.z * fract(dot(FRAGCOORD.xy, noise_magic.xy)));
+"
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_v5bfj"]
+size = Vector2(1003.99994, 380.99997)
+title = "Debanding"
+attached_nodes = PackedInt32Array(26, 23)
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_y6o7y"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_ol1d5"]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_ygepf"]
+
+[resource]
+mode = 1
+modes/blend = 4
+flags/light_only = false
+nodes/vertex/0/position = Vector2(620, 80)
+nodes/fragment/0/position = Vector2(2120, -20)
+nodes/fragment/2/node = SubResource("VisualShaderNodeFloatFunc_6nj0i")
+nodes/fragment/2/position = Vector2(800, -100)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_y6o7y")
+nodes/fragment/3/position = Vector2(-580, -40)
+nodes/fragment/8/node = SubResource("VisualShaderNodeInput_ol1d5")
+nodes/fragment/8/position = Vector2(-440, -280)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatOp_ygepf")
+nodes/fragment/9/position = Vector2(280, -160)
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatConstant_xuc5x")
+nodes/fragment/10/position = Vector2(1740, 20)
+nodes/fragment/11/node = SubResource("VisualShaderNodeRemap_8qpqg")
+nodes/fragment/11/position = Vector2(1580, -280)
+nodes/fragment/12/node = SubResource("VisualShaderNodeFloatOp_v5bfj")
+nodes/fragment/12/position = Vector2(540, -140)
+nodes/fragment/13/node = SubResource("VisualShaderNodeFloatOp_0va4e")
+nodes/fragment/13/position = Vector2(-40, -80)
+nodes/fragment/14/node = SubResource("VisualShaderNodeSmoothStep_aqxp5")
+nodes/fragment/14/position = Vector2(1020, -200)
+nodes/fragment/16/node = SubResource("VisualShaderNodeFloatOp_aqxp5")
+nodes/fragment/16/position = Vector2(-240, -80)
+nodes/fragment/23/node = SubResource("VisualShaderNodeMultiplyAdd_xuc5x")
+nodes/fragment/23/position = Vector2(1280, -620)
+nodes/fragment/26/node = SubResource("VisualShaderNodeExpression_8qpqg")
+nodes/fragment/26/position = Vector2(520, -720)
+nodes/fragment/26/size = Vector2(660, 300)
+nodes/fragment/26/input_ports = ""
+nodes/fragment/26/output_ports = "0,0,noise;"
+nodes/fragment/26/expression = "// code based on https://github.com/fractilegames/godot-gles2-debanding-materialb
+// used under MIT license ( -unfa 2026-01-28)
+
+const vec3 noise_magic = vec3(0.06711056, 0.00583715, 52.9829189);
+
+noise = fract(noise_magic.z * fract(dot(FRAGCOORD.xy, noise_magic.xy)));
+"
+nodes/fragment/27/node = SubResource("VisualShaderNodeFrame_v5bfj")
+nodes/fragment/27/position = Vector2(480, -760)
+nodes/fragment/connections = PackedInt32Array(8, 0, 9, 0, 10, 0, 0, 1, 9, 0, 12, 0, 12, 0, 2, 0, 13, 0, 9, 1, 2, 0, 14, 2, 3, 0, 16, 0, 16, 0, 13, 0, 23, 0, 11, 0, 14, 0, 23, 2, 11, 0, 0, 0, 26, 0, 23, 0)

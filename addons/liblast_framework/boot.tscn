@@ -4,6 +4,22 @@
 [ext_resource type="PackedScene" uid="uid://b1lrm1bbeayy8" path="res://addons/liblast_framework/gui/gui.tscn" id="2_stbve"]
 [ext_resource type="Texture2D" uid="uid://b6xqblocro0sj" path="res://addons/liblast_framework/data/textures/liblast_framework_logo/game_splash_screen.png" id="3_pt8kf"]
 [ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="4_230vj"]
+[ext_resource type="Shader" uid="uid://ce0qnestf6wd0" path="res://addons/liblast_framework/boot_effect_shader.tres" id="4_ogksu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y401r"]
+shader = ExtResource("4_ogksu")
+
+[sub_resource type="Gradient" id="Gradient_vcu0n"]
+interpolation_mode = 2
+interpolation_color_space = 2
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ba3x1"]
+gradient = SubResource("Gradient_vcu0n")
+width = 16
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
 
 [sub_resource type="LabelSettings" id="LabelSettings_ogksu"]
 font = ExtResource("4_230vj")
@@ -31,6 +47,16 @@ size_flags_vertical = 3
 texture = ExtResource("3_pt8kf")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="PulsatingEffect" type="TextureRect" parent="SplashScreen" unique_id=1194377839]
+material = SubResource("ShaderMaterial_y401r")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ba3x1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=311084806]
 layer = 9

@@ -21,7 +21,7 @@ config/tags=PackedStringArray("project")
 run/main_scene="res://addons/liblast_framework/boot.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/bg_color=Color(0.06640625, 0.030450845, 0.01224206, 1)
-boot_splash/stretch_mode=3
+boot_splash/stretch_mode=4
 boot_splash/image="uid://b6xqblocro0sj"
 config/icon="res://icon.svg"
 
