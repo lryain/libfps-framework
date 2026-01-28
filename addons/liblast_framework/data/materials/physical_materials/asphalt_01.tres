@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PhysicalMaterial" load_steps=23 format=3 uid="uid://tb8h5ehvjewd"]
+[gd_resource type="Resource" script_class="PhysicalMaterial" format=3 uid="uid://tb8h5ehvjewd"]
 
 [ext_resource type="AudioStream" uid="uid://b76tuaydi66iv" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_hit_01.wav" id="1_5bq6f"]
 [ext_resource type="AudioStream" uid="uid://kibpaaoq8htu" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_step_01.wav" id="2_fqsb7"]
@@ -9,7 +9,6 @@
 [ext_resource type="AudioStream" uid="uid://dwqcnoxaptitj" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_step_06.wav" id="7_f2dw0"]
 [ext_resource type="AudioStream" uid="uid://dr4v6gdk5tk2j" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_step_07.wav" id="8_gsbur"]
 [ext_resource type="AudioStream" uid="uid://b4gmkknodthch" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_step_08.wav" id="9_cm4qq"]
-[ext_resource type="AudioStream" uid="uid://bt2hoe6vm153i" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_hit_02.wav" id="10_3gw88"]
 [ext_resource type="AudioStream" uid="uid://o3nqykv2g5et" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_jump_01.wav" id="11_dq1rl"]
 [ext_resource type="AudioStream" uid="uid://34wjyp86fll0" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_jump_02.wav" id="12_75xts"]
 [ext_resource type="AudioStream" uid="uid://bc4b4g4fvq6sf" path="res://addons/liblast_framework/data/sound_effects/surface/surface_asphalt_01_land_02.wav" id="13_kh8bc"]
@@ -33,11 +32,6 @@ stream_4/stream = ExtResource("6_0rwqt")
 stream_5/stream = ExtResource("7_f2dw0")
 stream_6/stream = ExtResource("8_gsbur")
 stream_7/stream = ExtResource("9_cm4qq")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fqsb7"]
-random_pitch = 1.05
-streams_count = 1
-stream_0/stream = ExtResource("10_3gw88")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0w0dd"]
 random_pitch = 1.05
@@ -63,6 +57,5 @@ audio_footstep = SubResource("AudioStreamRandomizer_k81ed")
 audio_land = SubResource("AudioStreamRandomizer_61vy4")
 audio_jump = SubResource("AudioStreamRandomizer_0w0dd")
 audio_bump = SubResource("AudioStreamRandomizer_5bq6f")
-audio_hit = SubResource("AudioStreamRandomizer_fqsb7")
 audio_smash = SubResource("AudioStreamRandomizer_id3d1")
 metadata/_custom_type_script = "uid://cc7kj1ouyk3lf"

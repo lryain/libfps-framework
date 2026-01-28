@@ -1,4 +1,4 @@
-[gd_resource type="ORMMaterial3D" load_steps=5 format=3 uid="uid://bkwn5o0qcwxr2"]
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://bkwn5o0qcwxr2"]
 
 [ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="1_m320o"]
 [ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="2_nhvpi"]

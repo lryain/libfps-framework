@@ -38,7 +38,7 @@ func _init():
 			])
 
 	client.add(focus)
-	
+
 	var fidelity = CVarDirectory.new(self, &"fidelity", "Audiovisual wuality and performance preferences", UUID.new(PackedByteArray([4,3]))).with([
 		CVarDirectory.new(self, &"render", "3D visuals").with([
 			CVarDirectory.new(self, &"shadows", "shadow rendering").with([
@@ -59,11 +59,11 @@ func _init():
 				CVar.new(&"factor", 1.0, "3D render scale below 1.0 is subsampling, above 1.0 is supersampling"),
 				CVar.new(&"mode", 0, "mode of 3D scaling. Bilinear, FSR 1.0 or FSR 2.2"),
 				]),
-				]), 
+				]),
 			])
-	
+
 	client.add(fidelity)
-	
+
 	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))
 

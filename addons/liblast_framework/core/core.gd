@@ -160,8 +160,7 @@ func _init() -> void:
 		Log.log("intro sequence finished...", Log.Type.INFO)
 	else:
 		fade_out = ScreenFade.fade_out(0) # necessary to prepare for an incoming fade out
-
-	await fade_out.finished
+		await fade_out.finished
 
 	%SplashScreen.queue_free()
 

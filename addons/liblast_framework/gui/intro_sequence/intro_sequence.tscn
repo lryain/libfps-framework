@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cen6mftr8o84b"]
+[gd_scene format=3 uid="uid://cen6mftr8o84b"]
 
 [ext_resource type="Script" uid="uid://rgqtmamnpc1e" path="res://addons/liblast_framework/gui/intro_sequence/intro_sequence.gd" id="1_36cvf"]
 [ext_resource type="Texture2D" uid="uid://0umnoni5csqa" path="res://addons/liblast_framework/gui/cvar_editor/cvar_editor_icons.svg" id="2_bkw5v"]
@@ -18,7 +18,6 @@ glow_levels/5 = 0.82
 glow_levels/6 = 0.37
 glow_normalized = true
 glow_strength = 0.51
-glow_blend_mode = 1
 glow_hdr_threshold = 2.0
 adjustment_enabled = true
 
@@ -365,11 +364,11 @@ polygon = PackedVector2Array(-35.516388, -43.631775, -28.43274, -50.42572, 56.86
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rbobh"]
 light_mode = 1
 
-[node name="IntroSequence" type="CanvasLayer"]
+[node name="IntroSequence" type="CanvasLayer" unique_id=251815929]
 layer = 6
 script = ExtResource("1_36cvf")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=780284956]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -378,8 +377,9 @@ grow_vertical = 2
 scale = Vector2(1.00108, 1)
 size_flags_horizontal = 3
 size_flags_vertical = 3
+stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=419542614]
 disable_3d = true
 own_world_3d = true
 world_3d = SubResource("World3D_4rup8")
@@ -395,14 +395,12 @@ size = Vector2i(1152, 648)
 render_target_clear_mode = 2
 render_target_update_mode = 4
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport" unique_id=582076375]
 unique_name_in_owner = true
 root_node = NodePath("../../..")
-libraries = {
-&"": SubResource("AnimationLibrary_n6mrv")
-}
+libraries/ = SubResource("AnimationLibrary_n6mrv")
 
-[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1920048979]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -413,7 +411,7 @@ size_flags_vertical = 3
 color = Color(0, 0, 0, 1)
 metadata/_edit_lock_ = true
 
-[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1671678693]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -423,7 +421,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewportContainer/SubViewport/Control"]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewportContainer/SubViewport/Control" unique_id=1480542884]
 material = SubResource("CanvasItemMaterial_q10hj")
 emitting = false
 amount = 512
@@ -435,7 +433,7 @@ use_fixed_seed = true
 seed = 1
 process_material = SubResource("ParticleProcessMaterial_vem61")
 
-[node name="Icon" type="TextureRect" parent="SubViewportContainer/SubViewport"]
+[node name="Icon" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1809672357]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -451,7 +449,7 @@ pivot_offset = Vector2(62.841187, 61.51941)
 texture = ExtResource("2_n6mrv")
 stretch_mode = 3
 
-[node name="PointLight2D" type="PointLight2D" parent="SubViewportContainer/SubViewport/Icon"]
+[node name="PointLight2D" type="PointLight2D" parent="SubViewportContainer/SubViewport/Icon" unique_id=51681305]
 position = Vector2(81.51681, -312.1548)
 rotation = -0.0171717
 scale = Vector2(0.870106, 1.01298)
@@ -463,12 +461,12 @@ shadow_filter_smooth = 2.0
 texture = SubResource("GradientTexture2D_4rup8")
 texture_scale = 24.0
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="SubViewportContainer/SubViewport/Icon"]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="SubViewportContainer/SubViewport/Icon" unique_id=221559632]
 position = Vector2(64.30615, 53.169342)
 scale = Vector2(0.992091, 1)
 occluder = SubResource("OccluderPolygon2D_omx1o")
 
-[node name="Label" type="TextureRect" parent="SubViewportContainer/SubViewport"]
+[node name="Label" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1584446865]
 material = SubResource("CanvasItemMaterial_rbobh")
 anchors_preset = 15
 anchor_right = 1.0

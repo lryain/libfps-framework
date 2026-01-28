@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" load_steps=9 format=3 uid="uid://dpm7j7fhq1aau"]
+[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" format=3 uid="uid://dpm7j7fhq1aau"]
 
 [ext_resource type="Resource" uid="uid://tb8h5ehvjewd" path="res://addons/liblast_framework/data/materials/physical_materials/asphalt_01.tres" id="1_hjdim"]
 [ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_oh23u"]

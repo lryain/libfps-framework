@@ -39,10 +39,10 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 
 	playhead = float(tick_msec) / time_factor + playhead_offset
 	on = (sin(playhead) + sin(playhead * 1.34) * 0.4 + cos(playhead * 0.73) * 0.7 + cos(playhead * 0.32) + sin(playhead* 2.6) * 0.15 + sin(playhead * 1.8) * 0.23) > 0.5
-	
+
 	if not is_instance_valid(light):
 		find_parent_light()
-	
+
 	if light:
 		#Log.log("%s FlickerComponent process_tick called" % self.name)
 		if light.visible != on:

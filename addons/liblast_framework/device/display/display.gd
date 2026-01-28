@@ -1,5 +1,5 @@
 ## A component to handle displays.
-@tool
+#@tool
 class_name Display
 extends Device
 
@@ -98,6 +98,7 @@ func _set_video_signal(value):
 
 
 func _ready() -> void:
+	return
 	_viewport_texture = $Mesh.mesh.material.get_shader_parameter("texture_emission")
 
 	#video_signal = get_node_or_null(_viewport_texture.viewport_path)

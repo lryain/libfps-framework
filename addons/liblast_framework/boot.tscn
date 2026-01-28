@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://l2oecv4rb2lq"]
+[gd_scene format=3 uid="uid://l2oecv4rb2lq"]
 
 [ext_resource type="Script" uid="uid://drbvesl1w17s5" path="res://addons/liblast_framework/core/core.gd" id="1_55cym"]
 [ext_resource type="PackedScene" uid="uid://b1lrm1bbeayy8" path="res://addons/liblast_framework/gui/gui.tscn" id="2_stbve"]
@@ -14,11 +14,11 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 0.27600002)
 shadow_offset = Vector2(0, 2)
 
-[node name="Core" type="Node"]
+[node name="Core" type="Node" unique_id=778630579]
 script = ExtResource("1_55cym")
 entry_point_scene = ExtResource("2_stbve")
 
-[node name="SplashScreen" type="TextureRect" parent="."]
+[node name="SplashScreen" type="TextureRect" parent="." unique_id=915568418]
 unique_name_in_owner = true
 z_index = -100
 anchors_preset = 15
@@ -30,12 +30,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("3_pt8kf")
 expand_mode = 1
-stretch_mode = 4
+stretch_mode = 6
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=311084806]
 layer = 9
 
-[node name="VersionLabel" type="Label" parent="CanvasLayer"]
+[node name="VersionLabel" type="Label" parent="CanvasLayer" unique_id=2054852595]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.33)
 z_index = 100
