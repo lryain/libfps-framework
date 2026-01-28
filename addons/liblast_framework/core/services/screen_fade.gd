@@ -244,25 +244,31 @@ func _process_order(order: Order):
 			if debug:
 				Log.log("Screen Fade: applying fade IN")
 			await _fade_in(order.duration)
+			order.is_finished = true
 			order.finished.emit()
 		Action.FADE_OUT:
 			if debug:
 				Log.log("Screen Fade: applying fade OUT")
 			await _fade_out(order.duration)
+			order.is_finished = true
 			order.finished.emit()
 		Action.FADE_COLOR:
 			if debug:
 				Log.log("Screen Fade: applying fade COLOR")
 			await _fade_color(order.color, order.duration)
+			order.is_finished = true
 			order.finished.emit()
 		Action.SET_COLOR:
 			if debug:
 				Log.log("Screen Fade: applying SET color")
 			_set_color(order.color)
+			order.is_finished = true
+			order.finished.emit()
 		Action.PAUSE:
 			if debug:
 				Log.log("Screen Fade: applying PAUSE")
 			await _pause(order.duration)
+			order.is_finished = true
 			order.finished.emit()
 	if order.call_on_finished.is_valid():
 		if debug:
@@ -303,6 +309,7 @@ class Order:
 	var change_color: bool
 	var color: Color
 	var call_on_finished: Callable
+	var is_finished: bool
 	var description: String
 
 	signal finished

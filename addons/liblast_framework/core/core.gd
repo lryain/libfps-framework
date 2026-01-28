@@ -153,17 +153,33 @@ func _init() -> void:
 
 	var fade_out
 
+	var bg_color = ProjectSettings.get_setting("application/boot_splash/bg_color")
 	if not skip_intro_sequence:
 		Log.log("instantiating intro sequence...", Log.Type.INFO)
-		ScreenFade.fade_in(0) # intro needs to start from an "open" state
+
+
+		ScreenFade.set_color(bg_color, "boot screen color")
+		ScreenFade.fade_out(1.0, bg_color, func(): pass, "transitioning into intro")
+		ScreenFade.fade_in(0.2, bg_color, func(): pass, "after boot screen")
+		var pause = ScreenFade.pause(0.01)
+		#await get_tree().process_frame
+		await pause.finished
+		ScreenFade.fade_in(0.1, bg_color)
+		#await get_tree().process_frame
+		await ScreenFade.pause(0.01)
+		#await get_tree().process_frame
+		ScreenFade.fade_in(0.1)# intro needs to start from an "open" state
 		await spawn_intro_sequence()
+		#await get_tree().process_frame
 		Log.log("intro sequence finished...", Log.Type.INFO)
+		#fade_out = ScreenFade.fade_out(1.0, bg_color) # necessary to prepare for an incoming fade out
 	else:
-		fade_out = ScreenFade.fade_out(0) # necessary to prepare for an incoming fade out
-		await fade_out.finished
+		fade_out = ScreenFade.fade_out(1.0, bg_color) # necessary to prepare for an incoming fade out
+		#await get_tree().process_frame
+		#await fade_out.finished
+		#await get_tree().process_frame
 
 	%SplashScreen.queue_free()
-
 	spawn_gui()
 
 	#if not skip_intro_sequence:
@@ -196,6 +212,7 @@ func _get_git_commit_string() -> String:
 		branch = branch_ref.split('/')[-1]
 	return "%s : %s" % [branch, commit_hash.left(10)]
 
+
 func spawn_intro_sequence() -> void:
 	var intro_sequence = ResourceLoader.load("res://addons/liblast_framework/gui/intro_sequence/intro_sequence.tscn").instantiate()
 	add_child(intro_sequence)
@@ -203,6 +220,7 @@ func spawn_intro_sequence() -> void:
 		await intro_sequence.ready
 	intro_sequence.start()
 	await intro_sequence.finished
+
 
 
 ## instantiates the main scene of the game under core

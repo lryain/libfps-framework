@@ -253,7 +253,7 @@ tracks/8/path = NodePath(".")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(4.6),
+"times": PackedFloat32Array(5.5666666),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [&"intro"],
@@ -441,7 +441,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_top = 4.0
 offset_right = 128.0
-offset_bottom = 132.00037
+offset_bottom = 132.0003
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
@@ -467,6 +467,7 @@ scale = Vector2(0.992091, 1)
 occluder = SubResource("OccluderPolygon2D_omx1o")
 
 [node name="Label" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1584446865]
+modulate = Color(0, 0, 0, 1)
 material = SubResource("CanvasItemMaterial_rbobh")
 anchors_preset = 15
 anchor_right = 1.0
