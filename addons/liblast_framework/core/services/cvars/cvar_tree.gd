@@ -2,8 +2,6 @@
 # This class contains a heirarchy of CVars that can be attached to or overlaid on top of another
 class_name CVarTree extends Resource
 
-const FILE_EXTENSION = ".cvt" ## CVarTree
-
 var read_only = false
 
 ## Root directory of the tree. Analogous to a root directory in a Unix-like filesystem
@@ -100,10 +98,12 @@ func save_to_file(file_path : String = file_path):
 	if read_only:
 		push_warning("CVarTree: saving a read-only tree \"%s\" to file. Modifying the file will not affect the tree" % tree_name)
 
-	var file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.WRITE)
+	var file = FileAccess.open(\
+			file_path if file_path.ends_with(CVars.FILE_EXTENSION) else\
+					file_path + CVars.FILE_EXTENSION, FileAccess.WRITE)
 
 	if not file:
-		push_error("CVarTree can't save to file \"%s\": opened file handle is %s" % [file_path + FILE_EXTENSION, str(file)])
+		push_error("CVarTree can't save to file \"%s\": opened file handle is %s" % [file_path + CVars.FILE_EXTENSION, str(file)])
 		return
 
 
@@ -212,9 +212,11 @@ func override_cvar(original: CVar, override_value: Variant) -> void:
 static func load_from_file(file_path: String) -> CVarTree:
 	#if read_only:
 		#return
+	
+	assert(file_path.ends_with(CVars.FILE_EXTENSION), "CVarTree: Trying to load from a file without %s file extension" % CVars.FILE_EXTENSION)
 
 	var file : FileAccess
-	file = FileAccess.open(file_path + FILE_EXTENSION, FileAccess.READ)
+	file = FileAccess.open(file_path, FileAccess.READ)
 
 	var dict = str_to_var(file.get_as_text())
 
@@ -246,7 +248,8 @@ static func from_dict(dict: Dictionary) -> CVarTree:
 	tree.uuid = UUID.from_string(dict.uuid)
 
 	# TODO replace recursive parsing with iterative one
-	tree.root_dir = CVarDirectory.from_dict(tree, dict.root_dir)
+	if dict.has("root_dir"):
+		tree.root_dir = CVarDirectory.from_dict(tree, dict.root_dir)
 	return tree
 
 

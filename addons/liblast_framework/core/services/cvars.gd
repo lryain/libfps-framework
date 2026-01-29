@@ -6,9 +6,13 @@ const SERIALIZED_FORMAT_VERSION := 0
 enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
 static var config_paths: Array[String] = [
-	"res://config/",
-	"user://config/",
+	"res://config",
+	"user://config",
 	]
+
+const FILE_EXTENSION = ".cvt" ## CVT = CVar Tree
+const BASE_CONFIG_NAME: String = "base"
+const USER_CONFIG_NAME: String = "user"
 
 static var is_tree_ready : bool = false
 
@@ -22,6 +26,18 @@ func _init() -> void:
 		DirAccess.make_dir_recursive_absolute(path)
 
 	add_tree_to_stack(_get_default_cvar_tree())
+	
+	## load all config files as overlay CVarTrees
+	for config_path in config_paths:
+		for config_file in DirAccess.get_files_at(config_path):
+			if config_file.ends_with(FILE_EXTENSION):
+				if config_file == BASE_CONFIG_NAME:
+					Log.log("CVars: skipping loading %s config file, using hard-coded one instead" % BASE_CONFIG_NAME, Log.Type.INFO)
+					continue
+				add_tree_to_stack(CVarTree.load_from_file(config_path.path_join(config_file)))
+				
+	
+	#if FileAccess.file_exists(config_paths[1].path_join(user_config_file_path)):
 
 	is_tree_ready = true
 
@@ -119,8 +135,8 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 
 func apply_cvar_overrides(overrides: Dictionary[String, Variant]) -> void:
 	var override_tree = CVarTree.new()
-	override_tree.tree_name = "temp overrides"
-	override_tree.file_path = CVars.config_paths[0].path_join("temp_overrides")
+	override_tree.tree_name = "commandline overrides"
+	override_tree.file_path = CVars.config_paths[0].path_join("commandline_overrires")
 	override_tree.description = "temporary CVar overrides as requested with commandline arguments"
 	override_tree.read_only = true
 	override_tree.priority = 1

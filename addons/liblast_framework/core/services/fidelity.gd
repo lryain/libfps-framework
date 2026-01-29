@@ -20,7 +20,6 @@ const cpfix = "client.fidelity."
 @onready var render_scale_factor: CVarRef =\
 		CVarRef.new(cpfix + "render.scale.factor", null, false).\
 		with_setter(_set_render_scale_factor)
- 
 
 func _set_debug_render_mode(value):
 	Log.log("Fidelity: setting Viewport Debug Draw mode to %s " %\
@@ -37,10 +36,22 @@ func _set_render_scale_enabled(value):
 
 
 func _set_render_scale_mode(value):
+	var scale_mode
+	
+	match value:
+		0:
+			scale_mode = Viewport.Scaling3DMode.SCALING_3D_MODE_BILINEAR
+		1:
+			scale_mode = Viewport.Scaling3DMode.SCALING_3D_MODE_FSR
+		2:
+			scale_mode = Viewport.Scaling3DMode.SCALING_3D_MODE_FSR2
+		_:
+			scale_mode = Viewport.Scaling3DMode.SCALING_3D_MODE_BILINEAR
+		
+	get_viewport().scaling_3d_mode = scale_mode
+	ProjectSettings.set_setting("rendering/scaling_3d/scale", scale_mode)
 	Log.log("Fidelity: setting Viewport Render Scale Mode to %s " %\
-			var_to_str(value), Log.Type.INFO)
-	get_viewport().scaling_3d_mode = value
-	ProjectSettings.set_setting("rendering/scaling_3d/scale", value)
+			str(scale_mode), Log.Type.INFO)
 
 
 func _set_render_scale_factor(value):

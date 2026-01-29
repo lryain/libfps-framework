@@ -56,8 +56,8 @@ func _init():
 					]),
 			CVarDirectory.new(self, &"scale", "3D rendering scale").with([
 				CVar.new(&"enabled", false, "if disabled, overrides render scale to 1.0"),
-				CVar.new(&"factor", 1.0, "3D render scale below 1.0 is subsampling, above 1.0 is supersampling"),
-				CVar.new(&"mode", 0, "mode of 3D scaling. Bilinear, FSR 1.0 or FSR 2.2"),
+				CVar.new(&"factor", 0.5, "3D render scale below 1.0 is subsampling, above 1.0 is supersampling"),
+				CVar.new(&"mode", Viewport.Scaling3DMode.SCALING_3D_MODE_BILINEAR, "mode of 3D scaling. Bilinear, FSR 1.0 or FSR 2.2"),
 				]),
 				]),
 			])
