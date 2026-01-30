@@ -1,10 +1,10 @@
-[gd_scene load_steps=31 format=3 uid="uid://6a8agta4he3o"]
+[gd_scene format=3 uid="uid://6a8agta4he3o"]
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character_legacy/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
-[ext_resource type="Resource" uid="uid://c4q60m1s3qw1" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/placeholder.tres" id="5_6vo1u"]
+[ext_resource type="Resource" uid="uid://d0kns4ndtcf7k" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/assault_rifle.tres" id="5_kaloc"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="6_ocwt8"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="7_8vqe5"]
@@ -131,7 +131,7 @@ height = 1.8
 height = 0.15
 radius = 0.25
 
-[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio")]
+[node name="Character" type="CharacterBody3D" unique_id=1848479151 node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio")]
 physics_interpolation_mode = 1
 collision_layer = 256
 collision_mask = 69911
@@ -148,61 +148,61 @@ medium_accel = Dictionary[int, float]({
 2: 30.0
 })
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=699924357]
 replication_config = SubResource("SceneReplicationConfig_8vqe5")
 
-[node name="Radio" type="Node" parent="."]
+[node name="Radio" type="Node" parent="." unique_id=1810336597]
 script = ExtResource("2_170a7")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=1720614561]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
-[node name="ViewModel" type="Node3D" parent="Head"]
+[node name="ViewModel" type="Node3D" parent="Head" unique_id=201917190]
 unique_name_in_owner = true
 
-[node name="Camera" type="Camera3D" parent="Head"]
+[node name="Camera" type="Camera3D" parent="Head" unique_id=329525479]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049000025, -0.099999994)
 cull_mask = 623843
 fov = 90.0
 
-[node name="CameraAltSpringArm" type="SpringArm3D" parent="Head"]
+[node name="CameraAltSpringArm" type="SpringArm3D" parent="Head" unique_id=379057734]
 transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0.049000025, -0.099999994)
 collision_mask = 259
 shape = SubResource("SphereShape3D_kaloc")
 spring_length = 1.25
 
-[node name="CameraAlt" type="Camera3D" parent="Head/CameraAltSpringArm"]
+[node name="CameraAlt" type="Camera3D" parent="Head/CameraAltSpringArm" unique_id=695536951]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.99619484, 0.0871557, 0, -0.0871557, 0.99619484, 0, 0, 1.25)
 cull_mask = 623843
 fov = 90.0
 
-[node name="Interaction" type="RayCast3D" parent="Head" node_paths=PackedStringArray("character")]
+[node name="Interaction" type="RayCast3D" parent="Head" unique_id=777612429 node_paths=PackedStringArray("character")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
 target_position = Vector3(0, 0, -4)
 collision_mask = 7
 script = ExtResource("2_xipcx")
 character = NodePath("../..")
 
-[node name="WeaponRight" type="Node3D" parent="Head" node_paths=PackedStringArray("character", "head", "hitscan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.174, -0.165, -0.307525)
+[node name="WeaponRight" type="Node3D" parent="Head" unique_id=980519729 node_paths=PackedStringArray("character", "head", "hitscan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.333, 0.09524894, -0.103434086, -0.23213488)
 script = ExtResource("2_ixyd0")
 character = NodePath("../..")
 head = NodePath("..")
 hitscan = NodePath("Hitscan")
-current_weapon = ExtResource("5_6vo1u")
+current_weapon = ExtResource("5_kaloc")
 
-[node name="Hitscan" type="RayCast3D" parent="Head/WeaponRight"]
+[node name="Hitscan" type="RayCast3D" parent="Head/WeaponRight" unique_id=1084470189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.158616, 0.132279, 0.413584)
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
-[node name="MuzzleExit" type="Marker3D" parent="Head/WeaponRight"]
+[node name="MuzzleExit" type="Marker3D" parent="Head/WeaponRight" unique_id=1198372750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0101254, 0.093233, -0.693415)
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Head/WeaponRight/MuzzleExit"]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Head/WeaponRight/MuzzleExit" unique_id=209048973]
 cast_shadow = 0
 emitting = false
 amount = 32
@@ -219,7 +219,7 @@ trail_lifetime = 0.1
 process_material = SubResource("ParticleProcessMaterial_4nh0y")
 draw_pass_1 = SubResource("RibbonTrailMesh_6fb7k")
 
-[node name="WeaponLeft" type="Node3D" parent="Head" node_paths=PackedStringArray("character", "head", "hitscan")]
+[node name="WeaponLeft" type="Node3D" parent="Head" unique_id=432964786 node_paths=PackedStringArray("character", "head", "hitscan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.327, -0.647)
 script = ExtResource("2_ixyd0")
 character = NodePath("../..")
@@ -227,15 +227,15 @@ head = NodePath("..")
 hitscan = NodePath("Hitscan")
 hand = 1
 
-[node name="Hitscan" type="RayCast3D" parent="Head/WeaponLeft"]
+[node name="Hitscan" type="RayCast3D" parent="Head/WeaponLeft" unique_id=1794345755]
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
-[node name="WorldModel" type="Node3D" parent="."]
+[node name="WorldModel" type="Node3D" parent="." unique_id=564503941]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
 
-[node name="bot01" parent="WorldModel" instance=ExtResource("6_ocwt8")]
+[node name="bot01" parent="WorldModel" unique_id=1278520049 instance=ExtResource("6_ocwt8")]
 metadata/_edit_lock_ = true
 
 [node name="Rig" parent="WorldModel/bot01" index="0"]
@@ -251,38 +251,38 @@ metadata/_edit_lock_ = true
 instance_shader_parameters/world_noise_dynamic_object = true
 metadata/_edit_lock_ = true
 
-[node name="BodyCollision" type="CollisionShape3D" parent="."]
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=371073685]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_hqqxb")
 
-[node name="FeetCollision" type="CollisionShape3D" parent="."]
+[node name="FeetCollision" type="CollisionShape3D" parent="." unique_id=185396102]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
 shape = SubResource("CylinderShape3D_d81bp")
 
-[node name="DebugIndicator" parent="." instance=ExtResource("7_8vqe5")]
+[node name="DebugIndicator" parent="." unique_id=797245094 instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, 1.23527, -2.41856)
 visible = false
 property_name = &"speedometer"
 property_format_string = "%0.2f"
 update_frequency = 60
 
-[node name="DebugIndicator4" parent="." instance=ExtResource("7_8vqe5")]
+[node name="DebugIndicator4" parent="." unique_id=252496295 instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, 1.38527, -2.41856)
 visible = false
 property_name = &"floor_plane"
 
-[node name="DebugIndicator3" parent="." instance=ExtResource("7_8vqe5")]
+[node name="DebugIndicator3" parent="." unique_id=934003658 instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0.00451875, 0.825219, -2.41856)
 visible = false
 property_name = &"position"
 
-[node name="DebugIndicator2" parent="." instance=ExtResource("7_8vqe5")]
+[node name="DebugIndicator2" parent="." unique_id=1216192570 instance=ExtResource("7_8vqe5")]
 transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0.0119555, 1.04168, -2.41856)
 visible = false
 property_name = &"rotation"
 
-[node name="FeetAudioComponent" parent="." instance=ExtResource("9_kwwdl")]
+[node name="FeetAudioComponent" parent="." unique_id=779819442 instance=ExtResource("9_kwwdl")]
 
 [editable path="WorldModel/bot01"]
