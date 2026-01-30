@@ -80,6 +80,7 @@ func populate_ui():
 		var tree_idx = %TreeSelector.get_item_index(tree.priority)
 		%TreeSelector.set_item_tooltip(tree_idx, tree.description)
 		%TreeSelector.set_item_icon(tree_idx, icon_cvartree)
+		%TreeSelector.set_item_metadata(tree_idx, tree)
 		walk_cvar_tree(root, tree) # start at the CVarTree root directory
 
 	%TreeSelector.select(%TreeSelector.item_count - 1) # select lowest level (base)
@@ -195,7 +196,8 @@ func _notification(what: int) -> void:
 
 func _on_save_tree_pressed() -> void:
 	print("Saving active CVarTree...")
-	CVars.tree_stack
+	var tree: CVarTree = %TreeSelector.get_selected_metadata()
+	tree.save_to_file()
 
 
 func _on_delete_saved_tree_pressed() -> void:

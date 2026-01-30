@@ -4,7 +4,7 @@ extends CVarTree
 
 func _init():
 	self.tree_name = "base"
-	self.file_path = CVars.config_paths[0].path_join("base")
+	self.file_path = CVars.RO_CONFIG_PATH.path_join("base")
 	self.uuid = UUID.new(PackedByteArray([0]))
 	self.priority = 0 # reserved priority
 	self.description = "hard-coded framework defaults"

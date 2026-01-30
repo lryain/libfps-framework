@@ -54,6 +54,10 @@ func _to_string() -> String:
 
 
 static func from_string(uuid_string: String) -> UUID:
+	if str_to_var(uuid_string) == null:
+		push_warning("UUID: passed string is null!")
+		return null
+
 	var segments = uuid_string.split('-', false, 5)
 	var uuid : PackedByteArray
 	uuid.resize(UUID_SIZE_BYTES)

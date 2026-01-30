@@ -5,10 +5,8 @@ extends CoreService
 const SERIALIZED_FORMAT_VERSION := 0
 enum CVAR_OBJECT_TYPE {TYPE_CVAR, TYPE_CVAR_DIR, TYPE_CVAR_REF }
 
-static var config_paths: Array[String] = [
-	"res://config",
-	"user://config",
-	]
+const RO_CONFIG_PATH = "res://config"
+const RW_CONFIG_PATH = "user://config"
 
 const FILE_EXTENSION = ".cvt" ## CVT = CVar Tree
 const BASE_CONFIG_NAME: String = "base"
@@ -20,26 +18,63 @@ static var is_tree_ready : bool = false
 static var tree_stack: Array[CVarTree]
 
 
+func init_user_config():
+	var file: FileAccess
+	var tree: CVarTree
+	var user_file_path = RW_CONFIG_PATH.path_join(USER_CONFIG_NAME) + CVars.FILE_EXTENSION
+	if FileAccess.file_exists(user_file_path):
+		tree = CVarTree.load_from_file(user_file_path)
+		if tree is CVarTree:
+			Log.log("CVars: loaded User config file", Log.Type.SUCCESS)
+		else:
+			push_error("CVars: failed to load user config file")
+			return
+	else:
+		tree = CVarTree.new()
+		tree.tree_name = "user"
+		tree.uuid = UUID.new()
+		tree.description = "local user configuration overrrides"
+		tree.priority = 10
+		tree.read_only = false
+		tree.file_path = CVars.RW_CONFIG_PATH.path_join("user")
+		tree.root_path = "" # mount "folder"
+		tree.root_dir = CVarDirectory.new(tree, "", "root dir")
+		tree.update_index()
+		var err = tree.save_to_file(user_file_path)
+		if err == OK:
+			Log.log("CVars: initialized User config file", Log.Type.SUCCESS)
+		else:
+			push_error("CVars: failed to save initialized user config file")
+
+	add_tree_to_stack(tree)
+
+
+
+
 func _init() -> void:
 	# ensure that config directories exist
-	for path in config_paths:
+	for path in [RO_CONFIG_PATH, RW_CONFIG_PATH]:
 		DirAccess.make_dir_recursive_absolute(path)
 
 	add_tree_to_stack(_get_default_cvar_tree())
-	
+
+	init_user_config()
+
 	## load all config files as overlay CVarTrees
-	for config_path in config_paths:
-		for config_file in DirAccess.get_files_at(config_path):
-			if config_file.ends_with(FILE_EXTENSION):
-				if config_file == BASE_CONFIG_NAME:
-					Log.log("CVars: skipping loading %s config file, using hard-coded one instead" % BASE_CONFIG_NAME, Log.Type.INFO)
-					continue
-				add_tree_to_stack(CVarTree.load_from_file(config_path.path_join(config_file)))
-				
-	
+
 	#if FileAccess.file_exists(config_paths[1].path_join(user_config_file_path)):
 
+	for path in [RO_CONFIG_PATH, RW_CONFIG_PATH]:
+		for config_file in DirAccess.get_files_at(path):
+			if config_file.ends_with(FILE_EXTENSION):
+				var tree = CVarTree.load_from_file(path.path_join(config_file))
+				if tree.read_only:
+					Log.log("CVars: skipping loading a read_only tree %s" % BASE_CONFIG_NAME, Log.Type.INFO)
+					continue
+				add_tree_to_stack(tree)
+
 	is_tree_ready = true
+
 
 
 static func add_tree_to_stack(tree: CVarTree):
@@ -54,7 +89,7 @@ static func add_tree_to_stack(tree: CVarTree):
 		priorities.append(i.priority)
 
 	if priorities.has(tree.priority):
-		push_error("CVar Service cannot add tree to stack: DUPLICATE PRIORITY! Tree priority: %d, existing priorities: %s" % [tree.priority, var_to_str(priorities)])
+		push_error("CVars: cannot add tree to stack: DUPLICATE PRIORITY! Tree priority: %d, existing priorities: %s" % [tree.priority, var_to_str(priorities)])
 		return ERR_ALREADY_IN_USE
 
 	tree_stack.append(tree)
@@ -136,10 +171,10 @@ static func resolve_cvar_ref(cvar_ref: CVarRef) -> CVar:
 func apply_cvar_overrides(overrides: Dictionary[String, Variant]) -> void:
 	var override_tree = CVarTree.new()
 	override_tree.tree_name = "commandline overrides"
-	override_tree.file_path = CVars.config_paths[0].path_join("commandline_overrires")
-	override_tree.description = "temporary CVar overrides as requested with commandline arguments"
+	override_tree.file_path = RO_CONFIG_PATH.path_join("commandline_overrides")
+	override_tree.description = "temporary CVar overrides as specified through OS commandline arguments"
 	override_tree.read_only = true
-	override_tree.priority = 1
+	override_tree.priority = 1000
 	override_tree.uuid = UUID.new(PackedByteArray([1]))
 
 	for cvar_path in overrides.keys():

@@ -52,7 +52,7 @@ func _init() -> void:
 	# the splash screen and the initial ScreenFade, so to avoid a jarring
 	# change the two colors should be one and the same
 	# first let's save the user-defined color for later...
-	default_bg_color = RenderingServer.get_default_clear_color()
+	default_bg_color = RenderingServer.get_default_clear_color() # probably the same as: ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
 	# ...then override it just for the framework's boot up sequence
 	RenderingServer.set_default_clear_color(blank_color)
 
@@ -185,11 +185,12 @@ func _init() -> void:
 	#if not skip_intro_sequence:
 		# the color of this fade is not going to be applied anyway
 
+	RenderingServer.set_default_clear_color(default_bg_color)
+
 	if not command_text.is_empty():
 		Commands.run_command_from_string(command_text)
 	else:
 		# restore the user-defined color
-		RenderingServer.set_default_clear_color(default_bg_color)
 		ScreenFade.fade_in(0.25, blank_color, func(): pass, "core fade IN after intro is over")
 
 
@@ -308,6 +309,11 @@ func process_commandline_arguments():
 			"--cvar":
 				var arg_idx = args.find(arg, last_cvar_override_idx + 1) # keep track of how many overrides were defined
 				last_cvar_override_idx = arg_idx # we need this otherwise we'll just get stuck on the 1st --cvar argument
+				var cvar_value: Variant
+				if not args.size() >= arg_idx + 1:
+					push_warning("Core: --cvar argument passed with no value specified, assuming value true")
+					cvar_value = true
+
 				var cvar_override = args[arg_idx + 1] + " = " + args[arg_idx + 2] +\
 						" (%s)" % type_string(typeof(str_to_var(args[arg_idx + 2])))
 				cvar_overrides[args[arg_idx + 1]] = str_to_var(args[arg_idx + 2])

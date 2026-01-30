@@ -15,7 +15,7 @@ var tree_name = "unnamed":
 	set(value):
 		tree_name = value
 		if file_path.is_empty():
-			file_path = CVars.config_paths[0].path_join(value)
+			file_path = CVars.RW_CONFIG_PATH.path_join(value)
 
 var description = "unnamed cvar tree"
 var uuid : UUID
@@ -69,11 +69,11 @@ func get_from_uuid(uuid: UUID):
 func save_to_file(file_path : String = file_path):
 	if OS.has_feature("android"):
 		push_warning("CVarTree: saving files not supported on Android")
-		return
+		return ERR_FILE_NO_PERMISSION
 
 	if is_loading:
 		push_error("CVarTree: cannot be saved to file, while it has not finished loading yet!")
-		return
+		return ERR_UNCONFIGURED
 
 
 	## To prevent a series of quick consecutive CVar value changes from hammering the storage medium
@@ -81,7 +81,7 @@ func save_to_file(file_path : String = file_path):
 	if save_timer is SceneTreeTimer:
 		if save_timer.time_left > 0:
 			#print("Tree save interval didn't pass yet")
-			return
+			return ERR_ALREADY_EXISTS
 		else:
 			#print("Interval passed!")
 			save_timer = null
@@ -95,16 +95,20 @@ func save_to_file(file_path : String = file_path):
 	#if read_only == false:
 		#push_warning("CVar Tree attempted to save to file, but file access is disabled")
 		#return
-	if read_only:
-		push_warning("CVarTree: saving a read-only tree \"%s\" to file. Modifying the file will not affect the tree" % tree_name)
+	if read_only and not OS.has_feature("debug"):
+		Log.log("CVarTree: ignoring request to save a read-only tree \"%s\" to file" % tree_name, Log.Type.PASSTHROUGH)
+		return ERR_LOCKED
+	elif OS.has_feature("debug"):
+		Log.log("CVarTree: saving a read-only tree \"%s\" to file. This is only useful for debugging." % tree_name, Log.Type.INFO)
 
 	var file = FileAccess.open(\
 			file_path if file_path.ends_with(CVars.FILE_EXTENSION) else\
 					file_path + CVars.FILE_EXTENSION, FileAccess.WRITE)
 
 	if not file:
-		push_error("CVarTree can't save to file \"%s\": opened file handle is %s" % [file_path + CVars.FILE_EXTENSION, str(file)])
-		return
+		push_error("CVarTree can't save to file \"%s\": opened file handle is %s, error %s" %\
+				[file_path + CVars.FILE_EXTENSION, str(file), error_string(file.get_error())])
+		return file.get_error()
 
 
 	var dict = self.to_dict()
@@ -122,6 +126,7 @@ func save_to_file(file_path : String = file_path):
 
 func _init():
 	self.root_dir = CVarDirectory.new(self, "", "root directory")
+	#self.uuid = UUID.new()
 
 
 ## Adds a CVar to the tree
@@ -212,7 +217,7 @@ func override_cvar(original: CVar, override_value: Variant) -> void:
 static func load_from_file(file_path: String) -> CVarTree:
 	#if read_only:
 		#return
-	
+
 	assert(file_path.ends_with(CVars.FILE_EXTENSION), "CVarTree: Trying to load from a file without %s file extension" % CVars.FILE_EXTENSION)
 
 	var file : FileAccess
