@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b18inlrfbojjo"]
+
+[ext_resource type="PackedScene" uid="uid://ccpgestxt8gpu" path="res://addons/liblast_framework/data/models/weapons/weapon_biped_assault_rifle.gltf" id="1_hxs63"]
+
+[node name="AssaultRifle" type="Node3D" unique_id=1306946396]
+
+[node name="weapon_biped_assault_rifle" parent="." unique_id=1663158173 instance=ExtResource("1_hxs63")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.038049664, 0.022410627)
+
+[node name="AssaultRifle_LOD0" parent="weapon_biped_assault_rifle/assault_rifle" parent_id_path=PackedInt32Array(1663158173, 993094441) index="0" unique_id=1298137076]
+visibility_range_end = 1.0
+
+[node name="AssaultRifle_LOD1" parent="weapon_biped_assault_rifle/assault_rifle/AssaultRifle_LOD0" index="0" unique_id=1739570495]
+visibility_range_begin = 1.0
+
+[node name="EjectionPort" parent="weapon_biped_assault_rifle/assault_rifle" parent_id_path=PackedInt32Array(1663158173, 993094441) index="1" unique_id=1025212033]
+visible = false
+
+[node name="Magazine_LOD0" parent="weapon_biped_assault_rifle/assault_rifle/Magazine" parent_id_path=PackedInt32Array(1663158173, 551667318) index="0" unique_id=1058099775]
+visibility_range_end = 1.0
+
+[node name="Magazine_LOD1" parent="weapon_biped_assault_rifle/assault_rifle/Magazine" parent_id_path=PackedInt32Array(1663158173, 551667318) index="1" unique_id=610792181]
+visibility_range_begin = 1.0
+
+[node name="SlideLOD0" parent="weapon_biped_assault_rifle/assault_rifle/Slide" parent_id_path=PackedInt32Array(1663158173, 2054643716) index="0" unique_id=585814356]
+visibility_range_end = 1.0
+
+[node name="SlideLOD1" parent="weapon_biped_assault_rifle/assault_rifle/Slide" parent_id_path=PackedInt32Array(1663158173, 2054643716) index="1" unique_id=1196256339]
+visibility_range_begin = 1.0
+
+[editable path="weapon_biped_assault_rifle"]
