@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bk1xaph6npvt0"]
+[gd_scene format=3 uid="uid://bk1xaph6npvt0"]
 
 [ext_resource type="Script" uid="uid://mjkt3gsemne8" path="res://addons/liblast_framework/entity/geometry/mover.gd" id="1_r3k4g"]
 [ext_resource type="AudioStream" uid="uid://ej0t3k38fnqv" path="res://addons/liblast_framework/data/sound_effects/movers/mover_electric_motor_loop_01.wav" id="2_kcooh"]
@@ -163,7 +163,7 @@ size = Vector3(4, 0.25, 4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uyymx"]
 size = Vector3(3.34937, 3, 3.24902)
 
-[node name="MoverEntity" type="AnimatableBody3D"]
+[node name="MoverEntity" type="AnimatableBody3D" unique_id=1311128122]
 transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 0, 0, 0)
 script = ExtResource("1_r3k4g")
 target_offset = Vector3(0, 5, 0)
@@ -176,9 +176,9 @@ audio_stop_stream = ExtResource("3_kcooh")
 audio_volume_db = -36
 debug = true
 
-[node name="DebugIndicator" parent="." instance=ExtResource("3_tawj1")]
+[node name="DebugIndicator" parent="." unique_id=688953441 instance=ExtResource("3_tawj1")]
 
-[node name="AudioLoop" type="AudioStreamPlayer3D" parent="."]
+[node name="AudioLoop" type="AudioStreamPlayer3D" parent="." unique_id=1222611243]
 attenuation_model = 2
 volume_db = -16.0
 max_db = -18.0
@@ -187,7 +187,7 @@ bus = &"SFX/Background"
 attenuation_filter_cutoff_hz = 12000.0
 attenuation_filter_db = -12.0
 
-[node name="AudioOneShot" type="AudioStreamPlayer3D" parent="."]
+[node name="AudioOneShot" type="AudioStreamPlayer3D" parent="." unique_id=872276876]
 attenuation_model = 2
 volume_db = -16.0
 max_db = -18.0
@@ -196,7 +196,7 @@ bus = &"SFX/Normal"
 attenuation_filter_cutoff_hz = 12000.0
 attenuation_filter_db = -12.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1856223575]
 material_override = SubResource("ShaderMaterial_daim8")
 gi_mode = 2
 instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.057827722, 0.25141403, -0.5986838)
@@ -205,23 +205,23 @@ mesh = SubResource("BoxMesh_y3jab")
 script = ExtResource("10_tl16j")
 randomize_world_noise_uvw_offset = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127246332]
 shape = SubResource("BoxShape3D_2jhqv")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=1030615175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777836, 0)
 collision_layer = 256
 collision_mask = 256
 monitorable = false
 script = ExtResource("6_daim8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=921853001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.403056, 0)
 shape = SubResource("BoxShape3D_uyymx")
 
-[node name="TriggerComponent" type="Node" parent="Area3D"]
+[node name="TriggerComponent" type="Node" parent="Area3D" unique_id=109952776]
 script = ExtResource("7_tl16j")
 
-[node name="DebugIndicator" parent="Area3D/TriggerComponent" instance=ExtResource("3_tawj1")]
+[node name="DebugIndicator" parent="Area3D/TriggerComponent" unique_id=101640635 instance=ExtResource("3_tawj1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.887, 0)
 property_name = &"active"

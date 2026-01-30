@@ -1,3 +1,4 @@
+class_name LoadingScreen
 extends CanvasLayer
 
 signal finished
@@ -127,12 +128,23 @@ func _process(delta: float) -> void:
 ## 4. emits the finished signal which MapLoader is awaiting in the background
 ## 5. lastly - schedules a fade IN that will fade from black to the game
 func finish():
-	ScreenFade.fade_out(0.5, Color.BLACK, func(): pass, "loading screen fade OUT")
-	var black_out = ScreenFade.pause(0.01, "black out") # make sure we're on a fully black frame
-	# before proceeding, because the following will cause a lag spike
-	await black_out.finished
-	AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), false)
-	self.hide()
-	self.queue_free()
-	ScreenFade.fade_in(2.0, Color.BLACK, func(): pass, "post-loading screen game fade IN")
-	self.finished.emit()
+	if CVars.get_cvar_from_path("debug.fast_load").value == true:
+		Log.log("LoadingScreen: fast_load enabled, skipping transitions...")
+		var black_out = ScreenFade.pause(0.01, "black out") # make sure we're on a fully black frame
+		# before proceeding, because the following will cause a lag spike
+		await black_out.finished
+		self.hide()
+		self.queue_free()
+		ScreenFade.fade_in(0.05, Color.BLACK, func(): pass, "post-loading screen game fade IN")
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), false)
+		self.finished.emit()
+	else:
+		ScreenFade.fade_out(0.5, Color.BLACK, func(): pass, "loading screen fade OUT")
+		var black_out = ScreenFade.pause(0.01, "black out") # make sure we're on a fully black frame
+		# before proceeding, because the following will cause a lag spike
+		await black_out.finished
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), false)
+		self.hide()
+		self.queue_free()
+		ScreenFade.fade_in(2.0, Color.BLACK, func(): pass, "post-loading screen game fade IN")
+		self.finished.emit()

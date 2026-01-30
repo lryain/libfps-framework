@@ -46,8 +46,6 @@ var is_out_of_range: bool = true
 func _init_state(state):
 	if Engine.is_editor_hint():
 		return
-	if not is_instance_valid(stream):
-		push_error("AmbientSound: starting without valid audio stream set!")
 
 	# inititalizing audio stream players
 
@@ -55,6 +53,9 @@ func _init_state(state):
 
 
 func _ready():
+	if not is_instance_valid(stream):
+		push_error("AmbientSound: starting without valid audio stream set!")
+
 	dry.stream = stream;
 	wet.stream = stream
 	dry.pitch_scale = pitch_scale

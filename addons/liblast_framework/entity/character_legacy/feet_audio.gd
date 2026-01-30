@@ -37,8 +37,10 @@ func _ready() -> void:
 		tries -= 1
 		assert( tries > 0, "CharacetrFeet: can't get Character reference in 10 tries, what the heck?")
 
-	character.connect(&"jumped", play_jump.bind(0))
-	character.connect(&"landed", play_land)
+	if not character.jumped.is_connected(play_jump):
+		character.connect(&"jumped", play_jump.bind(0))
+	if not character.landed.is_connected(play_land):
+		character.connect(&"landed", play_land)
 
 
 func play_footstep(gain_db : float):
