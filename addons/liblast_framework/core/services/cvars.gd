@@ -64,14 +64,18 @@ func _init() -> void:
 
 	#if FileAccess.file_exists(config_paths[1].path_join(user_config_file_path)):
 
-	for path in [RO_CONFIG_PATH, RW_CONFIG_PATH]:
-		for config_file in DirAccess.get_files_at(path):
-			if config_file.ends_with(FILE_EXTENSION):
-				var tree = CVarTree.load_from_file(path.path_join(config_file))
-				if tree.read_only:
-					Log.log("CVars: skipping loading a read_only tree %s" % BASE_CONFIG_NAME, Log.Type.INFO)
-					continue
-				add_tree_to_stack(tree)
+	#for path in [RO_CONFIG_PATH, RW_CONFIG_PATH]:
+		#for config_file in DirAccess.get_files_at(path):
+			#if config_file.ends_with(FILE_EXTENSION):
+				#var tree = CVarTree.load_from_file(path.path_join(config_file))
+				#if tree.read_only:
+					#Log.log("CVars: skipping loading a read_only tree %s" % tree.tree_name, Log.Type.INFO)
+					#continue
+				#else:
+					#Log.log("CVars: adding tree loaded from file %s" % tree.tree_name, Log.Type.INFO)
+					#add_tree_to_stack(tree)
+			#else:
+				#push_warning("CVars: skipping invalid file name %s" % config_file)
 
 	is_tree_ready = true
 

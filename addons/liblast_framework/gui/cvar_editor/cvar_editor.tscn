@@ -44,6 +44,29 @@ unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 
+[node name="WritePermissionState" type="TabContainer" parent="MarginContainer/HSplitContainer/VBoxContainer/HBoxContainer" unique_id=1779803104]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 1
+clip_tabs = false
+tabs_visible = false
+switch_on_drag_hover = false
+
+[node name="ReadOnly" type="Label" parent="MarginContainer/HSplitContainer/VBoxContainer/HBoxContainer/WritePermissionState" unique_id=1289614393]
+visible = false
+modulate = Color(1, 0.12751085, 0, 1)
+layout_mode = 2
+text = "Read-Only"
+vertical_alignment = 1
+metadata/_tab_index = 0
+
+[node name="ReadWrite" type="Label" parent="MarginContainer/HSplitContainer/VBoxContainer/HBoxContainer/WritePermissionState" unique_id=353361760]
+modulate = Color(0.3411646, 1, 0, 1)
+layout_mode = 2
+text = "Read-Write"
+vertical_alignment = 1
+metadata/_tab_index = 1
+
 [node name="TreeSelector" type="OptionButton" parent="MarginContainer/HSplitContainer/VBoxContainer/HBoxContainer" unique_id=527565042]
 unique_name_in_owner = true
 layout_mode = 2
