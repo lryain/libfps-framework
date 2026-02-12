@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cl2dt3qtcrhb7"]
+[gd_scene format=3 uid="uid://cl2dt3qtcrhb7"]
 
 [ext_resource type="Script" uid="uid://djgr7ppq1p6aa" path="res://addons/liblast_framework/map/map.gd" id="1_72h08"]
 [ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_toiac"]
@@ -55,7 +55,6 @@ glow_levels/1 = 16.0
 glow_levels/2 = 12.0
 glow_levels/3 = 10.0
 glow_levels/4 = 6.0
-glow_levels/5 = 0.0
 glow_normalized = true
 glow_intensity = 0.06
 glow_mix = 0.239
@@ -71,26 +70,27 @@ adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
 
-[node name="Map" type="Node3D" node_paths=PackedStringArray("preview_camera")]
+[node name="Map" type="Node3D" unique_id=423224509 node_paths=PackedStringArray("preview_camera")]
 script = ExtResource("1_72h08")
 preview_camera = NodePath("PreviewCamera")
 metadata/_edit_lock_ = true
 
-[node name="PreviewCamera" type="Camera3D" parent="."]
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=1617373997]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 16, 0)
 cull_mask = 524287
+current = true
 script = ExtResource("2_toiac")
 metadata/_custom_type_script = "uid://bfi4365a5a8rm"
 
-[node name="Spawnpoints" type="Node3D" parent="."]
+[node name="Spawnpoints" type="Node3D" parent="." unique_id=761933838]
 metadata/_edit_lock_ = true
 
-[node name="Spawnpoint" parent="Spawnpoints" instance=ExtResource("3_we5l4")]
-label = "AXL"
+[node name="Spawnpoint" parent="Spawnpoints" unique_id=1469897817 instance=ExtResource("3_we5l4")]
+label = ""
 
-[node name="Environment" type="Node3D" parent="."]
+[node name="Environment" type="Node3D" parent="." unique_id=1758474489]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=991328736]
 environment = SubResource("Environment_tce03")
 
-[node name="World" type="Node3D" parent="."]
+[node name="World" type="Node3D" parent="." unique_id=1774709798]

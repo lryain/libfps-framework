@@ -3,56 +3,91 @@
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_jxvxa"]
 [ext_resource type="PackedScene" uid="uid://d0wu05qnk5yu4" path="res://addons/liblast_framework/data/maps/drill/drill.gltf" id="2_00cj4"]
 [ext_resource type="LightmapGIData" uid="uid://dqqu7br7mppw3" path="res://addons/liblast_framework/data/maps/drill/drill.lmbake" id="2_1ndew"]
+[ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_6pnox"]
+[ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="4_yro2v"]
 
 [node name="Map" unique_id=1359743981 instance=ExtResource("1_jxvxa")]
 
-[node name="PreviewCamera" parent="." index="0"]
-transform = Transform3D(-0.5000001, -2.5809564e-07, -0.8660254, 0, 1, -2.9802322e-07, 0.8660254, -1.4901163e-07, -0.5000001, -5.06452, 1.4976459, 1.3300858)
+[node name="PreviewCamera" parent="." index="0" unique_id=1617373997]
+transform = Transform3D(0.7204058, -2.066948e-07, -0.69355285, 0, 1, -2.9802317e-07, 0.69355285, 2.1469761e-07, 0.7204058, -3.2835865, 1.4976459, 18.221792)
 
-[node name="Spawnpoint" parent="Spawnpoints" index="0"]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 3.392324)
+[node name="Spawnpoint" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="0" unique_id=1469897817]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.1770256, 0, 6.2900796)
+label = "ZBG"
 
-[node name="LightmapGI" type="LightmapGI" parent="World" index="0" unique_id=2026952749]
-visible = false
+[node name="Spawnpoint2" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="1" unique_id=1085767004 instance=ExtResource("2_6pnox")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.626655, 0, 14.70311)
+label = "ZBG"
+
+[node name="Spawnpoint3" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="2" unique_id=1335546654 instance=ExtResource("2_6pnox")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.626655, 0, 3.919159)
+label = "ZBG"
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="1" unique_id=1492744889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0059204, 2.5352583, 8.460802)
+size = Vector3(16.196411, 8.5585, 25.025341)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 1048543
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="2" unique_id=1349901382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.551798, 2.5830364, 4.720982)
+max_distance = 0.4
+size = Vector3(22.789307, 6.9546776, 11.347363)
+box_projection = true
+interior = true
+enable_shadows = true
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="3" unique_id=635408115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.594522, 2.4929466, 14.568127)
+max_distance = 0.4
+size = Vector3(22.874756, 6.981407, 11.167334)
+box_projection = true
+enable_shadows = true
+
+[node name="LightmapGI" type="LightmapGI" parent="World" parent_id_path=PackedInt32Array(1774709798) index="0" unique_id=2026952749]
 supersampling = true
 directional = true
 interior = true
+generate_probes_subdiv = 3
 light_data = ExtResource("2_1ndew")
 
-[node name="drill" parent="World" index="1" unique_id=900429345 instance=ExtResource("2_00cj4")]
+[node name="drill" parent="World" parent_id_path=PackedInt32Array(1774709798) index="1" unique_id=1140257217 instance=ExtResource("2_00cj4")]
 
-[node name="LiftPlatform " parent="World/drill/world " parent_id_path=PackedInt32Array(900429345, 1843274038) index="0" unique_id=749110589]
+[node name="LiftPlatform " parent="World/drill/world " parent_id_path=PackedInt32Array(1140257217, 857618853) index="0" unique_id=205048625]
 gi_mode = 2
 
-[node name="LiftPiston " parent="World/drill/world /LiftPlatform " index="0" unique_id=127957603]
+[node name="LiftPiston " parent="World/drill/world /LiftPlatform " index="0" unique_id=1721805221]
 gi_mode = 2
 
-[node name="LiftPiston2 " parent="World/drill/world /LiftPlatform " index="1" unique_id=587207066]
+[node name="LiftPiston2 " parent="World/drill/world /LiftPlatform " index="1" unique_id=1110286261]
 gi_mode = 2
 
-[node name="LiftPlatform2 " parent="World/drill/world " parent_id_path=PackedInt32Array(900429345, 1843274038) index="1" unique_id=1719620368]
+[node name="LiftPlatform2 " parent="World/drill/world " parent_id_path=PackedInt32Array(1140257217, 857618853) index="1" unique_id=423269632]
 gi_mode = 2
 
-[node name="LiftPiston3 " parent="World/drill/world /LiftPlatform2 " index="0" unique_id=1140655213]
+[node name="LiftPiston3 " parent="World/drill/world /LiftPlatform2 " index="0" unique_id=146267936]
 gi_mode = 2
 
-[node name="LiftPiston4 " parent="World/drill/world /LiftPlatform2 " index="1" unique_id=1394386684]
+[node name="LiftPiston4 " parent="World/drill/world /LiftPlatform2 " index="1" unique_id=1441926359]
 gi_mode = 2
 
-[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(900429345, 1104983444) index="0" unique_id=1342109278]
+[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(1140257217, 1337138057) index="0" unique_id=842803736]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
 light_size = 1.0
-light_bake_mode = 1
 shadow_enabled = true
 omni_range = 64.0
 omni_shadow_mode = 0
 
-[node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(900429345, 642572015) index="0" unique_id=1283094325]
+[node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(1140257217, 1005081176) index="0" unique_id=1338233967]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
 light_size = 1.0
-light_bake_mode = 1
 shadow_enabled = true
 omni_range = 64.0
 omni_shadow_mode = 0
+
+[node name="Flicker" type="Node" parent="World/drill/LightFixtureTube01_001 /Point_001" index="0" unique_id=1036127022]
+script = ExtResource("4_yro2v")
 
 [editable path="World/drill"]

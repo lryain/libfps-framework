@@ -22,12 +22,14 @@ func _ready() -> void:
 			label = get_random_label()
 		if %CameraPreview.texture is ViewportTexture:
 			%CameraPreview.texture = %CameraPreview.texture.duplicate()
+			%CameraPreview.texture.viewport_path = %CameraPreview/PreviewViewport.get_path()
 		%Gizmo.show()
 		%CameraPreview.show()
-		return
+	else:
+		%Gizmo.hide()
+		%CameraPreview.queue_free()
+		%CameraPreview.texture = null
 
-	%Gizmo.hide()
-	%CameraPreview.hide()
 
 ## Used to query the spawnpoint
 func can_spawn(requirements: Variant = null) -> bool:
@@ -39,7 +41,7 @@ func can_spawn(requirements: Variant = null) -> bool:
 	if requirements == null:
 		# no reqirements is a valid requirement that always passes
 		pass
-	elif requirements is Dictionary: 
+	elif requirements is Dictionary:
 		if requirements.keys().has("label"):
 			if label == requirements["label"]:
 				# requested spawnpoint label matches self,
@@ -52,13 +54,13 @@ func can_spawn(requirements: Variant = null) -> bool:
 			Expected null or something. Got: %s"\
 			% var_to_str(requirements))
 			pass
-	
+
 	# if the evaluation was not failed before this point, this means
 	# the spawnpoint is ready to facilitate an Actor. Bring 'em on!
 	Log.log("Spawnpoint %s is available!" % label, Log.Type.INFO)
 	return true
 
- 
+
 func _on_perimeter_body_entered(body: Node3D) -> void:
 	_bodies_in_perimeter.append(body)
 	_is_available = _bodies_in_perimeter.size() == 0
