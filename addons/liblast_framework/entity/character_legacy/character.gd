@@ -17,6 +17,8 @@ signal landed(y_velocity_loss : float)
 @export var collision: Array [CollisionShape3D]
 @export var height := 2.0 #m
 
+@export var world_model_is_view_model: bool = true ## use world model as view model
+
 @export_range(0.0, 1.0) var mouse_sensitivity = 0.05
 
 @export_group("Movement")
@@ -41,13 +43,14 @@ var aim: Vector2:
 	set(value):
 		aim = value
 		rotation.y = aim.x
-		head.rotation.x = aim.y
-		$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, deg_to_rad(89),deg_to_rad(-89), 0, 2), true)
-	get():
-		return Vector2(
-			rotation.y,
-			head.rotation.x,
-		)
+		#head.rotation.x = aim.y
+		$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, deg_to_rad(-89),deg_to_rad(89), 1, 0), true)
+	#get():
+		#aim
+		#return Vector2(
+			#rotation.y,
+			#head.rotation.x,
+		#)
 
 var seated := false # the character is sitting in a Seat
 var input_active := false
@@ -90,11 +93,12 @@ func _init():
 
 func _ready():
 	$WorldModel/bot01/AnimationPlayer.play("aim_vertical_act")
-	$WorldModel/bot01/AnimationPlayer.seek(1)
+	$WorldModel/bot01/AnimationPlayer.seek(0.5) ## aim horizontally
 	$WorldModel/bot01/AnimationPlayer.pause()
 	feet_audio.character = self
 	feet_audio._ready()
 
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	#if multiplayer.has_multiplayer_peer():
 		#if self.name == str(get_multiplayer_authority()):
 			#set_current(true)
@@ -132,9 +136,10 @@ func _update_current_and_camera():
 		#camera.set_cull_mask_value(10, true) # Current World Model
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
-		%ViewModel.show()
-		for model in %WorldModel.find_children("", "MeshInstance3D"):
-			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		if not world_model_is_view_model:
+			%ViewModel.show()
+			for model in %WorldModel.find_children("", "MeshInstance3D"):
+				model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	elif is_current and not is_first_person: # controlled 3rd person
 		camera.set_current(false)
 		camera_alt.set_current(true)
@@ -142,9 +147,10 @@ func _update_current_and_camera():
 		#camera.set_cull_mask_value(10, false) # Current World Model
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
-		%ViewModel.hide()
-		for model in %WorldModel.find_children("", "MeshInstance3D"):
-			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
+		if not world_model_is_view_model:
+			%ViewModel.hide()
+			for model in %WorldModel.find_children("", "MeshInstance3D"):
+				model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
 	else: # not controled, 3rd person
 		camera.set_current(false)
 		camera_alt.set_current(false)
@@ -152,9 +158,10 @@ func _update_current_and_camera():
 		#camera.set_cull_mask_value(10, false) # Current World Model
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
-		%ViewModel.hide()
-		for model in %WorldModel.find_children("", "MeshInstance3D"):
-			model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
+		if not world_model_is_view_model:
+			%ViewModel.hide()
+			for model in %WorldModel.find_children("", "MeshInstance3D"):
+				model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
 
 
 func _input(event):
@@ -169,6 +176,7 @@ func _input(event):
 	# if this character is currently viewed, react to camera switching
 	if is_current and Input.is_action_just_pressed("camera_switch"):
 		is_first_person = not is_first_person
+
 
 
 func _process(delta: float) -> void:
@@ -246,10 +254,13 @@ func _physics_process(delta: float) -> void:
 
 
 func look(x: float, y: float):
-	head.rotation.x = clamp(head.rotation.x + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
-	rotation.y += x * mouse_sensitivity
+	aim = Vector2(\
+		aim.x + (x * mouse_sensitivity),
+		clamp(aim.y + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
+		)
+	#rotation.y += x * mouse_sensitivity
 	#$WorldModel/bot01/AnimationPlayer.play("AimVertically")
-	$WorldModel/bot01/AnimationPlayer.seek(remap(head.rotation.x, deg_to_rad(89),deg_to_rad(-89), 0, 2), true)
+	#$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, deg_to_rad(-89) ,deg_to_rad(89) , 0, 1), true)
 	#$WorldModel/bot01/AnimationPlayer.pause()
 
 

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
+[ext_resource type="PackedScene" uid="uid://b18inlrfbojjo" path="res://addons/liblast_framework/data/models/weapons/assault_rifle.tscn" id="4_4hqjc"]
 [ext_resource type="Resource" uid="uid://d0kns4ndtcf7k" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/assault_rifle.tres" id="5_kaloc"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="6_ocwt8"]
@@ -123,6 +124,9 @@ shape = 0
 size = 0.2
 section_length = 0.1
 
+[sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_4hqjc"]
+angle = 2.0783381
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqqxb"]
 radius = 0.3
 height = 1.8
@@ -137,9 +141,9 @@ collision_layer = 256
 collision_mask = 69911
 floor_constant_speed = true
 script = ExtResource("1_ldby3")
-camera = NodePath("Head/Camera")
-camera_alt = NodePath("Head/CameraAltSpringArm/CameraAlt")
-head = NodePath("Head")
+camera = NodePath("HeadBoneAttachment/Head/Camera")
+camera_alt = NodePath("HeadBoneAttachment/Head/CameraAltSpringArm/CameraAlt")
+head = NodePath("HeadBoneAttachment/Head")
 collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
 feet_audio = NodePath("FeetAudioComponent")
 medium_accel = Dictionary[int, float]({
@@ -154,55 +158,56 @@ replication_config = SubResource("SceneReplicationConfig_8vqe5")
 [node name="Radio" type="Node" parent="." unique_id=1810336597]
 script = ExtResource("2_170a7")
 
-[node name="Head" type="Node3D" parent="." unique_id=1720614561]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+[node name="HeadBoneAttachment" type="BoneAttachment3D" parent="." unique_id=610697452]
+transform = Transform3D(-1, -8.052739e-15, -1.509957e-07, -3.5527137e-15, 0.9999997, -2.9802322e-08, 1.5099576e-07, -2.9802322e-08, -0.99999976, 1.822409e-09, 1.6263437, 0.012069265)
+bone_name = "DEF-head"
+bone_idx = 4
+use_external_skeleton = true
+external_skeleton = NodePath("../WorldModel/bot01/Rig/Skeleton3D")
 
-[node name="ViewModel" type="Node3D" parent="Head" unique_id=201917190]
+[node name="Head" type="Node3D" parent="HeadBoneAttachment" unique_id=1720614561]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="ViewModel" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=201917190]
 unique_name_in_owner = true
 
-[node name="Camera" type="Camera3D" parent="Head" unique_id=329525479]
+[node name="Camera" type="Camera3D" parent="HeadBoneAttachment/Head" unique_id=329525479]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049000025, -0.099999994)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.071, -0.072)
 cull_mask = 623843
 fov = 90.0
 
-[node name="CameraAltSpringArm" type="SpringArm3D" parent="Head" unique_id=379057734]
+[node name="CameraAltSpringArm" type="SpringArm3D" parent="HeadBoneAttachment/Head" unique_id=379057734]
 transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0.049000025, -0.099999994)
 collision_mask = 259
 shape = SubResource("SphereShape3D_kaloc")
 spring_length = 1.25
 
-[node name="CameraAlt" type="Camera3D" parent="Head/CameraAltSpringArm" unique_id=695536951]
+[node name="CameraAlt" type="Camera3D" parent="HeadBoneAttachment/Head/CameraAltSpringArm" unique_id=695536951]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.99619484, 0.0871557, 0, -0.0871557, 0.99619484, 0, 0, 1.25)
 cull_mask = 623843
 fov = 90.0
 
-[node name="Interaction" type="RayCast3D" parent="Head" unique_id=777612429 node_paths=PackedStringArray("character")]
+[node name="Interaction" type="RayCast3D" parent="HeadBoneAttachment/Head" unique_id=777612429 node_paths=PackedStringArray("character")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
 target_position = Vector3(0, 0, -4)
 collision_mask = 7
 script = ExtResource("2_xipcx")
-character = NodePath("../..")
+character = NodePath("../../..")
 
-[node name="WeaponRight" type="Node3D" parent="Head" unique_id=980519729 node_paths=PackedStringArray("character", "head", "hitscan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.333, 0.09524894, -0.103434086, -0.23213488)
-script = ExtResource("2_ixyd0")
-character = NodePath("../..")
-head = NodePath("..")
-hitscan = NodePath("Hitscan")
-current_weapon = ExtResource("5_kaloc")
+[node name="WeaponWeildRight" type="BoneAttachment3D" parent="HeadBoneAttachment/Head" unique_id=1175079425]
+transform = Transform3D(-1, 8.4703295e-22, -8.742278e-08, 4.2351647e-22, 1, 0, 8.7422784e-08, 0, -1, 0, 0, 0)
+bone_name = "DEF-head"
+bone_idx = 4
+use_external_skeleton = true
+external_skeleton = NodePath("../../../WorldModel/bot01/Rig/Skeleton3D")
 
-[node name="Hitscan" type="RayCast3D" parent="Head/WeaponRight" unique_id=1084470189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.158616, 0.132279, 0.413584)
-target_position = Vector3(0, 0, -50)
-script = ExtResource("5_t0v7t")
+[node name="MuzzleExit" type="Marker3D" parent="HeadBoneAttachment/Head/WeaponWeildRight" unique_id=1198372750]
+transform = Transform3D(-1, 4.2351647e-22, 2.9111787e-08, 4.2351647e-22, 1, 0, -8.7422784e-08, 0, -0.333, -0.15330364, -0.08425584, 0.9035483)
 
-[node name="MuzzleExit" type="Marker3D" parent="Head/WeaponRight" unique_id=1198372750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0101254, 0.093233, -0.693415)
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Head/WeaponRight/MuzzleExit" unique_id=209048973]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="HeadBoneAttachment/Head/WeaponWeildRight/MuzzleExit" unique_id=209048973]
 cast_shadow = 0
 emitting = false
 amount = 32
@@ -219,15 +224,58 @@ trail_lifetime = 0.1
 process_material = SubResource("ParticleProcessMaterial_4nh0y")
 draw_pass_1 = SubResource("RibbonTrailMesh_6fb7k")
 
-[node name="WeaponLeft" type="Node3D" parent="Head" unique_id=432964786 node_paths=PackedStringArray("character", "head", "hitscan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.327, -0.647)
+[node name="AssaultRifle" parent="HeadBoneAttachment/Head/WeaponWeildRight" unique_id=1306946396 instance=ExtResource("4_4hqjc")]
+transform = Transform3D(-1.74569, 0.0001539061, -0.020354964, 0.00013613858, 1.7555203, 0.0014632478, 0.020326188, 0.0014677802, -1.7481915, -0.15952596, -0.08215449, 0.4738535)
+metadata/_edit_group_ = true
+
+[node name="weapon_biped_assault_rifle" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle" index="0" unique_id=1663158173]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="assault_rifle" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="0" unique_id=606484218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="AssaultRifle_LOD0" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="0" unique_id=796163149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="EjectionPort" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="1" unique_id=2013293610]
+visible = true
+
+[node name="Magazine" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="2" unique_id=877892568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0186341e-10, -0.06799292, -0.1673893)
+
+[node name="Slide" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="3" unique_id=1774390953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000121444864, 0.016626613, 0.09828082)
+
+[node name="HandleRightHand" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="1" unique_id=2146695694]
+transform = Transform3D(0.99926114, 0.038353413, -0.0024786578, -0.037072904, 0.9448738, -0.32532912, -0.0101354625, 0.32518065, 0.9455976, -0.0080601685, -0.050089978, -0.060925156)
+
+[node name="HandleLeftHand" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="2" unique_id=535655494]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.009323906, -0.028922891, 0.0712508)
+
+[node name="WeaponRight" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=980519729 node_paths=PackedStringArray("character", "head", "hitscan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.333, 0.09524894, -0.103434086, -0.23213488)
+visible = false
 script = ExtResource("2_ixyd0")
-character = NodePath("../..")
+character = NodePath("../../..")
+head = NodePath("..")
+hitscan = NodePath("Hitscan")
+current_weapon = ExtResource("5_kaloc")
+
+[node name="Hitscan" type="RayCast3D" parent="HeadBoneAttachment/Head/WeaponRight" unique_id=1084470189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.158616, 0.132279, 0.413584)
+target_position = Vector3(0, 0, -50)
+script = ExtResource("5_t0v7t")
+
+[node name="WeaponLeft" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=432964786 node_paths=PackedStringArray("character", "head", "hitscan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.327, -0.647)
+visible = false
+script = ExtResource("2_ixyd0")
+character = NodePath("../../..")
 head = NodePath("..")
 hitscan = NodePath("Hitscan")
 hand = 1
 
-[node name="Hitscan" type="RayCast3D" parent="Head/WeaponLeft" unique_id=1794345755]
+[node name="Hitscan" type="RayCast3D" parent="HeadBoneAttachment/Head/WeaponLeft" unique_id=1794345755]
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
@@ -235,21 +283,61 @@ script = ExtResource("5_t0v7t")
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
 
-[node name="bot01" parent="WorldModel" unique_id=1278520049 instance=ExtResource("6_ocwt8")]
-metadata/_edit_lock_ = true
+[node name="AnimationTree" type="AnimationTree" parent="WorldModel" unique_id=1778243572]
 
-[node name="Rig" parent="WorldModel/bot01" index="0"]
-metadata/_edit_lock_ = true
+[node name="bot01" parent="WorldModel" unique_id=1413853762 instance=ExtResource("6_ocwt8")]
 
-[node name="WorldModel" parent="WorldModel/bot01/Rig" index="0"]
-metadata/_edit_lock_ = true
+[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1040737700) index="0" unique_id=491916426]
+transform = Transform3D(-1.7425363, 0.16321555, 0.013338772, 0.13356562, 1.7127697, 0.034561038, -0.00038529115, 0.11648383, -1.7834821, -0.18618935, 1.052707, 0.045391485)
+max_iterations = 10
+angular_delta_limit = 3.141592653589793
+deterministic = true
+setting_count = 1
+settings/0/target_node = NodePath("../../../../../HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/HandleLeftHand")
+settings/0/root_bone_name = "DEF-upper_arm.L"
+settings/0/root_bone = 33
+settings/0/end_bone_name = "DEF-hand.L"
+settings/0/end_bone = 35
+settings/0/extend_end_bone = true
+settings/0/end_bone/direction = 2
+settings/0/end_bone/length = 0.05
+settings/0/joint_count = 3
+settings/0/joints/0/rotation_axis = 3
+settings/0/joints/0/limitation = null
+settings/0/joints/1/rotation_axis = 3
+settings/0/joints/1/limitation = null
+settings/0/joints/2/rotation_axis = 3
+settings/0/joints/2/limitation = null
 
-[node name="Skeleton3D" parent="WorldModel/bot01/Rig" index="1"]
-metadata/_edit_lock_ = true
+[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1040737700) index="1" unique_id=1915754606]
+transform = Transform3D(-1.6066666, -0.6485405, 0.013338772, -0.6875037, 1.5942065, 0.034561038, -0.015280128, 0.10811509, -1.7834821, -0.18618935, 1.052707, 0.045391485)
+max_iterations = 8
+angular_delta_limit = 3.141592653589793
+deterministic = true
+setting_count = 1
+settings/0/target_node = NodePath("../../../../../HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/HandleRightHand")
+settings/0/root_bone_name = "DEF-upper_arm.R"
+settings/0/root_bone = 36
+settings/0/end_bone_name = "DEF-hand.R"
+settings/0/end_bone = 38
+settings/0/extend_end_bone = true
+settings/0/end_bone/direction = 2
+settings/0/end_bone/length = 0.05
+settings/0/joint_count = 3
+settings/0/joints/0/rotation_axis = 3
+settings/0/joints/0/limitation = SubResource("JointLimitationCone3D_4hqjc")
+settings/0/joints/0/limitation/right_axis = 0
+settings/0/joints/0/limitation/rotation_offset = Quaternion(0.204, 0.907, -0.327, 0.169)
+settings/0/joints/1/rotation_axis = 3
+settings/0/joints/1/limitation = null
+settings/0/joints/2/rotation_axis = 3
+settings/0/joints/2/limitation = null
 
-[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" index="0"]
-instance_shader_parameters/world_noise_dynamic_object = true
-metadata/_edit_lock_ = true
+[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1040737700) index="2" unique_id=713016543]
+instance_shader_parameters/lod = 0.0
+
+[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=415868318]
+autoplay = &"run_forward_rocket_act"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=371073685]
 unique_name_in_owner = true
@@ -285,4 +373,6 @@ property_name = &"rotation"
 
 [node name="FeetAudioComponent" parent="." unique_id=779819442 instance=ExtResource("9_kwwdl")]
 
+[editable path="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle"]
+[editable path="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle"]
 [editable path="WorldModel/bot01"]
