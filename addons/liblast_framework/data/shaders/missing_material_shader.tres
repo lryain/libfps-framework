@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=12 format=3 uid="uid://i73iiydlmm75"]
+[gd_resource type="VisualShader" format=3 uid="uid://i73iiydlmm75"]
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_m3nag"]
 default_input_values = [0, 0.0, 1, 0.1]
@@ -37,94 +37,6 @@ function = 1
 default_input_values = [0, 0.0, 1, 1.0, 2, 1.0]
 
 [resource]
-code = "shader_type spatial;
-render_mode blend_add, depth_draw_never, cull_disabled, diffuse_lambert, specular_schlick_ggx, depth_test_disabled, unshaded, shadows_disabled, fog_disabled;
-
-
-
-
-void fragment() {
-// Input:2
-	float n_out2p0 = TIME;
-
-
-// FloatOp:11
-	float n_in11p1 = 3.00000;
-	float n_out11p0 = n_out2p0 * n_in11p1;
-
-
-// FloatFunc:3
-	float n_out3p0 = sin(n_out11p0);
-
-
-	float n_out4p0;
-// Remap:4
-	float n_in4p1 = -1.00000;
-	float n_in4p2 = 1.00000;
-	float n_in4p3 = 0.00000;
-	float n_in4p4 = 1.00000;
-	{
-		float __input_range = n_in4p2 - n_in4p1;
-		float __output_range = n_in4p4 - n_in4p3;
-		n_out4p0 = n_in4p3 + __output_range * ((n_out3p0 - n_in4p1) / __input_range);
-	}
-
-
-// Mix:5
-	vec3 n_in5p0 = vec3(1.00000, 0.00000, 1.00000);
-	vec3 n_in5p1 = vec3(0.00000, 1.00000, 0.00000);
-	vec3 n_out5p0 = mix(n_in5p0, n_in5p1, vec3(n_out4p0));
-
-
-	vec3 n_out6p0;
-// ColorFunc:6
-	{
-		vec3 c = n_out5p0;
-		vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
-		vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
-		vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
-		float d = q.x - min(q.w, q.y);
-		float e = 1.0e-10;
-		n_out6p0 = vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
-	}
-
-
-// VectorDecompose:8
-	float n_out8p0 = n_out6p0.x;
-	float n_out8p1 = n_out6p0.y;
-	float n_out8p2 = n_out6p0.z;
-
-
-// FloatOp:10
-	float n_in10p1 = 0.10000;
-	float n_out10p0 = pow(n_out8p1, n_in10p1);
-
-
-// FloatOp:12
-	float n_in12p1 = 2.00000;
-	float n_out12p0 = n_out8p2 * n_in12p1;
-
-
-// VectorCompose:9
-	vec3 n_out9p0 = vec3(n_out8p0, n_out10p0, n_out12p0);
-
-
-	vec3 n_out7p0;
-// ColorFunc:7
-	{
-		vec3 c = n_out9p0;
-		vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
-		vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
-		n_out7p0 = c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
-	}
-
-
-// Output:0
-	ALBEDO = n_out7p0;
-
-
-}
-"
 modes/blend = 1
 modes/depth_draw = 2
 modes/cull = 2

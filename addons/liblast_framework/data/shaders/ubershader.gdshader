@@ -276,21 +276,21 @@ void fragment() {
 
 	mediump vec2 base_uv = (uvs[texture_base_uv_channel] + texture_base_uv_offset) * texture_base_uv_scale;
 
-    if (height_mapping && lod < 2.0 ) { // Height Mapping Enabled
+    if (height_mapping && lod < 3.0 ) { // Height Mapping Enabled
 		vec3 view_dir = normalize(normalize(-VERTEX + EYE_OFFSET) * mat3(TANGENT * float(heightmap_flip.x), -BINORMAL * float(heightmap_flip.y), NORMAL));
-		if (deep_parallax) { // Height Deep Parallax Enabled
+		if (deep_parallax && lod < 2.0 ) { // Height Deep Parallax Enabled
 			float num_layers = mix(float(heightmap_max_layers), float(heightmap_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));
 			float layer_depth = 1.0 / num_layers;
 			vec2 p = view_dir.xy * height_scale * 0.01;
 			vec2 delta = p / num_layers;
 			vec2 ofs = base_uv;
 
-			float depth = 1.0 - sample_height_texture(ofs);
+			float depth = 1.0 - height_offset - sample_height_texture(ofs);
 
-			float current_depth = 0.0;
+			float current_depth = height_offset;
 			while (current_depth < depth) {
 				ofs -= delta;
-				depth = 1.0 - sample_height_texture(ofs);
+				depth = height_offset - sample_height_texture(ofs);
 
 				current_depth += layer_depth;
 			}

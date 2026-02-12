@@ -1,32 +1,30 @@
-[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" load_steps=7 format=3 uid="uid://8ghijqs0m5h1"]
+[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" format=3 uid="uid://dgnw22mk4w7m2"]
 
-[ext_resource type="Resource" uid="uid://diopxuft778ft" path="res://addons/liblast_framework/data/materials/physical_materials/metal_01.tres" id="1_w5jr6"]
-[ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_8ip5n"]
-[ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="3_34gpp"]
-[ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="4_jybeu"]
-[ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="5_g4iig"]
+[ext_resource type="Resource" uid="uid://dgnhmtncdjjxn" path="res://addons/liblast_framework/data/materials/physical_materials/metal_02.tres" id="1_toe8r"]
+[ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_y5ls7"]
+[ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="3_iw0st"]
+[ext_resource type="Texture2D" uid="uid://dlrnixo1atv6s" path="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_cxhy.png" id="4_toe8r"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8nrwi"]
-friction = 0.7
+friction = 0.2
 rough = true
 bounce = 0.1
 
 [resource]
 render_priority = 0
-shader = ExtResource("3_34gpp")
+shader = ExtResource("3_iw0st")
 shader_parameter/texture_base_uv_channel = 0
-shader_parameter/texture_base_uv_scale = Vector2(0.75, 0.5)
+shader_parameter/texture_base_uv_scale = Vector2(1, 1)
 shader_parameter/texture_base_uv_offset = Vector2(0, 0)
-shader_parameter/texture_base_rgba = ExtResource("5_g4iig")
-shader_parameter/texture_base_ormd = ExtResource("4_jybeu")
-shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_base_cxhy = ExtResource("4_toe8r")
+shader_parameter/albedo = Color(0.564682, 0.564682, 0.564682, 1)
 shader_parameter/alpha_blend = false
 shader_parameter/alpha_hash = false
 shader_parameter/alpha_clip = false
 shader_parameter/alpha_clip_threshold = 0.5
 shader_parameter/roughness_min = 0.0
-shader_parameter/roughness_max = 1.0
-shader_parameter/metallic_min = 0.0
+shader_parameter/roughness_max = 0.0850000040375
+shader_parameter/metallic_min = 1.0
 shader_parameter/metallic_max = 1.0
 shader_parameter/occlusion_min = 0.0
 shader_parameter/occlusion_max = 1.0
@@ -34,9 +32,8 @@ shader_parameter/emission_energy_max = 0.0
 shader_parameter/emission_energy_min = 0.0
 shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
-shader_parameter/normal_scale = 7.6e-07
+shader_parameter/normal_scale = 1.0
 shader_parameter/edge_effects = false
-shader_parameter/edge_effects_height_scale = 1.0
 shader_parameter/texture_edge_effects_uv_channel = 2
 shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 1.0
@@ -127,13 +124,23 @@ shader_parameter/debug_vertex_colors = false
 shader_parameter/debug_vertex_color_channel = -1
 shader_parameter/debug_uv = false
 shader_parameter/debug_uv_channel = 0
+shader_parameter/debug_normal_map = false
+shader_parameter/debug_normal_map_depth = false
+shader_parameter/debug_normal = false
+shader_parameter/debug_tangent = false
+shader_parameter/debug_binormal = false
 shader_parameter/debug_world_noise = false
 shader_parameter/debug_world_noise_channel = -1
+shader_parameter/debug_base_color = false
+shader_parameter/debug_metallic = false
+shader_parameter/debug_roughness = false
+shader_parameter/debug_ambient_occlusion = false
+shader_parameter/debug_curvature = false
 shader_parameter/debug_edge_mask = false
 shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false
 shader_parameter/debug_dust_mask = false
-script = ExtResource("2_8ip5n")
-physical_material = ExtResource("1_w5jr6")
+script = ExtResource("2_y5ls7")
+physical_material = ExtResource("1_toe8r")
 physics_material = SubResource("PhysicsMaterial_8nrwi")
 metadata/_custom_type_script = "uid://bqrnb1vde804v"

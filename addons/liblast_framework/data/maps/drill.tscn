@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cmcfmylbhas81"]
+
+[ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_jxvxa"]
+[ext_resource type="PackedScene" uid="uid://d0wu05qnk5yu4" path="res://addons/liblast_framework/data/maps/drill/drill.gltf" id="2_00cj4"]
+[ext_resource type="LightmapGIData" uid="uid://dqqu7br7mppw3" path="res://addons/liblast_framework/data/maps/drill/drill.lmbake" id="2_1ndew"]
+
+[node name="Map" unique_id=1359743981 instance=ExtResource("1_jxvxa")]
+
+[node name="PreviewCamera" parent="." index="0"]
+transform = Transform3D(-0.5000001, -2.5809564e-07, -0.8660254, 0, 1, -2.9802322e-07, 0.8660254, -1.4901163e-07, -0.5000001, -5.06452, 1.4976459, 1.3300858)
+
+[node name="Spawnpoint" parent="Spawnpoints" index="0"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 3.392324)
+
+[node name="LightmapGI" type="LightmapGI" parent="World" index="0" unique_id=2026952749]
+visible = false
+supersampling = true
+directional = true
+interior = true
+light_data = ExtResource("2_1ndew")
+
+[node name="drill" parent="World" index="1" unique_id=900429345 instance=ExtResource("2_00cj4")]
+
+[node name="LiftPlatform " parent="World/drill/world " parent_id_path=PackedInt32Array(900429345, 1843274038) index="0" unique_id=749110589]
+gi_mode = 2
+
+[node name="LiftPiston " parent="World/drill/world /LiftPlatform " index="0" unique_id=127957603]
+gi_mode = 2
+
+[node name="LiftPiston2 " parent="World/drill/world /LiftPlatform " index="1" unique_id=587207066]
+gi_mode = 2
+
+[node name="LiftPlatform2 " parent="World/drill/world " parent_id_path=PackedInt32Array(900429345, 1843274038) index="1" unique_id=1719620368]
+gi_mode = 2
+
+[node name="LiftPiston3 " parent="World/drill/world /LiftPlatform2 " index="0" unique_id=1140655213]
+gi_mode = 2
+
+[node name="LiftPiston4 " parent="World/drill/world /LiftPlatform2 " index="1" unique_id=1394386684]
+gi_mode = 2
+
+[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(900429345, 1104983444) index="0" unique_id=1342109278]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 64.0
+omni_shadow_mode = 0
+
+[node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(900429345, 642572015) index="0" unique_id=1283094325]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 64.0
+omni_shadow_mode = 0
+
+[editable path="World/drill"]

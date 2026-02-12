@@ -16,6 +16,8 @@ var material_lib_path = "res://addons/liblast_framework/data/materials/"
 var lib_metadata_file_name = ".material_lib"
 var lib_metadata_path = material_lib_path.path_join(lib_metadata_file_name)
 
+var _missing_materials: int = 0
+
 ## the material library
 static var material_lib : Dictionary
 
@@ -61,7 +63,12 @@ func _post_import(scene):
 	# Change all node names to "modified_[oldnodename]"
 	#iterate(scene)
 
+	_missing_materials = 0
 	iterate(scene)
+	if _missing_materials > 0:
+		push_error("SceneImportPostprocessor: %d ERRORS due to missing materials encountered while importing %s" % [_missing_materials, str(scene)])
+
+
 
 	return scene # Remember to return the imported scene
 
@@ -92,6 +99,7 @@ func iterate(node):
 		#print("Procesing %s" %[str(mesh_instance.name)])
 		var surface_count = mesh_instance.mesh.get_surface_count()
 		#print("Mesh has %d surfaces" % [surface_count])
+		var errors: int = 0
 		for i in range(surface_count):
 			var mat : Material = mesh_instance.mesh.surface_get_material(i)
 			var res_name = mat.resource_name
@@ -103,13 +111,15 @@ func iterate(node):
 				mesh_instance.mesh.surface_set_material(i, mat)
 				#print("Processed %s on %s" % [res_name, mesh_instance.name]);
 			else:
-				var rich_error = "[color=ff0000][b]ERROR[/b][/color] [color=ff00ff]while importing MeshInstance [b]%s[/b] in scene %s: [/color][color=00ff00]\"[/color][b][color=ffffff]%s[/color][/b][color=00ff00]\" material was [b]not found in the library!" % [node.name.strip_edges(), node.get_source_file(), res_name]
-				print_rich(rich_error)
-				var error = "Error while importing MeshInstance %s in scene %s - \"%s\" material was not found in the library!" % [node.name.strip_edges(), node.get_source_file(), res_name]
-				push_error(error)
+				var rich_error = "[color=ff0000][b]ERROR[/b][/color] [color=ff00ff]while importing MeshInstance [b]%s[/b] in scene %s: [/color][color=00ff00]\"[/color][b][color=ffffff]%s[/color][/b][color=00ff00]\" material was [b]not found in the library![color=#000000]" % [node.name.strip_edges(), node, res_name]
+				Log.log(rich_error, Log.Type.PASSTHROUGH)
+				#var error = "Error while importing MeshInstance %s in scene %s - \"%s\" material was not found in the library!" % [node.name.strip_edges(), node, res_name]
+				#push_error(error)
+				_missing_materials += 1
 
 				mat = MISSING_MATERIAL
 				mesh_instance.mesh.surface_set_material(i, mat)
+
 
 	for child in node.get_children():
 		iterate(child)
