@@ -92,7 +92,8 @@ func _on_fire_timer_timeout():
 	# Logic to fire the weapon
 	#barrel_position = current_model.get_node("Barrel").global_position
 	audio.play()
-	$MuzzleExit/GPUParticles3D.emitting = true
+	if get_node_or_null("$MuzzleExit/GPUParticles3D"):
+		$MuzzleExit/GPUParticles3D.emitting = true
 	var cube = MeshInstance3D.new()
 	var mesh = BoxMesh.new()
 	mesh.size = Vector3(0.1, 0.1, 0.1)
