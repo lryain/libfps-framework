@@ -43,10 +43,16 @@ func render_preview_image() -> void:
 		content_metadata.content_uuid = UUID.new()
 		content_metadata.description = "<metadata generated automatically>"
 		content_metadata.authors.append("Liblast Contributors")
+		content_metadata.license = "CC0"
 
 	Log.log("Map: rendering preview image", Log.Type.INFO)
 	var start_time = Time.get_ticks_msec()
 	var prev_image : Image
+	preview_camera.make_current()
+	await get_tree().process_frame
+
+	#while get_viewport().get_camera_3d() == preview_camera:
+
 	prev_image = await _get_preview_image()
 	prev_image.resize(1920, 1080, Image.INTERPOLATE_LANCZOS)
 	await get_tree().process_frame

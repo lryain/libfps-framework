@@ -19,6 +19,8 @@ var id : int # unique ID of every instance of the Entity class, consistent acros
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
 ## Concrete Entity classes must initialize their state in _init()
 var state: Entity.State
+var state_previous: Entity.State ## TODO implement state interpolation
+var state_previous_interpolation_factor: float = 0.0 ## 0.0 means we're on state, 1.0 means we're on state_previous. 0.5 is 50% interpolated
 
 ## at runtime the Entity's children are filtered and components are listed here.
 ## This way EntityComponents can interact with one another and the parent entity

@@ -95,6 +95,8 @@ func _ready():
 	$WorldModel/bot01/AnimationPlayer.play("aim_vertical_act")
 	$WorldModel/bot01/AnimationPlayer.seek(0.5) ## aim horizontally
 	$WorldModel/bot01/AnimationPlayer.pause()
+	aim.x = rotation.y
+
 	feet_audio.character = self
 	feet_audio._ready()
 

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://dtxb18jj42nct"]
+[gd_scene format=3 uid="uid://dtxb18jj42nct"]
 
 [ext_resource type="Script" uid="uid://cxrc6v5lbg36g" path="res://addons/liblast_framework/map/map_loader.gd" id="1_qt4a4"]
 
-[node name="MapLoader" type="Node"]
+[node name="MapLoader" type="Node" unique_id=942730041]
 script = ExtResource("1_qt4a4")
