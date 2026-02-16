@@ -136,6 +136,10 @@ func _physics_process(delta: float) -> void:
 		push_warning("Not paused and Game is processing but GamePeer says it's not ready!")
 		return
 
+	# don't process whe nthe game is paused - this includes what happens behind the loading screen, affects flicker suppression etc.
+	if get_tree().paused:
+		return
+
 	_process_tick(delta, server_tick, server_tick_msec)
 
 	return
