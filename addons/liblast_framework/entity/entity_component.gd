@@ -43,7 +43,8 @@ func _ready() -> void:
 ## in case we're not child of an entity and we're not gonna be called to _process_tick we need to self-drive this thing.
 ## This is a fallback that should not be used in release, it's only a stub to make development easier before we make all the entities we need
 func _physics_process(delta: float) -> void:
-	_process_tick(delta, Game.server_tick, Game.server_tick_msec)
+	if not get_tree().paused:
+		_process_tick(delta, Game.server_tick, Game.server_tick_msec)
 
 
 class State extends Entity.State:

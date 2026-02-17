@@ -110,7 +110,12 @@ func probe_ground_material() -> void:
 		var mat
 		mat = floor.get_material_override()
 		if not mat:
-			floor.get_active_material()
+			if floor.has_method(&"get_active_material"):
+				mat = floor.get_active_material()
+			elif floor["material"]:
+				mat = floor["material"]
+			else:
+				push_error("FeetAudio: Can't figure out what is the floor material!")
 		if mat is ExtendedMaterial:
 			var phys_mat = mat.physical_material
 			if is_instance_valid(phys_mat):

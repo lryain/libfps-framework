@@ -25,6 +25,7 @@ func _init():
 
 	client.add(flicker_suppression)
 
+
 	var focus = CVarDirectory.new(self, &"focus", "current domain of user attention", UUID.new(PackedByteArray([4,2])))\
 			.with([
 			CVar.new(&"current", 0, "where is user's attention currently?", Variant.Type.TYPE_INT),
@@ -63,6 +64,15 @@ func _init():
 			])
 
 	client.add(fidelity)
+
+	var accessibility = CVarDirectory.new(self, &"accessibility", "reducing friction and broadening audience", UUID.new(PackedByteArray([4,4])))\
+	.with(CVarDirectory.new(self, &"flashing", "reducing light flashing and flickering in the game")\
+		.with(CVar.new(&"min_smoothness", 0.0, "minimum allowed flashing smoothness", Variant.Type.TYPE_FLOAT))\
+		.with(CVar.new(&"min_time_factor", 50.0, "minimum allowed flashing speed", Variant.Type.TYPE_FLOAT))
+		.with(CVar.new(&"disabled", false, "flashing is completely disabled", Variant.Type.TYPE_BOOL))
+		)
+
+	client.add(accessibility)
 
 	var other = CVarDirectory.new(self, &"other", "other cvars", UUID.new(PackedByteArray([5])))
 	var runtime = CVarDirectory.new(self, &"runtime", "runtime cvars", UUID.new(PackedByteArray([6])))

@@ -75,15 +75,13 @@ func _init(cvar_path: String, uuid = null, placeholder_value = null):
 	self.cvar_path = cvar_path
 	if uuid is String:
 		self.uuid = UUID.from_string(uuid)
+		self.uuid_string = uuid
 	elif uuid is PackedByteArray:
 		self.uuid = UUID.new(uuid)
+		self.uuid_string = self.uuid.to_string()
 	elif uuid is UUID:
 		self.uuid = uuid
-
-	if uuid:
 		self.uuid_string = self.uuid.to_string()
-	else:
-		self.uuid_string = ""
 
 	cvar = CVars.resolve_cvar_ref(self)
 
