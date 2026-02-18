@@ -175,7 +175,7 @@ unique_name_in_owner = true
 [node name="Camera" type="Camera3D" parent="HeadBoneAttachment/Head" unique_id=329525479]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.071, -0.072)
-cull_mask = 623843
+cull_mask = 524287
 fov = 90.0
 
 [node name="CameraAltSpringArm" type="SpringArm3D" parent="HeadBoneAttachment/Head" unique_id=379057734]
@@ -187,7 +187,7 @@ spring_length = 1.25
 [node name="CameraAlt" type="Camera3D" parent="HeadBoneAttachment/Head/CameraAltSpringArm" unique_id=695536951]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.99619484, 0.0871557, 0, -0.0871557, 0.99619484, 0, 0, 1.25)
-cull_mask = 623843
+cull_mask = 524287
 fov = 90.0
 
 [node name="Interaction" type="RayCast3D" parent="HeadBoneAttachment/Head" unique_id=777612429 node_paths=PackedStringArray("character")]

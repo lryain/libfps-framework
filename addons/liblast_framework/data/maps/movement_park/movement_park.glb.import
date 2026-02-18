@@ -15,9 +15,11 @@ dest_files=["res://.godot/imported/movement_park.glb-16c2a43afd5a99891f20fb7f8bf
 
 nodes/root_type=""
 nodes/root_name=""
+nodes/root_script=null
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
@@ -32,10 +34,14 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path="res://addons/liblast_framework/import/scene_import_postprocess.gd"
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
 _subresources={
 "materials": {
 "placeholder": {
 "use_external/enabled": false,
+"use_external/fallback_path": "",
 "use_external/path": "uid://bkwn5o0qcwxr2"
 }
 },
@@ -46,6 +52,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_002": {
@@ -54,6 +61,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_003": {
@@ -62,6 +70,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_004": {
@@ -70,6 +79,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_005": {
@@ -78,6 +88,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_006": {
@@ -86,6 +97,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_007": {
@@ -94,6 +106,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_008": {
@@ -102,6 +115,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 },
 "movement_park_Plane_009": {
@@ -110,6 +124,7 @@ _subresources={
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 60.0,
 "save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
 "save_to_file/path": ""
 }
 },
