@@ -8,16 +8,16 @@ var light : Light3D
 @export var enabled: bool = true
 @export var playhead_offset: float = 0.0
 @export var time_factor: float = 50.0
-@export_range(0,10.0, 0.005, "prefer_slider") var smoothness: float = 2.0
+@export_range(0,20.0, 0.005, "prefer_slider", "or_greater") var smoothness: float = 2.0
 var playhead: float = 0.0
 
 var _on: bool = true
 var _light_energy_multiplier: float = 1.0
 var _initial_light_energy: float = -1.0 ## lower than 0 means it has not been set yet
 
-@onready var min_smoothness := CVarRef.new("client.accessibility.flashing.min_smoothness", "a5eb8f04-b9a75b38-f3b930a5-52929f24-6628", 10.0)
-@onready var min_time_factor := CVarRef.new("client.accessibility.flashing.min_time_factor", "86b5d8f0-91a75b38-f3b930a5-a9dc91b8-6628", 1.0)
-@onready var disabled := CVarRef.new("client.accessibility.flashing.disabled", "03eb4685-5ba45b38-f3b930a5-a7dc91b8-6628", true)
+@onready var min_smoothness := CVarRef.new("client.accessibility.flashing.min_smoothness", null, 10.0)
+@onready var min_time_factor := CVarRef.new("client.accessibility.flashing.min_time_factor", null, 1.0)
+@onready var disabled := CVarRef.new("client.accessibility.flashing.disabled", null, true)
 
 
 func _init_state(state):
