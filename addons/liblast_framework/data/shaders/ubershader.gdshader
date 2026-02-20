@@ -258,7 +258,11 @@ float sample_height_texture(vec2 uv) {
 
 // Remaps a normalized value to a new min-max range (and clips)
 float remap(float x, float min_, float max_) {
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	return (x * max_ - min_) + min_;
+#else
 	return fma(x, max_ - min_, min_);
+#endif
 }
 
 
