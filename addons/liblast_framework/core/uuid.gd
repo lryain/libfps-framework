@@ -14,7 +14,7 @@ const UUID_SIZE_BYTES = 18
 				return
 			uuid = value
 		else:
-			push_error("Cannot alter an existing UUID. Generate a new one or initialize passing an existing 128-bit value")
+			push_warning("Cannot alter an existing UUID. Generate a new one or initialize passing an existing 128-bit value")
 
 
 func _init(existing_uuid := PackedByteArray(), zero_out: bool = false):
