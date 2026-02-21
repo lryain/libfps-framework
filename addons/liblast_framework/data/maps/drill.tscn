@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_6pnox"]
 [ext_resource type="ArrayOccluder3D" uid="uid://bm6mcmq45nvyn" path="res://addons/liblast_framework/data/maps/drill/drill.occ" id="4_0t80q"]
 [ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="4_yro2v"]
+[ext_resource type="Script" uid="uid://b2a3i42j0s7c8" path="res://addons/liblast_framework/entity/geometry/mover_component.gd" id="6_265ro"]
+[ext_resource type="Script" uid="uid://bi4ttx45woemr" path="res://addons/liblast_framework/entity/generic_entity.gd" id="7_3krlf"]
+[ext_resource type="PackedScene" uid="uid://cxoqtl1hbscd0" path="res://addons/liblast_framework/entity/geometry/mover_component.tscn" id="7_tj7jm"]
 [ext_resource type="Script" uid="uid://bq552kbxb4f72" path="res://addons/liblast_framework/components/rotator_component.gd" id="12_5e0ie"]
 
 [sub_resource type="Gradient" id="Gradient_6pnox"]
@@ -60,11 +63,11 @@ glow_levels/2 = 12.0
 glow_levels/3 = 10.0
 glow_levels/4 = 6.0
 glow_normalized = true
-glow_intensity = 0.06
+glow_intensity = 1.06
 glow_mix = 0.239
 glow_blend_mode = 0
-glow_hdr_threshold = 2.0
-glow_hdr_luminance_cap = 64.0
+glow_hdr_threshold = 0.68
+glow_hdr_luminance_cap = 26.55
 glow_map_strength = 0.14
 glow_map = SubResource("NoiseTexture2D_xh046")
 volumetric_fog_density = 0.005
@@ -73,13 +76,16 @@ adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_3krlf"]
+size = Vector3(3.9951794, 2.7351074, 1.8283683)
+
 [node name="Map" unique_id=1359743981 instance=ExtResource("1_jxvxa")]
 
 [node name="PreviewCamera" parent="." index="0" unique_id=1617373997]
-transform = Transform3D(0.7204058, -2.066948e-07, -0.69355285, 0, 1, -2.9802317e-07, 0.69355285, 2.1469761e-07, 0.7204058, 6.7164135, -9.73643, 9.221792)
+transform = Transform3D(0.26658675, 0.75240856, 0.60233957, 0, 0.6249562, -0.78065985, -0.963811, 0.20811357, 0.16660503, -22.249245, -38.763428, 7.732275)
 
 [node name="Spawnpoint" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="0" unique_id=1469897817]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 22.268017, -8.262778, 0.11993599)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 22.268017, -6.9852467, 0.11993599)
 label = "ZBG"
 
 [node name="Spawnpoint2" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="1" unique_id=1085767004 instance=ExtResource("2_6pnox")]
@@ -207,7 +213,10 @@ size = Vector3(22.874756, 6.981407, 11.167334)
 box_projection = true
 enable_shadows = true
 
-[node name="LightmapGI" type="LightmapGI" parent="World" parent_id_path=PackedInt32Array(1774709798) index="0" unique_id=2026952749]
+[node name="World" parent="." index="3" unique_id=1774709798]
+metadata/_edit_lock_ = true
+
+[node name="LightmapGI" type="LightmapGI" parent="World" index="0" unique_id=2026952749]
 layers = 1048575
 quality = 2
 supersampling = true
@@ -216,11 +225,11 @@ denoiser_strength = 0.3
 denoiser_range = 15
 light_data = ExtResource("2_1ndew")
 
-[node name="OccluderInstance3D" type="OccluderInstance3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="1" unique_id=1126037066]
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="World" index="1" unique_id=1126037066]
 occluder = ExtResource("4_0t80q")
 bake_mask = 4293918724
 
-[node name="DomeLight" type="OmniLight3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="2" unique_id=571603788]
+[node name="DomeLight" type="OmniLight3D" parent="World" index="2" unique_id=571603788]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -31.998444, 51.63782, 0.00027278066)
 light_color = Color(1, 0.39351416, 0.22421479, 1)
 light_energy = 10000.0
@@ -230,16 +239,10 @@ shadow_enabled = true
 shadow_blur = 4.0
 omni_range = 128.0
 omni_attenuation = 2.0
-omni_shadow_mode = 0
 
-[node name="FlickerComponent" type="Node" parent="World/DomeLight" index="0" unique_id=830618412]
-script = ExtResource("4_yro2v")
-playhead_offset = 50000.0
-time_factor = 200.0
-smoothness = 20.0
-metadata/_custom_type_script = "uid://c8k1auuntvbgd"
+[node name="FlickerComponent" type="Node3D" parent="World/DomeLight" index="0" unique_id=993032687]
 
-[node name="ChasmLight" type="OmniLight3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="3" unique_id=802556481]
+[node name="ChasmLight" type="OmniLight3D" parent="World" index="3" unique_id=802556481]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -31.998444, -56.250626, 0.00027278066)
 light_color = Color(0.1931712, 1, 0.28829104, 1)
 light_energy = 2500.0
@@ -248,22 +251,37 @@ light_bake_mode = 1
 shadow_enabled = true
 omni_range = 128.0
 omni_attenuation = 2.0
-omni_shadow_mode = 0
 
-[node name="FlickerComponent" type="Node" parent="World/ChasmLight" index="0" unique_id=2119422328]
-script = ExtResource("4_yro2v")
-playhead_offset = 3000.0
-time_factor = 500.0
-smoothness = 10.0
-metadata/_custom_type_script = "uid://c8k1auuntvbgd"
+[node name="FlickerComponent" type="Node3D" parent="World/ChasmLight" index="0" unique_id=699935707]
 
-[node name="drill" parent="World" parent_id_path=PackedInt32Array(1774709798) index="4" unique_id=1416793334 instance=ExtResource("2_00cj4")]
+[node name="drill" parent="World" index="4" unique_id=1416793334 instance=ExtResource("2_00cj4")]
 metadata/_edit_lock_ = true
 
 [node name="world " parent="World/drill" index="0" unique_id=757608007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.264536, -10.260002, -9.5239315)
 layers = 5
-metadata/_edit_lock_ = true
+
+[node name="LiftPlatform " parent="World/drill/world " index="0" unique_id=2114394207]
+script = ExtResource("6_265ro")
+
+[node name="MoverComponent" parent="World/drill/world /LiftPlatform " index="0" unique_id=1799929835 instance=ExtResource("7_tj7jm")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 8.4806, 2.527666, 4.431283)
+target_offset = Vector3(0, 3, 0)
+
+[node name="TriggerCollisionShape" parent="World/drill/world /LiftPlatform /MoverComponent/TriggerZone" parent_id_path=PackedInt32Array(1799929835, 1030615175) index="0" unique_id=921853001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0834651, 0.056010246, 0.038208008)
+shape = SubResource("BoxShape3D_3krlf")
+
+[node name="LiftPlatform2 " parent="World/drill/world " index="1" unique_id=821319785]
+script = ExtResource("7_3krlf")
+
+[node name="MoverComponent2" parent="World/drill/world /LiftPlatform2 " index="0" unique_id=718553593 instance=ExtResource("7_tj7jm")]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 8.4806, 2.7177992, 4.4931974)
+target_offset = Vector3(0, 3, 0)
+
+[node name="TriggerCollisionShape" parent="World/drill/world /LiftPlatform2 /MoverComponent2/TriggerZone" parent_id_path=PackedInt32Array(718553593, 1030615175) index="0" unique_id=921853001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0834651, 0.056010246, 0.038208008)
+shape = SubResource("BoxShape3D_3krlf")
 
 [node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(1416793334, 540112109) index="0" unique_id=1725301051]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
@@ -271,16 +289,14 @@ light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 64.0
-omni_shadow_mode = 0
 
 [node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(1416793334, 797966580) index="0" unique_id=1138968662]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
 light_size = 1.0
 shadow_enabled = true
 omni_range = 64.0
-omni_shadow_mode = 0
 
-[node name="Flicker" type="Node3D" parent="World/drill/LightFixtureTube01_001 /Point_001" index="0" unique_id=1705955064]
+[node name="Flicker" type="Node3D" parent="World/drill/LightFixtureTube01_001 /Point_001" index="0" unique_id=1448306389]
 script = ExtResource("4_yro2v")
 smoothness = 8.0
 
@@ -347,21 +363,19 @@ directional_shadow_mode = 1
 directional_shadow_split_1 = 0.15
 directional_shadow_blend_splits = true
 
-[node name="Flicker" type="Node3D" parent="World/drill/Sun" index="0" unique_id=581305866]
-script = ExtResource("4_yro2v")
-enabled = false
-
 [node name="Crank " parent="World/drill" index="73" unique_id=317534638]
 transform = Transform3D(0.93272305, 0, -0.36059383, 0, 1, 0, 0.36059383, 0, 0.93272305, -32, -35.13982, 0)
 gi_mode = 2
 instance_shader_parameters/world_noise_dynamic_object = true
+script = ExtResource("7_3krlf")
 
-[node name="RotatorComponent" type="Node3D" parent="World/drill/Crank " index="0" unique_id=1451698394 node_paths=PackedStringArray("node")]
+[node name="RotatorComponent" type="Node3D" parent="World/drill/Crank " index="0" unique_id=1451698394 node_paths=PackedStringArray("host_entity")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 script = ExtResource("12_5e0ie")
-node = NodePath("..")
-speed = 2.0
+enabled = false
+speed = 1.0
 axis = Vector3(0, 1, 0)
+host_entity = NodePath("..")
 
 [node name="Crank2 " parent="World/drill/Crank " index="1" unique_id=2082240829]
 instance_shader_parameters/world_noise_dynamic_object = true
@@ -386,3 +400,5 @@ instance_shader_parameters/world_noise_dynamic_object = true
 layers = 16
 
 [editable path="World/drill"]
+[editable path="World/drill/world /LiftPlatform /MoverComponent"]
+[editable path="World/drill/world /LiftPlatform2 /MoverComponent2"]
