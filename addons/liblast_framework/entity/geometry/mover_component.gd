@@ -99,8 +99,8 @@ func update_debug_indicator_text():
 
 func _ready() -> void:
 	super()
-	start_position = get(&"position")
-	target_position = get(&"position") + (get(&"global_transform").basis * target_offset) # local space offset
+	start_position = host_entity.get(&"position")
+	target_position = host_entity.get(&"position") + (host_entity.get(&"global_transform").basis * target_offset) # local space offset
 
 	while get_node_or_null("$AudioLoop") == null:
 		await get_tree().process_frame

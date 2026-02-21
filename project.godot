@@ -35,7 +35,7 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 [editor]
 
-run/main_run_args="--max-fps 30 --play drill --cvar debug.fast_load true --cvar debug.override.spawnpoint \"DJA\""
+run/main_run_args="--max-fps 30 --play drill --cvar debug.fast_load true --cvar debug.override.spawnpoint \"ZBG\""
 
 [editor_plugins]
 
