@@ -1,8 +1,6 @@
 class_name FlickerComponent
 extends EntityComponent
 
-var light : Light3D
-
 #@export var noise : FastNoiseLite
 
 @export var enabled: bool = true
@@ -24,36 +22,36 @@ func _init_state(state):
 	state = Entity.State.new(self)
 	state.add_attribute("ebd", &"enabled", Entity.Attribute.Type.BOOL)
 	state.add_attribute("phd", &"playhead", Entity.Attribute.Type.FLOAT)
-	find_parent_light()
-	if not is_instance_valid(light):
-		push_error("FlickerComponent couldn't find suitable Light3D to control!")
-	else:
-		Log.log("FlickerComponent is controlling %s" % light.name, Log.Type.SUCCESS)
+	#find_parent_light()
+	#if not is_instance_valid(light):
+		#push_error("FlickerComponent couldn't find suitable Light3D to control!")
+	#else:
+		#Log.log("FlickerComponent is controlling %s" % light.name, Log.Type.SUCCESS)
 
 
-func find_parent_light() -> void:
-	if is_instance_valid(host_entity):
-		light = host_entity as Light3D
-	if not is_instance_valid(light):
-		light = get_parent() as Light3D
-	if not is_instance_valid(light):
-		for i in get_parent().get_children(true):
-				if i is Light3D:
-					light = i
+#func find_parent_light() -> void:
+	#if is_instance_valid(host_entity):
+		#light = host_entity as Light3D
+	#if not is_instance_valid(light):
+		#light = get_parent() as Light3D
+	#if not is_instance_valid(light):
+		#for i in get_parent().get_children(true):
+				#if i is Light3D:
+					#light = i
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
 	if not enabled or disabled.value == true:
 		return
 
-	if not is_instance_valid(light):
-		find_parent_light()
+	if not is_instance_valid(host_entity as Light3D):
+		find_host_entity()
 	# skip processing if there's no light to control
-	if not is_instance_valid(light):
+	if not is_instance_valid(host_entity):
 		return
 
 	if _initial_light_energy < 0.0:
-		_initial_light_energy = light.light_energy
+		_initial_light_energy = host_entity.light_energy
 
 	playhead = float(tick_msec) / max(time_factor, min_time_factor.value) + playhead_offset
 
@@ -68,9 +66,9 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 
 	if is_zero_approx(max(smoothness, min_smoothness.value)):
 		#Log.log("%s FlickerComponent process_tick called" % self.name)
-		if light.visible != _on:
-			light.visible = _on
-		light.light_energy = _initial_light_energy
+		if host_entity.visible != _on:
+			host_entity.visible = _on
+		host_entity.light_energy = _initial_light_energy
 	else:
-		light.visible = true
-		light.light_energy = _initial_light_energy * _light_energy_multiplier
+		host_entity.visible = true
+		host_entity.light_energy = _initial_light_energy * _light_energy_multiplier

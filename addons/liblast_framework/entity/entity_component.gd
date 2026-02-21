@@ -11,33 +11,37 @@ extends Entity
 ## Components should work reasonably with any kind of entity you can think of, unless it makes really no sense and in such case
 ## the Framework should make it clear and easy to avoid, or rethink what the instance is meant to represent...
 
-var host_entity
+@export var host_entity: Node3D
 
 func _init() -> void:
 	pass
 
 
-func _ready() -> void:
+func find_host_entity() -> void:
 	host_entity = get_parent() as Entity
-	if not host_entity:
-		Log.log("EntityComponent %s is not child of an entity! Direct parent is %s (%s). Falling back to self-driven process" % [name, get_parent(), get_parent().name], Log.Type.PANIC)
-		set_physics_process(true)
+	if is_instance_valid(host_entity):
+		set_physics_process(false) ## Game will trigger us
 		return
-	else:
-		host_entity = get_parent()
-		if host_entity:
-			set_physics_process(false)
 
-		else:
-			push_error("EntityComponent %s is has no parent! Component will not process!" % [name, get_parent(), get_parent().name])
-			return
+	Log.log("EntityComponent %s is not child of an entity! Direct parent is %s (%s). Falling back to self-driven process" % [name, get_parent(), get_parent().name], Log.Type.PANIC)
+	set_physics_process(true)
+
+	host_entity = get_parent() as Node3D
+	if not is_instance_valid(host_entity):
+		if is_instance_valid(get_parent()):
+			for i in get_parent().get_children(true):
+				if i is Node3D:
+					host_entity = i
 
 
-	id = await host_entity.enlist_component(self)
-	state = EntityComponent.State.new(self)
-	_init_state(state)
-	var success = _verify_state(state)
-	assert(success)
+func _ready() -> void:
+	find_host_entity()
+	if host_entity is Entity:
+		id = await host_entity.enlist_component(self)
+		state = EntityComponent.State.new(self)
+		_init_state(state)
+		var success = _verify_state(state)
+		assert(success)
 
 
 ## in case we're not child of an entity and we're not gonna be called to _process_tick we need to self-drive this thing.

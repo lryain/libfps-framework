@@ -1,5 +1,5 @@
-class_name Mover
-extends Entity
+class_name MoverComponent
+extends EntityComponent
 
 @onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
 
@@ -10,8 +10,9 @@ var move_progress : float = 0.0:
 		if not is_node_ready():
 			await ready
 		update_debug_indicator_text()
-		debug_indicator.dot_color.b = clamp(move_progress, 0, 1)
-		set(&"position", lerp(start_position, target_position, _applied_speed(move_progress)))
+		if debug_indicator:
+			debug_indicator.dot_color.b = clamp(move_progress, 0, 1)
+		host_entity.set(&"position", lerp(start_position, target_position, _applied_speed(move_progress)))
 
 var move_progress_previous : float
 
@@ -85,18 +86,24 @@ var audio_loop_tween : Tween
 
 func _init_state(state : Entity.State) -> void:
 	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
-	#Entity.Property.new("rot", &"rotation", Variant.Type.TYPE_QUATERNION),
 	state.add_attribute("dir", &"direction", Entity.Attribute.Type.INTEGER)
 	state.add_attribute("mps", &"move_progress", Entity.Attribute.Type.FLOAT)
 
 
 func update_debug_indicator_text():
-	debug_indicator.label_text = "Mover direction: %d, progress: %1.2f" % [direction, move_progress]
+	if is_instance_valid(debug_indicator):
+		debug_indicator.label_text = "Mover direction: %d, progress: %1.2f" % [direction, move_progress]
+	else:
+		push_warning("Mover tried to update DebugIndicator that was not there")
 
 
 func _ready() -> void:
+	super()
 	start_position = get(&"position")
 	target_position = get(&"position") + (get(&"global_transform").basis * target_offset) # local space offset
+
+	while get_node_or_null("$AudioLoop") == null:
+		await get_tree().process_frame
 
 	$AudioLoop.stream = audio_loop_stream
 	$AudioLoop.play(randf_range(0, audio_loop_stream.get_length()))
@@ -163,6 +170,8 @@ func _process_tick(delta: float, tick: int, tick_msec: int) -> void:
 			direction = -1
 
 	move_progress = clampf(move_progress, 0, 1)
+	if get_node_or_null("&AudioLoop") == null:
+		return
 	if not $AudioLoop.stream_paused:
 		#print("Mover progress: %0.2f \tspeed: \t%0.2f" % [move_progress, speed])
 		$AudioLoop.pitch_scale = clamp(0.01, 2, _speed(move_progress)) * audio_loop_pitch

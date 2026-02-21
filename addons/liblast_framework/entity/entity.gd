@@ -1,7 +1,7 @@
 ## Entity is an object that exists in the game world and posesses a variable state comprised of properties called attributes
 
 @abstract class_name Entity
-extends Node
+extends Node3D
 
 ## Entity Multiplayer Role
 #enum Role {
@@ -60,7 +60,7 @@ func enlist_component(component : EntityComponent) -> int:
 	_next_component_id += 1
 	_components_by_id[id] = component
 	component.id = id
-	component.host_entity = self
+	component.host_entity = self as Node3D
 	Log.log("Entity %d: Enlisted Component #%d\t name\t \"%s\" type \t%s" % [self.id, id, component.name, component.get_class()], Log.Type.INFO)
 	#enlist_lock.post(1)
 	return id
