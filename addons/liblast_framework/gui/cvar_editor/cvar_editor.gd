@@ -225,7 +225,7 @@ func _on_new_c_var_button_pressed() -> void:
 func _on_add_c_var_button_pressed() -> void:
 	var new_cvar = CVar.new(%CVarName.text as StringName, str_to_var(%CVarValue.text),\
 			%CVarDescription.text, %CVarType.get_selected_id() as Variant.Type,\
-			UUID.new(), UUID.new(PackedByteArray(), true))
+			UUID.new())
 
 	var parent_dir : CVarDirectory = added_cvar_parent.get_metadata(0)
 

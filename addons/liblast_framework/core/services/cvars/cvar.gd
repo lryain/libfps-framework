@@ -55,8 +55,7 @@ var cvar_path: String:
 		description = value
 		got_dirty.emit()
 
-@export var owner_uuid: UUID ## Unique identifier of the owner of this CVar
-@export var owner_name: String ## Name
+@export var owner = null ## Backtrace ID of the owner. If set, only the owner will be allowed to change the CVar
 @export var creation_time: int
 @export var modification_time: int ## tracks the value changes only
 
@@ -80,7 +79,7 @@ func set_uuid(new_uuid) -> CVar:
 
 func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 		description: String = "", custom_type: Variant.Type = Variant.Type.TYPE_NIL,\
-		uuid := UUID.new([]), owner_uuid := UUID.new([], true), owner_name: String = "",) -> void:
+		uuid := UUID.new([])) -> void:
 	self.cvar_name = cvar_name
 	self.uuid = uuid
 
@@ -94,12 +93,33 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 
 	if not description.is_empty():
 		self.description = description
-	self.owner_uuid = owner_uuid
-	self.owner_name = owner_name
 	creation_time = Time.get_unix_time_from_system() as int
 
 
+## attempts to set the owner of the CVar. The first script to call this will become the owner,
+## and hold sole write write to the CVar. WARNING: this is NOT a securtity feature, it's a safety net.
+## This is implemented using Engine.capture_script_backtraces() - this feature must be enabled to work in release builds
+func set_owner() -> bool:
+	if owner != null:
+		push_error("CVar %s, set_owner called by %s, but owner is already set!" % [cvar_path, str(Engine.capture_script_backtraces().front().get_frame_file(0))])
+		return false
+	owner = Engine.capture_script_backtraces().front().get_frame_file(0)
+	if owner:
+		return true
+		Log.log("CVar %s is now owned by %s" % [cvar_path, str(owner)], Log.Type.SUCCESS)
+	else:
+		Log.log("CVar %s: : failed setting %s as owner" % [cvar_path , str(Engine.capture_script_backtraces().front().get_frame_file(0))], Log.Type.PANIC)
+		return false
+
+
 func set_value(_value):
+	if owner != null:
+		if Engine.capture_script_backtraces().front().get_frame_file(0) == owner:
+			Log.log("CVar %s, set_value called by %s, which is the owner" % [str(cvar_path), str(Engine.capture_script_backtraces().front().get_frame_file(0)), owner], Log.Type.SUCCESS)
+		else:
+			push_error("CVar %s, set_value called by %s, but owner is %s!" % [str(cvar_path), str(Engine.capture_script_backtraces().front().get_frame_file(0)), owner])
+			return false
+
 	if _value is String and value_type != Variant.Type.TYPE_STRING:
 		value = str_to_var(_value)
 	else:
@@ -190,10 +210,8 @@ func to_dict() -> Dictionary:
 	dict["value_max"] = value_max
 	dict["value_step"] = value_step
 	dict["description"] = description
-	if is_instance_valid(owner_uuid):
-		dict["owner_uuid"] = str(owner_uuid)
-	if owner_name:
-		dict["owner_name"] = owner_name
+	if owner != null:
+		dict["owner"] = str(owner)
 	dict["creation_time"] = creation_time
 	dict["modification_time"] = modification_time
 	return dict
@@ -233,9 +251,8 @@ static func _deserialize_version_0(parent_tree: CVarTree, dict: Dictionary) -> C
 	cvar.value_min = dict.value_min
 	cvar.value_max = dict.value_max
 	cvar.value_step = dict.value_step
-	cvar.owner_uuid = UUID.from_string(dict.owner_uuid)
-	if dict.keys().has("owner_name"):
-		cvar.owner_name = dict.owner_name
+	if dict.keys().has("owner"):
+		cvar.owner
 	cvar.creation_time = dict.creation_time
 	cvar.modification_time = dict.modification_time
 

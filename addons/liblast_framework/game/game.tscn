@@ -1,12 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://4gntnn53whe5"]
+[gd_scene format=3 uid="uid://4gntnn53whe5"]
 
 [ext_resource type="Script" uid="uid://bglarkibom1bu" path="res://addons/liblast_framework/game/game.gd" id="1_vlxbu"]
 [ext_resource type="PackedScene" uid="uid://dtxb18jj42nct" path="res://addons/liblast_framework/map/map_loader.tscn" id="2_vmniv"]
+[ext_resource type="PackedScene" uid="uid://c06v6cimfhuha" path="res://addons/liblast_framework/gui/crosshair/crosshair.tscn" id="3_wil2s"]
 
 [sub_resource type="SystemFont" id="SystemFont_vmniv"]
 font_names = PackedStringArray("Monospace")
 
-[node name="Game" type="Node3D" node_paths=PackedStringArray("characters_root", "character_spawner", "map_loader")]
+[node name="Game" type="Node3D" unique_id=146764486 node_paths=PackedStringArray("characters_root", "character_spawner", "map_loader")]
 process_mode = 3
 script = ExtResource("1_vlxbu")
 characters_root = NodePath("Characters")
@@ -14,14 +15,14 @@ character_spawner = NodePath("CharacterSpawner")
 map_loader = NodePath("MapLoader")
 metadata/_edit_lock_ = true
 
-[node name="Characters" type="Node3D" parent="."]
+[node name="Characters" type="Node3D" parent="." unique_id=1638621116]
 metadata/_edit_lock_ = true
 
-[node name="CharacterSpawner" type="MultiplayerSpawner" parent="."]
+[node name="CharacterSpawner" type="MultiplayerSpawner" parent="." unique_id=1566633760]
 _spawnable_scenes = PackedStringArray("uid://6a8agta4he3o")
 spawn_path = NodePath("../Characters")
 
-[node name="Debug" type="RichTextLabel" parent="."]
+[node name="Debug" type="RichTextLabel" parent="." unique_id=701589991]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -37,4 +38,14 @@ theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "game state debug"
 
-[node name="MapLoader" parent="." instance=ExtResource("2_vmniv")]
+[node name="MapLoader" parent="." unique_id=336726949 instance=ExtResource("2_vmniv")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1813873637]
+unique_name_in_owner = true
+
+[node name="Crosshair" parent="HUD" unique_id=1930862598 instance=ExtResource("3_wil2s")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5

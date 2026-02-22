@@ -26,20 +26,6 @@ func _init():
 	client.add(flicker_suppression)
 
 
-	var focus = CVarDirectory.new(self, &"focus", "current domain of user attention", UUID.new(PackedByteArray([4,2])))\
-			.with([
-			CVar.new(&"current", 0, "where is user's attention currently?", Variant.Type.TYPE_INT),
-			CVar.new(&"previous", 0, "where did user's current attention come from?", Variant.Type.TYPE_INT),
-			CVar.new(&"user_active", true, "is the user paying attention?", Variant.Type.TYPE_BOOL),
-			CVar.new(&"window_focused", true, "is the game window currently focused?", Variant.Type.TYPE_BOOL),
-			CVar.new(&"window_visible", true, "is the game window currently visible on screen?", Variant.Type.TYPE_BOOL),
-			CVar.new(&"last_activity", 0.0, "time since the last input from the user was registered (seconds)?", Variant.Type.TYPE_FLOAT),
-			CVar.new(&"inactivity_timeout", 5.0, "what is the time since last input after which the user is declared inactive? (seconds)?", Variant.Type.TYPE_FLOAT),
-			#CVar.new(&"options", [&'menu', &'game', &'chat', &'away'], "can the user freely change focus?", Variant.Type.TYPE_BOOL),
-			])
-
-	client.add(focus)
-
 	var fidelity = CVarDirectory.new(self, &"fidelity", "Audiovisual wuality and performance preferences", UUID.new(PackedByteArray([4,3]))).with([
 		CVarDirectory.new(self, &"render", "3D visuals").with([
 			CVarDirectory.new(self, &"shadows", "shadow rendering").with([
@@ -89,6 +75,20 @@ func _init():
 	])
 
 	runtime.add(game)
+
+	var focus = CVarDirectory.new(self, &"focus", "current domain of user attention", UUID.new(PackedByteArray([6,2])))\
+			.with([
+			CVar.new(&"current", 0, "where is user's attention currently?", Variant.Type.TYPE_INT),
+			CVar.new(&"previous", 0, "where did user's current attention come from?", Variant.Type.TYPE_INT),
+			CVar.new(&"user_active", true, "is the user paying attention?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"window_focused", true, "is the game window currently focused?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"window_visible", true, "is the game window currently visible on screen?", Variant.Type.TYPE_BOOL),
+			CVar.new(&"last_activity", 0.0, "time since the last input from the user was registered (seconds)?", Variant.Type.TYPE_FLOAT),
+			CVar.new(&"inactivity_timeout", 5.0, "what is the time since last input after which the user is declared inactive? (seconds)?", Variant.Type.TYPE_FLOAT),
+			#CVar.new(&"options", [&'menu', &'game', &'chat', &'away'], "can the user freely change focus?", Variant.Type.TYPE_BOOL),
+			])
+
+	runtime.add(focus)
 
 	var debug = CVarDirectory.new(self, &"debug", "debug cvars",UUID.new(PackedByteArray([7])))
 

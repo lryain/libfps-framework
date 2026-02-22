@@ -28,6 +28,8 @@ const RECORD_GAME_STATE_HISTORY = false
 #var map_path: String = ""
 var map: Map
 
+@onready var current_focus := CVarRef.new("runtime.focus.current", null, Focus.Target.MENU)
+
 var game_peer : GamePeer
 var game_config : GameConfig
 var game_state : GameState
@@ -62,6 +64,11 @@ var debug: bool = true:
 	set(value):
 		debug = value
 		$Debug.visible = value
+
+
+func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if new_focus_target == Focus.Target.GAME else Input.MouseMode.MOUSE_MODE_VISIBLE
+	%HUD.visible = new_focus_target == Focus.Target.GAME
 
 
 static func enlist_entity(entity : Entity) -> int:
@@ -156,6 +163,7 @@ func _physics_process(delta: float) -> void:
 
 func _ready():
 	tree_exiting.connect(_exiting_tree)
+	current_focus.setter = _on_current_focus_changed
 
 	debug_cvr = CVarRef.new("debug.game_state", null, false)
 	debug_cvr.link_property(self, &"debug")
@@ -283,6 +291,7 @@ func load_and_spawn_map():
 	game_state.ready_to_spawn_characters = true
 	game_state.is_ready_to_spawn_characters.emit()
 	game_ready.emit()
+	Focus.change(Focus.Target.GAME)
 	#CVars.get_cvar_from_path("user.focus.current").value = UserFocus.GAME
 	#var character = await spawn_character()
 	#Log.log("Game: spawned player character: %s" % str(character), Log.Type.INFO)

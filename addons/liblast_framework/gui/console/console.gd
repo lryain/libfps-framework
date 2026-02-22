@@ -61,11 +61,25 @@ func _ready() -> void:
 	super()
 
 
-func _input(event: InputEvent) -> void:
-	#FIXME this does not work in a global context if the parent is a window
-	if Input.is_action_just_pressed(&"console_toggle"):
-		console_toggle_visibility()
+func toggle_console():
+	if CVars.get_cvar_from_path("runtime.focus.current").value == Focus.Target.CONSOLE:
+		Focus.change_back()
 		get_viewport().set_input_as_handled()
+	else:
+		Focus.change(Focus.Target.CONSOLE)
+		get_viewport().set_input_as_handled()
+	update_console_visibility()
+
+
+func update_console_visibility():
+	visibility_parent.visible = CVars.get_cvar_from_path("runtime.focus.current").value == Focus.Target.CONSOLE
+
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed(&"console_toggle"):
+		toggle_console()
+
+
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -105,13 +119,9 @@ func _on_console_output_draw() -> void:
 	%Background.material.set("shader_parameter/scroll",\
 			%ConsoleOutput.get_v_scroll_bar().value / (-35000.0 + 1.0))
 
-
-func console_toggle_visibility() -> void:
-	visibility_parent.visible = ! visibility_parent.visible
-
-
-func console_set_visibility(visible: bool) -> void:
-	visibility_parent.visible = visible
+#
+#func console_set_visibility(visible: bool) -> void:
+	#visibility_parent.visible = visible
 
 
 func command_clear():
@@ -152,11 +162,18 @@ func command_cd(path: String = "") -> bool:
 
 func command_console(visible: Variant = null) -> bool:
 	if visible == null:
-		console_toggle_visibility()
+		toggle_console()
 		return true
 	elif str_to_var(visible) is bool:
-		console_set_visibility(str_to_var(visible))
-		return true
+		if visible == true:
+			Focus.change(Focus.Target.CONSOLE)
+			return true
+		elif CVars.get_cvar_from_path("runtime.focus.current").value == Focus.Target.CONSOLE:
+			Focus.change_back()
+			return true
+		else:
+			push_error("Console: attempting to set focus to console, but it's already there!")
+			return false
 	else:
 		push_error("\"console\" Command can't process argument: ", visible)
 		return false

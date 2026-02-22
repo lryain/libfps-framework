@@ -1,7 +1,9 @@
-extends Node
+extends CanvasLayer
 class_name GUI
 
 #var services : Dictionary
+
+@onready var current_focus := CVarRef.new("runtime.focus.current", null, Focus.Target.MENU)
 
 var game: Node3D:
 	set = _set_game
@@ -48,18 +50,13 @@ func _on_game_is_active_changed(value: bool):
 
 func _ready():
 	ResourceLoader.load_threaded_request(background_scene_file_path, "", true, ResourceLoader.CACHE_MODE_REUSE)
+
 	game_is_active_cvr.setter = _on_game_is_active_changed
-	# trigger the setter - otherwise games started right away might unnecessarily have to load/unload the bg scene
-	#game_is_active_cvr.setter.call(game_is_active_cvr.value)
-
-#func _init():
-	#pass
+	current_focus.setter = _on_current_focus_changed
 
 
-func _input(event):
-	# Toggle mouse capture
-	if Input.is_action_just_pressed("ui_cancel"):
-		mouse_captured = ! mouse_captured
+func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
+	%Menu.visible = new_focus_target == Focus.Target.MENU
 
 
 func _set_game(new_game: Node3D):
@@ -75,13 +72,19 @@ func _set_game(new_game: Node3D):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
+func _input(event):
+	# Toggle menu
+	if Input.is_action_just_pressed("ui_cancel"):
+		Focus.toggle_menu()
+
+
 func leave_game(selection):
 	Commands.run_command(&"leave", ["user left the game"])
 
 
 func _on_play_index_pressed(selection):
 	if selection == 0:
-		Commands.run_command(&"host", ["movement_park"])
+		Commands.run_command(&"host", ["drill"])
 		mouse_captured = true;
 	elif selection == 1:
 		%Game.show()
