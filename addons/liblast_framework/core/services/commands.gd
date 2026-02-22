@@ -172,7 +172,7 @@ func command_play(what: String) -> Variant:
 	game_config.map_path = find_map_path_from_string(what)
 	game_config.game_name = "Local Game"
 
-	var server = Server.new(null, game_config, "Liblast Framework Single Player Game", GamePeer.Role.SINGLE)
+	var server = Server.new(0, game_config, "Liblast Framework Single Player Game", GamePeer.Role.SINGLE)
 	server.name = "GamePeer"
 	server.services = services
 	get_tree().root.add_child(server)

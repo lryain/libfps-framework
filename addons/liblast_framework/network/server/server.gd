@@ -3,9 +3,7 @@ class_name Server extends GamePeer
 var server_name: String = "Default Liblast Framework Server"
 
 
-func _init(port, game_config: GameConfig, server_name: String, role: Role):
-	if port == null:
-		port = -1
+func _init(port: int, game_config: GameConfig, server_name: String, role: Role):
 	self.port = port
 	self.game_config = game_config
 	self.server_name = server_name
@@ -32,6 +30,11 @@ func _create_server(network_peer := ENetMultiplayerPeer.new()):
 	bind_ip_cvr.setter = peer.set_bind_ip
 
 	peer.create_server(port)
+
+	if role == Role.SINGLE: # ensure nobody can connect to our local singleplayer server
+		peer.refuse_new_connections = true
+		peer.set_bind_ip("localhost")
+
 	multiplayer.multiplayer_peer = peer # custom high-level multiplayer
 
 	Log.log("Server created", Log.Type.SUCCESS)
