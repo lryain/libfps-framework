@@ -100,24 +100,27 @@ func _init(cvar_name: StringName = &"", value_default: Variant = null,\
 ## and hold sole write write to the CVar. WARNING: this is NOT a securtity feature, it's a safety net.
 ## This is implemented using Engine.capture_script_backtraces() - this feature must be enabled to work in release builds
 func set_owner() -> bool:
+	var caller = str(Engine.capture_script_backtraces().front().get_frame_file(1))
 	if owner != null:
-		push_error("CVar %s, set_owner called by %s, but owner is already set!" % [cvar_path, str(Engine.capture_script_backtraces().front().get_frame_file(0))])
+		push_error("CVar %s, set_owner called by %s, but owner is already set!" % [cvar_path, caller])
 		return false
-	owner = Engine.capture_script_backtraces().front().get_frame_file(0)
+	owner = caller
 	if owner:
+		Log.log("CVar %s is now owned by %s" % [cvar_path, owner], Log.Type.SUCCESS)
 		return true
-		Log.log("CVar %s is now owned by %s" % [cvar_path, str(owner)], Log.Type.SUCCESS)
 	else:
-		Log.log("CVar %s: : failed setting %s as owner" % [cvar_path , str(Engine.capture_script_backtraces().front().get_frame_file(0))], Log.Type.PANIC)
+		Log.log("CVar %s: : failed setting %s as owner" % [cvar_path , caller], Log.Type.PANIC)
 		return false
 
 
 func set_value(_value):
 	if owner != null:
-		if Engine.capture_script_backtraces().front().get_frame_file(0) == owner:
-			Log.log("CVar %s, set_value called by %s, which is the owner" % [str(cvar_path), str(Engine.capture_script_backtraces().front().get_frame_file(0)), owner], Log.Type.SUCCESS)
+		var caller = str(Engine.capture_script_backtraces().front().get_frame_file(1))
+		if caller == owner:
+			#Log.log("CVar %s, set_value called by %s, which is the owner" % [cvar_path, owner], Log.Type.SUCCESS)
+			pass
 		else:
-			push_error("CVar %s, set_value called by %s, but owner is %s!" % [str(cvar_path), str(Engine.capture_script_backtraces().front().get_frame_file(0)), owner])
+			push_error("CVar %s, set_value called by %s, but owner is %s!" % [cvar_path, caller, owner])
 			return false
 
 	if _value is String and value_type != Variant.Type.TYPE_STRING:

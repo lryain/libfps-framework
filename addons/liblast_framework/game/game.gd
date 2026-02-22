@@ -70,6 +70,9 @@ func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if new_focus_target == Focus.Target.GAME else Input.MouseMode.MOUSE_MODE_VISIBLE
 	%HUD.visible = new_focus_target == Focus.Target.GAME
 
+	if local_character:
+		local_character.set_process_input(new_focus_target == Focus.Target.GAME)
+
 
 static func enlist_entity(entity : Entity) -> int:
 	#enlist_lock.wait()
