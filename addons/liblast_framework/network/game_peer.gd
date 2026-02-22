@@ -1,4 +1,4 @@
-## Manages network peers, spawnes Game, pulls and pushes state updates to/from it
+## Manages network peers, spawns Game, pulls and pushes state updates to/from it
 
 extends Node
 class_name GamePeer

@@ -1,5 +1,5 @@
-## Handles map, game state, network
-class_name Game # session? game is underneath?
+## Handles map, game state
+class_name Game
 extends Node
 
 signal game_ready
@@ -7,6 +7,10 @@ signal game_ready
 #var services : Dictionary
 #
 #enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
+
+
+
+
 var role : GamePeer.Role
 
 ## HACK - this is just temporary for debugging game world state history
@@ -279,6 +283,7 @@ func load_and_spawn_map():
 	game_state.ready_to_spawn_characters = true
 	game_state.is_ready_to_spawn_characters.emit()
 	game_ready.emit()
+	#CVars.get_cvar_from_path("user.focus.current").value = UserFocus.GAME
 	#var character = await spawn_character()
 	#Log.log("Game: spawned player character: %s" % str(character), Log.Type.INFO)
 

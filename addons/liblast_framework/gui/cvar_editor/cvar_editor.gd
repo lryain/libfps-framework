@@ -285,10 +285,10 @@ func _on_delete_button_pressed() -> void:
 
 func _on_copy_reference_button_pressed() -> void:
 	var ref_string =\
-			"@export var %s := CVarRef.new(\"%s\", \"%s\")" %[\
+			"@onready var %s := CVarRef.new(\"%s\", null, %s)" %[\
 			currently_selected_cvar.cvar_name,
 			currently_selected_cvar.cvar_path,
-			currently_selected_cvar.uuid.to_string(),
+			currently_selected_cvar.value_default
 			]
 
 	DisplayServer.clipboard_set(ref_string)
