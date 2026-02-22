@@ -9,7 +9,7 @@ extends Entity
 ## And Blender Game Engine (RIP). The terms are unique and so searchable in the codebase.
 ## "Controls" would be confusing with nodes. Input and Output isn't really descriptive enough,
 ## As it would require to know from what perspective we're talking. Actuiators and Sensors
-## Describe the direction of data flow between "brain" and "body"  (- unfa, 2026-01-18)  
+## Describe the direction of data flow between "brain" and "body"  (- unfa, 2026-01-18)
 var actuators: Array [Actuator] ## Commands sent from ActorController to Actor
 var sensors: Array [Sensor] ## Feedback from Actor to Actor COntroller
 
@@ -33,7 +33,7 @@ class State extends Entity.State:
 		attributes.append(
 			Entity.Attribute.new(entity, attribute_id, linked_property, type)
 			)
-		
+
 	func add_sensor(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
 		attributes.append(
 			Entity.Attribute.new(entity, attribute_id, linked_property, type)

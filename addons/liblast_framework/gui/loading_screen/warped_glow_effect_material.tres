@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://c8qe0qgcv8uf3"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8qe0qgcv8uf3"]
 
 [ext_resource type="Shader" uid="uid://dvn7qryo5moyw" path="res://addons/liblast_framework/gui/loading_screen/warped_glow_effect_shader.tres" id="1_v4w0f"]
 

@@ -20,6 +20,7 @@ func _ready() -> void:
 	%ProgressBar.value = -1
 	# mute SFX during loading
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), true)
+	Focus.change(Focus.Target.LOADING)
 
 
 func _set_progress(value):

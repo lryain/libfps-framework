@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://xbk02oadpiia"]
+[gd_scene format=3 uid="uid://xbk02oadpiia"]
 
 [ext_resource type="Script" uid="uid://do0hvp3t1e2sw" path="res://addons/liblast_framework/gui/loading_screen/loading_screen.gd" id="1_04xxe"]
 [ext_resource type="Shader" uid="uid://bc7ujtsrm4vut" path="res://addons/liblast_framework/gui/loading_screen/loading_screen_preview_shader.tres" id="2_0ph23"]
@@ -714,7 +714,7 @@ point_count = 1
 [sub_resource type="CurveTexture" id="CurveTexture_fk37u"]
 curve = SubResource("Curve_wfbeq")
 
-[node name="LoadingScreen" type="CanvasLayer"]
+[node name="LoadingScreen" type="CanvasLayer" unique_id=1087111311]
 process_mode = 3
 layer = 5
 script = ExtResource("1_04xxe")
@@ -723,14 +723,14 @@ animation_target_framerate = 60
 metadata/_edit_vertical_guides_ = [576.0]
 metadata/_edit_horizontal_guides_ = [320.0]
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=887337943]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=636775376]
 unique_name_in_owner = true
 handle_input_locally = false
 scaling_3d_scale = 0.25
@@ -739,10 +739,10 @@ oversampling = false
 size = Vector2i(160, 90)
 render_target_update_mode = 4
 
-[node name="Background2" type="ColorRect" parent="."]
+[node name="Background2" type="ColorRect" parent="." unique_id=1597169133]
 color = Color(0, 0, 0, 1)
 
-[node name="PreviewImage" type="TextureRect" parent="."]
+[node name="PreviewImage" type="TextureRect" parent="." unique_id=908549438]
 unique_name_in_owner = true
 texture_filter = 4
 texture_repeat = 3
@@ -756,7 +756,7 @@ texture = ExtResource("4_5nl4k")
 expand_mode = 4
 stretch_mode = 6
 
-[node name="AnimationSubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="AnimationSubViewportContainer" type="SubViewportContainer" parent="." unique_id=2106007721]
 visible = false
 modulate = Color(1, 1, 1, 0.514)
 texture_filter = 2
@@ -769,12 +769,12 @@ grow_vertical = 2
 stretch = true
 stretch_shrink = 2
 
-[node name="Background" type="ColorRect" parent="AnimationSubViewportContainer"]
+[node name="Background" type="ColorRect" parent="AnimationSubViewportContainer" unique_id=1539398574]
 visible = false
 layout_mode = 2
 color = Color(0, 0, 0, 0.95)
 
-[node name="AnimationSubViewport" type="SubViewport" parent="AnimationSubViewportContainer"]
+[node name="AnimationSubViewport" type="SubViewport" parent="AnimationSubViewportContainer" unique_id=691013712]
 unique_name_in_owner = true
 own_world_3d = true
 world_3d = SubResource("World3D_ybijp")
@@ -796,7 +796,7 @@ size = Vector2i(576, 324)
 render_target_clear_mode = 1
 render_target_update_mode = 0
 
-[node name="ProgressBar2" type="ProgressBar" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="ProgressBar2" type="ProgressBar" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=1323536198]
 unique_name_in_owner = true
 modulate = Color(1, 0.6, 0, 1)
 self_modulate = Color(1, 1, 1, 0.6)
@@ -820,7 +820,7 @@ max_value = 1.0
 step = 0.0
 show_percentage = false
 
-[node name="Control" type="Control" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar2"]
+[node name="Control" type="Control" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar2" unique_id=1418850323]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = 12
@@ -834,7 +834,7 @@ offset_bottom = -4.85001
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Particles" type="GPUParticles2D" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar2/Control"]
+[node name="Particles" type="GPUParticles2D" parent="AnimationSubViewportContainer/AnimationSubViewport/ProgressBar2/Control" unique_id=1958111422]
 unique_name_in_owner = true
 modulate = Color(2.0002677, 2.0002677, 2.0002677, 1)
 amount = 500
@@ -846,7 +846,7 @@ local_coords = true
 trail_enabled = true
 process_material = SubResource("ShaderMaterial_tgggu")
 
-[node name="Particles2" type="GPUParticles2D" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="Particles2" type="GPUParticles2D" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=605981551]
 unique_name_in_owner = true
 visible = false
 position = Vector2(569, 578)
@@ -861,7 +861,7 @@ trail_sections = 5
 trail_section_subdivisions = 3
 process_material = SubResource("ParticleProcessMaterial_d4wuj")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="RichTextLabel" type="RichTextLabel" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=1109233545]
 visible = false
 modulate = Color(1, 1, 1, 0.497)
 anchors_preset = 10
@@ -874,10 +874,10 @@ fit_content = true
 scroll_active = false
 vertical_alignment = 2
 
-[node name="BackBufferCopy" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="BackBufferCopy" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=883012935]
 copy_mode = 2
 
-[node name="WarpedGlowEffect" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="WarpedGlowEffect" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=1938092635]
 material = ExtResource("2_lw0dq")
 instance_shader_parameters/MIP = 1.5
 instance_shader_parameters/distortion_amount = Vector2(0.02, 0.04)
@@ -889,10 +889,10 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CurveTexture_fk37u")
 
-[node name="BackBufferCopy2" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="BackBufferCopy2" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=1534687017]
 copy_mode = 2
 
-[node name="WarpedGlowEffect2" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="WarpedGlowEffect2" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=498031422]
 self_modulate = Color(1, 1, 1, 0.55200005)
 material = ExtResource("2_lw0dq")
 instance_shader_parameters/MIP = 2.5
@@ -906,11 +906,11 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CurveTexture_fk37u")
 
-[node name="BackBufferCopy3" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="BackBufferCopy3" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=928941740]
 visible = false
 copy_mode = 0
 
-[node name="WarpedGlowEffect3" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="WarpedGlowEffect3" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=1993284331]
 visible = false
 material = ExtResource("2_lw0dq")
 instance_shader_parameters/MIP = 4.5
@@ -924,11 +924,11 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CurveTexture_fk37u")
 
-[node name="BackBufferCopy4" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="BackBufferCopy4" type="BackBufferCopy" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=585871613]
 visible = false
 copy_mode = 0
 
-[node name="WarpedGlowEffect4" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport"]
+[node name="WarpedGlowEffect4" type="TextureRect" parent="AnimationSubViewportContainer/AnimationSubViewport" unique_id=1852540765]
 visible = false
 self_modulate = Color(1, 1, 1, 0.105882)
 material = ExtResource("2_lw0dq")
@@ -943,7 +943,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CurveTexture_fk37u")
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=161683612]
 unique_name_in_owner = true
 modulate = Color(1, 0.6, 0, 1)
 self_modulate = Color(1, 1, 1, 0.6)
@@ -967,7 +967,7 @@ step = 0.0
 value = 0.5
 show_percentage = false
 
-[node name="LoadingLabel" type="RichTextLabel" parent="."]
+[node name="LoadingLabel" type="RichTextLabel" parent="." unique_id=1790816202]
 modulate = Color(1, 1, 1, 0.497)
 anchors_preset = -1
 anchor_right = 1.0
@@ -983,7 +983,7 @@ scroll_active = false
 shortcut_keys_enabled = false
 vertical_alignment = 2
 
-[node name="DestinationLabel" type="RichTextLabel" parent="."]
+[node name="DestinationLabel" type="RichTextLabel" parent="." unique_id=1268780981]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.497)
 anchors_preset = -1
@@ -1001,7 +1001,7 @@ shortcut_keys_enabled = false
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="LoadingDescriptionLabel" type="RichTextLabel" parent="."]
+[node name="LoadingDescriptionLabel" type="RichTextLabel" parent="." unique_id=1521933289]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.497)
 anchors_preset = -1
@@ -1019,7 +1019,7 @@ scroll_active = false
 shortcut_keys_enabled = false
 horizontal_alignment = 1
 
-[node name="ConsoleLogLastLine" type="RichTextLabel" parent="."]
+[node name="ConsoleLogLastLine" type="RichTextLabel" parent="." unique_id=2018323919]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.497)
 anchors_preset = -1

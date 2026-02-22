@@ -229,6 +229,7 @@ func spawn_intro_sequence() -> void:
 func spawn_gui() -> void:
 	var entry_point = entry_point_scene.instantiate()
 	add_child(entry_point)
+	Focus.change(Focus.Target.MENU)
 
 
 func spawn_console() -> void:
