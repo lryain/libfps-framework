@@ -75,6 +75,12 @@ adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_3krlf"]
+size = Vector3(3.9951794, 2.1614075, 1.8283683)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_265ro"]
+size = Vector3(3.9951794, 3.0594788, 1.8283683)
+
 [node name="Map" unique_id=1359743981 instance=ExtResource("1_jxvxa")]
 
 [node name="PreviewCamera" parent="." index="0" unique_id=1617373997]
@@ -264,7 +270,11 @@ transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 8.514126
 target_offset = Vector3(0, -3, 0)
 move_duration_seconds = 2.0
 
-[node name="LiftPlatform2 " parent="World/drill/world " index="1" unique_id=1740479035]
+[node name="TriggerCollisionShape" parent="World/drill/world /LiftPlatform /MoverComponent/TriggerZone" parent_id_path=PackedInt32Array(1799929835, 1030615175) index="0" unique_id=921853001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2667284, 0)
+shape = SubResource("BoxShape3D_3krlf")
+
+[node name="LiftPlatform2 " parent="World/drill/world " index="1" unique_id=579747932]
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent2" parent="World/drill/world /LiftPlatform2 " index="0" unique_id=1562768552 instance=ExtResource("6_tj7jm")]
@@ -272,7 +282,11 @@ transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 8.514126
 target_offset = Vector3(0, 3, 0)
 move_duration_seconds = 2.0
 
-[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(43648419, 1550274500) index="0" unique_id=1992736188]
+[node name="TriggerCollisionShape" parent="World/drill/world /LiftPlatform2 /MoverComponent2/TriggerZone" parent_id_path=PackedInt32Array(1562768552, 1030615175) index="0" unique_id=921853001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12517834, 0)
+shape = SubResource("BoxShape3D_265ro")
+
+[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(43648419, 417348772) index="0" unique_id=553113949]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
 light_size = 1.0
 light_bake_mode = 1
@@ -379,3 +393,5 @@ gi_mode = 2
 layers = 16
 
 [editable path="World/drill"]
+[editable path="World/drill/world /LiftPlatform /MoverComponent"]
+[editable path="World/drill/world /LiftPlatform2 /MoverComponent2"]

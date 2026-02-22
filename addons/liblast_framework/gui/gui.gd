@@ -56,6 +56,8 @@ func _ready():
 
 
 func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
+	if not get_node_or_null("%Menu"):
+		await get_tree().process_frame
 	%Menu.visible = new_focus_target == Focus.Target.MENU
 
 

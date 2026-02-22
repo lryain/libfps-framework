@@ -39,7 +39,7 @@ settings/gdscript/always_track_call_stacks=true
 
 [editor]
 
-run/main_run_args="--max-fps 30 --play drill --cvar debug.fast_load true --cvar debug.override.spawnpoint \"ZBG\""
+run/main_run_args="--play drill --cvar debug.fast_load true --cvar debug.override.spawnpoint \"ZBG\""
 
 [editor_plugins]
 

@@ -33,7 +33,7 @@ func _create_server(network_peer := ENetMultiplayerPeer.new()):
 
 	if role == Role.SINGLE: # ensure nobody can connect to our local singleplayer server
 		peer.refuse_new_connections = true
-		peer.set_bind_ip("localhost")
+		peer.set_bind_ip("127.0.0.1")
 
 	multiplayer.multiplayer_peer = peer # custom high-level multiplayer
 

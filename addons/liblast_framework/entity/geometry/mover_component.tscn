@@ -29,6 +29,7 @@ audio_stop_stream = ExtResource("3_46gm2")
 [node name="DebugIndicator" parent="." unique_id=688953441 instance=ExtResource("4_nwp04")]
 
 [node name="AudioLoop" type="AudioStreamPlayer3D" parent="." unique_id=1222611243]
+unique_name_in_owner = true
 stream = ExtResource("2_4w24j")
 attenuation_model = 2
 volume_db = -16.0
@@ -39,6 +40,7 @@ attenuation_filter_cutoff_hz = 12000.0
 attenuation_filter_db = -12.0
 
 [node name="AudioOneShot" type="AudioStreamPlayer3D" parent="." unique_id=872276876]
+unique_name_in_owner = true
 stream = ExtResource("3_46gm2")
 attenuation_model = 2
 volume_db = -16.0

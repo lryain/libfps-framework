@@ -16,6 +16,9 @@ var body_material: ExtendedMaterial
 
 
 func _ready():
+	while not is_instance_valid(body_mesh):
+		await get_tree().process_frame
+
 	for animation in anim.get_animation_list():
 		%AnimationOption.add_item(animation)
 

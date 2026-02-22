@@ -62,6 +62,8 @@ func _ready() -> void:
 	#while services.is_empty():
 		#await get_tree().process_frame
 
+	while not get_node_or_null("%WritePermissionState"):
+		await get_tree().process_frame
 	populate_ui()
 
 
