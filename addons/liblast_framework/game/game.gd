@@ -28,7 +28,7 @@ const RECORD_GAME_STATE_HISTORY = false
 #var map_path: String = ""
 var map: Map
 
-@onready var current_focus := CVarRef.new("runtime.focus.current", null, Focus.Target.MENU)
+@onready var current_focus := CVarRef.new("runtime.focus.current", null, Focus.Target.NONE)
 
 var game_peer : GamePeer
 var game_config : GameConfig
@@ -68,7 +68,13 @@ var debug: bool = true:
 
 func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if new_focus_target == Focus.Target.GAME else Input.MouseMode.MOUSE_MODE_VISIBLE
-	%HUD.visible = new_focus_target == Focus.Target.GAME
+	%Crosshair.visible = new_focus_target == Focus.Target.GAME
+
+	# if this is a single-player game switching focus away from game pauses it
+	if role == GamePeer.Role.SINGLE:
+		%PausedLabel.visible = new_focus_target != Focus.Target.GAME
+		get_tree().paused = new_focus_target != Focus.Target.GAME
+
 
 	if local_character:
 		local_character.set_process_input(new_focus_target == Focus.Target.GAME)

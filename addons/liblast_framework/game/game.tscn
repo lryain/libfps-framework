@@ -43,9 +43,34 @@ text = "game state debug"
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1813873637]
 unique_name_in_owner = true
 
-[node name="Crosshair" parent="HUD" unique_id=1930862598 instance=ExtResource("3_wil2s")]
+[node name="PausedLabel" type="RichTextLabel" parent="HUD" unique_id=1123851830]
+unique_name_in_owner = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -532.0
+offset_top = -23.0
+offset_right = 532.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/bold_italics_font_size = 32
+bbcode_enabled = true
+text = "[b][i]PAUSED"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crosshair" parent="HUD" unique_id=1930862598 instance=ExtResource("3_wil2s")]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+crosshair_size = 5
+show_circle = true
+circle_color = Color(1, 1, 1, 0.23529412)

@@ -1,227 +1,373 @@
 [gd_scene format=3 uid="uid://bk1xaph6npvt0"]
 
-[ext_resource type="Script" uid="uid://mjkt3gsemne8" path="res://addons/liblast_framework/entity/geometry/mover.gd" id="1_r3k4g"]
-[ext_resource type="AudioStream" uid="uid://ej0t3k38fnqv" path="res://addons/liblast_framework/data/sound_effects/movers/mover_electric_motor_loop_01.wav" id="2_kcooh"]
-[ext_resource type="AudioStream" uid="uid://dcbq00vh1gvq3" path="res://addons/liblast_framework/data/sound_effects/surface/surface_metal_01_hit_01.wav" id="3_kcooh"]
-[ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="3_tawj1"]
-[ext_resource type="Texture2D" uid="uid://ei33ney7krs1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_albedo.png" id="4_5n55l"]
-[ext_resource type="Resource" uid="uid://diopxuft778ft" path="res://addons/liblast_framework/data/materials/physical_materials/metal_01.tres" id="5_daim8"]
-[ext_resource type="Texture2D" uid="uid://0js3pk5unhhc" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_orm.png" id="5_kg4e0"]
-[ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="6_5n55l"]
-[ext_resource type="Script" uid="uid://chi1hofjkw7am" path="res://addons/liblast_framework/entity/zone/zone.gd" id="6_daim8"]
-[ext_resource type="Shader" uid="uid://bs0q5b4wiy0ar" path="res://addons/liblast_framework/data/shaders/ubershader.gdshader" id="7_kg4e0"]
-[ext_resource type="Script" uid="uid://gnljnl0clrov" path="res://addons/liblast_framework/components/trigger_component.gd" id="7_tl16j"]
-[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/components/mesh.gd" id="10_tl16j"]
+[ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_r3k4g"]
+[ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_kcooh"]
+[ext_resource type="LightmapGIData" uid="uid://dqqu7br7mppw3" path="res://addons/liblast_framework/data/maps/drill/drill.lmbake" id="3_tawj1"]
+[ext_resource type="ArrayOccluder3D" uid="uid://bm6mcmq45nvyn" path="res://addons/liblast_framework/data/maps/drill/drill.occ" id="4_5n55l"]
+[ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="5_kg4e0"]
+[ext_resource type="PackedScene" uid="uid://d0wu05qnk5yu4" path="res://addons/liblast_framework/data/maps/drill/drill.gltf" id="6_daim8"]
+[ext_resource type="Script" uid="uid://bq552kbxb4f72" path="res://addons/liblast_framework/components/rotator_component.gd" id="7_tl16j"]
 
-[sub_resource type="Curve" id="Curve_b0a23"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.16, 0.06), 0.634872, 0.634872, 0, 0, Vector2(0.84, 0.94), 0.658552, 0.658552, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 4
-metadata/_snap_enabled = true
-metadata/_snap_count = 50
+[sub_resource type="Gradient" id="Gradient_6pnox"]
+offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
+colors = PackedColorArray(0, 0, 0, 1, 0.101562, 0.101562, 0.101562, 1, 0.304688, 0.304688, 0.304688, 1, 1, 1, 1, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_daim8"]
-render_priority = 0
-shader = ExtResource("7_kg4e0")
-shader_parameter/texture_base_uv_channel = 0
-shader_parameter/texture_base_uv_scale = Vector2(1, 1)
-shader_parameter/texture_base_uv_offset = Vector2(0, 0)
-shader_parameter/texture_base_rgba = ExtResource("4_5n55l")
-shader_parameter/texture_base_ormd = ExtResource("5_kg4e0")
-shader_parameter/albedo = Color(1, 0.118191, 0.222906, 1)
-shader_parameter/alpha_blend = false
-shader_parameter/alpha_hash = false
-shader_parameter/alpha_clip = false
-shader_parameter/alpha_clip_threshold = 0.5
-shader_parameter/roughness_min = 0.0
-shader_parameter/roughness_max = 1.0
-shader_parameter/metallic_min = 0.0
-shader_parameter/metallic_max = 1.0
-shader_parameter/occlusion_min = 0.0
-shader_parameter/occlusion_max = 1.0
-shader_parameter/emission_energy_max = 0.0
-shader_parameter/emission_energy_min = 0.0
-shader_parameter/height_scale = 1.0
-shader_parameter/height_offset = 0.0
-shader_parameter/normal_scale = 7.6e-07
-shader_parameter/edge_effects = false
-shader_parameter/texture_edge_effects_uv_channel = 2
-shader_parameter/texture_effect_masks_uv_channel = 0
-shader_parameter/texture_effect_masks_uv_scale = 1.0
-shader_parameter/texture_effect_masks_uv_offset = Vector2(0, 0)
-shader_parameter/world_noise_enabled = true
-shader_parameter/edge_wear_mask_power = 1.0
-shader_parameter/edge_wear_mask_bias = 0.0
-shader_parameter/edge_wear_mask_mesh_curvature_power = 2.0
-shader_parameter/edge_wear_mask_mesh_occlusion_power = 1.5
-shader_parameter/edge_wear_mask_edge_effects_power = 1.0
-shader_parameter/edge_wear_mask_scratches_amount = 0.75
-shader_parameter/edge_wear_mask_world_noise_amount = 2.0
-shader_parameter/edge_wear_mask_world_noise_channel = 0
-shader_parameter/edge_wear_roughness_amount = 0.5
-shader_parameter/edge_wear_metallic_amount = 0.0
-shader_parameter/udim_variants = false
-shader_parameter/udim_variants_active = 0
-shader_parameter/udim_variants_uv_channel = 1
-shader_parameter/udim_variants_direction = Vector2i(1, 0)
-shader_parameter/udim_variant_1_base_color_override = Color(1, 1, 1, 1)
-shader_parameter/udim_variant_1_roughness_power = 1.0
-shader_parameter/udim_variant_1_metallic_override = 1.0
-shader_parameter/udim_variant_1_normal_map_strength_override = 1.0
-shader_parameter/udim_variant_2_base_color_override = Color(1, 1, 1, 1)
-shader_parameter/udim_variant_2_roughness_power = 1.0
-shader_parameter/udim_variant_2_metallic_override = 1.0
-shader_parameter/udim_variant_2_normal_map_strength_override = 1.0
-shader_parameter/udim_variant_3_base_color_override = Color(1, 1, 1, 1)
-shader_parameter/udim_variant_3_roughness_power = 1.0
-shader_parameter/udim_variant_3_metallic_override = 1.0
-shader_parameter/udim_variant_3_normal_map_strength_override = 1.0
-shader_parameter/udim_variant_4_base_color_override = Color(1, 1, 1, 1)
-shader_parameter/udim_variant_4_roughness_power = 1.0
-shader_parameter/udim_variant_4_metallic_override = 1.0
-shader_parameter/udim_variant_4_normal_map_strength_override = 1.0
-shader_parameter/overlay_layers = false
-shader_parameter/overlay_layers_active = 0
-shader_parameter/overlay_layer_1_uv_channel = 2
-shader_parameter/overlay_layer_1_alpha_range = 1.0
-shader_parameter/overlay_layer_1_alpha_bias = 0.0
-shader_parameter/overlay_layer_1_tint = Color(1, 1, 1, 1)
-shader_parameter/overlay_layer_1_roughness_power = 1.0
-shader_parameter/overlay_layer_1_metallic_override = 1.0
-shader_parameter/overlay_layer_1_normal_map_strength_override = 1.0
-shader_parameter/overlay_layer_1_vertex_color_mask = false
-shader_parameter/overlay_layer_1_vertex_color_mask_channel = 0
-shader_parameter/overlay_layer_1_vertex_color_mask_amount = 1.0
-shader_parameter/overlay_layer_2_uv_channel = 3
-shader_parameter/overlay_layer_2_alpha_range = 1.0
-shader_parameter/overlay_layer_2_alpha_bias = 0.0
-shader_parameter/overlay_layer_2_tint = Color(1, 1, 1, 1)
-shader_parameter/overlay_layer_2_roughness_power = 1.0
-shader_parameter/overlay_layer_2_metallic_override = 1.0
-shader_parameter/overlay_layer_2_is_eraser = false
-shader_parameter/overlay_layer_2_vertex_color_mask = false
-shader_parameter/overlay_layer_2_vertex_color_mask_channel = 0
-shader_parameter/overlay_layer_2_vertex_color_mask_amount = 1.0
-shader_parameter/overlay_layer_3_uv_channel = 4
-shader_parameter/overlay_layer_3_alpha_range = 1.0
-shader_parameter/overlay_layer_3_alpha_bias = 0.0
-shader_parameter/overlay_layer_3_tint = Color(1, 1, 1, 1)
-shader_parameter/overlay_layer_3_roughness_power = 1.0
-shader_parameter/overlay_layer_3_metallic_override = 1.0
-shader_parameter/overlay_layer_3_is_eraser = false
-shader_parameter/overlay_layer_3_vertex_color_mask = false
-shader_parameter/overlay_layer_3_vertex_color_mask_channel = 0
-shader_parameter/overlay_layer_3_vertex_color_mask_amount = 1.0
-shader_parameter/overlay_layer_4_uv_channel = 5
-shader_parameter/overlay_layer_4_alpha_range = 1.0
-shader_parameter/overlay_layer_4_alpha_bias = 0.0
-shader_parameter/overlay_layer_4_tint = Color(1, 1, 1, 1)
-shader_parameter/overlay_layer_4_roughness_power = 1.0
-shader_parameter/overlay_layer_4_metallic_override = 1.0
-shader_parameter/overlay_layer_4_is_eraser = false
-shader_parameter/overlay_layer_4_vertex_color_mask = false
-shader_parameter/overlay_layer_4_vertex_color_mask_channel = 0
-shader_parameter/overlay_layer_4_vertex_color_mask_amount = 1.0
-shader_parameter/height_mapping = false
-shader_parameter/deep_parallax = false
-shader_parameter/heightmap_min_layers = 8
-shader_parameter/heightmap_max_layers = 32
-shader_parameter/heightmap_flip = Vector2i(1, 1)
-shader_parameter/lod_min = 0.0
-shader_parameter/lod_max = 10.0
-shader_parameter/lod_bias = 0.0
-shader_parameter/debug_enabled = false
-shader_parameter/debug_vertex_colors = false
-shader_parameter/debug_vertex_color_channel = -1
-shader_parameter/debug_uv = false
-shader_parameter/debug_uv_channel = 0
-shader_parameter/debug_normal_map = false
-shader_parameter/debug_normal_map_depth = false
-shader_parameter/debug_normal = false
-shader_parameter/debug_tangent = false
-shader_parameter/debug_binormal = false
-shader_parameter/debug_world_noise = false
-shader_parameter/debug_world_noise_channel = -1
-shader_parameter/debug_base_color = false
-shader_parameter/debug_metallic = false
-shader_parameter/debug_roughness = false
-shader_parameter/debug_ambient_occlusion = false
-shader_parameter/debug_curvature = false
-shader_parameter/debug_edge_mask = false
-shader_parameter/debug_wear_mask = false
-shader_parameter/debug_dirt_mask = false
-shader_parameter/debug_dust_mask = false
-script = ExtResource("6_5n55l")
-physical_material = ExtResource("5_daim8")
-metadata/_custom_type_script = "uid://bqrnb1vde804v"
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0t80q"]
+noise_type = 2
+frequency = 0.0274
+fractal_octaves = 3
+fractal_gain = 1.38
+fractal_weighted_strength = 0.5
+cellular_distance_function = 1
+cellular_jitter = 1.32
+domain_warp_enabled = true
+domain_warp_amplitude = 20.0
+domain_warp_frequency = 0.001
+domain_warp_fractal_type = 2
+domain_warp_fractal_octaves = 3
+domain_warp_fractal_gain = -0.33
 
-[sub_resource type="BoxMesh" id="BoxMesh_y3jab"]
-size = Vector3(4, 0.25, 4)
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xh046"]
+width = 1280
+height = 720
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_0t80q")
+color_ramp = SubResource("Gradient_6pnox")
+invert = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2jhqv"]
-size = Vector3(4, 0.25, 4)
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_tj7jm"]
+rayleigh_coefficient = 4.38
+rayleigh_color = Color(0.414062, 0.558984, 0.828125, 1)
+mie_coefficient = 0.003
+mie_eccentricity = 0.87
+mie_color = Color(0.812, 0.556174, 0.470379, 1)
+turbidity = 41.09
+sun_disk_scale = 2.0
+ground_color = Color(0.15625, 0.12006, 0.0411862, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_uyymx"]
-size = Vector3(3.34937, 3, 3.24902)
+[sub_resource type="Sky" id="Sky_3krlf"]
+sky_material = SubResource("PhysicalSkyMaterial_tj7jm")
 
-[node name="MoverEntity" type="AnimatableBody3D" unique_id=1311128122]
-transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 0, 0, 0)
-script = ExtResource("1_r3k4g")
-target_offset = Vector3(0, 5, 0)
-move_duration_seconds = 4.0
-move_bezier_easing_offset = 0.05
-move_progress_curve = SubResource("Curve_b0a23")
-audio_loop_stream = ExtResource("2_kcooh")
-audio_start_stream = ExtResource("3_kcooh")
-audio_stop_stream = ExtResource("3_kcooh")
-audio_volume_db = -36
-debug = true
+[sub_resource type="Environment" id="Environment_265ro"]
+background_mode = 2
+sky = SubResource("Sky_3krlf")
+tonemap_mode = 4
+ssr_max_steps = 32
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_levels/1 = 16.0
+glow_levels/2 = 12.0
+glow_levels/3 = 10.0
+glow_levels/4 = 6.0
+glow_normalized = true
+glow_intensity = 1.06
+glow_mix = 0.239
+glow_blend_mode = 0
+glow_hdr_threshold = 0.68
+glow_hdr_luminance_cap = 26.55
+glow_map_strength = 0.14
+glow_map = SubResource("NoiseTexture2D_xh046")
+volumetric_fog_density = 0.005
+volumetric_fog_detail_spread = 4.0
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.15
 
-[node name="DebugIndicator" parent="." unique_id=688953441 instance=ExtResource("3_tawj1")]
+[node name="Map" unique_id=1359743981 instance=ExtResource("1_r3k4g")]
 
-[node name="AudioLoop" type="AudioStreamPlayer3D" parent="." unique_id=1222611243]
-attenuation_model = 2
-volume_db = -16.0
-max_db = -18.0
-max_distance = 32.0
-bus = &"SFX/Background"
-attenuation_filter_cutoff_hz = 12000.0
-attenuation_filter_db = -12.0
+[node name="PreviewCamera" parent="." index="0" unique_id=1617373997]
+transform = Transform3D(0.26658675, 0.75240856, 0.60233957, 0, 0.6249562, -0.78065985, -0.963811, 0.20811357, 0.16660503, -22.249245, -38.763428, 7.732275)
 
-[node name="AudioOneShot" type="AudioStreamPlayer3D" parent="." unique_id=872276876]
-attenuation_model = 2
-volume_db = -16.0
-max_db = -18.0
-max_distance = 32.0
-bus = &"SFX/Normal"
-attenuation_filter_cutoff_hz = 12000.0
-attenuation_filter_db = -12.0
+[node name="Spawnpoint" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="0" unique_id=1469897817]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 22.268017, -8.262778, 0.11993599)
+label = "ZBG"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1856223575]
-material_override = SubResource("ShaderMaterial_daim8")
+[node name="Spawnpoint2" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="1" unique_id=1085767004 instance=ExtResource("2_kcooh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.6266546, -11.2340765, 5.7031097)
+
+[node name="Spawnpoint3" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="2" unique_id=1335546654 instance=ExtResource("2_kcooh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.6266546, -11.2340765, -5.080841)
+label = "YLI"
+
+[node name="Spawnpoint4" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="3" unique_id=1542087336 instance=ExtResource("2_kcooh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -73.4032, -11.219958, -0.3169279)
+label = "RRL"
+
+[node name="Spawnpoint5" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="4" unique_id=110055086 instance=ExtResource("2_kcooh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -82.13129, 12.36123, -0.3169279)
+label = "FZT"
+
+[node name="Spawnpoint6" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="5" unique_id=2058076711 instance=ExtResource("2_kcooh")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 18.485878, 12.36123, -0.3169279)
+label = "QCU"
+
+[node name="Spawnpoint7" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="6" unique_id=326551610 instance=ExtResource("2_kcooh")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -9.904596, 35.45592, -0.3169279)
+label = "DJA"
+
+[node name="Spawnpoint8" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="7" unique_id=537165987 instance=ExtResource("2_kcooh")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, -52.867744, 35.45592, -0.040816784)
+label = "PCA"
+
+[node name="WorldEnvironment" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="0" unique_id=991328736]
+environment = SubResource("Environment_265ro")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="1" unique_id=1492744889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.231054, -8.871549, -1.0911713)
+size = Vector3(16.196411, 8.5585, 25.025341)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 1048543
+
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="2" unique_id=931377947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.05565, -17.673264, -1.0911713)
+size = Vector3(32.529053, 12.966675, 44.450928)
+origin_offset = Vector3(0, 1.747, 8.332)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 1048543
+
+[node name="ReflectionProbe6" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="3" unique_id=1574016548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.794235, 21.93948, -0.36302185)
+blend_distance = 3.0
+size = Vector3(32.006226, 31.246296, 36.430664)
+origin_offset = Vector3(0, -9.017, 0)
+box_projection = true
+cull_mask = 1048543
+
+[node name="ReflectionProbe8" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="4" unique_id=1021512553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.575394, 50.434456, -0.8080292)
+layers = 17
+size = Vector3(35.10504, 17.78048, 34.687378)
+origin_offset = Vector3(0, 4.181, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 1048543
+reflection_mask = 16
+
+[node name="ReflectionProbe9" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="5" unique_id=2004942211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.628365, 38.879066, -0.69885254)
+layers = 17
+blend_distance = 10.0
+size = Vector3(131.385, 61.68074, 121.245)
+origin_offset = Vector3(0, 26.143, 0)
+enable_shadows = true
+cull_mask = 1048543
+reflection_mask = 1
+
+[node name="ReflectionProbe7" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="6" unique_id=1923199935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.05565, 5.3884993, -0.19935608)
+blend_distance = 4.0
+size = Vector3(32.529053, 23.274923, 33.93402)
+origin_offset = Vector3(0, -10.303, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 1048543
+
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="7" unique_id=483308321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.964645, -5.9931364, 0.20762634)
+size = Vector3(32.347046, 12.966675, 33.539)
+origin_offset = Vector3(0, 0, -12.967)
+box_projection = true
+enable_shadows = true
+cull_mask = 1048543
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="8" unique_id=1349901382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.326664, -8.8237705, -4.8309913)
+max_distance = 0.4
+size = Vector3(22.789307, 6.9546776, 11.347363)
+box_projection = true
+interior = true
+enable_shadows = true
+
+[node name="ReflectionProbe10" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="9" unique_id=1919610600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.588722, -8.674154, 0.034767628)
+max_distance = 0.4
+size = Vector3(11.21344, 7.962241, 22.54192)
+box_projection = true
+interior = true
+enable_shadows = true
+
+[node name="ReflectionProbe11" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="10" unique_id=1546298282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.091225, -4.0631523, 0.19052029)
+max_distance = 0.4
+size = Vector3(19.956192, 17.184246, 29.710918)
+box_projection = true
+interior = true
+enable_shadows = true
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="11" unique_id=635408115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3693886, -8.91386, 5.0161533)
+max_distance = 0.4
+size = Vector3(22.874756, 6.981407, 11.167334)
+box_projection = true
+enable_shadows = true
+
+[node name="World" parent="." index="3" unique_id=1774709798]
+metadata/_edit_lock_ = true
+
+[node name="LightmapGI" type="LightmapGI" parent="World" index="0" unique_id=2026952749]
+layers = 1048575
+quality = 2
+supersampling = true
+directional = true
+denoiser_strength = 0.3
+denoiser_range = 15
+light_data = ExtResource("3_tawj1")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="World" index="1" unique_id=1126037066]
+occluder = ExtResource("4_5n55l")
+bake_mask = 4293918724
+
+[node name="DomeLight" type="OmniLight3D" parent="World" index="2" unique_id=571603788]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -31.998444, 51.63782, 0.00027278066)
+light_color = Color(1, 0.39351416, 0.22421479, 1)
+light_energy = 10000.0
+light_size = 16.0
+light_bake_mode = 1
+shadow_enabled = true
+shadow_blur = 4.0
+omni_range = 128.0
+omni_attenuation = 2.0
+
+[node name="FlickerComponent" type="Node" parent="World/DomeLight" index="0" unique_id=830618412]
+script = ExtResource("5_kg4e0")
+playhead_offset = 50000.0
+time_factor = 200.0
+smoothness = 20.0
+metadata/_custom_type_script = "uid://c8k1auuntvbgd"
+
+[node name="ChasmLight" type="OmniLight3D" parent="World" index="3" unique_id=802556481]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -31.998444, -56.250626, 0.00027278066)
+light_color = Color(0.1931712, 1, 0.28829104, 1)
+light_energy = 2500.0
+light_size = 8.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 128.0
+omni_attenuation = 2.0
+
+[node name="FlickerComponent" type="Node" parent="World/ChasmLight" index="0" unique_id=2119422328]
+script = ExtResource("5_kg4e0")
+playhead_offset = 3000.0
+time_factor = 500.0
+smoothness = 10.0
+metadata/_custom_type_script = "uid://c8k1auuntvbgd"
+
+[node name="drill" parent="World" index="4" unique_id=43648419 instance=ExtResource("6_daim8")]
+
+[node name="world " parent="World/drill" index="0" unique_id=1579675030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.264536, -10.260002, -9.5239315)
+layers = 5
+
+[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(43648419, 995600444) index="0" unique_id=1995455609]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 64.0
+
+[node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(43648419, 1786955753) index="0" unique_id=815747290]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
+light_size = 1.0
+shadow_enabled = true
+omni_range = 64.0
+
+[node name="Flicker" type="Node3D" parent="World/drill/LightFixtureTube01_001 /Point_001" index="0" unique_id=1705955064]
+script = ExtResource("5_kg4e0")
+smoothness = 8.0
+
+[node name="Point_002" parent="World/drill/LightFixtureTube01 _001" parent_id_path=PackedInt32Array(43648419, 1165455698) index="0" unique_id=122354445]
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Point_003" parent="World/drill/LightFixtureTube01_001 _001" parent_id_path=PackedInt32Array(43648419, 202479431) index="0" unique_id=2008634092]
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Point_004" parent="World/drill/LightFixtureTube01 _002" parent_id_path=PackedInt32Array(43648419, 2048655822) index="0" unique_id=212064761]
+light_size = 0.5
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Flicker" type="Node3D" parent="World/drill/LightFixtureTube01 _002/Point_004" index="0" unique_id=1304050228]
+script = ExtResource("5_kg4e0")
+playhead_offset = 600.0
+time_factor = 3.0
+smoothness = 0.0
+
+[node name="Point_005" parent="World/drill/LightFixtureTube01_001 _002" parent_id_path=PackedInt32Array(43648419, 881285693) index="0" unique_id=916076869]
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Point_006" parent="World/drill/LightFixtureTube01 _003" parent_id_path=PackedInt32Array(43648419, 1022819417) index="0" unique_id=1864243686]
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Point_007" parent="World/drill/LightFixtureTube01_001 _003" parent_id_path=PackedInt32Array(43648419, 1677141529) index="0" unique_id=733178948]
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Point_008" parent="World/drill/LightFixtureTube01 _004" parent_id_path=PackedInt32Array(43648419, 1581214342) index="0" unique_id=937886743]
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Point_009" parent="World/drill/LightFixtureTube01_001 _004" parent_id_path=PackedInt32Array(43648419, 1412469757) index="0" unique_id=512127185]
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Sun" parent="World/drill" index="65" unique_id=1464827312]
+light_energy = 8.0
+light_bake_mode = 1
+shadow_enabled = true
+shadow_reverse_cull_face = true
+shadow_caster_mask = 4294343643
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.15
+directional_shadow_blend_splits = true
+
+[node name="Flicker" type="Node3D" parent="World/drill/Sun" index="0" unique_id=581305866]
+script = ExtResource("5_kg4e0")
+enabled = false
+
+[node name="Crank " parent="World/drill" index="73" unique_id=1019970621]
+transform = Transform3D(0.93272305, 0, -0.36059383, 0, 1, 0, 0.36059383, 0, 0.93272305, -32, -35.13982, 0)
 gi_mode = 2
-instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.057827722, 0.25141403, -0.5986838)
-instance_shader_parameters/world_noise_dynamic_object = true
-mesh = SubResource("BoxMesh_y3jab")
-script = ExtResource("10_tl16j")
-randomize_world_noise_uvw_offset = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127246332]
-shape = SubResource("BoxShape3D_2jhqv")
-
-[node name="Area3D" type="Area3D" parent="." unique_id=1030615175]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777836, 0)
-collision_layer = 256
-collision_mask = 256
-monitorable = false
-script = ExtResource("6_daim8")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=921853001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.403056, 0)
-shape = SubResource("BoxShape3D_uyymx")
-
-[node name="TriggerComponent" type="Node" parent="Area3D" unique_id=109952776]
+[node name="RotatorComponent" type="Node3D" parent="World/drill/Crank " index="0" unique_id=1451698394]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 script = ExtResource("7_tl16j")
+speed = 2.0
+axis = Vector3(0, 1, 0)
 
-[node name="DebugIndicator" parent="Area3D/TriggerComponent" unique_id=101640635 instance=ExtResource("3_tawj1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.887, 0)
-property_name = &"active"
+[node name="CollisionShape3D" parent="World/drill/Crank /Fan Blades /StaticBody3D" parent_id_path=PackedInt32Array(43648419, 709417089) index="0" unique_id=768158283]
+transform = Transform3D(0.9905621, 0, 0.13706425, 0, 1, 0, -0.13706425, 0, 0.9905621, 0, 0, 0)
+
+[node name="Rotor " parent="World/drill/Crank " index="6" unique_id=1919248974]
+gi_mode = 2
+
+[node name="SPhere " parent="World/drill/Crank " index="7" unique_id=2039287393]
+gi_mode = 2
+
+[node name="DomeInside " parent="World/drill/DomeOutside " parent_id_path=PackedInt32Array(43648419, 62813076) index="0" unique_id=425549311]
+layers = 16
+
+[editable path="World/drill"]

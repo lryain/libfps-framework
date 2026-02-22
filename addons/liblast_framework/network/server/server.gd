@@ -4,6 +4,8 @@ var server_name: String = "Default Liblast Framework Server"
 
 
 func _init(port, game_config: GameConfig, server_name: String, role: Role):
+	if port == null:
+		port = -1
 	self.port = port
 	self.game_config = game_config
 	self.server_name = server_name

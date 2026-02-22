@@ -166,12 +166,17 @@ func command_join(addr: String = "localhost", port: int = GamePeer.DEFAULT_PORT)
 
 
 func command_play(what: String) -> Variant:
-	if CVars.get_cvar_from_path("runtime.game.is_active").value:
-		Log.log("Cannot play a new game, another game is in progress! Leave game first.",\
-				Log.Type.WARNING)
-		return false
-	Log.log("The play command is a stub anbd will run the [i]host[/i] command instead.", Log.Type.WARNING)
-	return command_host(what)
+	Log.log("Creating a single-player game on map %s" % [what], Log.Type.INFO)
+
+	var game_config = GameConfig.new()
+	game_config.map_path = find_map_path_from_string(what)
+	game_config.game_name = "Local Game"
+
+	var server = Server.new(null, game_config, "Liblast Framework Single Player Game", GamePeer.Role.SINGLE)
+	server.name = "GamePeer"
+	server.services = services
+	get_tree().root.add_child(server)
+	return server
 
 	#var game = Game.new(Game.Role.SINGLE, {
 		#"map_path" : find_map_path_from_string(what),

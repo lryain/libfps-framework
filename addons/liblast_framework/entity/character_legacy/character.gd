@@ -167,8 +167,8 @@ func _update_current_and_camera():
 
 
 func _input(event):
-	#if not is_multiplayer_authority():
-		#return
+	if not input_active:
+		return
 
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
 		look(-event.screen_relative.x * mouse_sensitivity, -event.screen_relative.y * mouse_sensitivity)

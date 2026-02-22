@@ -14,6 +14,7 @@ script/source = "extends CanvasLayer
 "
 
 [node name="GUI" type="CanvasLayer" unique_id=1818623443]
+process_mode = 3
 script = ExtResource("1_8b7p3")
 background_scene_file_path = "res://addons/liblast_framework/gui/background/gui_background.tscn"
 

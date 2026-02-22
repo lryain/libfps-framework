@@ -85,7 +85,7 @@ var audio_loop_tween : Tween
 
 
 func _init_state(state : Entity.State) -> void:
-	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
+	#state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
 	state.add_attribute("dir", &"direction", Entity.Attribute.Type.INTEGER)
 	state.add_attribute("mps", &"move_progress", Entity.Attribute.Type.FLOAT)
 
@@ -98,7 +98,10 @@ func update_debug_indicator_text():
 
 
 func _ready() -> void:
-	super()
+	while not is_instance_valid(host_entity):
+		find_host_entity()
+		await get_tree().process_frame
+
 	start_position = host_entity.get(&"position")
 	target_position = host_entity.get(&"position") + (host_entity.get(&"global_transform").basis * target_offset) # local space offset
 
@@ -113,6 +116,7 @@ func _ready() -> void:
 		move_progress_curve.bake()
 
 	audio_loop_tween = create_tween()
+	super()
 
 
 func _speed(move_progress : float):
