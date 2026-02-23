@@ -5,6 +5,7 @@ extends CenterContainer
 
 @onready var draw_node = get_child(0)
 
+
 @export_range(0, 80) var crosshair_size : int = 8:
 	set(value):
 		crosshair_size = value

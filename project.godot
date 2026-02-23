@@ -221,6 +221,7 @@ camera_zoom={
 3d_render/layer_1="World Solid"
 3d_render/layer_2="World Semi-Solid"
 3d_render/layer_3="Occluders"
+3d_render/layer_5="World Solid Reflection Group 2"
 3d_render/layer_6="Actors"
 3d_render/layer_11="Projectiles"
 3d_render/layer_16="Decoratives"
