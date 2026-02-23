@@ -74,6 +74,8 @@ func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
 	if role == GamePeer.Role.SINGLE:
 		%PausedLabel.visible = new_focus_target != Focus.Target.GAME
 		get_tree().paused = new_focus_target != Focus.Target.GAME
+	else:
+		%PausedLabel.visible = false
 
 
 	if local_character:
