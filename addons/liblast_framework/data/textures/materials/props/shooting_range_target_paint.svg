@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="512"
+   height="256"
+   viewBox="0 0 135.46666 67.733335"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   sodipodi:docname="shooting_range_target_paint.svg"
+   inkscape:export-filename="shooting_range_target_paint.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="px"
+     showgrid="true"
+     inkscape:zoom="2.6918823"
+     inkscape:cx="277.50098"
+     inkscape:cy="203.20353"
+     inkscape:window-width="2560"
+     inkscape:window-height="1355"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid11"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="4.2333333"
+       spacingy="4.2333333"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="4"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs2">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1">
+      <rect
+         style="fill:#000000;stroke-width:0.412346"
+         id="rect2"
+         width="95.458977"
+         height="99.999992"
+         x="4.5410252"
+         y="-2.0157688e-07" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath6">
+      <rect
+         style="fill:#000000;stroke-width:0.286814"
+         id="rect7"
+         width="66.397919"
+         height="69.556488"
+         x="-129.62085"
+         y="-7.3919115" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath7">
+      <rect
+         style="fill:#000000;stroke-width:0.286814"
+         id="rect8"
+         width="66.397919"
+         height="69.556488"
+         x="-129.62085"
+         y="-7.3919115" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath8">
+      <rect
+         style="fill:#000000;stroke-width:0.286814"
+         id="rect9"
+         width="66.397919"
+         height="69.556488"
+         x="-129.62085"
+         y="-7.3919115" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath9">
+      <rect
+         style="fill:#000000;stroke-width:0.286814"
+         id="rect10"
+         width="66.397919"
+         height="69.556488"
+         x="-129.62085"
+         y="-7.3919115" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath10">
+      <rect
+         style="fill:#000000;stroke-width:0.286814"
+         id="rect11"
+         width="66.397919"
+         height="69.556488"
+         x="-129.62085"
+         y="-7.3919115" />
+    </clipPath>
+  </defs>
+  <g
+     inkscape:label="target"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="use11"
+       transform="matrix(0,1.512045,-1.0241484,0,136.15801,-36.653938)">
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use4"
+         id="use13"
+         transform="matrix(1,0,0,1.1296491,1.3017669,-23.094118)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use5"
+         id="use14"
+         transform="matrix(1.0105624,0,0,1.9011762,0.59237206,-61.043119)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use6"
+         id="use15"
+         transform="matrix(1,0,0,2.2064036,1.3017748,-80.33643)" />
+    </g>
+    <g
+       id="g9"
+       transform="matrix(1.3956962,0,0,1,-26.865176,0)">
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use4"
+         id="use7"
+         transform="matrix(1,0,0,1.1493932,1.3017669,-24.059162)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use5"
+         id="use8"
+         transform="matrix(1,0,0,1.8813052,1.3017669,-59.833208)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use6"
+         id="use9"
+         transform="matrix(1,0,0,2.0718166,1.3017748,-71.374059)" />
+    </g>
+    <g
+       id="g10"
+       transform="matrix(1.319603,0,0,1,-21.647778,0)">
+      <rect
+         style="fill:#ff0000;fill-opacity:1;stroke-width:0.179911"
+         id="rect3"
+         width="1.1416659"
+         height="14.153292"
+         x="66.591667"
+         y="2.860877" />
+      <rect
+         style="fill:#f9f9f9;fill-opacity:1;stroke-width:0.180015"
+         id="rect4"
+         width="1.1416659"
+         height="14.169604"
+         x="66.591667"
+         y="-31.183773"
+         transform="scale(1,-1)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#rect3"
+         id="use4"
+         transform="matrix(1,0,0,1.250151,0,27.607245)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#rect4"
+         id="use5"
+         transform="matrix(1,0,0,0.84763397,0,34.455738)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use4"
+         id="use6"
+         transform="matrix(1,0,0,0.32395625,2.124707e-6,50.757491)" />
+    </g>
+    <g
+       id="use10"
+       transform="matrix(0,1.4109182,1.0246582,0,-0.500374,-27.832854)">
+      <rect
+         style="fill:#ff0000;fill-opacity:1;stroke-width:0.176991"
+         id="rect15"
+         width="1.1416659"
+         height="13.697653"
+         x="66.591667"
+         y="3.3165162" />
+      <rect
+         style="fill:#f9f9f9;fill-opacity:1;stroke-width:0.180015"
+         id="rect16"
+         width="1.1416659"
+         height="14.169604"
+         x="66.591667"
+         y="-31.183773"
+         transform="scale(1,-1)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#rect3"
+         id="use16"
+         transform="matrix(1,0,0,1.2686701,0,27.292158)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#rect4"
+         id="use17"
+         transform="matrix(1,0,0,0.89500373,0,32.97857)" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#use4"
+         id="use18"
+         transform="matrix(1,0,0,0.37755949,2.124707e-6,48.137497)" />
+    </g>
+    <g
+       id="g2109"
+       inkscape:label="target"
+       transform="matrix(0.70825009,0,0,0.70825009,-4.2333397,-4.2333328)"
+       clip-path="url(#clipPath1)"
+       inkscape:transform-center-x="-0.099089534"
+       inkscape:transform-center-y="0.0038426629">
+      <circle
+         style="fill:#ff0000;fill-opacity:1;stroke:#000000;stroke-width:0.772;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="path234"
+         cx="100"
+         cy="100"
+         r="90"
+         inkscape:label="fourth_ring" />
+      <circle
+         style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.772;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="circle2096"
+         cx="100"
+         cy="100"
+         r="70"
+         inkscape:label="third_ring" />
+      <circle
+         style="fill:#ff0000;fill-opacity:1;stroke:#000000;stroke-width:0.772;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="circle2098"
+         cx="100"
+         cy="100"
+         r="50"
+         inkscape:label="second_ring" />
+      <circle
+         style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.772;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="circle2100"
+         cx="100"
+         cy="100"
+         r="25"
+         inkscape:label="first_ring" />
+      <circle
+         style="fill:#ff0000;fill-opacity:1;stroke:#000000;stroke-width:0.772;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="circle2102"
+         cx="100"
+         cy="100"
+         r="8.0931969"
+         inkscape:label="bullseye" />
+    </g>
+    <g
+       id="g11"
+       transform="matrix(1.3214923,0,0,1.3214923,-42.851239,-22.917393)">
+      <circle
+         style="fill:#ff0000;fill-opacity:1;stroke:#000000;stroke-width:0.536976;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="circle4"
+         cx="-63.222923"
+         cy="62.164585"
+         r="41.39283"
+         inkscape:label="second_ring"
+         transform="matrix(-1,0,0,1,21.443734,5.5687498)"
+         clip-path="url(#clipPath8)" />
+      <circle
+         style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.536976;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="circle5"
+         cx="-63.222923"
+         cy="62.164585"
+         r="26.088747"
+         inkscape:label="first_ring"
+         transform="matrix(-1,0,0,1,21.443734,5.5687498)"
+         clip-path="url(#clipPath7)" />
+      <circle
+         style="fill:#ff0000;fill-opacity:1;stroke:#000000;stroke-width:0.536976;stroke-linejoin:round;stroke-miterlimit:3.4;stroke-dasharray:none;stroke-opacity:0"
+         id="circle6"
+         cx="-63.222923"
+         cy="62.164585"
+         r="8.9969406"
+         inkscape:label="bullseye"
+         transform="matrix(-1,0,0,1,21.443734,5.5687498)"
+         clip-path="url(#clipPath6)" />
+    </g>
+    <rect
+       style="fill:#000000;fill-opacity:1;stroke-width:0.301752"
+       id="rect1"
+       width="8.4666567"
+       height="8.4666662"
+       x="127"
+       y="0" />
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke-width:0.271988;opacity:0.25"
+       id="rect12"
+       width="0.26458332"
+       height="0.26458332"
+       x="66.327087"
+       y="66.327087" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#rect12"
+       id="use12"
+       transform="translate(2.7080226)" />
+    <rect
+       style="opacity:1;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
+       id="rect18"
+       width="22.595678"
+       height="0.86311096"
+       x="80.910774"
+       y="66.004005" />
+    <rect
+       style="opacity:1;fill:#ffffff;fill-opacity:1;stroke-width:0.298696"
+       id="rect19"
+       width="0.79671174"
+       height="22.595678"
+       x="68.69014"
+       y="32.120335" />
+  </g>
+</svg>

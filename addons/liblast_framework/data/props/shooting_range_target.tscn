@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b17eledi6ag7b"]
+
+[ext_resource type="PackedScene" uid="uid://bel8m1whuf4de" path="res://addons/liblast_framework/data/models/props/shooting_range_target_01.gltf" id="1_31jq2"]
+[ext_resource type="Script" uid="uid://b1cbw85yuwg8c" path="res://addons/liblast_framework/components/mesh.gd" id="2_h5d4i"]
+
+[node name="ShootingRangeTarget" type="Node3D" unique_id=2077319854]
+
+[node name="Asset" parent="." unique_id=1527147749 instance=ExtResource("1_31jq2")]
+
+[node name="ShootingRangeTarget" parent="Asset" index="0" unique_id=2115156838]
+layers = 32
+instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(-0.057827722, 0.25141403, -0.5986838)
+script = ExtResource("2_h5d4i")
+randomize_world_noise_uvw_offset = true
+
+[node name="StaticBody3D" parent="Asset/ShootingRangeTarget" index="0" unique_id=501859880]
+collision_layer = 256
+collision_mask = 65795
+
+[editable path="Asset"]
