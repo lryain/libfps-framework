@@ -37,9 +37,18 @@ project_uuid="22cbeff0-9719-48cc-b744-1633e9ba8fff"
 
 settings/gdscript/always_track_call_stacks=true
 
+[display]
+
+window/size/sharp_corners=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_height"
+mouse_cursor/custom_image="res://addons/liblast_framework/data/gui/cursor.svg"
+mouse_cursor/custom_image_hotspot=Vector2(1, 1)
+mouse_cursor/tooltip_position_offset=Vector2(34, 0)
+
 [editor]
 
-run/main_run_args="--play drill --cvar debug.fast_load true --cvar debug.override.spawnpoint \"ZBG\""
+run/main_run_args="--play drill --cvar debug.override.spawnpoint \"?\""
 
 [editor_plugins]
 

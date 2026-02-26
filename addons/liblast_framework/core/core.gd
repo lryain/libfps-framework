@@ -57,6 +57,8 @@ func _init() -> void:
 	# ...then override it just for the framework's boot up sequence
 	RenderingServer.set_default_clear_color(blank_color)
 
+	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_HIDDEN)
+
 	var lf_ver : String = "%d.%d.%d" % [
 		LF_VERSION.major,
 		LF_VERSION.minor,
@@ -138,6 +140,8 @@ func _init() -> void:
 	%VersionLabel.text = version_string
 
 	#endregion
+
+	update_mouse_cursor()
 
 	await get_tree().process_frame
 
@@ -222,6 +226,30 @@ func spawn_intro_sequence() -> void:
 		await intro_sequence.ready
 	intro_sequence.start()
 	await intro_sequence.finished
+
+
+## renders mouse cursor at a desired scale
+func update_mouse_cursor():
+	var cursor_file_path = ProjectSettings.get_setting("display/mouse_cursor/custom_image")
+	if not cursor_file_path:
+		Log.log("No custom mouse cursor set", Log.Type.INFO)
+		return
+
+	var scale = DisplayServer.screen_get_scale(DisplayServer.window_get_current_screen())
+	var dpi = DisplayServer.screen_get_dpi(DisplayServer.window_get_current_screen())
+	var cursor_reference_dpi = 140
+	var dpi_ratio = float(dpi) / float(cursor_reference_dpi)
+	Log.log("Scren DPI: %d reference: %d, ratio: %2.2f" % [dpi, cursor_reference_dpi, dpi_ratio], Log.Type.INFO)
+	scale *= ProjectSettings.get_setting("display/window/stretch/scale")
+	scale *= ProjectSettings.get_setting("gui/theme/default_theme_scale")
+	scale *= dpi_ratio # scaling by relative DPI
+	Log.log("Compount cursor scale: %2.2f" % float(scale), Log.Type.INFO)
+
+	var cursor_tex = DPITexture.create_from_string(FileAccess.get_file_as_string(cursor_file_path), scale)
+	Log.log("Loaded custom cursor texture: %s" % str(cursor_tex))
+
+	DisplayServer.cursor_set_custom_image(cursor_tex)
+	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 
 
 

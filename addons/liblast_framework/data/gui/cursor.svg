@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="34"
+   height="46"
+   viewBox="0 0 8.9958364 12.170834"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   sodipodi:docname="cursor.svg"
+   inkscape:export-filename="../../Game/Assets/Menu/Cursor.png"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="true"
+     shape-rendering="auto"
+     showguides="true"
+     inkscape:zoom="19.028871"
+     inkscape:cx="14.083863"
+     inkscape:cy="18.577035"
+     inkscape:window-width="2560"
+     inkscape:window-height="1364"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid184"
+       empspacing="4"
+       originx="0"
+       originy="0"
+       spacingx="0.26458339"
+       spacingy="0.26458339"
+       units="px" />
+    <sodipodi:guide
+       position="0.13229169,11.773962"
+       orientation="0.92387953,0.38268343"
+       id="guide554"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="0.13229168,11.773962"
+       orientation="0.70710674,0.70710683"
+       id="guide1210"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs2">
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect1460"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0.46601767,0,1"
+       unit="px"
+       method="auto"
+       mode="F"
+       radius="0"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect1458"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0,0,1 @ F,0,0,1,0,0.55791501,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0.39687542,0,1"
+       unit="px"
+       method="auto"
+       mode="F"
+       radius="0"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect1456"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0,0,1 @ F,0,0,1,0,0.56118048,0,1 @ F,0,0,1,0,0.2081733,0,1 @ F,0,0,1,0,0.56126601,0,1"
+       unit="px"
+       method="auto"
+       mode="F"
+       radius="0"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1454"
+       is_visible="true"
+       lpeversion="1"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient1452">
+      <stop
+         style="stop-color:#292929;stop-opacity:1;"
+         offset="0"
+         id="stop1448" />
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="1"
+         id="stop1450" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient1349">
+      <stop
+         style="stop-color:#000000;stop-opacity:1"
+         offset="0"
+         id="stop1345" />
+      <stop
+         style="stop-color:#525252;stop-opacity:1;"
+         offset="1"
+         id="stop1347" />
+    </linearGradient>
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 7.9375004 : 1"
+       inkscape:vp_y="0 : 1000.0001 : 0"
+       inkscape:vp_z="8.4666695 : 7.9375004 : 1"
+       inkscape:persp3d-origin="4.2333348 : 6.5263892 : 1"
+       id="perspective244" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1349"
+       id="linearGradient1438"
+       x1="4.1010418"
+       y1="4.3656249"
+       x2="0.26458332"
+       y2="0.71625531"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1452"
+       id="linearGradient1446"
+       x1="0.13229166"
+       y1="0.79374999"
+       x2="0.13229166"
+       y2="5.6885414"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="path556"
+       style="fill:url(#linearGradient1438);fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:5.1;stroke-dasharray:none;stroke-opacity:1"
+       d="M 0.13229166,0.39687498 V 5.3952097 A 0.23682144,0.23682144 23.000049 0 0 0.5336228,5.5655651 L 1.7762016,4.3656248 H 3.7041665 A 0.16439117,0.16439117 112.5 0 0 3.8204086,4.0849915 Z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:path-effect="#path-effect1458"
+       inkscape:original-d="M 0.13229166,0.39687498 V 5.9531247 L 1.7762016,4.3656248 h 2.3248403 z"
+       inkscape:export-filename="../../Game/Assets/Menu/Cursor.png"
+       inkscape:export-xdpi="125.11265"
+       inkscape:export-ydpi="125.11265"
+       inkscape:transform-center-x="-3.9508714"
+       inkscape:transform-center-y="6.0098834"
+       transform="matrix(2,0,0,2,0.52916847,0.2645835)" />
+    <path
+       style="fill:url(#linearGradient1446);fill-opacity:1;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 0.13229166,0.39687502 1.7762016,4.3656247 0.46751727,5.6294022 A 0.19781323,0.19781323 23.000048 0 1 0.13229166,5.487107 Z"
+       id="path1273"
+       inkscape:path-effect="#path-effect1460"
+       inkscape:original-d="M 0.13229166,0.39687502 1.7762016,4.3656247 0.13229166,5.9531247 Z"
+       inkscape:transform-center-x="-1.8585155"
+       inkscape:transform-center-y="6.0627726"
+       transform="matrix(2,0,0,2,0.52916847,0.2645835)" />
+    <path
+       id="path1275"
+       style="fill:none;stroke:#ffffff;stroke-width:0.264583;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:5.1;stroke-dasharray:none;stroke-opacity:1"
+       d="M 0.13229166,0.39687498 V 5.3919442 A 0.23820755,0.23820755 23.000049 0 0 0.53597179,5.5632967 L 1.626454,4.5102339 A 0.51524828,0.51524828 158.00005 0 1 1.9843749,4.3656248 h 1.555401 a 0.23248398,0.23248398 112.5 0 0 0.164391,-0.396875 z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:path-effect="#path-effect1456"
+       inkscape:original-d="M 0.13229166,0.39687498 V 5.9531247 L 1.7762016,4.3656248 h 2.3248403 z"
+       inkscape:transform-center-x="-3.8545738"
+       inkscape:transform-center-y="6.008004"
+       transform="matrix(2,0,0,2,0.52916847,0.2645835)" />
+  </g>
+</svg>
