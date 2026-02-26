@@ -8,7 +8,10 @@
 [ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="4_yro2v"]
 [ext_resource type="Script" path="res://addons/liblast_framework/entity/generic_entity.gd" id="6_3krlf"]
 [ext_resource type="PackedScene" uid="uid://cxoqtl1hbscd0" path="res://addons/liblast_framework/entity/geometry/mover_component.tscn" id="6_tj7jm"]
+[ext_resource type="PackedScene" uid="uid://ca381xximv1u8" path="res://addons/liblast_framework/entity/ambient_sound/ambient_sound.tscn" id="10_5e0ie"]
+[ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="11_ubkyf"]
 [ext_resource type="Script" uid="uid://bq552kbxb4f72" path="res://addons/liblast_framework/components/rotator_component.gd" id="12_5e0ie"]
+[ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="12_tej5v"]
 
 [sub_resource type="Gradient" id="Gradient_6pnox"]
 offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
@@ -74,6 +77,12 @@ volumetric_fog_detail_spread = 4.0
 adjustment_enabled = true
 adjustment_contrast = 1.1
 adjustment_saturation = 1.15
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_3krlf"]
+auto_exposure_enabled = true
+auto_exposure_speed = 0.25
+auto_exposure_min_sensitivity = 250.0
+auto_exposure_max_sensitivity = 1500.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3krlf"]
 size = Vector3(3.9951794, 2.1614075, 1.8283683)
@@ -147,6 +156,7 @@ label = "PCA"
 
 [node name="WorldEnvironment" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="0" unique_id=991328736]
 environment = SubResource("Environment_265ro")
+camera_attributes = SubResource("CameraAttributesPractical_3krlf")
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="1" unique_id=1492744889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.159597, -8.801701, -1.0911713)
@@ -271,7 +281,16 @@ box_projection = true
 enable_shadows = true
 cull_mask = 1048512
 
-[node name="ReflectionProbe8" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="15" unique_id=1021512553]
+[node name="ReflectionProbe16" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="15" unique_id=1361600912]
+transform = Transform3D(0.47514823, 0, 0.87990576, 0, 1, 0, -0.87990576, 0, 0.47514823, -31.794235, 31.728199, -0.10718632)
+blend_distance = 0.5
+size = Vector3(29.146, 19.127884, 28.35933)
+origin_offset = Vector3(0, -0.456, 0.17)
+box_projection = true
+enable_shadows = true
+cull_mask = 1048529
+
+[node name="ReflectionProbe8" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="16" unique_id=1021512553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.575394, 50.434456, -0.8080292)
 layers = 17
 size = Vector3(35.10504, 17.78048, 34.687378)
@@ -282,7 +301,7 @@ enable_shadows = true
 cull_mask = 1048543
 reflection_mask = 16
 
-[node name="ReflectionProbe9" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="16" unique_id=2004942211]
+[node name="ReflectionProbe9" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="17" unique_id=2004942211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.628365, 38.879066, -0.69885254)
 layers = 17
 blend_distance = 10.0
@@ -292,7 +311,7 @@ enable_shadows = true
 cull_mask = 1048527
 reflection_mask = 1
 
-[node name="ReflectionProbe7" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="17" unique_id=1923199935]
+[node name="ReflectionProbe7" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="18" unique_id=1923199935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.56248, 3.303195, -0.45858955)
 blend_distance = 4.0
 size = Vector3(38.059563, 19.104, 38.627308)
@@ -302,7 +321,7 @@ interior = true
 enable_shadows = true
 cull_mask = 1048543
 
-[node name="ReflectionProbe5" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="18" unique_id=483308321]
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="19" unique_id=483308321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.568665, -5.9931364, -0.08264923)
 size = Vector3(39.16696, 12.966675, 41.7993)
 origin_offset = Vector3(0, 0, -12.967)
@@ -310,7 +329,7 @@ box_projection = true
 enable_shadows = true
 cull_mask = 1048543
 
-[node name="ReflectionProbe2" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="19" unique_id=1349901382]
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="20" unique_id=1349901382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3291359, -8.8237705, -4.8309913)
 max_distance = 0.4
 size = Vector3(24.510681, 6.9546776, 11.347363)
@@ -319,7 +338,7 @@ box_projection = true
 interior = true
 enable_shadows = true
 
-[node name="ReflectionProbe10" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="20" unique_id=1919610600]
+[node name="ReflectionProbe10" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="21" unique_id=1919610600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.588722, -8.674154, 0.034767628)
 max_distance = 0.4
 size = Vector3(11.21344, 7.962241, 22.54192)
@@ -327,7 +346,7 @@ box_projection = true
 interior = true
 enable_shadows = true
 
-[node name="ReflectionProbe14" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="21" unique_id=2035261694]
+[node name="ReflectionProbe14" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="22" unique_id=2035261694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.10295, -27.405201, 0.034767628)
 max_distance = 0.4
 size = Vector3(12.550846, 9.19808, 22.54192)
@@ -335,7 +354,7 @@ box_projection = true
 interior = true
 enable_shadows = true
 
-[node name="ReflectionProbe11" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="22" unique_id=1546298282]
+[node name="ReflectionProbe11" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="23" unique_id=1546298282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.091225, -4.0631523, 0.19052029)
 max_distance = 0.4
 size = Vector3(19.956192, 17.184246, 29.710918)
@@ -343,7 +362,7 @@ box_projection = true
 interior = true
 enable_shadows = true
 
-[node name="ReflectionProbe3" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="23" unique_id=635408115]
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="Environment" parent_id_path=PackedInt32Array(1758474489) index="24" unique_id=635408115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8142433, -8.91386, 5.0161533)
 max_distance = 0.4
 size = Vector3(24.725525, 6.981407, 11.167334)
@@ -654,7 +673,7 @@ script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /TurboLift " index="1" unique_id=817075299 instance=ExtResource("6_tj7jm")]
 target_offset = Vector3(0, 49.333, 0)
-move_duration_seconds = 10.0
+move_duration_seconds = 25.0
 
 [node name="TriggerCollisionShape" parent="World/drill/world3 /TurboLift /MoverComponent/TriggerZone" parent_id_path=PackedInt32Array(817075299, 1030615175) index="0" unique_id=921853001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2426558, 0)
@@ -666,7 +685,7 @@ script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /TurboLift _001" index="1" unique_id=1615531253 instance=ExtResource("6_tj7jm")]
 target_offset = Vector3(0, 48.145, 0)
-move_duration_seconds = 10.0
+move_duration_seconds = 25.0
 
 [node name="TriggerCollisionShape" parent="World/drill/world3 /TurboLift _001/MoverComponent/TriggerZone" parent_id_path=PackedInt32Array(1615531253, 1030615175) index="0" unique_id=921853001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5150146, 0)
@@ -701,9 +720,17 @@ layers = 16
 gi_mode = 2
 instance_shader_parameters/world_noise_dynamic_object = true
 
+[node name="AmbientSound" parent="World/drill/Crank /Rotor " index="0" unique_id=1268951846 instance=ExtResource("10_5e0ie")]
+transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999999, 0, 4.904375, 0)
+stream = ExtResource("11_ubkyf")
+
 [node name="SPhere " parent="World/drill/Crank " index="7" unique_id=1712587822]
 gi_mode = 2
 instance_shader_parameters/world_noise_dynamic_object = true
+
+[node name="AmbientSound2" parent="World/drill/Crank /SPhere " index="0" unique_id=1722167955 instance=ExtResource("10_5e0ie")]
+transform = Transform3D(0.76604563, 0, -0.6427859, 0, 1, 0, 0.6427859, 0, 0.76604563, -9.536743e-06, 7.659733, -1.9073486e-05)
+stream = ExtResource("12_tej5v")
 
 [node name="DomeInside " parent="World/drill/DomeOutside " parent_id_path=PackedInt32Array(1066730643, 1942128186) index="0" unique_id=861664305]
 layers = 16
