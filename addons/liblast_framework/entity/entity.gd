@@ -14,6 +14,8 @@ extends Node3D
 
 signal state_changed(new_state: Entity.State)
 
+@export var host : Node3D
+
 var id : int # unique ID of every instance of the Entity class, consistent across network peers
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
@@ -32,14 +34,14 @@ static var _next_component_id : int = 0
 @export var debug: bool = false
 
 ## Define what attributes this entity class posesses
-@abstract func _init_state(state)#:
+@abstract func _init_state(state) -> State#:
 	#state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
 
 
 func _init():
 	id = await Game.enlist_entity(self)
 	state = Entity.State.new(self)
-	_init_state(state)
+	state = _init_state(state)
 	var success = _verify_state(state)
 	assert(success)
 

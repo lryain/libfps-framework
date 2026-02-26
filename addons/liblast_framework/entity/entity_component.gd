@@ -11,33 +11,31 @@ extends Entity
 ## Components should work reasonably with any kind of entity you can think of, unless it makes really no sense and in such case
 ## the Framework should make it clear and easy to avoid, or rethink what the instance is meant to represent...
 
-@export var host_entity: Node3D
-
 func _init() -> void:
 	pass
 
 
-func find_host_entity() -> void:
-	host_entity = get_parent() as Entity
-	if is_instance_valid(host_entity):
+func find_host() -> void:
+	host = get_parent() as Entity
+	if is_instance_valid(host):
 		set_physics_process(false) ## Game will trigger us
 		return
 
 	Log.log("EntityComponent %s is not child of an entity! Direct parent is %s (%s). Falling back to self-driven process" % [name, get_parent(), get_parent().name], Log.Type.PANIC)
 	set_physics_process(true)
 
-	host_entity = get_parent() as Node3D
-	if not is_instance_valid(host_entity):
+	host = get_parent() as Node3D
+	if not is_instance_valid(host):
 		if is_instance_valid(get_parent()):
 			for i in get_parent().get_children(true):
 				if i is Node3D:
-					host_entity = i
+					host = i
 
 
 func _ready() -> void:
-	find_host_entity()
-	if host_entity is Entity:
-		id = await host_entity.enlist_component(self)
+	find_host()
+	if host is Entity:
+		id = await host.enlist_component(self)
 		state = EntityComponent.State.new(self)
 		_init_state(state)
 		var success = _verify_state(state)

@@ -12,9 +12,9 @@ func _init_state(state):
 	# integrity
 	state.add_attribute("hpc", &"hit_points_core", Entity.Attribute.Type.INTEGER)
 	state.add_attribute("hpa", &"hit_points_armor", Entity.Attribute.Type.INTEGER)
-	state.add_attribute("ave", &"alive", Entity.Attribute.Type.BOOL)
+	state.add_attribute("alv", &"alive", Entity.Attribute.Type.BOOL)
 	state.add_attribute("inv", &"invulnerable", Entity.Attribute.Type.BOOL) # damage and pushback is nullified
-	state.add_attribute("etl", &"ethereal", Entity.Attribute.Type.BOOL) # physics don't apply
+	state.add_attribute("eth", &"ethereal", Entity.Attribute.Type.BOOL) # noclip mode
 
 	## ACTUATORS
 	# locomotion
@@ -36,12 +36,17 @@ func _init_state(state):
 	state.add_attribute("tid", &"target_entity_id", Actor.Sensor.Type.INTEGER)
 	# damage taken
 	state.add_attribute("dta", &"damage_taken_amount", Actor.Sensor.Type.INTEGER) ## actor was hit
+	state.add_attribute("dtp", &"damage_taken_source", Actor.Sensor.Type.INTEGER) ## attacker entity ID (used for damage compass or Bot revenge etc)
 	state.add_attribute("dtp", &"damage_taken_position", Actor.Sensor.Type.VECTOR3) ## global position of damage source (used for damage compass)
 	state.add_attribute("dtt", &"damage_taken_type", Actor.Sensor.Type.INTEGER) ## type of damage recieved (fall, hazard, projectile, hitscan, blast, meele)
 	state.add_attribute("dtf", &"damage_taken_fatal", Actor.Sensor.Type.BOOL) ## actor destroyed
+	
 	# locomotive system
 	state.add_attribute("lbf", &"locomotion_blocked_forward", Actor.Sensor.Type.BOOL) ## can't move forward
 	state.add_attribute("lbf", &"locomotion_blocked_above", Actor.Sensor.Type.BOOL) ## can't jump or stand up
+	state.add_attribute("lmt", &"locomotion_medium_type", Actor.Sensor.Type.INTEGER) ## current locomotion medium (AIR, GROUND, WATER, ZERO-G etc.)
+	
+	return state
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
