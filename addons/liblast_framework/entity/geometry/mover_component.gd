@@ -84,10 +84,11 @@ var active : bool = 0:
 var audio_loop_tween : Tween
 
 
-func _init_state(state : Entity.State) -> void:
+func _init_state(state : Entity.State) -> EntityComponent.State:
 	#state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
 	state.add_attribute("dir", &"direction", Entity.Attribute.Type.INTEGER)
 	state.add_attribute("mps", &"move_progress", Entity.Attribute.Type.FLOAT)
+	return state
 
 
 func update_debug_indicator_text():

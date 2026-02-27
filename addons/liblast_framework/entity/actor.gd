@@ -31,12 +31,12 @@ class Actuator extends Entity.Attribute:
 class State extends Entity.State:
 	func add_actuator(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
 		attributes.append(
-			Entity.Attribute.new(entity, attribute_id, linked_property, type)
+			Entity.Attribute.new(self.entity, attribute_id, linked_property, type)
 			)
 
 	func add_sensor(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
 		attributes.append(
-			Entity.Attribute.new(entity, attribute_id, linked_property, type)
+			Entity.Attribute.new(self.entity, attribute_id, linked_property, type)
 			)
 
 ## Initiate actor's stte, actuators nad sensors. Virtual method, must be overriden by descentant classes

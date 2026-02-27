@@ -135,22 +135,19 @@ height = 1.8
 height = 0.15
 radius = 0.25
 
-[node name="Character" type="CharacterBody3D" unique_id=1848479151 node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio")]
+[node name="Character" type="CharacterBody3D" unique_id=1848479151]
 physics_interpolation_mode = 1
 collision_layer = 256
 collision_mask = 69911
 floor_constant_speed = true
+
+[node name="Entity" type="Node3D" parent="." unique_id=1841384511 node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio")]
 script = ExtResource("1_ldby3")
-camera = NodePath("HeadBoneAttachment/Head/Camera")
-camera_alt = NodePath("HeadBoneAttachment/Head/CameraAltSpringArm/CameraAlt")
-head = NodePath("HeadBoneAttachment/Head")
-collision = [NodePath("BodyCollision"), NodePath("FeetCollision")]
-feet_audio = NodePath("FeetAudioComponent")
-medium_accel = Dictionary[int, float]({
-0: 80.0,
-1: 10.0,
-2: 30.0
-})
+camera = NodePath("../HeadBoneAttachment/Head/Camera")
+camera_alt = NodePath("../HeadBoneAttachment/Head/CameraAltSpringArm/CameraAlt")
+head = NodePath("../HeadBoneAttachment/Head")
+collision = [NodePath("../BodyCollision"), NodePath("../FeetCollision")]
+feet_audio = NodePath("../FeetAudioComponent")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=699924357]
 replication_config = SubResource("SceneReplicationConfig_8vqe5")
@@ -231,25 +228,25 @@ metadata/_edit_group_ = true
 [node name="weapon_biped_assault_rifle" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle" index="0" unique_id=1663158173]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="assault_rifle" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="0" unique_id=606484218]
+[node name="assault_rifle" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="0" unique_id=153924153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="AssaultRifle_LOD0" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="0" unique_id=796163149]
+[node name="AssaultRifle_LOD0" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="0" unique_id=1061871756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="EjectionPort" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="1" unique_id=2013293610]
+[node name="EjectionPort" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="1" unique_id=320355265]
 visible = true
 
-[node name="Magazine" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="2" unique_id=877892568]
+[node name="Magazine" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="2" unique_id=232778865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0186341e-10, -0.06799292, -0.1673893)
 
-[node name="Slide" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="3" unique_id=1774390953]
+[node name="Slide" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle/assault_rifle" index="3" unique_id=514829122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000121444864, 0.016626613, 0.09828082)
 
-[node name="HandleRightHand" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="1" unique_id=2146695694]
+[node name="HandleRightHand" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="1" unique_id=1231136974]
 transform = Transform3D(0.99926114, 0.038353413, -0.0024786578, -0.037072904, 0.9448738, -0.32532912, -0.0101354625, 0.32518065, 0.9455976, -0.0080601685, -0.050089978, -0.060925156)
 
-[node name="HandleLeftHand" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="2" unique_id=535655494]
+[node name="HandleLeftHand" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="2" unique_id=2107359960]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.009323906, -0.028922891, 0.0712508)
 
 [node name="WeaponRight" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=980519729 node_paths=PackedStringArray("character", "head", "hitscan")]
@@ -287,7 +284,7 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0
 
 [node name="bot01" parent="WorldModel" unique_id=1413853762 instance=ExtResource("6_ocwt8")]
 
-[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1040737700) index="0" unique_id=491916426]
+[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1006607953) index="0" unique_id=491916426]
 transform = Transform3D(-1.7425363, 0.16321555, 0.013338772, 0.13356562, 1.7127697, 0.034561038, -0.00038529115, 0.11648383, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 10
 angular_delta_limit = 3.141592653589793
@@ -309,7 +306,7 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1040737700) index="1" unique_id=1915754606]
+[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1006607953) index="1" unique_id=1915754606]
 transform = Transform3D(-1.6066666, -0.6485405, 0.013338772, -0.6875037, 1.5942065, 0.034561038, -0.015280128, 0.10811509, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 8
 angular_delta_limit = 3.141592653589793
@@ -333,10 +330,10 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1040737700) index="2" unique_id=713016543]
+[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 1006607953) index="2" unique_id=706344850]
 instance_shader_parameters/lod = 0.0
 
-[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=415868318]
+[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=402981927]
 autoplay = &"run_forward_rocket_act"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=371073685]

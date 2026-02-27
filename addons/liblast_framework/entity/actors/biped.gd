@@ -2,6 +2,7 @@
 class_name Biped
 extends Actor
 
+
 func _init_state(state):
 	## ATTRIBUTES
 	# motion
@@ -40,13 +41,18 @@ func _init_state(state):
 	state.add_attribute("dtp", &"damage_taken_position", Actor.Sensor.Type.VECTOR3) ## global position of damage source (used for damage compass)
 	state.add_attribute("dtt", &"damage_taken_type", Actor.Sensor.Type.INTEGER) ## type of damage recieved (fall, hazard, projectile, hitscan, blast, meele)
 	state.add_attribute("dtf", &"damage_taken_fatal", Actor.Sensor.Type.BOOL) ## actor destroyed
-	
+
 	# locomotive system
 	state.add_attribute("lbf", &"locomotion_blocked_forward", Actor.Sensor.Type.BOOL) ## can't move forward
 	state.add_attribute("lbf", &"locomotion_blocked_above", Actor.Sensor.Type.BOOL) ## can't jump or stand up
 	state.add_attribute("lmt", &"locomotion_medium_type", Actor.Sensor.Type.INTEGER) ## current locomotion medium (AIR, GROUND, WATER, ZERO-G etc.)
-	
+
 	return state
+
+
+func _init():
+	assert(host is CharacterBody3D, "Biped must be used as a child of CharacterBody3D")
+	super()
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):

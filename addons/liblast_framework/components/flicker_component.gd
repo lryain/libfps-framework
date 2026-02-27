@@ -44,14 +44,14 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	if not enabled or disabled.value == true:
 		return
 
-	if not is_instance_valid(host_entity as Light3D):
-		find_host_entity()
+	if not is_instance_valid(host as Light3D):
+		find_host()
 	# skip processing if there's no light to control
-	if not is_instance_valid(host_entity):
+	if not is_instance_valid(host):
 		return
 
 	if _initial_light_energy < 0.0:
-		_initial_light_energy = host_entity.light_energy
+		_initial_light_energy = host.light_energy
 
 	playhead = float(tick_msec) / max(time_factor, min_time_factor.value) + playhead_offset
 
@@ -66,9 +66,9 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 
 	if is_zero_approx(max(smoothness, min_smoothness.value)):
 		#Log.log("%s FlickerComponent process_tick called" % self.name)
-		if host_entity.visible != _on:
-			host_entity.visible = _on
-		host_entity.light_energy = _initial_light_energy
+		if host.visible != _on:
+			host.visible = _on
+		host.light_energy = _initial_light_energy
 	else:
-		host_entity.visible = true
-		host_entity.light_energy = _initial_light_energy * _light_energy_multiplier
+		host.visible = true
+		host.light_energy = _initial_light_energy * _light_energy_multiplier

@@ -1,5 +1,5 @@
 class_name Character
-extends CharacterBody3D
+extends Biped
 
 enum Medium {GROUND, AIR, WATER}
 
@@ -190,21 +190,21 @@ func _physics_process(delta: float) -> void:
 	# if the mouse is not in captured mode, the character should not react to any inputs (like key strokes)
 	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and is_multiplayer_authority()
 
-	if not is_on_floor():
-		velocity += get_gravity() * gravity_factor * delta
+	if not host.is_on_floor():
+		host.velocity += host.get_gravity() * gravity_factor * delta
 		medium = Medium.AIR
 
-	elif is_on_floor() and medium == Medium.AIR:
+	elif host.is_on_floor() and medium == Medium.AIR:
 		# character lands on the ground
 		medium = Medium.GROUND
 		landed.emit(previous_velocity.y)
 
 	if input_active:
-		if Input.is_action_just_pressed("move_jump") and is_on_floor():
+		if Input.is_action_just_pressed("move_jump") and host.is_on_floor():
 			jump_active = true
-			velocity.y += jump_velocity
+			host.velocity.y += jump_velocity
 			jumped.emit()
-		if is_on_floor(): # without this check one can change movement speed in mid-air
+		if host.is_on_floor(): # without this check one can change movement speed in mid-air
 			# character speed changes gradually according to current medium acceleration
 			current_speed = movement_speed * (sprint_factor if Input.is_action_pressed("move_sprint") else 1.0)
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -215,10 +215,10 @@ func _physics_process(delta: float) -> void:
 			(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),\
 			delta * medium_accel[medium])
 
-	var vel_xz = Vector2(velocity.x, velocity.z)
+	var vel_xz = Vector2(host.velocity.x, host.velocity.z)
 	vel_xz = vel_xz.move_toward(Vector2(direction.x, direction.z) * current_speed if direction else Vector2.ZERO, delta * medium_accel[medium])
-	velocity.x = vel_xz.x
-	velocity.z = vel_xz.y
+	host.velocity.x = vel_xz.x
+	host.velocity.z = vel_xz.y
 	#velocity.z = move_toward(velocity.z, direction.z * current_speed, delta * medium_accel[medium])
 	#velocity.x = move_toward(velocity.x, 0, delta * medium_accel[medium])
 	#velocity.z = move_toward(velocity.z, 0, delta * medium_accel[medium])
@@ -226,27 +226,27 @@ func _physics_process(delta: float) -> void:
 	if not jump_active:
 		pass#apply_floor_snap()
 
-	if direction.length() > Vector2(get_real_velocity().x, get_real_velocity().z).length():
+	if direction.length() > Vector2(host.get_real_velocity().x, host.get_real_velocity().z).length():
 		#print(Engine.get_physics_frames())
 		#print("Move blocked")
-		if not test_move(global_transform.translated(Vector3.UP * step_height), velocity * delta):
-			if not test_move(global_transform.translated(Vector3.UP * step_height), velocity.normalized() * step_depth):
+		if not host.test_move(host.global_transform.translated(Vector3.UP * step_height), host.velocity * delta):
+			if not host.test_move(host.global_transform.translated(Vector3.UP * step_height), host.velocity.normalized() * step_depth):
 				#print("STEP HEIGHT REACHABLE")
 				var step_collision: KinematicCollision3D
-				if test_move(global_transform.translated(Vector3.UP * step_height + velocity.normalized() * step_depth), Vector3.DOWN, step_collision):
+				if host.test_move(host.global_transform.translated(Vector3.UP * step_height + host.velocity.normalized() * step_depth), Vector3.DOWN, step_collision):
 					#print("STEPPING UP: ", inst_to_dict(step_collision))
-					move_and_collide(Vector3.UP * step_height)
-					move_and_collide(velocity * delta)
-					move_and_collide(Vector3.DOWN * step_height)
+					host.move_and_collide(Vector3.UP * step_height)
+					host.move_and_collide(host.velocity * delta)
+					host.move_and_collide(Vector3.DOWN * step_height)
 					#move_and_collide(- velocity * delta) # move back so move_and_slide can do it's job
 			else:
 				pass
 				#print("STEP TOO HIGH or TOO SHALLOW")
-	previous_velocity = velocity
-	move_and_slide()
-	if is_on_floor():
-		floor_plane = Plane(get_floor_normal())
-	speedometer = floor_plane.project(velocity).length()
+	previous_velocity = host.velocity
+	host.move_and_slide()
+	if host.is_on_floor():
+		floor_plane = Plane(host.get_floor_normal())
+	speedometer = floor_plane.project(host.velocity).length()
 	#if not seated:
 
 
