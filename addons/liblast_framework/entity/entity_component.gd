@@ -49,7 +49,7 @@ func _ready() -> void:
 ## This is a fallback that should not be used in release, it's only a stub to make development easier before we make all the entities we need
 func _physics_process(delta: float) -> void:
 	if not get_tree().paused:
-		_process_tick(delta, Game.server_tick, Game.server_tick_msec)
+		_process_tick(delta, Game.server_tick, Game.server_time_msec)
 
 class State extends Entity.State:
 	func _init(instance : EntityComponent):

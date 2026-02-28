@@ -4,30 +4,30 @@ extends Node
 
 signal game_ready
 
-var role : GamePeer.Role
+var role: GamePeer.Role
 var map: Map
 
 @onready var current_focus := CVarRef.new("runtime.focus.current", null, Focus.Target.NONE)
 
 var game_peer: GamePeer
 var game_config: GameConfig
-var local_character : Character
+var local_character: Character
 
-var current_snapshot_idx: int ## index of current game state snapshot in the journal
-var game_state_journal: Array[GameState] ## all game state snapshots in order
+var game_state: GameState
+var world_state: Dictionary[int, Entity.State.Snapshot] # a.k.a entity_state_snapshots_by_id
 
 ### SHARED TIME
 
-static var shared_time : SharedTime
-static var server_tick : int:
+static var shared_time: SharedTime
+static var server_tick: int:
 	get:
 		return shared_time.server_tick
-static var server_tick_msec : int:
+static var server_time_msec: int:
 	get:
-		return shared_time.server_tick_msec
+		return shared_time.server_time_msec
 
-static var _entities_by_id : Dictionary[int, Entity]
-static var _next_entity_id : int = 0
+static var _entities_by_id: Dictionary[int, Entity]
+static var _next_entity_id: int = 0
 #static var enlist_lock : Semaphore
 
 @export var characters_root: Node3D
@@ -35,9 +35,7 @@ static var _next_entity_id : int = 0
 @export var map_loader: MapLoader
 
 var character_res_path: String = "res://addons/liblast_framework/entity/character_legacy/character.tscn"
-#
-#debug_cvr = CVarRef.new("debug.game_state", null, false)
-	#debug_cvr.link_property(self, &"debug")
+
 
 @onready var debug := CVarRef.new("debug.game_state", null, false).with_setter(_set_debug)
 
@@ -73,7 +71,8 @@ static func enlist_entity(entity : Entity) -> int:
 
 
 static func delist_entity(entity : Entity):
-	pass
+	_entities_by_id.erase(entity.id)
+	entity.queue_free()
 
 #region LIFECYCLE
 
@@ -84,44 +83,45 @@ func _process(delta: float) -> void:
 	if Game.server_tick % 60 != 0:
 		return
 
-	var entity_states_by_id = game_state_journal[current_snapshot_idx].entity_states_by_id
 
-	if entity_states_by_id.is_empty():
+	if world_state.is_empty():
 		return
 
 	$Debug.text = ""
 	$Debug.push_mono()
 
 
-	for entity_id in entity_states_by_id.keys():
-		if entity_states_by_id[entity_id].debug:
+	for entity_id in world_state.keys():
+		if world_state[entity_id].debug:
 			$Debug.append_text("[b]ENTITY #%d (%s - \"%s\"):[/b]\n" % [\
 					entity_id,
 					_entities_by_id[entity_id].get_script().get_global_name(),
 					_entities_by_id[entity_id].name,
 					])
-			for attribute_id in entity_states_by_id[entity_id].attributes.keys():
+			for attribute_id in world_state[entity_id].attributes.keys():
 				$Debug.append_text(attribute_id + " = " +\
 						var_to_str(bytes_to_var(\
-							entity_states_by_id[entity_id].attributes[attribute_id])))
+							world_state[entity_id].attributes[attribute_id])))
 				$Debug.newline()
 
 	if is_multiplayer_authority():
 		$Debug.newline()
-		$Debug.append_text("[b]BANDWIDTH[/b]. raw game state is approx. %.3f Kbit / second " % [((var_to_bytes(game_state_journal[current_snapshot_idx]).size() * 8) / 1000.0) * 60.0])
+		$Debug.append_text("[b]BANDWIDTH[/b]. raw world state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state).size() * 8) / 1000.0) * 60.0])
+
 
 @rpc("authority", "unreliable", "call_remote")
 func _set_world_state(buf: PackedByteArray):
 	if not multiplayer.get_remote_sender_id() == 1:
 		return
-	game_state_journal.append(bytes_to_var(buf))
-	current_snapshot_idx += 1
-	assert(current_snapshot_idx == game_state_journal.size() - 1, "Game: CurrentSnapshotIdx (%d) is not in sync with GameStateJournal size (%d)!" % [current_snapshot_idx, game_state_journal.size()])
+	world_state = bytes_to_var(buf)
+	#game_state_journal.append(bytes_to_var(buf))
+	#current_snapshot_idx += 1
+	#assert(current_snapshot_idx == game_state_journal.size() - 1, "Game: CurrentSnapshotIdx (%d) is not in sync with GameStateJournal size (%d)!" % [current_snapshot_idx, game_state_journal.size()])
 
 	# propagate new entity state snapshots
-	for eid in _entities_by_id.keys():
-		var snap = game_state_journal[current_snapshot_idx].entity_states_by_id[eid]
-		_entities_by_id[eid].apply_snapshot(snap)
+	for entity_id in _entities_by_id.keys():
+		var entity_state_snapshot = world_state[entity_id]
+		_entities_by_id[entity_id].apply_snapshot(entity_state_snapshot)
 
 
 ## PROCESS TICK executes game logic on all entities in the game synchronized with the server tick rate
@@ -130,8 +130,8 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 		# clients don't process anything (yet)
 		return
 
-	game_state_snapshot = GameStateSnapshot.new(self)
-	game_state_snapshot.elapsed_time_msec = time_msec
+	#game_state_snapshot = GameStateSnapshot.new(self)
+	#game_state_snapshot.elapsed_time_msec = time_msec
 
 	for entity_id in _entities_by_id.keys():
 		_entities_by_id[entity_id].state.update_attributes()
@@ -141,11 +141,11 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 			component._process_tick(delta, tick, time_msec)
 		# then process host entity
 		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
-		# gather any generated events
-	game_state_snapshot.entity_state_snapshots_by_id
+		# bby this point
+
 
 	if multiplayer.is_server():
-		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
+		_set_world_state.rpc(var_to_bytes(world_state))
 
 
 ## PROCESS FRAME interpolates between previous and current tick to provide a smooth representation of the game events to the player
@@ -159,10 +159,11 @@ func _process_frame(delta:float, tick:int, time_msec: int):
 			component._process_tick(delta, tick, time_msec)
 		# then process host entity
 		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
-	world_state_snapshot = get_world_state()
+		# after entity processed, let's check if it's state changed and pull that into the world state snapshot
+		world_state[entity_id] = _entities_by_id[entity_id].create_snapshot()
 
 	if multiplayer.is_server():
-		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
+		_set_world_state.rpc(var_to_bytes(world_state))
 
 
 func _physics_process(delta: float) -> void:
@@ -175,10 +176,6 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_process_tick(delta, server_tick, server_time_msec)
-
-	world_state_journal.append(world_state)
-
-
 
 
 func _ready():
@@ -207,42 +204,42 @@ func _ready():
 func _exiting_tree() -> void:
 	## We must clean up static variables when freeing the game,
 	## otherwise newly spawned game will have to deal with previously freed entities
-	#for entity_id in _entities_by_id.keys():
-		#delist_entity(_entities_by_id[entity_id])
+	for entity_id in _entities_by_id.keys():
+		delist_entity(_entities_by_id[entity_id])
 	_entities_by_id.clear() # without this any 2nd loaded game crashes trying to process entities that no longer exist
 
 
-func get_world_state() -> Dictionary:
-	var buf = {}
-	buf['what'] = 'world_state_snapshot'
-	buf["tick"] = server_tick
-	buf["tick_msec"] = server_tick_msec
-	buf["peer_id"] = multiplayer.get_unique_id()
-	buf["peer_role"] = role
-	buf["entity_states_by_id"] = {}
-
-	for id in _entities_by_id.keys():
-		var entity = _entities_by_id[id]
-		var snapshot = entity.create_snapshot()
-		buf["entity_states_by_id"][id] = snapshot
-
-	return buf
-
-
-func set_world_state(buf : Dictionary) -> void:
+#func get_world_state_snapshot() -> Dictionary:
+	#var buf = {}
+	#buf['what'] = 'world_state_snapshot'
 	#buf["tick"] = server_tick
-	#buf["tick_msec"] = server_tick_msec
-	assert(buf.keys().has('what'), "World state snapshot is missing \"what\" header")
-	assert(buf.what == 'world_state_snapshot', "World state snapshot unexpected header: %s" % buf.what)
-	assert(buf.peer_id == multiplayer.get_unique_id(), "World state snapshot peer_id mismatch. Expected: %d, got: %d" % [multiplayer.get_unique_id(), buf.peer_id])
+	#buf["time_msec"] = server_time_msec
+	#buf["peer_id"] = multiplayer.get_unique_id()
+	#buf["peer_role"] = role
+	#buf["entity_states_by_id"] = {}
+#
+	#for id in _entities_by_id.keys():
+		#var entity = _entities_by_id[id]
+		#var snapshot = entity.create_snapshot()
+		#buf["entity_states_by_id"][id] = snapshot
+#
+	#return buf
 
 
-	buf["peer_id"] = multiplayer.get_unique_id()
-	buf["peer_role"] = role
-	buf["entity_states_by_id"] = {}
-
-	for id in buf.entity_states_by_id.keys():
-		_entities_by_id[id].apply_snapshot(buf.entity_states_by_id[id])
+#func set_world_state(buf : Dictionary) -> void:
+	##buf["tick"] = server_tick
+	##buf["tick_msec"] = server_tick_msec
+	#assert(buf.keys().has('what'), "World state snapshot is missing \"what\" header")
+	#assert(buf.what == 'world_state_snapshot', "World state snapshot unexpected header: %s" % buf.what)
+	#assert(buf.peer_id == multiplayer.get_unique_id(), "World state snapshot peer_id mismatch. Expected: %d, got: %d" % [multiplayer.get_unique_id(), buf.peer_id])
+#
+#
+	#buf["peer_id"] = multiplayer.get_unique_id()
+	#buf["peer_role"] = role
+	#buf["entity_states_by_id"] = {}
+#
+	#for id in buf.entity_states_by_id.keys():
+		#_entities_by_id[id].apply_snapshot(buf.entity_states_by_id[id])
 
 #endregion
 
