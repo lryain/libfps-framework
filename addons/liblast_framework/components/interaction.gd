@@ -1,18 +1,19 @@
 class_name Interaction
 extends RayCast3D
 
-@export var character : Character
+@export var character_entity : Character
 var current_target : Node3D
 
 func _ready():
-	if not is_instance_valid(character):
+	if not is_instance_valid(character_entity):
 		return
 
-	character.connect(&"use_pressed", start_interaction)
-	character.connect(&"use_released", finish_interaction)
+	character_entity.connect(&"use_pressed", start_interaction)
+	character_entity.connect(&"use_released", finish_interaction)
 
 
 var highlighted_node : MeshInstance3D
+
 
 func start_interaction():
 	#print("Checking interaction")
@@ -23,7 +24,7 @@ func start_interaction():
 
 		if current_target.has_method("interact"):
 			#print("Interacting with: ", current_target)
-			current_target.interact(character)
+			current_target.interact(character_entity)
 
 			for node in current_target.get_children():
 				if node is MeshInstance3D:

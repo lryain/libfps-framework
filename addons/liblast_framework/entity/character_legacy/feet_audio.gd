@@ -1,7 +1,7 @@
 class_name FeetAudioComponent
 extends Node3D
 
-var character : Character
+var character_entity : Character
 var base_volume_db : float
 @export var default_ground_physical_material : PhysicalMaterial\
 	= preload("res://addons/liblast_framework/data/materials/physical_materials/asphalt_01.tres")
@@ -32,15 +32,15 @@ func _ready() -> void:
 	base_volume_db = player.volume_db
 
 	var tries = 10
-	while not is_instance_valid(character):
+	while not is_instance_valid(character_entity):
 		await get_tree().process_frame
 		tries -= 1
 		assert( tries > 0, "CharacetrFeet: can't get Character reference in 10 tries, what the heck?")
 
-	if not character.jumped.is_connected(play_jump):
-		character.connect(&"jumped", play_jump.bind(0))
-	if not character.landed.is_connected(play_land):
-		character.connect(&"landed", play_land)
+	if not character_entity.jumped.is_connected(play_jump):
+		character_entity.connect(&"jumped", play_jump.bind(0))
+	if not character_entity.landed.is_connected(play_land):
+		character_entity.connect(&"landed", play_land)
 
 
 func play_footstep(gain_db : float):
@@ -79,10 +79,10 @@ func play_land(y_velocity_loss : float):
 
 
 func _physics_process(delta: float) -> void:
-	if not character.is_on_floor():
+	if not character_entity.host.is_on_floor():
 		return
 
-	footstep_progress += (character.velocity.length() / 4) * delta
+	footstep_progress += (character_entity.host.velocity.length() / 4) * delta
 
 	#print(footstep_progress)
 

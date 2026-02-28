@@ -51,6 +51,7 @@ func _init_state(state):
 
 
 func _ready():
+	super()
 	assert(host is CharacterBody3D, "Biped must be used as a child of CharacterBody3D")
 
 #

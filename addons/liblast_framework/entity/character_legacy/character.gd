@@ -44,7 +44,7 @@ var aim: Vector2:
 		aim = value
 		rotation.y = aim.x
 		#head.rotation.x = aim.y
-		$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, deg_to_rad(-89),deg_to_rad(89), 1, 0), true)
+		host.get_node("%WorldModel/bot01/AnimationPlayer").seek(remap(aim.y, deg_to_rad(-89),deg_to_rad(89), 1, 0), true)
 	#get():
 		#aim
 		#return Vector2(
@@ -94,13 +94,13 @@ func _init():
 
 func _ready():
 	super()
-
-	host.get_node("$WorldModel/bot01/AnimationPlayer").play("aim_vertical_act")
-	host.get_node("$WorldModel/bot01/AnimationPlayer").seek(0.5) ## aim horizontally
-	host.get_node("$WorldModel/bot01/AnimationPlayer").pause()
+	Log.log("CharacterEntit's host is %s" % [str(host)])
+	host.get_node("%WorldModel/bot01/AnimationPlayer").play("aim_vertical_act")
+	host.get_node("%WorldModel/bot01/AnimationPlayer").seek(0.5) ## aim horizontally
+	host.get_node("%WorldModel/bot01/AnimationPlayer").pause()
 	aim.x = rotation.y
 
-	feet_audio.character = self
+	feet_audio.character_entity = self
 	feet_audio._ready()
 
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON

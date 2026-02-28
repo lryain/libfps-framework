@@ -39,7 +39,6 @@ static var _next_component_id: int = 0 # TODO this would be unnecessary when usi
 
 
 func _init():
-	host = get_parent()
 	id = await Game.enlist_entity(self)
 	state = Entity.State.new(self)
 	state = _init_state(state)
@@ -48,7 +47,7 @@ func _init():
 
 
 func _ready() -> void:
-	pass
+	host = get_parent()
 	#for child in get_children(true):
 		#if child is EntityComponent:
 			#components.append(child)

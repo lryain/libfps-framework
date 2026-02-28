@@ -187,12 +187,11 @@ transform = Transform3D(1, 0, 0, 0, 0.99619484, 0.0871557, 0, -0.0871557, 0.9961
 cull_mask = 524287
 fov = 90.0
 
-[node name="Interaction" type="RayCast3D" parent="HeadBoneAttachment/Head" unique_id=777612429 node_paths=PackedStringArray("character")]
+[node name="Interaction" type="RayCast3D" parent="HeadBoneAttachment/Head" unique_id=777612429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.515817)
 target_position = Vector3(0, 0, -4)
 collision_mask = 7
 script = ExtResource("2_xipcx")
-character = NodePath("../../..")
 
 [node name="WeaponWeildRight" type="BoneAttachment3D" parent="HeadBoneAttachment/Head" unique_id=1175079425]
 transform = Transform3D(-1, 8.4703295e-22, -8.742278e-08, 4.2351647e-22, 1, 0, 8.7422784e-08, 0, -1, 0, 0, 0)
@@ -249,11 +248,11 @@ transform = Transform3D(0.99926114, 0.038353413, -0.0024786578, -0.037072904, 0.
 [node name="HandleLeftHand" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle/weapon_biped_assault_rifle" index="2" unique_id=2107359960]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.009323906, -0.028922891, 0.0712508)
 
-[node name="WeaponRight" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=980519729 node_paths=PackedStringArray("character", "head", "hitscan")]
+[node name="WeaponRight" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=980519729 node_paths=PackedStringArray("character_entity", "head", "hitscan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.333, 0.09524894, -0.103434086, -0.23213488)
 visible = false
 script = ExtResource("2_ixyd0")
-character = NodePath("../../..")
+character_entity = NodePath("../../../Entity")
 head = NodePath("..")
 hitscan = NodePath("Hitscan")
 current_weapon = ExtResource("5_kaloc")
@@ -263,11 +262,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.158616, 0.132279, 0.413584
 target_position = Vector3(0, 0, -50)
 script = ExtResource("5_t0v7t")
 
-[node name="WeaponLeft" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=432964786 node_paths=PackedStringArray("character", "head", "hitscan")]
+[node name="WeaponLeft" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=432964786 node_paths=PackedStringArray("character_entity", "head", "hitscan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.327, -0.647)
 visible = false
 script = ExtResource("2_ixyd0")
-character = NodePath("../../..")
+character_entity = NodePath("../../../Entity")
 head = NodePath("..")
 hitscan = NodePath("Hitscan")
 hand = 1

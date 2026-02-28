@@ -8,7 +8,7 @@
 class_name Weapon#??
 extends Node3D
 
-@export var character : Character
+@export var character_entity : Character
 @export var head : Node3D
 @export var hitscan : Hitscan
 
@@ -30,7 +30,7 @@ var weapon_origin : Vector3
 
 var footstep_frequency_bpm : float:
 	get():
-		return character.footstep_frequency_bpm
+		return character_entity.footstep_frequency_bpm
 
 var _initial_position : Vector3
 var _initial_rotation : Vector3
@@ -49,12 +49,12 @@ func _ready():
 		rate_of_fire_timer.wait_time = current_weapon.rate_of_fire
 		# Connect the timer's timeout to the actual firing action
 		rate_of_fire_timer.connect("timeout", _on_fire_timer_timeout)
-		character.connect(&"fire_pressed", fire_pressed)
-		character.connect(&"fire_released", fire_released)
-		character.connect(&"alt_fire_pressed", alt_fire_pressed)
-		character.connect(&"alt_fire_released", alt_fire_released)
+		character_entity.connect(&"fire_pressed", fire_pressed)
+		character_entity.connect(&"fire_released", fire_released)
+		character_entity.connect(&"alt_fire_pressed", alt_fire_pressed)
+		character_entity.connect(&"alt_fire_released", alt_fire_released)
 
-		character.connect(&"reload_pressed", reload)
+		character_entity.connect(&"reload_pressed", reload)
 
 		weapon_origin = position
 
@@ -99,25 +99,25 @@ func _on_fire_timer_timeout():
 	mesh.size = Vector3(0.1, 0.1, 0.1)
 	cube.mesh = mesh
 	cube.position = hitscan.get_collision_point()
-	character.get_parent_node_3d().add_child(cube)
+	character_entity.get_parent_node_3d().add_child(cube)
 
 
-func swing(tick_ms):
+func swing(time_msec):
 	# sideways swing - one cycle per walk cycle (goes right for left leg, goes left for right leg)
-	position.x = _initial_position.x + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 3 if character.is_on_floor() else 0)
+	position.x = _initial_position.x + ((sin(float(time_msec * (character_entity.current_speed/2 + 1.5)) / 1000.0) / 500) * (character_entity.host.velocity.length() / 4) * 3 if character_entity.host.is_on_floor() else 0)
 	#rotation.y = _initial_rotation.y + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 4 if character.is_on_floor() else 0)
 	# up/down swing - two cycles per walk cycle (goes up and down with every step, no matter which leg)
-	position.y = _initial_position.y + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 500.0) / 500) * (character.velocity.length() / 4) * 1 if character.is_on_floor() else 0)\
-			- smoothstep(-0.5, 0.5, character.velocity.y / 200)/4 + 0.125 # this gives user visual feedback on jumping and other vertical velocity changes like falling
+	position.y = _initial_position.y + ((sin(float(time_msec * (character_entity.current_speed/2 + 1.5)) / 500.0) / 500) * (character_entity.host.velocity.length() / 4) * 1 if character_entity.host.is_on_floor() else 0)\
+			- smoothstep(-0.5, 0.5, character_entity.host.velocity.y / 200)/4 + 0.125 # this gives user visual feedback on jumping and other vertical velocity changes like falling
 	#rotation.x = _initial_rotation.x + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 4 if character.is_on_floor() else 0)\
 			#- smoothstep(-0.5, 0.5, character.velocity.y / 200)*1
 	# forward/back swing - another component of the sideways swing, same frequency
-	position.z = _initial_position.z + ((sin(float(tick_ms * (character.current_speed/2 + 1.5)) / 1000.0) / 500) * (character.velocity.length() / 4) * 1.5 if character.is_on_floor() else 0)
+	position.z = _initial_position.z + ((sin(float(time_msec * (character_entity.current_speed/2 + 1.5)) / 1000.0) / 500) * (character_entity.host.velocity.length() / 4) * 1.5 if character_entity.host.is_on_floor() else 0)
 
 
 func _process(delta):
 	if not is_node_ready():
 		await ready
 
-	swing(Game.server_tick_msec)
+	swing(Game.server_time_msec)
 	transform = transform.orthonormalized() # correct for any shearing or scale drift
