@@ -88,13 +88,16 @@ func setup_control_signals():
 
 
 func _init():
+	super()
 	setup_control_signals()
 
 
 func _ready():
-	$WorldModel/bot01/AnimationPlayer.play("aim_vertical_act")
-	$WorldModel/bot01/AnimationPlayer.seek(0.5) ## aim horizontally
-	$WorldModel/bot01/AnimationPlayer.pause()
+	super()
+
+	host.get_node("$WorldModel/bot01/AnimationPlayer").play("aim_vertical_act")
+	host.get_node("$WorldModel/bot01/AnimationPlayer").seek(0.5) ## aim horizontally
+	host.get_node("$WorldModel/bot01/AnimationPlayer").pause()
 	aim.x = rotation.y
 
 	feet_audio.character = self

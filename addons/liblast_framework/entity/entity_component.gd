@@ -16,7 +16,10 @@ func _init() -> void:
 
 
 func find_host() -> void:
+	get_parent_node_3d()
 	host = get_parent() as Entity
+
+
 	if is_instance_valid(host):
 		set_physics_process(false) ## Game will trigger us
 		return

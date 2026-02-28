@@ -1,42 +1,45 @@
-[gd_scene load_steps=4 format=3 uid="uid://ca381xximv1u8"]
+[gd_scene format=3 uid="uid://ca381xximv1u8"]
 
 [ext_resource type="Script" uid="uid://cviecldau7p0f" path="res://addons/liblast_framework/entity/ambient_sound/ambient_sound.gd" id="1_tw03d"]
 [ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="2_7iv8h"]
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="2_hpedt"]
 
-[node name="AmbientSound" type="Marker3D"]
+[node name="AmbientSound" type="Marker3D" unique_id=2032569537 node_paths=PackedStringArray("dry", "wet", "raycast")]
 script = ExtResource("1_tw03d")
+dry = NodePath("Dry")
+wet = NodePath("Wet")
+raycast = NodePath("RayCast")
 
-[node name="DebugIndicator" parent="." instance=ExtResource("2_hpedt")]
+[node name="DebugIndicator" parent="." unique_id=1135607420 instance=ExtResource("2_hpedt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0866284, 0)
 property_name = &"stream"
 update_frequency = 1
 
-[node name="DebugIndicator2" parent="." instance=ExtResource("2_hpedt")]
+[node name="DebugIndicator2" parent="." unique_id=925146763 instance=ExtResource("2_hpedt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43580353, 0)
 property_name = &"playing"
 update_frequency = 20
 
-[node name="DebugIndicator3" parent="." instance=ExtResource("2_hpedt")]
+[node name="DebugIndicator3" parent="." unique_id=711637425 instance=ExtResource("2_hpedt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23458743, 0)
 property_name = &"is_occluded"
 update_frequency = 60
 
-[node name="DebugIndicator5" parent="." instance=ExtResource("2_hpedt")]
+[node name="DebugIndicator5" parent="." unique_id=2076022504 instance=ExtResource("2_hpedt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7601263, 0)
 property_name = &"is_out_of_range"
 update_frequency = 60
 
-[node name="DebugIndicator4" parent="." instance=ExtResource("2_hpedt")]
+[node name="DebugIndicator4" parent="." unique_id=250182630 instance=ExtResource("2_hpedt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2255044, 0)
 property_name = &"ear"
 update_frequency = 10
 
-[node name="RayCast3D" type="RayCast3D" parent="."]
+[node name="RayCast" type="RayCast3D" parent="." unique_id=1317571182]
 hit_from_inside = true
 debug_shape_custom_color = Color(0.6342527, 1, 0.38709083, 0.65400004)
 
-[node name="Dry" type="AudioStreamPlayer3D" parent="."]
+[node name="Dry" type="AudioStreamPlayer3D" parent="." unique_id=545733979]
 stream = ExtResource("2_7iv8h")
 attenuation_model = 1
 volume_db = -12.0
@@ -47,7 +50,7 @@ attenuation_filter_cutoff_hz = 500.0
 attenuation_filter_db = 0.0
 doppler_tracking = 1
 
-[node name="Wet" type="AudioStreamPlayer3D" parent="."]
+[node name="Wet" type="AudioStreamPlayer3D" parent="." unique_id=1688962660]
 stream = ExtResource("2_7iv8h")
 attenuation_model = 1
 volume_db = -12.0

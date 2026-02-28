@@ -327,7 +327,7 @@ func _spawn_character(data: Dictionary) -> Node:
 	char.name = str(data.owner_pid)
 	char.set_multiplayer_authority(data.owner_pid)
 	char.global_transform = data.spawn_transform
-	char.is_current = multiplayer.get_unique_id() == data.owner_pid
+	char.get_child(0).is_current = multiplayer.get_unique_id() == data.owner_pid
 	return char
 
 

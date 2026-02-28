@@ -39,6 +39,7 @@ static var _next_component_id : int = 0
 
 
 func _init():
+	host = get_parent()
 	id = await Game.enlist_entity(self)
 	state = Entity.State.new(self)
 	state = _init_state(state)
@@ -62,7 +63,7 @@ func enlist_component(component : EntityComponent) -> int:
 	_next_component_id += 1
 	_components_by_id[id] = component
 	component.id = id
-	component.host_entity = self as Node3D
+	component.host = self as Node3D
 	Log.log("Entity %d: Enlisted Component #%d\t name\t \"%s\" type \t%s" % [self.id, id, component.name, component.get_class()], Log.Type.INFO)
 	#enlist_lock.post(1)
 	return id
@@ -91,6 +92,10 @@ func apply_snapshot(entity_state_snapshot : Dictionary):
 ## some consistency checks to make sure entity classes are initialize with sane states
 func _verify_state(state: Entity.State) -> bool:
 	# check if there are no collisions in attribute short names
+	if state.attributes.is_empty():
+		push_warning("Entity has empty state definition")
+		return true
+
 	var attribute_short_names: Array
 	for a in state.attributes:
 		if attribute_short_names.has(a.id):

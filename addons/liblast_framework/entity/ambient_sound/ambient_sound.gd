@@ -2,9 +2,9 @@
 class_name AmbientSound
 extends Entity
 
-@onready var dry: AudioStreamPlayer3D = $Dry
-@onready var wet: AudioStreamPlayer3D = $Wet
-@onready var raycast: RayCast3D = $RayCast3D
+@export var dry: AudioStreamPlayer3D
+@export var wet: AudioStreamPlayer3D
+@export var raycast: RayCast3D
 
 @export var stream: AudioStream: #check for nulls before assigning, some orphenned node caused issues otherwise
 	set(value): stream = value; if dry: dry.stream = stream; if wet: wet.stream = stream
@@ -43,18 +43,21 @@ var is_out_of_range: bool = true
 #func _init():
 #
 
-func _init_state(state):
-	if Engine.is_editor_hint():
-		return
+func _init_state(state) -> Entity.State:
+	state.add_attribute("ply", "playing", Entity.Attribute.Type.BOOL)
+	#state.add_attribute("vdb", "volume_db", Entity.Attribute.Type.FLOAT)
 
-	# inititalizing audio stream players
+	return state
 
-	playing = playing or autoplay
 
 
 func _ready():
 	if not is_instance_valid(stream):
 		push_error("AmbientSound: starting without valid audio stream set!")
+
+	# inititalizing audio stream players
+	if not Engine.is_editor_hint():
+		playing = playing or autoplay
 
 	dry.stream = stream;
 	wet.stream = stream

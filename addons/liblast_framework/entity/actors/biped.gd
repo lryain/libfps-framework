@@ -50,9 +50,12 @@ func _init_state(state):
 	return state
 
 
-func _init():
+func _ready():
 	assert(host is CharacterBody3D, "Biped must be used as a child of CharacterBody3D")
-	super()
+
+#
+#func _init():
+	#super()
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
