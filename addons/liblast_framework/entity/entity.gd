@@ -16,7 +16,7 @@ signal state_changed(new_state: Entity.State)
 
 @export var host : Node3D
 
-var id : int # unique ID of every instance of the Entity class, consistent across network peers
+var id: int # unique ID of every instance of the Entity class, consistent across network peers, for components the ID is unique in the scope of it's host entity
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
 ## Concrete Entity classes must initialize their state in _init()
@@ -26,8 +26,8 @@ var state_previous_interpolation_factor: float = 0.0 ## 0.0 means we're on state
 
 ## at runtime the Entity's children are filtered and components are listed here.
 ## This way EntityComponents can interact with one another and the parent entity
-static var _components_by_id : Dictionary[int, EntityComponent]
-static var _next_component_id : int = 0
+static var _components_by_id: Dictionary[int, EntityComponent] # TODO this can be replaced with an array
+static var _next_component_id: int = 0 # TODO this would be unnecessary when using an array, rather than a dict
 
 
 ## Include this entity's state in game state debug display
@@ -57,7 +57,7 @@ func _ready() -> void:
 		#Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
 
 
-func enlist_component(component : EntityComponent) -> int:
+func enlist_component(component: EntityComponent) -> int:
 	#enlist_lock.wait()
 	var id = _next_component_id
 	_next_component_id += 1
@@ -69,17 +69,17 @@ func enlist_component(component : EntityComponent) -> int:
 	return id
 
 
-func delist_component(entity : Entity):
+func delist_component(entity: Entity):
 	pass
 
 
 ## Put all attributes into a dict and ship
-func create_snapshot() -> Dictionary:
+func create_snapshot() -> Entity.State.Snapshot:
 	return state.create_snapshot()
 
 
 ## Get all attributes from a dict and apply
-func apply_snapshot(entity_state_snapshot : Dictionary):
+func apply_snapshot(entity_state_snapshot: Entity.State.Snapshot):
 	state.apply_snapshot(entity_state_snapshot)
 
 
@@ -108,7 +108,7 @@ func _verify_state(state: Entity.State) -> bool:
 ### INLINE CLASSES
 
 ## Entity State - holds entity attributes and helps manage them
-class State:
+class State extends Resource:
 	var instance : Entity
 	var attributes : Array [Entity.Attribute]
 	func _init(instance : Entity):
@@ -127,44 +127,44 @@ class State:
 			attribute._update_value_from_linked_property()
 
 
-	func create_snapshot() -> Dictionary:
-		var buf = {
-			'what' = 'instance_state_snapshot',
-			'debug' = instance.debug,
-			'instance_id' = instance.id,
-			#'tick' = instance.game.server_tick,
-			'attributes' = {},
-			'components' = {},
-		}
+	class Snapshot extends Resource:
+		var instance_id: int ## entity instance_id
+		var server_tick: int ## when in server time this snaposhot was taken
+		var attributes: Dictionary [int, Variant] ## values for all attributes
+		var components: Dictionary [int, EntityComponent.State.Snapshot] ## state snapshots for all components (if any)
+		#var debug: bool # should the snapshot be included in debug views?
+
+
+	func create_snapshot() -> Snapshot:
+		var snapshot = Snapshot.new()
+		snapshot.instance_id = instance.id
 
 		for attribute in attributes:
-			buf.attributes[attribute.id] = attribute.encode_value()
+			snapshot.attributes[attribute.id] = attribute.value #encode_value() # let's start with variants and ease ourselves into more optimized way after the simple things works
 
 		if instance._components_by_id.is_empty():
-			return buf
+			return snapshot
 
 		for component_id in instance._components_by_id.keys():
 			var component = instance._components_by_id[component_id]
-			buf.components[component.id] = component.state.create_snapshot()
+			snapshot.components[component.id] = component.state.create_snapshot()
 
-		return buf
-
-
-	func apply_snapshot(buf: Dictionary) -> void:
-		assert(buf.keys().has('what'), "Entity state snapshot is missing \"what\" header")
-		assert(buf.what == 'instance_state_snapshot', "Entity state snapshot unexpected header: %s" % buf.what)
-		assert(buf.instance_id == instance.id, "Entity state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, buf.instance_id])
-
-		for i in range(0,buf.attributes.size()):
-			attributes[i].decode_value(buf.attributes[attributes[i].
-			id])
+		return snapshot
 
 
-		if instance.components.is_empty():
+	func apply_snapshot(snapshot: State.Snapshot) -> void:
+		assert(snapshot is Entity.State.Snapshot, "Applying Entity state snapshot, but it's of a wrong type!")
+		assert(snapshot.instance_id == instance.id, "Entity state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
+
+		for i in range(0,snapshot.attributes.size()):
+			attributes[i].value = snapshot.attributes[i].value # decode_value(buf.attributes[attributes[i].id])
+
+
+		if snapshot.components.is_empty():
 			return
 
-		for component in instance.components:
-			buf.components[component.component_id] = component.get_snapshot()
+		for component_id in snapshot.components.keys():
+			instance.components[component_id].apply_snapshot(snapshot.components[component_id])
 
 
 ## Attributes are the building blocks of Entity States

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://ca3odjx1t5deb"]
+[gd_scene format=3 uid="uid://ca3odjx1t5deb"]
 
 [ext_resource type="Script" uid="uid://c08ecvjpjg515" path="res://addons/liblast_framework/network/shared_time.gd" id="1_q2s7e"]
 
@@ -10,7 +10,7 @@ subpixel_positioning = 0
 font = SubResource("SystemFont_q2s7e")
 font_size = 48
 
-[node name="SharedTime" type="Control"]
+[node name="SharedTime" type="Control" unique_id=479700009]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q2s7e")
 
-[node name="SyncFlash" type="ColorRect" parent="."]
+[node name="SyncFlash" type="ColorRect" parent="." unique_id=1325023110]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -32,7 +32,7 @@ grow_horizontal = 0
 grow_vertical = 0
 color = Color(1, 1, 1, 0.135)
 
-[node name="PingDisplay" type="Label" parent="."]
+[node name="PingDisplay" type="Label" parent="." unique_id=704516556]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -48,7 +48,7 @@ text = "0"
 label_settings = SubResource("LabelSettings_cfqoo")
 horizontal_alignment = 2
 
-[node name="TimeDisplay" type="Label" parent="."]
+[node name="TimeDisplay" type="Label" parent="." unique_id=755802327]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -63,7 +63,7 @@ text = "0"
 label_settings = SubResource("LabelSettings_cfqoo")
 horizontal_alignment = 2
 
-[node name="OffsetDisplay" type="Label" parent="."]
+[node name="OffsetDisplay" type="Label" parent="." unique_id=911199868]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

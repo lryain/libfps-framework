@@ -4,34 +4,17 @@ extends Node
 
 signal game_ready
 
-#var services : Dictionary
-#
-#enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
-
 var role : GamePeer.Role
-
-## HACK - this is just temporary for debugging game world state history
-const RECORD_GAME_STATE_HISTORY = false
-
-#var is_server: bool
-
-#var time_start_msec : int
-#var time_ready_msec : int
-
-#const DEFAULT_PORT = 30012 # unfa subs on YT at 2024-08-25 19:07 CET
-
-#var multiplayer_peer: MultiplayerPeer # default should be OfflineMultiplayerPeer
-
-#var map_path: String = ""
 var map: Map
 
 @onready var current_focus := CVarRef.new("runtime.focus.current", null, Focus.Target.NONE)
 
-var game_peer : GamePeer
-var game_config : GameConfig
-var game_state : GameState
-
+var game_peer: GamePeer
+var game_config: GameConfig
 var local_character : Character
+
+var current_snapshot_idx: int ## index of current game state snapshot in the journal
+var game_state_journal: Array[GameState] ## all game state snapshots in order
 
 ### SHARED TIME
 
@@ -42,9 +25,6 @@ static var server_tick : int:
 static var server_tick_msec : int:
 	get:
 		return shared_time.server_tick_msec
-
-var world_state_snapshot : Dictionary # holds all entites and their state
-var world_state_journal : Dictionary[int, Dictionary] # holds history of game state snapshots 
 
 static var _entities_by_id : Dictionary[int, Entity]
 static var _next_entity_id : int = 0
@@ -104,48 +84,81 @@ func _process(delta: float) -> void:
 	if Game.server_tick % 60 != 0:
 		return
 
-	if world_state_snapshot.is_empty():
+	var entity_states_by_id = game_state_journal[current_snapshot_idx].entity_states_by_id
+
+	if entity_states_by_id.is_empty():
 		return
 
 	$Debug.text = ""
 	$Debug.push_mono()
 
-	for entity_id in world_state_snapshot.entity_states_by_id.keys():
-		if world_state_snapshot.entity_states_by_id[entity_id].debug:
+
+	for entity_id in entity_states_by_id.keys():
+		if entity_states_by_id[entity_id].debug:
 			$Debug.append_text("[b]ENTITY #%d (%s - \"%s\"):[/b]\n" % [\
 					entity_id,
 					_entities_by_id[entity_id].get_script().get_global_name(),
 					_entities_by_id[entity_id].name,
 					])
-			for attribute_id in world_state_snapshot.entity_states_by_id[entity_id].attributes.keys():
+			for attribute_id in entity_states_by_id[entity_id].attributes.keys():
 				$Debug.append_text(attribute_id + " = " +\
 						var_to_str(bytes_to_var(\
-							world_state_snapshot.entity_states_by_id[entity_id].attributes[attribute_id])))
+							entity_states_by_id[entity_id].attributes[attribute_id])))
 				$Debug.newline()
 
 	if is_multiplayer_authority():
 		$Debug.newline()
-		$Debug.append_text("[b]BANDWIDTH[/b]. raw game state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state_snapshot).size() * 8) / 1000.0) * 60.0])
+		$Debug.append_text("[b]BANDWIDTH[/b]. raw game state is approx. %.3f Kbit / second " % [((var_to_bytes(game_state_journal[current_snapshot_idx]).size() * 8) / 1000.0) * 60.0])
 
 @rpc("authority", "unreliable", "call_remote")
 func _set_world_state(buf: PackedByteArray):
 	if not multiplayer.get_remote_sender_id() == 1:
 		return
-	world_state_snapshot = bytes_to_var(buf)
+	game_state_journal.append(bytes_to_var(buf))
+	current_snapshot_idx += 1
+	assert(current_snapshot_idx == game_state_journal.size() - 1, "Game: CurrentSnapshotIdx (%d) is not in sync with GameStateJournal size (%d)!" % [current_snapshot_idx, game_state_journal.size()])
+
+	# propagate new entity state snapshots
 	for eid in _entities_by_id.keys():
-		var snap = world_state_snapshot.entity_states_by_id[eid]
+		var snap = game_state_journal[current_snapshot_idx].entity_states_by_id[eid]
 		_entities_by_id[eid].apply_snapshot(snap)
 
 
-func _process_tick(delta:float, tick:int, tick_msec: int):
+## PROCESS TICK executes game logic on all entities in the game synchronized with the server tick rate
+func _process_tick(delta:float, tick:int, time_msec: int):
+	if not multiplayer.is_server():
+		# clients don't process anything (yet)
+		return
+
+	game_state_snapshot = GameStateSnapshot.new(self)
+	game_state_snapshot.elapsed_time_msec = time_msec
+
 	for entity_id in _entities_by_id.keys():
 		_entities_by_id[entity_id].state.update_attributes()
 		# first process all components
 		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
 			var component = _entities_by_id[entity_id]._components_by_id[component_id]
-			component._process_tick(delta, tick, tick_msec)
+			component._process_tick(delta, tick, time_msec)
 		# then process host entity
-		_entities_by_id[entity_id]._process_tick(delta, tick, tick_msec)
+		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
+		# gather any generated events
+	game_state_snapshot.entity_state_snapshots_by_id
+
+	if multiplayer.is_server():
+		_set_world_state.rpc(var_to_bytes(world_state_snapshot))
+
+
+## PROCESS FRAME interpolates between previous and current tick to provide a smooth representation of the game events to the player
+
+func _process_frame(delta:float, tick:int, time_msec: int):
+	for entity_id in _entities_by_id.keys():
+		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
+		# first process all components
+		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
+			var component = _entities_by_id[entity_id]._components_by_id[component_id]
+			component._process_tick(delta, tick, time_msec)
+		# then process host entity
+		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
 	world_state_snapshot = get_world_state()
 
 	if multiplayer.is_server():
@@ -157,16 +170,13 @@ func _physics_process(delta: float) -> void:
 		push_warning("Not paused and Game is processing but GamePeer says it's not ready!")
 		return
 
-	# don't process whe nthe game is paused - this includes what happens behind the loading screen, affects flicker suppression etc.
+	# don't process when the game is paused - this includes what happens behind the loading screen, affects flicker suppression etc.
 	if get_tree().paused:
 		return
 
-	_process_tick(delta, server_tick, server_tick_msec)
+	_process_tick(delta, server_tick, server_time_msec)
 
-	return
-	## HACK - this takes a lot of memory, because each record uses Strings, but it compresses well after the fact
-	if RECORD_GAME_STATE_HISTORY:
-		world_state_journal[server_tick] = world_state_snapshot
+	world_state_journal.append(world_state)
 
 
 

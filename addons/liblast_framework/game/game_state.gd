@@ -1,4 +1,4 @@
-# Holds the variable infromation about the current game
+# Holds the variable information about the current game,
 class_name GameState
 extends Resource
 
@@ -13,6 +13,7 @@ var time_started_msec: int
 @export var elapsed_time_msec: int:
 	get = _get_elapsed_time_msec
 ## scheduled_time_msec : GameEvent
+
 @export var events: Dictionary[int, GameEvent]
 
 

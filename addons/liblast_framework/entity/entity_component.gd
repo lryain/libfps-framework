@@ -51,57 +51,27 @@ func _physics_process(delta: float) -> void:
 	if not get_tree().paused:
 		_process_tick(delta, Game.server_tick, Game.server_tick_msec)
 
-
 class State extends Entity.State:
 	func _init(instance : EntityComponent):
 		self.instance = instance
 		self.attributes = attributes
 
-	func create_snapshot() -> Dictionary:
-		var buf = {
-			'what' = 'component_state_snapshot',
-			'debug' = instance.debug,
-			'instance_id' = instance.id,
-			#'tick' = entity.game.server_tick,
-			'attributes' = {},
-			#'components' = {},
-		}
+
+	func create_snapshot() -> Snapshot:
+		var snapshot = Snapshot.new()
+		snapshot.instance_id = instance.id
 
 		for attribute in attributes:
-			buf.attributes[attribute.id] = attribute.encode_value()
+			snapshot.attributes[attribute.id] = attribute.value #encode_value() # let's start with variants and ease ourselves into more optimized way after the simple things works
 
-		#if entity._components_by_id.is_empty():
-			#return buf
+		snapshot.components = [] # components can't have subcomponents
 
-		#for component_id in entity._components_by_id.keys():
-			#var component = entity._components_by_id[component_id]
-			#buf.components[component.id] = component.state.create_snapshot()
-
-		return buf
-
-	#func _set_value(_value : Variant) -> void:
-		#value = _value
-		#component.set(linked_property, value)
+		return snapshot
 
 
-	#func _get_value() -> Variant:
-		#return value
+	func apply_snapshot(snapshot: Snapshot) -> void:
+		assert(snapshot is EntityComponent.State.Snapshot, "Applying EntityComponent state snapshot, but it's of a wrong type!")
+		assert(snapshot.instance_id == instance.id, "EntityComponent state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
 
-
-	#func _update_value_from_linked_property() -> void:\
-		#self.value = component.get(linked_property)
-
-	func apply_snapshot(buf: Dictionary) -> void:
-		assert(buf.keys().has('what'), "Component state snapshot is missing \"what\" header")
-		assert(buf.what == 'component_state_snapshot', "Component state snapshot unexpected header: %s" % buf.what)
-		assert(buf.instance_id == instance.id, "Component state snapshot component_id mismatch. Expected: %d, got: %d" % [instance.id, buf.instance_id])
-
-		for i in range(0,buf.attributes.size()):
-			attributes[i].decode_value(buf.attributes[attributes[i].
-			id])
-
-		#if instance.instances.is_empty():
-			#return
-#
-		#for instance in entity.instances:
-			#buf.instances[instance.instance_id] = instance.get_snapshot()
+		for i in range(0,snapshot.attributes.size()):
+			attributes[i].value = snapshot.attributes[i].value # decode_value(buf.attributes[attributes[i].id])

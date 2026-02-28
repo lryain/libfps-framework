@@ -2,30 +2,30 @@
 class_name SharedTime
 extends Control
 
-var time_sync_rate : int = 3
-var time_sync_lerp_factor : float = 0.15 # how much influence new values have over the existing offsets
+var time_sync_rate: int = 3
+var time_sync_lerp_factor: float = 0.15 ## how much influence new values have over the existing offsets
 
-var tick_rate : int = 60
+@export var tick_rate: int = 60 ## same as Godot physics process rate
 
-@export var server_tick_msec : int:
+@export var server_tick_msec: int:
 	get = _get_server_tick_msec
 
-@export var server_tick : int:
+@export var server_tick: int:
 	get = _get_server_tick
 
 
-var _server_tick_msec_offset : int
-var _server_tick_offset : float
-var _ping : int = -1 # special value lets us check if the ping has not yet been updated
-var _ping_ticks : float = -1 # special value lets us check if the ping has not yet been updated
+var _server_tick_msec_offset: int
+var _server_tick_offset: float
+var _ping: int = -1 # special value lets us check if the ping has not yet been updated
+var _ping_ticks: float = -1 # special value lets us check if the ping has not yet been updated
 
-var debug : bool:
+var debug: bool:
 	set(value):
 		debug = value
 		for child in get_children():
 			child.visible = value
 
-var debug_cvr : CVarRef
+var debug_cvr: CVarRef
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
