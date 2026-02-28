@@ -22,8 +22,8 @@ func _init(game: Game):
 
 func start_game():
 	time_started_msec = game.shared_time.server_tick_msec
-	events[game.shared_time.server_tick_msec] = GameEvent.new(GameEvent.Type.GAME_START)
-	events[game.shared_time.server_tick_msec + game.game_config.time_limit_seconds * 1000] = GameEvent.new(GameEvent.Type.GAME_END)
+	events[game.shared_time.server_tick_msec] = GameEvent.new(GameEvent.Type.GAME_UPDATE, {"what" : "game_start"})
+	events[game.shared_time.server_tick_msec + game.game_config.time_limit_seconds * 1000] = GameEvent.new(GameEvent.Type.GAME_UPDATE, {"what" : "game_end"})
 
 
 func _get_elapsed_time_msec() -> int:

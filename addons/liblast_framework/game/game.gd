@@ -8,9 +8,6 @@ signal game_ready
 #
 #enum Role {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
 
-
-
-
 var role : GamePeer.Role
 
 ## HACK - this is just temporary for debugging game world state history
@@ -46,8 +43,8 @@ static var server_tick_msec : int:
 	get:
 		return shared_time.server_tick_msec
 
-var world_state_snapshot : Dictionary
-var world_state_history : Dictionary[int, Dictionary]
+var world_state_snapshot : Dictionary # holds all entites and their state
+var world_state_journal : Dictionary[int, Dictionary] # holds history of game state snapshots 
 
 static var _entities_by_id : Dictionary[int, Entity]
 static var _next_entity_id : int = 0
@@ -58,12 +55,14 @@ static var _next_entity_id : int = 0
 @export var map_loader: MapLoader
 
 var character_res_path: String = "res://addons/liblast_framework/entity/character_legacy/character.tscn"
+#
+#debug_cvr = CVarRef.new("debug.game_state", null, false)
+	#debug_cvr.link_property(self, &"debug")
 
-@onready var debug_cvr : CVarRef
-var debug: bool = true:
-	set(value):
-		debug = value
-		$Debug.visible = value
+@onready var debug := CVarRef.new("debug.game_state", null, false).with_setter(_set_debug)
+
+func _set_debug(value: bool):
+	$Debug.visible = value
 
 
 func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
@@ -99,7 +98,7 @@ static func delist_entity(entity : Entity):
 #region LIFECYCLE
 
 func _process(delta: float) -> void:
-	if not debug:
+	if not debug.value:
 		return
 
 	if Game.server_tick % 60 != 0:
@@ -167,7 +166,7 @@ func _physics_process(delta: float) -> void:
 	return
 	## HACK - this takes a lot of memory, because each record uses Strings, but it compresses well after the fact
 	if RECORD_GAME_STATE_HISTORY:
-		world_state_history[server_tick] = world_state_snapshot
+		world_state_journal[server_tick] = world_state_snapshot
 
 
 
@@ -175,9 +174,6 @@ func _physics_process(delta: float) -> void:
 func _ready():
 	tree_exiting.connect(_exiting_tree)
 	current_focus.setter = _on_current_focus_changed
-
-	debug_cvr = CVarRef.new("debug.game_state", null, false)
-	debug_cvr.link_property(self, &"debug")
 
 	game_state = GameState.new(self)
 
