@@ -116,6 +116,7 @@ func _init():
  By default only entites marked with a debug flag are listed", UUID.new(PackedByteArray([7,1]))).with([
 	CVar.new("enabled", false, "should game state debug be used?", Variant.Type.TYPE_BOOL),
 	frequency,
+	CVar.new("record", false, "if enabled, game state snapshots will be recorded and saved to a file in user://logs/gamestate_*.txt", Variant.Type.TYPE_BOOL),
 	])
 
 

@@ -39,6 +39,9 @@ var character_res_path: String = "res://addons/liblast_framework/entity/characte
 
 @onready var debug := CVarRef.new("debug.game_state.enabled", null, false).with_setter(_set_debug)
 @onready var debug_update_freq := CVarRef.new("debug.game_state.frequency", null, 1)
+@onready var debug_record := CVarRef.new("debug.game_state.record", null, true).with_setter(_set_debug_record)
+
+var debug_record_file : FileAccess
 
 func _set_debug(value: bool):
 	$Debug.visible = value
@@ -109,8 +112,37 @@ func _process(delta: float) -> void:
 					$Debug.newline()
 
 	if is_multiplayer_authority():
+		var world_state_buf := var_to_bytes(world_state)
 		$Debug.newline()
-		$Debug.append_text("[b]BANDWIDTH[/b]. raw world state is approx. %.3f Kbit / second " % [((var_to_bytes(world_state).size() * 8) / 1000.0) * 60.0])
+		$Debug.append_text("[b]BANDWIDTH[/b]. raw world state is approx. %.3f Kbit / second " % [((world_state_buf.size() * 8) / 1000.0) * 60.0])
+
+		if debug_record.value and debug_record_file:
+			$Debug.newline()
+			$Debug.append_text("[b]RECORDING[/b]. saving game state to file: %s " % [debug_record_file.get_path()])
+			debug_record_file.store_line("")
+			debug_record_file.store_string(var_to_str({
+				"server_tick" : server_tick,
+				"server_time_msec" : server_time_msec,
+				"world_state" : world_state}))
+
+
+func _set_debug_record(value: bool):
+	if value:
+		var filename = "user://logs/gamestate_%s.txt" % Time.get_datetime_string_from_system().replace(" ", "_")
+		debug_record_file = FileAccess.open(filename, FileAccess.WRITE)
+		if debug_record_file.get_error() == 0:
+			Log.log("GameState: initialized recording game state to file \"%s\"" % filename, Log.Type.INFO)
+		else:
+			Log.log("GameState: failed initializing game state record file \"%s\", error: %s" %\
+			[filename, error_string(debug_record_file.get_error()) ], Log.Type.PANIC)
+			debug_record.value = false
+	else:
+		if debug_record_file.is_open():
+			debug_record_file.close()
+			Log.log("GameState: finished recording game state to file \"%s\"" % debug_record_file.get_path(), Log.Type.INFO)
+		else:
+			pass
+
 
 
 @rpc("authority", "unreliable", "call_remote")
@@ -185,6 +217,7 @@ func _physics_process(delta: float) -> void:
 func _ready():
 	tree_exiting.connect(_exiting_tree)
 	current_focus.setter = _on_current_focus_changed
+	debug_record.setter.call(debug_record.value)
 
 	game_state = GameState.new(self)
 
