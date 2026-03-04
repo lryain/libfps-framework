@@ -48,12 +48,7 @@ var aim: Vector2:
 		#head.rotation.x = aim.y
 		_start_aim_animation()
 		host.get_node("%WorldModel/bot01/AnimationPlayer").seek(remap(aim.y, deg_to_rad(-89),deg_to_rad(89), 1, 0), true)
-	#get():
-		#aim
-		#return Vector2(
-			#rotation.y,
-			#head.rotation.x,
-		#)
+
 
 var seated := false # the character is sitting in a Seat
 var input_active := false

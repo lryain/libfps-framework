@@ -106,8 +106,18 @@ func _init():
 			"enables Screen Fade debug information overlay, 50% opacity and verbose logging")
 	var shared_time = CVar.new("shared_time", false, "controls the debug display for the Shared Time module",\
 			Variant.Type.TYPE_BOOL)
-	var game_state = CVar.new("game_state", false, "controls the debug display for Game's State display",\
-			Variant.Type.TYPE_BOOL)
+
+	var frequency = CVar.new("frequency", 1, "how many times per second should the debug printout be updated?", Variant.Type.TYPE_INT)
+	frequency.value_min = 1
+	frequency.value_max = 60
+	frequency.value_step = 1
+
+	var game_state = CVarDirectory.new(self, "game_state", "settings for debugging state of entities in the game\
+ By default only entites marked with a debug flag are listed", UUID.new(PackedByteArray([7,1]))).with([
+	CVar.new("enabled", false, "should game state debug be used?", Variant.Type.TYPE_BOOL),
+	frequency,
+	])
+
 
 	var override = CVarDirectory.new(self, "override", "game state overrides for debugging purposes", UUID.new(PackedByteArray([7,1]))).with(
 			CVar.new("spawnpoint", "", "if used, forces client's actor to spawn at a specific spawnpoint identified by label",\

@@ -37,7 +37,8 @@ static var _next_entity_id: int = 0
 var character_res_path: String = "res://addons/liblast_framework/entity/character_legacy/character.tscn"
 
 
-@onready var debug := CVarRef.new("debug.game_state", null, false).with_setter(_set_debug)
+@onready var debug := CVarRef.new("debug.game_state.enabled", null, false).with_setter(_set_debug)
+@onready var debug_update_freq := CVarRef.new("debug.game_state.frequency", null, 1)
 
 func _set_debug(value: bool):
 	$Debug.visible = value
@@ -78,18 +79,18 @@ static func delist_entity(entity : Entity):
 
 func _process(delta: float) -> void:
 	if not debug.value:
+		$Debug.hide()
 		return
 
-	if Game.server_tick % 60 != 0:
+	if Game.server_tick % (60 / debug_update_freq.value) != 0:
 		return
-
 
 	if world_state.is_empty():
 		return
 
-	$Debug.text = ""
+	$Debug.show()
+	$Debug.clear()
 	$Debug.push_mono()
-
 
 	for entity_id in world_state.keys():
 		if _entities_by_id[entity_id].debug:
@@ -99,10 +100,13 @@ func _process(delta: float) -> void:
 					_entities_by_id[entity_id].name,
 					])
 			for attribute_id in world_state[entity_id].attributes.keys():
-				$Debug.append_text(attribute_id + " = " +\
-						var_to_str(bytes_to_var(\
-							world_state[entity_id].attributes[attribute_id])))
-				$Debug.newline()
+				if bytes_to_var(world_state[entity_id].attributes[attribute_id]) == null:
+					pass
+				else:
+					$Debug.append_text(attribute_id + " = " +\
+							var_to_str(bytes_to_var(\
+								world_state[entity_id].attributes[attribute_id])))
+					$Debug.newline()
 
 	if is_multiplayer_authority():
 		$Debug.newline()
