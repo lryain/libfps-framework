@@ -25,12 +25,12 @@ func activate(_body):
 	if active:
 		return
 
-	if host_entity.bodies_count > 0:
+	if host.bodies_count > 0:
 		active = true
 
 
 func deactivate(_body):
-	if host_entity.bodies_count == 0:
+	if host.bodies_count == 0:
 		if active:
 			active = false
 
@@ -46,10 +46,10 @@ func _init_state(state: Entity.State):
 		debug_indicator.global_position = get_parent().global_position + Vector3.DOWN * 1.0
 		debug_indicator.label_text = "Trigger"
 
-	host_entity = host_entity as Zone
-	if not host_entity:
+	host = host as Zone
+	if not host:
 		push_error("TriggerComponent: missing host Zone Entity")
 		return
 
-	host_entity.body_entered.connect(activate)
-	host_entity.body_exited.connect(deactivate)
+	host.body_entered.connect(activate)
+	host.body_exited.connect(deactivate)
