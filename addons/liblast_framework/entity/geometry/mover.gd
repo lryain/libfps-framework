@@ -83,11 +83,12 @@ var active : bool = 0:
 var audio_loop_tween : Tween
 
 
-func _init_state(state : Entity.State) -> void:
-	state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
+func _init_state(state : Entity.State):
+	state.add_attribute("pos", "position", Entity.Attribute.Type.VECTOR3)
 	#Entity.Property.new("rot", &"rotation", Variant.Type.TYPE_QUATERNION),
-	state.add_attribute("dir", &"direction", Entity.Attribute.Type.INTEGER)
-	state.add_attribute("mps", &"move_progress", Entity.Attribute.Type.FLOAT)
+	state.add_attribute("dir", "direction", Entity.Attribute.Type.INTEGER)
+	state.add_attribute("mps", "move_progress", Entity.Attribute.Type.FLOAT)
+	return state
 
 
 func update_debug_indicator_text():
@@ -95,8 +96,8 @@ func update_debug_indicator_text():
 
 
 func _ready() -> void:
-	start_position = get(&"position")
-	target_position = get(&"position") + (get(&"global_transform").basis * target_offset) # local space offset
+	start_position = get("position")
+	target_position = get("position") + (get("global_transform").basis * target_offset) # local space offset
 
 	$AudioLoop.stream = audio_loop_stream
 	$AudioLoop.play(randf_range(0, audio_loop_stream.get_length()))

@@ -31,14 +31,14 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 
 
 func _on_body_entered(body: PhysicsBody3D):
-	if affects_characters_only and body is not Character:
+	if affects_characters_only and body.get_child(0) is not Character:
 		return
 	bodies.append(body)
 	bodies_count += 1
 
 
 func _on_body_exited(body: PhysicsBody3D):
-	if affects_characters_only and body is not Character:
+	if affects_characters_only and body.get_child(0) is not Character:
 		return
 	if bodies.has(body):
 		bodies.erase(body)

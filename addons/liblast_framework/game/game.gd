@@ -92,7 +92,7 @@ func _process(delta: float) -> void:
 
 
 	for entity_id in world_state.keys():
-		if world_state[entity_id].debug:
+		if _entities_by_id[entity_id].debug:
 			$Debug.append_text("[b]ENTITY #%d (%s - \"%s\"):[/b]\n" % [\
 					entity_id,
 					_entities_by_id[entity_id].get_script().get_global_name(),
@@ -141,7 +141,7 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 			component._process_tick(delta, tick, time_msec)
 		# then process host entity
 		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
-		# bby this point
+		world_state[entity_id] = _entities_by_id[entity_id].create_snapshot()
 
 
 	if multiplayer.is_server():

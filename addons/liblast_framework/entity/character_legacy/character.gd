@@ -42,8 +42,11 @@ var is_first_person: bool = true: ## tracks if character uses a 1st person view 
 var aim: Vector2:
 	set(value):
 		aim = value
-		rotation.y = aim.x
+		if not host:
+			return
+		host.rotation.y = aim.x
 		#head.rotation.x = aim.y
+		_start_aim_animation()
 		host.get_node("%WorldModel/bot01/AnimationPlayer").seek(remap(aim.y, deg_to_rad(-89),deg_to_rad(89), 1, 0), true)
 	#get():
 		#aim
@@ -92,13 +95,18 @@ func _init():
 	setup_control_signals()
 
 
-func _ready():
-	super()
-	Log.log("CharacterEntit's host is %s" % [str(host)])
+func _start_aim_animation():
 	host.get_node("%WorldModel/bot01/AnimationPlayer").play("aim_vertical_act")
 	host.get_node("%WorldModel/bot01/AnimationPlayer").seek(0.5) ## aim horizontally
 	host.get_node("%WorldModel/bot01/AnimationPlayer").pause()
-	aim.x = rotation.y
+
+
+func _ready():
+	self.debug = true
+	super()
+	Log.log("CharacterEntit's host is %s" % [str(host)])
+	_start_aim_animation()
+	aim.x = host.rotation.y
 
 	feet_audio.character_entity = self
 	feet_audio._ready()
@@ -142,8 +150,8 @@ func _update_current_and_camera():
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
 		if not world_model_is_view_model:
-			%ViewModel.show()
-			for model in %WorldModel.find_children("", "MeshInstance3D"):
+			host.get_node("%ViewModel").show()
+			for model in host.get_node("%WorldModel").find_children("", "MeshInstance3D"):
 				model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	elif is_current and not is_first_person: # controlled 3rd person
 		camera.set_current(false)
@@ -153,8 +161,8 @@ func _update_current_and_camera():
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
 		if not world_model_is_view_model:
-			%ViewModel.hide()
-			for model in %WorldModel.find_children("", "MeshInstance3D"):
+			host.get_node("%ViewModel").hide()
+			for model in host.get_node("%WorldModel").find_children("", "MeshInstance3D"):
 				model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
 	else: # not controled, 3rd person
 		camera.set_current(false)
@@ -164,8 +172,8 @@ func _update_current_and_camera():
 		#camera.get_cull_mask_value(10) # Current World Model
 		#%WorldModel.hide()
 		if not world_model_is_view_model:
-			%ViewModel.hide()
-			for model in %WorldModel.find_children("", "MeshInstance3D"):
+			host.get_node("%ViewModel").hide()
+			for model in host.get_node("%WorldModel").find_children("", "MeshInstance3D"):
 				model.cast_shadow = GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_ON
 
 
@@ -176,7 +184,7 @@ func _input(event):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
 		look(-event.screen_relative.x * mouse_sensitivity, -event.screen_relative.y * mouse_sensitivity)
 
-	process_control_signals()
+	#process_control_signals()
 
 	# if this character is currently viewed, react to camera switching
 	if is_current and Input.is_action_just_pressed("camera_switch"):

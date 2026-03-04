@@ -29,12 +29,12 @@ class Actuator extends Entity.Attribute:
 
 
 class State extends Entity.State:
-	func add_actuator(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
+	func add_actuator(attribute_id : String, linked_property : NodePath, type : Entity.Attribute.Type):
 		attributes.append(
 			Entity.Attribute.new(self.entity, attribute_id, linked_property, type)
 			)
 
-	func add_sensor(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
+	func add_sensor(attribute_id : String, linked_property : NodePath, type : Entity.Attribute.Type):
 		attributes.append(
 			Entity.Attribute.new(self.entity, attribute_id, linked_property, type)
 			)

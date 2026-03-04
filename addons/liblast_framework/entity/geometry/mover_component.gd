@@ -12,7 +12,7 @@ var move_progress : float = 0.0:
 		update_debug_indicator_text()
 		if debug_indicator:
 			debug_indicator.dot_color.b = clamp(move_progress, 0, 1)
-		host_entity.set(&"position", lerp(start_position, target_position, _applied_speed(move_progress)))
+		host.set(&"position", lerp(start_position, target_position, _applied_speed(move_progress)))
 
 var move_progress_previous : float
 
@@ -86,8 +86,8 @@ var audio_loop_tween : Tween
 
 func _init_state(state : Entity.State) -> EntityComponent.State:
 	#state.add_attribute("pos", &"position", Entity.Attribute.Type.VECTOR3)
-	state.add_attribute("dir", &"direction", Entity.Attribute.Type.INTEGER)
-	state.add_attribute("mps", &"move_progress", Entity.Attribute.Type.FLOAT)
+	state.add_attribute("dir", "direction", Entity.Attribute.Type.INTEGER)
+	state.add_attribute("mps", "move_progress", Entity.Attribute.Type.FLOAT)
 	return state
 
 
@@ -99,12 +99,12 @@ func update_debug_indicator_text():
 
 
 func _ready() -> void:
-	while not is_instance_valid(host_entity):
-		find_host_entity()
+	while not is_instance_valid(host):
+		find_host()
 		await get_tree().process_frame
 
-	start_position = host_entity.get(&"position")
-	target_position = host_entity.get(&"position") + (host_entity.get(&"global_transform").basis * target_offset) # local space offset
+	start_position = host.get("position")
+	target_position = host.get("position") + (host.get("global_transform").basis * target_offset) # local space offset
 
 	var tries = 10
 

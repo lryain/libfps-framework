@@ -115,7 +115,7 @@ class State extends Resource:
 		self.attributes = attributes
 
 
-	func add_attribute(attribute_id : String, linked_property : StringName, type : Entity.Attribute.Type):
+	func add_attribute(attribute_id : String, linked_property : NodePath, type : Entity.Attribute.Type):
 		attributes.append(
 			Entity.Attribute.new(instance, attribute_id, linked_property, type)
 			)
@@ -129,7 +129,7 @@ class State extends Resource:
 	class Snapshot extends Resource:
 		var instance_id: int ## entity instance_id
 		var server_tick: int ## when in server time this snaposhot was taken
-		var attributes: Dictionary [int, Variant] ## values for all attributes
+		var attributes: Dictionary ## encoded values for all attributes
 		var components: Dictionary [int, EntityComponent.State.Snapshot] ## state snapshots for all components (if any)
 		#var debug: bool # should the snapshot be included in debug views?
 
@@ -139,7 +139,7 @@ class State extends Resource:
 		snapshot.instance_id = instance.id
 
 		for attribute in attributes:
-			snapshot.attributes[attribute.id] = attribute.value #encode_value() # let's start with variants and ease ourselves into more optimized way after the simple things works
+			snapshot.attributes[attribute.id] = attribute.encode_value()
 
 		if instance._components_by_id.is_empty():
 			return snapshot
@@ -155,8 +155,8 @@ class State extends Resource:
 		assert(snapshot is Entity.State.Snapshot, "Applying Entity state snapshot, but it's of a wrong type!")
 		assert(snapshot.instance_id == instance.id, "Entity state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
 
-		for i in range(0,snapshot.attributes.size()):
-			attributes[i].value = snapshot.attributes[i].value # decode_value(buf.attributes[attributes[i].id])
+		for attribute_id in snapshot.attributes.keys():
+			attributes[attribute_id].decode_value(snapshot.attributes[attribute_id])
 
 
 		if snapshot.components.is_empty():
@@ -175,7 +175,7 @@ class Attribute:
 		INTEGER,
 		FLOAT,
 		#STRING,
-		#VECTOR2,
+		VECTOR2,
 		VECTOR3,
 		#VECTOR2I,
 		#VECTOR3I,
@@ -198,20 +198,20 @@ class Attribute:
 		#HIGH_RANGE,
 	#}
 
-	var instance : Entity
-	var id : String:
+	var instance: Entity
+	var id: String:
 		set(value):
 			id = value.left(3) # exactly 3 bytes long
-	var linked_property : StringName # for example &"position"
-	var value : Variant:
+	var linked_property: NodePath # for example &"position"
+	var value: Variant:
 		set = _set_value, get = _get_value
-	var type : Type # bool, int, vector3
+	var type: Type # bool, int, vector3
 
 
 	func _init(instance : Entity,
-		id : String,
-		linked_property : StringName,
-		type : Entity.Attribute.Type,
+		id: String,
+		linked_property: NodePath,
+		type: Entity.Attribute.Type,
 		):
 
 		self.instance = instance
@@ -225,7 +225,7 @@ class Attribute:
 
 	func _set_value(_value : Variant) -> void:
 		value = _value
-		instance.set(linked_property, value)
+		instance.set_indexed(linked_property, value)
 
 
 	func _get_value() -> Variant:
@@ -233,7 +233,7 @@ class Attribute:
 
 
 	func _update_value_from_linked_property() -> void:\
-		self.value = instance.get(linked_property)
+		self.value = instance.get_indexed(linked_property)
 
 
 	func encode_value() -> PackedByteArray:

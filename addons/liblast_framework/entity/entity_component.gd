@@ -62,9 +62,7 @@ class State extends Entity.State:
 		snapshot.instance_id = instance.id
 
 		for attribute in attributes:
-			snapshot.attributes[attribute.id] = attribute.value #encode_value() # let's start with variants and ease ourselves into more optimized way after the simple things works
-
-		snapshot.components = [] # components can't have subcomponents
+			snapshot.attributes[attribute.id] = attribute.encode_value()
 
 		return snapshot
 
@@ -73,5 +71,5 @@ class State extends Entity.State:
 		assert(snapshot is EntityComponent.State.Snapshot, "Applying EntityComponent state snapshot, but it's of a wrong type!")
 		assert(snapshot.instance_id == instance.id, "EntityComponent state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
 
-		for i in range(0,snapshot.attributes.size()):
-			attributes[i].value = snapshot.attributes[i].value # decode_value(buf.attributes[attributes[i].id])
+		for attribute_id in snapshot.attributes.keys():
+			attributes[attribute_id].decode_value(snapshot.attributes[attribute_id])

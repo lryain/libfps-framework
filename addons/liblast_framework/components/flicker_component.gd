@@ -20,8 +20,9 @@ var _initial_light_energy: float = -1.0 ## lower than 0 means it has not been se
 
 func _init_state(state):
 	state = Entity.State.new(self)
-	state.add_attribute("ebd", &"enabled", Entity.Attribute.Type.BOOL)
-	state.add_attribute("phd", &"playhead", Entity.Attribute.Type.FLOAT)
+	state.add_attribute("ebd", "enabled", Entity.Attribute.Type.BOOL)
+	state.add_attribute("phd", "playhead", Entity.Attribute.Type.FLOAT)
+	return state
 	#find_parent_light()
 	#if not is_instance_valid(light):
 		#push_error("FlickerComponent couldn't find suitable Light3D to control!")
