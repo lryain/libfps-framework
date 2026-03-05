@@ -89,9 +89,10 @@ func _init(cvar_path: String, uuid = null, placeholder_value = null):
 		_placeholder_value = placeholder_value
 		_value_type = typeof(placeholder_value)
 
-	# trigger setters and updating linked properties to ensure correct initial state
-	value = value
-
+	# there was a previous attempt at initializing linked properties and calling setters, but it failed, this is probably best handled outside
+	#update_linked_property()
+	#if setter:
+		#setter.callv([value])
 
 func with_setter(setter: Callable) -> CVarRef:
 	self.setter = setter

@@ -128,7 +128,7 @@ func _process(delta: float) -> void:
 
 		# if user requested we record the game state over time and the file we're supposed to write to is open
 		if debug_record.value and debug_record_file:
-			# indicate what's goin on screen
+			# indicate what's going on on screen
 			$Debug.newline()
 			$Debug.append_text("[b]RECORDING[/b] game state to file: %s " % [debug_record_file.get_path()])
 
@@ -153,7 +153,7 @@ func _write_to_debug_record_file(tick, time, world_state):
 				"server_tick" : tick,
 				"server_time_msec" : time,
 				"world_state" : _world_state})
-	debug_record_file.store_line("")
+	debug_record_file.store_line("\n------------------------------------------------------------------")
 	debug_record_file.store_string(buf)
 	return
 
@@ -251,8 +251,8 @@ func _physics_process(delta: float) -> void:
 func _ready():
 	tree_exiting.connect(_exiting_tree)
 	current_focus.setter = _on_current_focus_changed
-	#debug_record.setter.call(debug_record.value)
-	#debug.setter.call(debug.value) # initialize
+	debug_record.setter.call(debug_record.value) # ensure recording is started if requested before the game was spawned
+	debug.setter.call(debug.value) # ensure debug richtext is shown or hidden
 
 	game_state = GameState.new(self)
 

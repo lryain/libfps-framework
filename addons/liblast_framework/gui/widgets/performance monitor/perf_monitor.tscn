@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dcxp0tauisltd"]
+[gd_scene format=3 uid="uid://dcxp0tauisltd"]
 
 [ext_resource type="Script" uid="uid://vqw7q7vyjho5" path="res://addons/liblast_framework/gui/widgets/performance monitor/perf_monitor.gd" id="1_dkx7m"]
 [ext_resource type="Script" uid="uid://t2agllytpt3m" path="res://addons/liblast_framework/gui/widgets/performance monitor/graph.gd" id="2_3x5l4"]
@@ -20,14 +20,14 @@ font_size = 10
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
-[node name="PerfMonitor" type="CanvasLayer" node_paths=PackedStringArray("_label", "_graph")]
+[node name="PerfMonitor" type="CanvasLayer" unique_id=559745964 node_paths=PackedStringArray("_label", "_graph")]
 layer = 18
 script = ExtResource("1_dkx7m")
 _label = NodePath("Label")
 _graph = NodePath("FPSGraph")
 metadata/_edit_horizontal_guides_ = [42.0]
 
-[node name="FPSGraph" type="ColorRect" parent="."]
+[node name="FPSGraph" type="ColorRect" parent="." unique_id=183533049]
 unique_name_in_owner = true
 anchors_preset = -1
 anchor_left = 0.5
@@ -43,7 +43,7 @@ script = ExtResource("2_3x5l4")
 gradient = ExtResource("3_3x5l4")
 line_width = 1.5
 
-[node name="Value" type="Label" parent="FPSGraph"]
+[node name="Value" type="Label" parent="FPSGraph" unique_id=1561043793]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -61,14 +61,14 @@ label_settings = SubResource("LabelSettings_3x5l4")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Max" type="Label" parent="FPSGraph"]
+[node name="Max" type="Label" parent="FPSGraph" unique_id=1798309745]
 layout_mode = 1
 offset_right = 59.0
 offset_bottom = 23.0
 text = "120 FPS"
 label_settings = SubResource("LabelSettings_70twd")
 
-[node name="Cap" type="Label" parent="FPSGraph"]
+[node name="Cap" type="Label" parent="FPSGraph" unique_id=2069728519]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -80,7 +80,7 @@ text = "unlimited"
 label_settings = SubResource("LabelSettings_70twd")
 horizontal_alignment = 2
 
-[node name="Avg" type="Label" parent="FPSGraph"]
+[node name="Avg" type="Label" parent="FPSGraph" unique_id=1638699178]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -93,7 +93,7 @@ text = "60 FPS"
 label_settings = SubResource("LabelSettings_70twd")
 vertical_alignment = 1
 
-[node name="Min" type="Label" parent="FPSGraph"]
+[node name="Min" type="Label" parent="FPSGraph" unique_id=541519492]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -105,7 +105,7 @@ text = "0 FPS"
 label_settings = SubResource("LabelSettings_70twd")
 vertical_alignment = 2
 
-[node name="Vsync" type="Label" parent="FPSGraph"]
+[node name="Vsync" type="Label" parent="FPSGraph" unique_id=504534254]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -121,13 +121,14 @@ label_settings = SubResource("LabelSettings_70twd")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1888509950]
 unique_name_in_owner = true
 anchors_preset = -1
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = 40.0
+offset_left = 798.0
+offset_top = 155.0
+offset_right = -2.0
 offset_bottom = -8.0
 grow_vertical = 2
 text = "perf monitor details"
