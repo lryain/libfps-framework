@@ -41,12 +41,15 @@ var character_res_path: String = "res://addons/liblast_framework/entity/characte
 @onready var debug_update_freq := CVarRef.new("debug.game_state.frequency", null, 1)
 @onready var debug_record := CVarRef.new("debug.game_state.record", null, true).with_setter(_set_debug_record)
 
-var debug_record_file : FileAccess
+var debug_record_file: FileAccess
+var debug_record_thread: Thread
+
 
 func _set_debug(value: bool):
 	$Debug.visible = value
 
 
+## Handle user focus changes. Grab or release mouse, pause game and show pause label if applicable
 func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if new_focus_target == Focus.Target.GAME else Input.MouseMode.MOUSE_MODE_VISIBLE
 	%Crosshair.visible = new_focus_target == Focus.Target.GAME
@@ -63,6 +66,7 @@ func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
 		local_character.set_process_input(new_focus_target == Focus.Target.GAME)
 
 
+## Add an entity instance to the game
 static func enlist_entity(entity : Entity) -> int:
 	#enlist_lock.wait()
 	var id = _next_entity_id
@@ -74,6 +78,7 @@ static func enlist_entity(entity : Entity) -> int:
 	return id
 
 
+## Remove an entity instance from the game
 static func delist_entity(entity : Entity):
 	_entities_by_id.erase(entity.id)
 	entity.queue_free()
@@ -81,13 +86,16 @@ static func delist_entity(entity : Entity):
 #region LIFECYCLE
 
 func _process(delta: float) -> void:
+	# is debugging active?
 	if not debug.value:
 		$Debug.hide()
 		return
 
+	# frequency of updating in Hertz.
 	if Game.server_tick % (60 / debug_update_freq.value) != 0:
 		return
 
+	# nothing to do here
 	if world_state.is_empty():
 		return
 
@@ -95,6 +103,7 @@ func _process(delta: float) -> void:
 	$Debug.clear()
 	$Debug.push_mono()
 
+	# print out entity states (only entities marked withg debug flag)
 	for entity_id in world_state.keys():
 		if _entities_by_id[entity_id].debug:
 			$Debug.append_text("[b]ENTITY #%d (%s - \"%s\"):[/b]\n" % [\
@@ -112,18 +121,42 @@ func _process(delta: float) -> void:
 					$Debug.newline()
 
 	if is_multiplayer_authority():
-		var world_state_buf := var_to_bytes(world_state)
+		# estimate how much network traffic or disk IO would be needed to stream full world state as is
+		var world_state_buf := var_to_bytes(world_state).compress(FileAccess.CompressionMode.COMPRESSION_ZSTD)
 		$Debug.newline()
-		$Debug.append_text("[b]BANDWIDTH[/b]. raw world state is approx. %.3f Kbit / second " % [((world_state_buf.size() * 8) / 1000.0) * 60.0])
+		$Debug.append_text("[b]BANDWIDTH[/b]. compressed world state is approx. %.3f Kbit / second " % [((world_state_buf.size() * 8) / 1000.0) * 60.0])
 
+		# if user requested we record the game state over time and the file we're supposed to write to is open
 		if debug_record.value and debug_record_file:
+			# indicate what's goin on screen
 			$Debug.newline()
-			$Debug.append_text("[b]RECORDING[/b]. saving game state to file: %s " % [debug_record_file.get_path()])
-			debug_record_file.store_line("")
-			debug_record_file.store_string(var_to_str({
-				"server_tick" : server_tick,
-				"server_time_msec" : server_time_msec,
-				"world_state" : world_state}))
+			$Debug.append_text("[b]RECORDING[/b] game state to file: %s " % [debug_record_file.get_path()])
+
+			# ensure the thread that writes to file is done before we dispatch anotehr job for it
+			debug_record_thread.wait_to_finish()
+			# dispatch a thread that will parse the world state and write to log file.
+			debug_record_thread.start(_write_to_debug_record_file.bindv([server_tick, server_time_msec, world_state]), Thread.PRIORITY_LOW)
+
+
+## Takes current time and woirld state, processes that and writes a new record to file
+## This is supposed to run in a separate thread, as to not impact the game's framerate
+func _write_to_debug_record_file(tick, time, world_state):
+	var _world_state: Dictionary
+
+	for eid in world_state.keys():
+		var _entity_state: Dictionary
+		for aid in world_state[eid].attributes.keys():
+			_entity_state[aid] = var_to_str(bytes_to_var(world_state[eid].attributes[aid]))
+		_world_state[eid] = _entity_state
+
+	var buf = var_to_str({
+				"server_tick" : tick,
+				"server_time_msec" : time,
+				"world_state" : _world_state})
+	debug_record_file.store_line("")
+	debug_record_file.store_string(buf)
+	return
+
 
 
 func _set_debug_record(value: bool):
@@ -132,6 +165,7 @@ func _set_debug_record(value: bool):
 		debug_record_file = FileAccess.open(filename, FileAccess.WRITE)
 		if debug_record_file.get_error() == 0:
 			Log.log("GameState: initialized recording game state to file \"%s\"" % filename, Log.Type.INFO)
+			debug_record_thread = Thread.new()
 		else:
 			Log.log("GameState: failed initializing game state record file \"%s\", error: %s" %\
 			[filename, error_string(debug_record_file.get_error()) ], Log.Type.PANIC)
@@ -217,7 +251,8 @@ func _physics_process(delta: float) -> void:
 func _ready():
 	tree_exiting.connect(_exiting_tree)
 	current_focus.setter = _on_current_focus_changed
-	debug_record.setter.call(debug_record.value)
+	#debug_record.setter.call(debug_record.value)
+	#debug.setter.call(debug.value) # initialize
 
 	game_state = GameState.new(self)
 
