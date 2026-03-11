@@ -707,7 +707,7 @@ script = ExtResource("6_3krlf")
 [node name="RotatorComponent" type="Node3D" parent="World/drill/Crank " index="0" unique_id=1451698394]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 script = ExtResource("12_5e0ie")
-speed = 2.0
+speed = 0.25
 axis = Vector3(0, 1, 0)
 
 [node name="Crank2 " parent="World/drill/Crank " index="1" unique_id=2005121782]

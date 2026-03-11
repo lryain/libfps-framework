@@ -15,12 +15,13 @@ var playhead: float = 0.0
 
 var on: bool = true
 
+
 func _init_state(state):
-	state = Entity.State.new(self)
-	state.add_attribute("ebd", &"enabled", Entity.Attribute.Type.BOOL)
-	state.add_attribute("phd", &"playhead", Entity.Attribute.Type.FLOAT)
-	if host_entity as Node3D:
-		_initial_rotation = host_entity.rotation
+	state = EntityComponent.State.new(self)
+	state.add_attribute("ebd", "enabled", Entity.Attribute.Type.BOOL)
+	state.add_attribute("phd", "playhead", Entity.Attribute.Type.FLOAT)
+	if host as Node3D:
+		_initial_rotation = host.rotation
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
@@ -31,7 +32,7 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	#playhead = float(tick_msec) / time_factor + playhead_offset
 	#on = (sin(playhead) + sin(playhead * 1.34) * 0.4 + cos(playhead * 0.73) * 0.7 + cos(playhead * 0.32) + sin(playhead* 2.6) * 0.15 + sin(playhead * 1.8) * 0.23) > 0.5
 
-	if not is_instance_valid(host_entity):
-		find_host_entity()
+	if not is_instance_valid(host):
+		find_host()
 	else:
-		host_entity.rotate_object_local(axis, delta * speed)
+		host.rotate_object_local(axis, delta * speed)
