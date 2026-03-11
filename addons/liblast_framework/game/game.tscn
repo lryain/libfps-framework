@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bglarkibom1bu" path="res://addons/liblast_framework/game/game.gd" id="1_vlxbu"]
 [ext_resource type="PackedScene" uid="uid://dtxb18jj42nct" path="res://addons/liblast_framework/map/map_loader.tscn" id="2_vmniv"]
+[ext_resource type="Script" uid="uid://bfm1s615omsci" path="res://addons/liblast_framework/gui/hud/hud.gd" id="3_jyyfc"]
 [ext_resource type="PackedScene" uid="uid://c06v6cimfhuha" path="res://addons/liblast_framework/gui/crosshair/crosshair.tscn" id="3_wil2s"]
 
 [sub_resource type="SystemFont" id="SystemFont_vmniv"]
@@ -44,8 +45,10 @@ text = "game state debug"
 
 [node name="MapLoader" parent="." unique_id=336726949 instance=ExtResource("2_vmniv")]
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1813873637]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1813873637 node_paths=PackedStringArray("crosshair")]
 unique_name_in_owner = true
+script = ExtResource("3_jyyfc")
+crosshair = NodePath("Crosshair")
 
 [node name="PausedLabel" type="RichTextLabel" parent="HUD" unique_id=1123851830]
 unique_name_in_owner = true

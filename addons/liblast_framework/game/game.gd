@@ -16,8 +16,9 @@ var local_character: Character
 var game_state: GameState
 var world_state: Dictionary[int, Entity.State.Snapshot] # a.k.a entity_state_snapshots_by_id
 
-### SHARED TIME
+static var hud: HUD
 
+### SHARED TIME
 static var shared_time: SharedTime
 static var server_tick: int:
 	get:
@@ -133,7 +134,8 @@ func _process(delta: float) -> void:
 			$Debug.append_text("[b]RECORDING[/b] game state to file: %s " % [debug_record_file.get_path()])
 
 			# ensure the thread that writes to file is done before we dispatch anotehr job for it
-			debug_record_thread.wait_to_finish()
+			if debug_record_thread.is_started():
+				debug_record_thread.wait_to_finish()
 			# dispatch a thread that will parse the world state and write to log file.
 			debug_record_thread.start(_write_to_debug_record_file.bindv([server_tick, server_time_msec, world_state]), Thread.PRIORITY_LOW)
 
@@ -261,6 +263,10 @@ func _ready():
 
 	character_spawner.spawn_limit = game_config.player_limit
 	character_spawner.spawn_function = _spawn_character
+
+	while not is_instance_valid(hud):
+		hud = get_node_or_null("%HUD")
+		await get_tree().process_frame
 
 	while not is_instance_valid(characters_root):
 		await get_tree().process_frame

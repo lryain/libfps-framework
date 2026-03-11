@@ -6,7 +6,7 @@ extends Actor
 func _init_state(state):
 	## ATTRIBUTES
 	# motion
-	state.add_attribute("pos", "..:position", Entity.Attribute.Type.VECTOR3) # ..: accesses position on parent entity
+	state.add_attribute("pos", "..:global_position", Entity.Attribute.Type.VECTOR3) # ..: accesses position on parent entity
 	#state.add_attribute("rot", "../rotation", Entity.Attribute.Type.QUATERNION)
 	state.add_attribute("aim", "aim", Entity.Attribute.Type.VECTOR2)
 	state.add_attribute("vel", "..:velocity", Entity.Attribute.Type.VECTOR3)

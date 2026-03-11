@@ -34,6 +34,9 @@ signal landed(y_velocity_loss : float)
 
 @export var feet_audio : Node
 
+@export var aim_spread_angle_degrees: float = 5
+#@export var aim_base_spread_angle_degrees: float = 5
+
 var is_current: bool = false: ## tracks if the character is currently controlled / spectated
 	set = _set_is_current
 var is_first_person: bool = true: ## tracks if character uses a 1st person view (alternative is 3rd person):
@@ -105,6 +108,8 @@ func _ready():
 
 	feet_audio.character_entity = self
 	feet_audio._ready()
+
+	hud_update_crosshair()
 
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	#if multiplayer.has_multiplayer_peer():
@@ -188,14 +193,25 @@ func _input(event):
 
 
 func _process(delta: float) -> void:
-	camera.fov = move_toward(camera.fov, camera_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_base_fov, delta * camera_zoom_speed)
+	var camera_new_fov = move_toward(camera.fov, camera_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_base_fov, delta * camera_zoom_speed)
+
+	if is_equal_approx(camera.fov, camera_new_fov):
+		# no change
+		return
+
+	camera.fov = camera_new_fov
 	camera_alt.fov = move_toward(camera_alt.fov, camera_alt_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_alt_base_fov, delta * camera_zoom_speed)
+
+	#aim_spread_angle_degrees = move_toward(aim_spread_angle_degrees, aim_base_spread_angle_degrees * camera_zoom_factor if Input.is_action_pressed("camera_zoom") else aim_base_spread_angle_degrees, delta * camera_zoom_speed)
+
+	hud_update_crosshair()
 
 
 func _physics_process(delta: float) -> void:
 	# if the mouse is not in captured mode, the character should not react to any inputs (like key strokes)
 	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and is_multiplayer_authority()
-
+	Game.hud.crosshair_spread_angle_degrees = aim_spread_angle_degrees
+	Game.hud.update_crosshair()
 	if not host.is_on_floor():
 		host.velocity += host.get_gravity() * gravity_factor * delta
 		medium = Medium.AIR
@@ -259,6 +275,10 @@ func _physics_process(delta: float) -> void:
 	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	look(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
 
+
+func hud_update_crosshair():
+	Game.hud.crosshair_spread_angle_degrees = aim_spread_angle_degrees
+	Game.hud.update_crosshair()
 
 
 func look(x: float, y: float):
