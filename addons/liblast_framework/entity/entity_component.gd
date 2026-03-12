@@ -16,9 +16,7 @@ func _init() -> void:
 
 
 func find_host() -> void:
-	get_parent_node_3d()
 	host = get_parent() as Entity
-
 
 	if is_instance_valid(host):
 		set_physics_process(false) ## Game will trigger us
@@ -60,10 +58,9 @@ class State extends Entity.State:
 	func create_snapshot() -> Snapshot:
 		var snapshot = Snapshot.new()
 		snapshot.instance_id = instance.id
-
-		for attribute in attributes:
-			snapshot.attributes[attribute.id] = attribute.encode_value()
-
+	
+		for attribute_id in range(attributes.size()):
+			snapshot.attributes[attribute_id] = attributes[attribute_id].encode_value()
 		return snapshot
 
 

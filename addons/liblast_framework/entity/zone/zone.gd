@@ -23,7 +23,7 @@ var bodies : Array[PhysicsBody3D]
 
 
 func _init_state(state):
-	state.add_attribute("bct", bodies_count, Entity.Attribute.Type.INTEGER)
+	state.add_attribute("bct", ^":bodies_count", Entity.Attribute.Type.INTEGER)
 
 
 func _process_frame(delta : float, tick : int, tick_msec: int):

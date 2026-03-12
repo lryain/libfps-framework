@@ -95,15 +95,19 @@ func apply_snapshot(entity_state_snapshot: Entity.State.Snapshot):
 func _verify_state(state: Entity.State) -> bool:
 ## some consistency checks to make sure entity classes are initialize with sane states
 	# check if there are no collisions in attribute short names
-	if state.attributes.is_empty():
+	if state == null:
+		push_error("Entity has null state definition!")
+		return false
+	
+	if state.attributes.size() == 0:
 		push_warning("Entity ID %d (\"%s\")has empty state definition" % [state.instance.id, state.instance.name])
 		return true
 
 	var attribute_short_names: Array
 	for a in state.attributes:
-		if attribute_short_names.has(a.id):
+		if attribute_short_names.has(a.name):
 			push_error("Entity class %s has a short name collisions (%s) in it's initial state"\
-					% [self.script.get_global_name(), a.id])
+					% [self.script.get_global_name(), a.name])
 			return false
 	return true
 
@@ -112,8 +116,8 @@ func _verify_state(state: Entity.State) -> bool:
 
 ## Entity State - holds entity attributes and helps manage them
 class State extends Resource:
-	var instance : Entity
-	var attributes : Array [Entity.Attribute]
+	var instance: Entity
+	var attributes: Array [Entity.Attribute]
 	func _init(instance : Entity):
 		self.instance = instance
 		self.attributes = attributes
@@ -133,7 +137,7 @@ class State extends Resource:
 	class Snapshot extends Resource:
 		var instance_id: int ## entity instance_id
 		var server_tick: int ## when in server time this snaposhot was taken
-		var attributes: Dictionary ## encoded values for all attributes
+		var attributes: Dictionary [int, PackedByteArray]## encoded values for all attributes
 		var components: Dictionary [int, EntityComponent.State.Snapshot] ## state snapshots for all components (if any)
 		#var debug: bool # should the snapshot be included in debug views?
 
@@ -142,8 +146,8 @@ class State extends Resource:
 		var snapshot = Snapshot.new()
 		snapshot.instance_id = instance.id
 
-		for attribute in attributes:
-			snapshot.attributes[attribute.id] = attribute.encode_value()
+		for attribute_id in range(attributes.size()):
+			snapshot.attributes[attribute_id] = attributes[attribute_id].encode_value()
 
 		if instance._components_by_id.is_empty():
 			return snapshot
@@ -172,7 +176,7 @@ class State extends Resource:
 
 ## Attributes are the building blocks of Entity States
 class Attribute:
-	signal attribute_updated(value : Variant)
+	signal attribute_updated(value: Variant)
 
 	enum Type {
 		BOOL,
@@ -203,23 +207,23 @@ class Attribute:
 	#}
 
 	var instance: Entity
-	var id: String:
+	var name: String:
 		set(value):
-			id = value.left(3) # exactly 3 bytes long
+			name = value.left(3).to_lower() # exactly 3 ASCII bytes long
 	var linked_property: NodePath # for example &"position"
 	var value: Variant:
 		set = _set_value, get = _get_value
 	var type: Type # bool, int, vector3
 
 
-	func _init(instance : Entity,
-		id: String,
+	func _init(instance: Entity,
+		name: String,
 		linked_property: NodePath,
 		type: Entity.Attribute.Type,
 		):
 
 		self.instance = instance
-		self.id = id
+		self.name = name
 
 		self.linked_property = linked_property
 		self.type = type

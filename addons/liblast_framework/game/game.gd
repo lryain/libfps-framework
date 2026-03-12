@@ -117,16 +117,20 @@ func _process(delta: float) -> void:
 					_entities_by_id[entity_id].get_script().get_global_name(),
 					_entities_by_id[entity_id].name,
 					])
-			for attribute_id in world_state[entity_id].attributes.keys():
+			for attribute_id in range(world_state[entity_id].attributes.size()):
 				#if bytes_to_var(world_state[entity_id].attributes[attribute_id]) == null:
 					#pass
 				#else:
-				$Debug.append_text(attribute_id + " (" +\
-						_entities_by_id[entity_id].attributes[attribute_id].linked_property +\
-						 ") = " +\
-						var_to_str(bytes_to_var(\
-							world_state[entity_id].attributes[attribute_id])))
-				$Debug.newline()
+				var attribute_name = _entities_by_id[entity_id].state.attributes[attribute_id].name
+				var attribute_linked_property = _entities_by_id[entity_id].state.attributes[attribute_id].linked_property
+				var attribute_value = bytes_to_var(world_state[entity_id].attributes[attribute_id])
+				$Debug.append_text("#%d \"%s\" (%s) = %s\n" % [
+					attribute_id,
+					str(attribute_name),
+					str(attribute_linked_property),
+					var_to_str(attribute_value),
+					])
+				#$Debug.newline()
 
 	if is_multiplayer_authority():
 		# estimate how much network traffic or disk IO would be needed to stream full world state as is
@@ -427,3 +431,31 @@ func destroy_character(owner_pid: int):
 	if char is not Character:
 		return
 	char.queue_free()
+
+
+static func is_entity(node: Node) -> bool:
+	if node is Entity: # 1st degree Entity
+		return true
+	elif node.get_child_count() > 0:
+		if node.get_child(0) is Entity: # 2nd degree Entity
+			return true
+	# not an Entity
+	return false
+
+
+static func get_entity_state(node: Node):
+	if not is_entity(node):
+		return null
+	elif node is Entity: # 1st degree Entity
+		return node.state
+	else: # 2nd degree Entity
+		return node.get_child(0).state
+
+
+static func get_entity_id(node: Node):
+	if not is_entity(node):
+		return null
+	elif node is Entity: # 1st degree Entity
+		return node.id
+	else: # 2nd degree Entity
+		return node.get_child(0).id
