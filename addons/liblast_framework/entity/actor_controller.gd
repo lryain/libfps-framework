@@ -12,9 +12,10 @@ class_name ActorController
 extends Entity
 
 
-var attached_actor_id: int
-@export var attached_actor: Actor
-@export var input_active: bool
+var attached_actor_id: int:
+	set = _set_attached_actor_id
+var attached_actor: Actor
+var input_active: bool
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -30,5 +31,21 @@ func _process(delta: float) -> void:
 	pass
 
 
+func _set_attached_actor_id(value: int):
+	attached_actor_id = value
+	assert(Game._entities_by_id.has(attached_actor_id), "ActorController tried attachign to Actor ID %d but it's not there!")
+	attached_actor = Game._entities_by_id[attached_actor_id]
+
+
 func _init_state(state: Entity.State) -> Entity.State:
-	state.add_attribute("aid", "attached_actor_id")
+	state.add_attribute("aid", ^":attached_actor_id", Entity.Attribute.Type.INTEGER)
+	state.add_attribute("iac", ^":input_active", Entity.Attribute.Type.BOOL)
+	return state
+
+
+func _process_tick(delta : float, tick : int, tick_msec: int):
+	pass
+
+
+func _process_frame():
+	pass

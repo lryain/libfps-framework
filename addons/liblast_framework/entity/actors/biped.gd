@@ -55,9 +55,9 @@ func _ready():
 	super()
 	assert(host is CharacterBody3D, "Biped must be used as a child of CharacterBody3D")
 
-#
-#func _init():
-	#super()
+
+func _process_frame(delta : float, tick : int, tick_msec: int):
+	pass
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):

@@ -24,6 +24,11 @@ func _init_state(state):
 		_initial_rotation = host.rotation
 
 
+func _process_frame(delta : float, tick : int, tick_msec: int):
+## processes entity state for a given tick. Process visuals, sound, interpolation:
+	pass
+
+
 func _process_tick(delta : float, tick : int, tick_msec: int):
 	if not enabled:
 		#host_entity.rotation = _initial_rotation

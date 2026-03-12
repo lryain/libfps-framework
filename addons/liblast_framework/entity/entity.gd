@@ -84,15 +84,19 @@ func apply_snapshot(entity_state_snapshot: Entity.State.Snapshot):
 
 #func _physics_process(delta : float) -> void:
 
-## processes entity state for a given tick. Process sensors, actuators, logic and physics
 @abstract func _process_tick(delta : float, tick : int, tick_msec: int)#:
+## processes entity state for a given tick. Process sensors, actuators, logic and physics
 
 
-## some consistency checks to make sure entity classes are initialize with sane states
+@abstract func _process_frame(delta : float, tick : int, tick_msec: int)#:
+## processes entity state for a given tick. Process visuals, sound, interpolation
+
+
 func _verify_state(state: Entity.State) -> bool:
+## some consistency checks to make sure entity classes are initialize with sane states
 	# check if there are no collisions in attribute short names
 	if state.attributes.is_empty():
-		push_warning("Entity has empty state definition")
+		push_warning("Entity ID %d has empty state definition" % state.instance.id)
 		return true
 
 	var attribute_short_names: Array

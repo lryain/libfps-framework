@@ -82,6 +82,11 @@ func spawn_client_character() -> void:
 	if CVars.get_cvar_from_path("debug.override.spawnpoint"):
 		var spawnpoint_override = CVars.get_cvar_from_path("debug.override.spawnpoint").get_value()
 		requirements = {"label" : spawnpoint_override}
+
+	if not game.map.can_spawn(requirements):
+		Log.log("Server: cannot spawn client character, no available spawnpoints", Log.Type.WARNING)
+		return
+
 	var data = {
 		"owner_pid" = multiplayer.get_remote_sender_id(),
 		"spawn_transform" = game.map.get_spawn_transform(requirements),
@@ -91,6 +96,7 @@ func spawn_client_character() -> void:
 	if data.owner_pid == 0:
 		data["owner_pid"] = 1
 	game.spawn_character(data)
+
 
 ## Simplest possible remote function.
 @rpc("any_peer", "reliable", "call_local")

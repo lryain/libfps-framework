@@ -42,7 +42,9 @@ func can_spawn(requirements: Variant = null) -> bool:
 		# no reqirements is a valid requirement that always passes
 		pass
 	elif requirements is Dictionary:
-		if requirements.keys().has("label"):
+		if requirements.is_empty():
+			pass
+		elif requirements.keys().has("label"):
 			if label == requirements["label"]:
 				# requested spawnpoint label matches self,
 				# requiremepnt passes
@@ -50,12 +52,11 @@ func can_spawn(requirements: Variant = null) -> bool:
 			else:
 				return false
 		else:
-			push_warning("Spawnpoint: recieved empty requirements dict.\
-			Expected null or something. Got: %s"\
+			push_warning("Spawnpoint: recieved empty requirements dict. Expected null or something. Got: %s"\
 			% var_to_str(requirements))
 			pass
 
-	# if the evaluation was not failed before this point, this means
+	# if the evaluation has not failed before this point, this means
 	# the spawnpoint is ready to facilitate an Actor. Bring 'em on!
 	Log.log("Spawnpoint %s is available!" % label, Log.Type.INFO)
 	return true

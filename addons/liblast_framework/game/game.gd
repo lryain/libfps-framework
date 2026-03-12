@@ -86,7 +86,12 @@ static func delist_entity(entity : Entity):
 
 #region LIFECYCLE
 
+
 func _process(delta: float) -> void:
+	# trigger processing of the presentation and interpolation on all entities (if the game is running)
+	if not get_tree().paused:
+		_process_frame(delta, server_tick, server_time_msec)
+
 	# is debugging active?
 	if not debug.value:
 		$Debug.hide()
@@ -221,18 +226,19 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 
 
 ## PROCESS FRAME interpolates between previous and current tick to provide a smooth representation of the game events to the player
-
+## whatever happens therte has no bearing on the game state and is purely for thbe sake of presentation.
+## _process_frame will NOT be called on a dedicated server to save on processing
 func _process_frame(delta:float, tick:int, time_msec: int):
 	for entity_id in _entities_by_id.keys():
-		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
+		_entities_by_id[entity_id]._process_frame(delta, tick, time_msec)
 		# first process all components
 		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
 			var component = _entities_by_id[entity_id]._components_by_id[component_id]
-			component._process_tick(delta, tick, time_msec)
+			component._process_frame(delta, tick, time_msec)
 		# then process host entity
-		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
+		_entities_by_id[entity_id]._process_frame(delta, tick, time_msec)
 		# after entity processed, let's check if it's state changed and pull that into the world state snapshot
-		world_state[entity_id] = _entities_by_id[entity_id].create_snapshot()
+		#world_state[entity_id] = _entities_by_id[entity_id].create_snapshot()
 
 	if multiplayer.is_server():
 		_set_world_state.rpc(var_to_bytes(world_state))
@@ -247,6 +253,7 @@ func _physics_process(delta: float) -> void:
 	if get_tree().paused:
 		return
 
+	# trigger processing of the game state in all entities
 	_process_tick(delta, server_tick, server_time_msec)
 
 

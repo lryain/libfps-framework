@@ -41,7 +41,8 @@ func _init_state(state):
 					#light = i
 
 
-func _process_tick(delta : float, tick : int, tick_msec: int):
+func _process_frame(delta : float, tick : int, tick_msec: int):
+## processes entity state for a given tick. Process visuals, sound, interpolation:
 	if not enabled or disabled.value == true:
 		return
 
@@ -73,3 +74,7 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	else:
 		host.visible = true
 		host.light_energy = _initial_light_energy * _light_energy_multiplier
+
+
+func _process_tick(delta : float, tick : int, tick_msec: int):
+	pass

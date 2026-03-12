@@ -75,7 +75,7 @@ func _ready():
 	wet.playing = playing
 
 
-func _process_tick(delta : float, tick : int, tick_msec: int):
+func _process_frame(delta : float, tick : int, tick_msec: int):
 	if Engine.is_editor_hint():
 		return
 
@@ -121,3 +121,7 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	elif not is_occluded and dry.stream_paused:
 		dry.seek(wet.get_playback_position()) # dry will go out of sync with wet otherwise
 		dry.stream_paused = false
+
+
+func _process_tick(delta : float, tick : int, tick_msec: int):
+	pass
