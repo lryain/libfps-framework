@@ -1,12 +1,31 @@
 [gd_scene format=3 uid="uid://dl63wmue0jl8a"]
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_lieib"]
-[ext_resource type="Script" uid="uid://bi4ttx45woemr" path="res://addons/liblast_framework/entity/generic_entity.gd" id="2_fwjw0"]
-[ext_resource type="Script" uid="uid://bq552kbxb4f72" path="res://addons/liblast_framework/components/rotator_component.gd" id="3_5cqpi"]
+[ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="2_188rv"]
+[ext_resource type="Script" uid="uid://cmi8qy4ix70i" path="res://addons/liblast_framework/tests/maps/test_actor/test_actor.gd" id="3_lieib"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82d6m"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fwjw0"]
+material = SubResource("StandardMaterial3D_82d6m")
+top_radius = 0.33
+bottom_radius = 0.33
+height = 1.7
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5cqpi"]
+height = 1.7
+radius = 0.33
 
 [node name="Map" unique_id=423224509 instance=ExtResource("1_lieib")]
 
-[node name="Spawnpoint" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="0" unique_id=1469897817]
+[node name="PreviewCamera" parent="." index="0" unique_id=1617373997]
+transform = Transform3D(1, 0, 0, 0, 0.50000024, 0.8660253, 0, -0.8660253, 0.50000024, 0, 8, 8)
+
+[node name="Spawnpoints" parent="." index="1" unique_id=761933838]
+visible = false
+
+[node name="Spawnpoint" parent="Spawnpoints" index="0" unique_id=1469897817]
+visible = false
 active = false
 label = "PMM"
 
@@ -15,13 +34,21 @@ transform = Transform3D(0.45807558, 0.44669858, 0.76852274, 0, -0.86456436, 0.50
 
 [node name="CSGBox3D" type="CSGBox3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="0" unique_id=668025965]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("2_188rv")
 use_collision = true
 size = Vector3(16, 1, 17)
 
-[node name="Cube" type="Node3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="1" unique_id=416236798]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1366744, -5)
-script = ExtResource("2_fwjw0")
+[node name="TestActor" type="CharacterBody3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="1" unique_id=1487379218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Rotator" type="Node3D" parent="World/Cube" index="0" unique_id=1600316482]
-script = ExtResource("3_5cqpi")
-axis = Vector3(0, 1, 0)
+[node name="TestActorEntity" type="Node3D" parent="World/TestActor" index="0" unique_id=971256776 node_paths=PackedStringArray("host")]
+script = ExtResource("3_lieib")
+host = NodePath("..")
+debug = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/TestActor" index="1" unique_id=794558270]
+mesh = SubResource("CylinderMesh_fwjw0")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/TestActor" index="2" unique_id=1336685469]
+shape = SubResource("CylinderShape3D_5cqpi")
