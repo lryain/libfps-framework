@@ -1,13 +1,13 @@
-[gd_scene format=3 uid="uid://w3mkavnq2np7"]
+[gd_scene format=3 uid="uid://dl63wmue0jl8a"]
 
-[ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_b03t3"]
-[ext_resource type="Script" uid="uid://bq552kbxb4f72" path="res://addons/liblast_framework/components/rotator_component.gd" id="2_2nmuf"]
+[ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_lieib"]
+[ext_resource type="Script" uid="uid://bi4ttx45woemr" path="res://addons/liblast_framework/entity/generic_entity.gd" id="2_fwjw0"]
+[ext_resource type="Script" uid="uid://bq552kbxb4f72" path="res://addons/liblast_framework/components/rotator_component.gd" id="3_5cqpi"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_c2r1m"]
-
-[node name="Map" unique_id=423224509 instance=ExtResource("1_b03t3")]
+[node name="Map" unique_id=423224509 instance=ExtResource("1_lieib")]
 
 [node name="Spawnpoint" parent="Spawnpoints" parent_id_path=PackedInt32Array(761933838) index="0" unique_id=1469897817]
+active = false
 label = "PMM"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment/WorldEnvironment" parent_id_path=PackedInt32Array(991328736) index="0" unique_id=1025858852]
@@ -20,11 +20,8 @@ size = Vector3(16, 1, 17)
 
 [node name="Cube" type="Node3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="1" unique_id=416236798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1366744, -5)
+script = ExtResource("2_fwjw0")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Cube" index="0" unique_id=1974118359]
-mesh = SubResource("BoxMesh_c2r1m")
-
-[node name="Rotator" type="Node3D" parent="World/Cube" index="1" unique_id=1600316482 node_paths=PackedStringArray("node")]
-script = ExtResource("2_2nmuf")
-node = NodePath("..")
+[node name="Rotator" type="Node3D" parent="World/Cube" index="0" unique_id=1600316482]
+script = ExtResource("3_5cqpi")
 axis = Vector3(0, 1, 0)

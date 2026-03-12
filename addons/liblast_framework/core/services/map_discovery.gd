@@ -4,6 +4,7 @@ extends CoreService
 static var map_scene_files: Dictionary # name : file_path
 static var map_search_paths = [
 	"res://addons/liblast_framework/data/maps",
+	"res://addons/liblast_framework/tests/maps/",
 	"res://data/maps",
 	"user://data/maps",
 ]

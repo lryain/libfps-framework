@@ -1,3 +1,4 @@
+@tool
 class_name Character
 extends Biped
 
@@ -100,6 +101,8 @@ func _start_aim_animation():
 
 
 func _ready():
+	if Engine.is_editor_hint():
+		return
 	self.debug = true
 	super()
 	Log.log("CharacterEntit's host is %s" % [str(host)])
@@ -178,6 +181,8 @@ func _update_current_and_camera():
 
 
 func _input(event):
+	if Engine.is_editor_hint():
+		return
 	if not input_active:
 		return
 
@@ -193,6 +198,8 @@ func _input(event):
 
 
 func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	var camera_new_fov = move_toward(camera.fov, camera_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_base_fov, delta * camera_zoom_speed)
 
 	if is_equal_approx(camera.fov, camera_new_fov):
@@ -207,7 +214,18 @@ func _process(delta: float) -> void:
 	hud_update_crosshair()
 
 
+func _get_configuration_warnings() -> PackedStringArray:
+	var errs: PackedStringArray
+	if not get_parent() is CharacterBody3D:
+		errs.append("Character Entity node must be a child of a CharacterBody3D node!")
+	if not self is Node3D:
+		errs.append("Character Entity script must reside on a Node3D")
+	return errs
+
+
 func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	# if the mouse is not in captured mode, the character should not react to any inputs (like key strokes)
 	input_active = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and is_multiplayer_authority()
 	Game.hud.crosshair_spread_angle_degrees = aim_spread_angle_degrees

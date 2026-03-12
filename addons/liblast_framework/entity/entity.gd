@@ -14,7 +14,7 @@ extends Node3D
 
 signal state_changed(new_state: Entity.State)
 
-@export var host : Node3D
+@export var host: Node3D
 
 var id: int # unique ID of every instance of the Entity class, consistent across network peers, for components the ID is unique in the scope of it's host entity
 

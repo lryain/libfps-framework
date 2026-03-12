@@ -16,14 +16,19 @@ static func get_metadata_resource_path(map_scene_file_path: String) -> String:
 	return map_scene_file_path.trim_suffix(".tscn") + "_metadata.res"
 
 
+# is the map ready to spawn an actor with given requirements?
+func can_spawn(requirements: Variant = null) -> bool:
+	var available_spawnpoints: Array
+	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").\
+			filter(func(x): return x.can_spawn(requirements))
+	return not available_spawnpoints.is_empty()
+
+
+# provide spawn transform for given requirements
 func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 	var available_spawnpoints: Array
 	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").\
 			filter(func(x): return x.can_spawn(requirements))
-	if available_spawnpoints.is_empty():
-		Log.log("Map: no spawnpoint matching given requirements (%s) is currently available. Returning a random one - this can go badly!"\
-				% var_to_str(requirements), Log.Type.PANIC)
-		return get_tree().get_nodes_in_group(&"spawnpoints").pick_random().get_global_transform()
 	return available_spawnpoints.pick_random().get_global_transform()
 
 
