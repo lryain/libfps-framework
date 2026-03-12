@@ -11,7 +11,6 @@
 class_name ActorController
 extends Entity
 
-
 var attached_actor_id: int:
 	set = _set_attached_actor_id
 var attached_actor: Actor
@@ -47,5 +46,6 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	pass
 
 
-func _process_frame():
+func _process_frame(delta : float, tick : int, tick_msec: int):
+## processes entity state for a given tick. Process visuals, sound, interpolation:
 	pass

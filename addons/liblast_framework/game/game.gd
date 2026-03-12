@@ -118,13 +118,15 @@ func _process(delta: float) -> void:
 					_entities_by_id[entity_id].name,
 					])
 			for attribute_id in world_state[entity_id].attributes.keys():
-				if bytes_to_var(world_state[entity_id].attributes[attribute_id]) == null:
-					pass
-				else:
-					$Debug.append_text(attribute_id + " = " +\
-							var_to_str(bytes_to_var(\
-								world_state[entity_id].attributes[attribute_id])))
-					$Debug.newline()
+				#if bytes_to_var(world_state[entity_id].attributes[attribute_id]) == null:
+					#pass
+				#else:
+				$Debug.append_text(attribute_id + " (" +\
+						_entities_by_id[entity_id].attributes[attribute_id].linked_property +\
+						 ") = " +\
+						var_to_str(bytes_to_var(\
+							world_state[entity_id].attributes[attribute_id])))
+				$Debug.newline()
 
 	if is_multiplayer_authority():
 		# estimate how much network traffic or disk IO would be needed to stream full world state as is

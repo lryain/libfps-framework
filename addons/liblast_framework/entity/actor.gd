@@ -13,7 +13,8 @@ extends Entity
 var actuators: Array [Actuator] ## Commands sent from ActorController to Actor
 var sensors: Array [Sensor] ## Feedback from Actor to Actor COntroller
 
-var brain: ActorBrain
+var controller: ActorController
+var spectators: Array[ActorController]
 
 # INLINE CLASSES
 

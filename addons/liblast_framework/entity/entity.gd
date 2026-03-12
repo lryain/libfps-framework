@@ -40,14 +40,14 @@ static var _next_component_id: int = 0 # TODO this would be unnecessary when usi
 
 func _init():
 	id = await Game.enlist_entity(self)
-	state = Entity.State.new(self)
-	state = _init_state(state)
-	var success = _verify_state(state)
-	assert(success)
 
 
 func _ready() -> void:
 	host = get_parent()
+	state = Entity.State.new(self)
+	state = _init_state(state)
+	var success = _verify_state(state)
+	assert(success)
 	#for child in get_children(true):
 		#if child is EntityComponent:
 			#components.append(child)
