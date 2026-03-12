@@ -152,27 +152,41 @@ func _applied_speed(move_progress : float):
 				1, move_progress)
 
 
+func _process_frame(delta : float, tick : int, tick_msec: int):
+## processes entity state for a given tick. Process visuals, sound, interpolation:
+	if direction == 1 and move_progress < 1:
+		$AudioLoop.stream_paused = false
+	elif direction == -1 and move_progress > 0:
+		$AudioLoop.stream_paused = false
+
+	if move_progress == 0 and direction == -1:
+		$AudioLoop.stream_paused = true
+		$AudioOneShot.stream = audio_stop_stream
+		$AudioOneShot.play()
+
+	if move_progress == 1 and direction == 1:
+		$AudioLoop.stream_paused = true
+		$AudioOneShot.stream = audio_stop_stream
+		$AudioOneShot.play()
+
+	if not $AudioLoop.stream_paused:
+		#print("Mover progress: %0.2f \tspeed: \t%0.2f" % [move_progress, speed])
+		$AudioLoop.pitch_scale = clamp(0.01, 2, _speed(move_progress)) * audio_loop_pitch
+		$AudioLoop.volume_db = audio_volume_db + linear_to_db(_speed(move_progress))
+
+
 func _process_tick(delta: float, tick: int, tick_msec: int) -> void:
 	if direction == 1 and move_progress < 1:
-		%AudioLoop.stream_paused = false
-		#$AudioLoop.pitch_scale = clamp(0.001, 2, speed)
 		move_progress += delta / move_duration_seconds
 	elif direction == -1 and move_progress > 0:
-		%AudioLoop.stream_paused = false
 		move_progress -= delta / move_duration_seconds
 
 	if move_progress == 0 and direction == -1:
 		start_reached.emit()
-		%AudioLoop.stream_paused = true
-		%AudioOneShot.stream = audio_stop_stream
-		%AudioOneShot.play()
 		direction = 0
 
 	if move_progress == 1 and direction == 1:
 		target_reached.emit()
-		%AudioLoop.stream_paused = true
-		%AudioOneShot.stream = audio_stop_stream
-		%AudioOneShot.play()
 		# remain stationary if the trigger is active still
 		if active:
 			direction = 0
@@ -180,13 +194,3 @@ func _process_tick(delta: float, tick: int, tick_msec: int) -> void:
 			direction = -1
 
 	move_progress = clampf(move_progress, 0, 1)
-	if get_node_or_null("%AudioLoop") == null:
-		return
-	if not %AudioLoop.stream_paused:
-		#print("Mover progress: %0.2f \tspeed: \t%0.2f" % [move_progress, speed])
-		%AudioLoop.pitch_scale = clamp(0.01, 2, _speed(move_progress)) * audio_loop_pitch
-		%AudioLoop.volume_db = audio_volume_db + linear_to_db(_speed(move_progress))
-		#print("mover volume_db: ", $AudioLoop.volume_db)
-
-		#var calculated_speed = _applied_speed(move_progress) - _applied_speed(move_progress_previous)
-		#print("Calculated mover speed: %0.2f" % _speed(move_progress))

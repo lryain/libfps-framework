@@ -81,9 +81,10 @@ func spawn_client_character() -> void:
 
 	if CVars.get_cvar_from_path("debug.override.spawnpoint"):
 		var spawnpoint_override = CVars.get_cvar_from_path("debug.override.spawnpoint").get_value()
-		requirements = {"label" : spawnpoint_override}
+		if spawnpoint_override != null:
+			requirements = {"label" : spawnpoint_override}
 
-	if not game.map.can_spawn(requirements):
+	if game.map.can_spawn(requirements) == false:
 		Log.log("Server: cannot spawn client character, no available spawnpoints", Log.Type.WARNING)
 		return
 

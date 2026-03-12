@@ -7,9 +7,15 @@ extends EntityComponent
 	set(value):
 		active = value
 		#print("Trigger state ", active)
+		if targets.is_empty():
+			push_warning("TriggerComponent ID %d (on entity ID %d \"%s\"): no targets specified!" % [id, host.id, host.name])
+			return
 
 		for i in targets:
-			i.set(&"active", active)
+			if is_instance_valid(i):
+				i.set(&"active", active)
+			else:
+				push_error("TriggerComponent ID %d (on entity ID %d \"%s\"): has invalid targets %s!" % [id, host.id, host.name, str(targets)])
 
 		if not debug_indicator:
 			return
@@ -20,7 +26,7 @@ extends EntityComponent
 			debug_indicator.dot_color = Color.RED
 
 
-@export var targets : Array[Entity]
+@export var targets : Array[Node3D]
 func activate(_body):
 	if active:
 		return
@@ -34,6 +40,10 @@ func deactivate(_body):
 		if active:
 			active = false
 
+
+func _process_frame(delta : float, tick : int, tick_msec: int):
+## processes entity state for a given tick. Process visuals, sound, interpolation:
+	pass
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
 	pass

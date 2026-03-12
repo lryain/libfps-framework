@@ -96,7 +96,7 @@ func _verify_state(state: Entity.State) -> bool:
 ## some consistency checks to make sure entity classes are initialize with sane states
 	# check if there are no collisions in attribute short names
 	if state.attributes.is_empty():
-		push_warning("Entity ID %d has empty state definition" % state.instance.id)
+		push_warning("Entity ID %d (\"%s\")has empty state definition" % [state.instance.id, state.instance.name])
 		return true
 
 	var attribute_short_names: Array

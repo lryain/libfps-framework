@@ -11,17 +11,17 @@ class_name Map
 var global_radio = RadioChannel.new()
 
 
-
 static func get_metadata_resource_path(map_scene_file_path: String) -> String:
 	return map_scene_file_path.trim_suffix(".tscn") + "_metadata.res"
 
 
 # is the map ready to spawn an actor with given requirements?
 func can_spawn(requirements: Variant = null) -> bool:
+	Log.log("Map: can_spawn for %s ?" % str(requirements), Log.Type.INFO)
 	var available_spawnpoints: Array
 	available_spawnpoints = get_tree().get_nodes_in_group(&"spawnpoints").\
 			filter(func(x): return x.can_spawn(requirements))
-	return not available_spawnpoints.is_empty()
+	return available_spawnpoints.is_empty() == false
 
 
 # provide spawn transform for given requirements

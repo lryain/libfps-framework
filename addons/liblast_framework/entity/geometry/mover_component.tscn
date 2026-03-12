@@ -25,6 +25,7 @@ move_progress_curve = SubResource("Curve_3n8ty")
 audio_loop_stream = ExtResource("2_4w24j")
 audio_start_stream = ExtResource("3_46gm2")
 audio_stop_stream = ExtResource("3_46gm2")
+debug = true
 
 [node name="DebugIndicator" parent="." unique_id=688953441 instance=ExtResource("4_nwp04")]
 
@@ -50,21 +51,24 @@ bus = &"SFX/Normal"
 attenuation_filter_cutoff_hz = 12000.0
 attenuation_filter_db = -12.0
 
-[node name="TriggerZone" type="Area3D" parent="." unique_id=1030615175]
+[node name="TriggerZone" type="Area3D" parent="." unique_id=1030615175 node_paths=PackedStringArray("host")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777836, 0)
 collision_layer = 256
 collision_mask = 256
 monitorable = false
 script = ExtResource("11_gsb70")
+host = NodePath("..")
+debug = true
 
 [node name="TriggerCollisionShape" type="CollisionShape3D" parent="TriggerZone" unique_id=921853001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.403056, 0)
 shape = SubResource("BoxShape3D_uyymx")
 
-[node name="TriggerComponent" type="Node3D" parent="TriggerZone" unique_id=1318689382 node_paths=PackedStringArray("targets", "host_entity")]
+[node name="TriggerComponent" type="Node3D" parent="TriggerZone" unique_id=1318689382 node_paths=PackedStringArray("targets", "host")]
 script = ExtResource("12_jrjch")
 targets = [NodePath("../..")]
-host_entity = NodePath("..")
+host = NodePath("..")
+debug = true
 
 [node name="DebugIndicator" parent="TriggerZone/TriggerComponent" unique_id=101640635 instance=ExtResource("4_nwp04")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.887, 0)

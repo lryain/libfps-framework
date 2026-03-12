@@ -26,6 +26,11 @@ func _init_state(state):
 	state.add_attribute("bct", bodies_count, Entity.Attribute.Type.INTEGER)
 
 
+func _process_frame(delta : float, tick : int, tick_msec: int):
+## processes entity state for a given tick. Process visuals, sound, interpolation:
+	pass
+
+
 func _process_tick(delta : float, tick : int, tick_msec: int):
 	pass
 
