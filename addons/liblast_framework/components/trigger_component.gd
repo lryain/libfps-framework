@@ -3,7 +3,7 @@ extends EntityComponent
 
 @onready var debug_indicator: DebugIndicator = get_node_or_null("DebugIndicator")
 
-@export var active : bool = false:
+var active : bool = false:
 	set(value):
 		active = value
 		#print("Trigger state ", active)
@@ -49,16 +49,13 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	pass
 
 
-func _init_state(state: Entity.State):
+func _init_state(state: Entity.State) -> Entity.State:
 	state.add_attribute("acv", "active", Entity.Attribute.Type.BOOL)
 	if debug_indicator:
 		debug_indicator.global_position = get_parent().global_position + Vector3.DOWN * 1.0
 		debug_indicator.label_text = "Trigger"
 
-	host = host as Zone
-	if not host:
-		push_error("TriggerComponent: missing host Zone Entity")
-		return
+	assert(host is Zone, "TriggerComponent: missing host Zone Entity")
 
 	host.body_entered.connect(activate)
 	host.body_exited.connect(deactivate)
