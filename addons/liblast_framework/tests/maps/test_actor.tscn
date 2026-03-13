@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cl2dt3qtcrhb7" path="res://addons/liblast_framework/map/map.tscn" id="1_lieib"]
 [ext_resource type="Material" uid="uid://bkwn5o0qcwxr2" path="res://addons/liblast_framework/data/materials/placeholder/placeholder.tres" id="2_188rv"]
+[ext_resource type="Script" uid="uid://vy3pbvvx00jc" path="res://addons/liblast_framework/tests/maps/test_actor/test_actor_controller.gd" id="3_fwjw0"]
 [ext_resource type="Script" uid="uid://cmi8qy4ix70i" path="res://addons/liblast_framework/tests/maps/test_actor/test_actor.gd" id="3_lieib"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82d6m"]
@@ -63,7 +64,13 @@ material_override = ExtResource("2_188rv")
 use_collision = true
 size = Vector3(1, 4, 14)
 
-[node name="TestActor" type="CharacterBody3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="5" unique_id=1487379218]
+[node name="TestActorController" type="Node3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="5" unique_id=779710489 node_paths=PackedStringArray("host")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+script = ExtResource("3_fwjw0")
+host = NodePath("../TestActor")
+debug = true
+
+[node name="TestActor" type="CharacterBody3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="6" unique_id=1487379218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
 [node name="TestActorEntity" type="Node3D" parent="World/TestActor" index="0" unique_id=971256776 node_paths=PackedStringArray("host")]
