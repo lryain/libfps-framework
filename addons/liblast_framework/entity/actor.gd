@@ -42,3 +42,13 @@ class State extends Entity.State:
 
 ## Initiate actor's stte, actuators nad sensors. Virtual method, must be overriden by descentant classes
 @abstract func _init_state(state);
+
+
+func attach_controller(new_controller: ActorController) -> bool:
+	if is_instance_valid(controller):
+		push_error("Actor ID %d \"%s\" failed to attach controller ID %d \"\". Another controller ID %d \"%s\" is already connected!" % [id, name, new_controller.id, new_controller.name, controller.id, controller.name])
+		return false
+	else:
+		controller = new_controller
+		Log.log("Actor ID %d \"%s\" attached controller ID %d \"\"" % [id, name, controller.id, controller.name])
+		return true

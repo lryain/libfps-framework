@@ -115,7 +115,7 @@ func start(map_path: String):
 			_map_preview_texture_rect.texture = ImageTexture.create_from_image(_map_metadata.preview_image)
 		Log.log("Map Loader: showing map preview image", Log.Type.SUCCESS)
 	else:
-		push_error("Map Loader: failed to load map metadata!")
+		push_warning("Map Loader: failed to load map metadata!")
 	await get_tree().process_frame
 	loading_screen.set_loading_description_string("loading map scene")
 	ResourceLoader.load_threaded_request(map_path, "", false, ResourceLoader.CACHE_MODE_REUSE)

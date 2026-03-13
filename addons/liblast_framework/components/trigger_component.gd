@@ -62,3 +62,5 @@ func _init_state(state: Entity.State):
 
 	host.body_entered.connect(activate)
 	host.body_exited.connect(deactivate)
+
+	return state

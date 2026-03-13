@@ -98,7 +98,7 @@ func _verify_state(state: Entity.State) -> bool:
 	if state == null:
 		push_error("Entity has null state definition!")
 		return false
-	
+
 	if state.attributes.size() == 0:
 		push_warning("Entity ID %d (\"%s\")has empty state definition" % [state.instance.id, state.instance.name])
 		return true
@@ -118,14 +118,14 @@ func _verify_state(state: Entity.State) -> bool:
 class State extends Resource:
 	var instance: Entity
 	var attributes: Array [Entity.Attribute]
-	func _init(instance : Entity):
+	func _init(instance: Entity):
 		self.instance = instance
 		self.attributes = attributes
 
 
-	func add_attribute(attribute_id : String, linked_property : NodePath, type : Entity.Attribute.Type):
+	func add_attribute(attribute_name: String, linked_property: NodePath, type: Entity.Attribute.Type):
 		attributes.append(
-			Entity.Attribute.new(instance, attribute_id, linked_property, type)
+			Entity.Attribute.new(instance, attribute_name, linked_property, type)
 			)
 
 

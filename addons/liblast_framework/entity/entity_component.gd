@@ -16,26 +16,33 @@ func _init() -> void:
 
 
 func find_host() -> void:
-	host = get_parent() as Entity
+	# find first parent Enitty
+	var candidate = self
+	while Game.is_entity(candidate):
+		candidate = candidate.get_parent()
 
-	if is_instance_valid(host):
-		set_physics_process(false) ## Game will trigger us
-		return
+	#var parent = get_parent()
+	#if Game.is_entity(parent):
+		#host = parent
+#
+	#if is_instance_valid(host):
+		#set_physics_process(false) ## Game will trigger us
+		#return
 
-	Log.log("EntityComponent %s is not child of an entity! Direct parent is %s (%s). Falling back to self-driven process" % [name, get_parent(), get_parent().name], Log.Type.PANIC)
-	set_physics_process(true)
+	#Log.log("EntityComponent %s is not child of an entity! Direct parent is %s (%s)." % [name, get_parent(), get_parent().name], Log.Type.PANIC)
+	#set_physics_process(true)
 
-	host = get_parent() as Node3D
-	if not is_instance_valid(host):
-		if is_instance_valid(get_parent()):
-			for i in get_parent().get_children(true):
-				if i is Node3D:
-					host = i
+	#host = get_parent() as Node3D
+	#if not is_instance_valid(host):
+		#if is_instance_valid(get_parent()):
+			#for i in get_parent().get_children(true):
+				#if i is Node3D:
+					#host = i
 
 
 func _ready() -> void:
 	find_host()
-	if host is Entity:
+	if Game.is_entity(host):
 		id = await host.enlist_component(self)
 		state = EntityComponent.State.new(self)
 		_init_state(state)
@@ -45,12 +52,13 @@ func _ready() -> void:
 
 ## in case we're not child of an entity and we're not gonna be called to _process_tick we need to self-drive this thing.
 ## This is a fallback that should not be used in release, it's only a stub to make development easier before we make all the entities we need
-func _physics_process(delta: float) -> void:
-	if not get_tree().paused:
-		_process_tick(delta, Game.server_tick, Game.server_time_msec)
+#func _physics_process(delta: float) -> void:
+	#if not get_tree().paused:
+		#_process_tick(delta, Game.server_tick, Game.server_time_msec)
+
 
 class State extends Entity.State:
-	func _init(instance : EntityComponent):
+	func _init(instance: EntityComponent):
 		self.instance = instance
 		self.attributes = attributes
 
@@ -58,7 +66,7 @@ class State extends Entity.State:
 	func create_snapshot() -> Snapshot:
 		var snapshot = Snapshot.new()
 		snapshot.instance_id = instance.id
-	
+
 		for attribute_id in range(attributes.size()):
 			snapshot.attributes[attribute_id] = attributes[attribute_id].encode_value()
 		return snapshot

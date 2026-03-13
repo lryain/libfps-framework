@@ -434,7 +434,9 @@ func destroy_character(owner_pid: int):
 
 
 static func is_entity(node: Node) -> bool:
-	if node is Entity: # 1st degree Entity
+	if node == null:
+		return false
+	elif node is Entity: # 1st degree Entity
 		return true
 	elif node.get_child_count() > 0:
 		if node.get_child(0) is Entity: # 2nd degree Entity
