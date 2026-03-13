@@ -16,7 +16,7 @@ signal state_changed(new_state: Entity.State)
 
 @export var host: Node3D
 
-var id: int # unique ID of every instance of the Entity class, consistent across network peers, for components the ID is unique in the scope of it's host entity
+var id: int = -1 # unique ID of every instance of the Entity class, consistent across network peers, for components the ID is unique in the scope of it's host entity
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
 ## Concrete Entity classes must initialize their state in _init()
@@ -47,7 +47,7 @@ func _ready() -> void:
 	state = Entity.State.new(self)
 	state = _init_state(state)
 	var success = _verify_state(state)
-	assert(success)
+	assert(success, "Entity ID %d \"%s\" state verification failed" % [id, name])
 	#for child in get_children(true):
 		#if child is EntityComponent:
 			#components.append(child)
@@ -94,7 +94,6 @@ func apply_snapshot(entity_state_snapshot: Entity.State.Snapshot):
 
 func _verify_state(state: Entity.State) -> bool:
 ## some consistency checks to make sure entity classes are initialize with sane states
-	# check if there are no collisions in attribute short names
 	if state == null:
 		push_error("Entity has null state definition!")
 		return false
@@ -103,6 +102,7 @@ func _verify_state(state: Entity.State) -> bool:
 		push_warning("Entity ID %d (\"%s\")has empty state definition" % [state.instance.id, state.instance.name])
 		return true
 
+	# check if there are no collisions in attribute short names
 	var attribute_short_names: Array
 	for a in state.attributes:
 		if attribute_short_names.has(a.name):
