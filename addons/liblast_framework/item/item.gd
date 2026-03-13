@@ -1,5 +1,5 @@
 ## Abstract class for defining all possible items in the game: weapons, ammo, keys, tools, food, collectibles etc.
-class_name Item
+@abstract class_name Item
 extends Resource
 
 enum Type {GENERIC, TOOL, WEAPON, AMMUNITION, KEY, POWERUP, COSMETIC, VALUABLE, COLLECTIBLE}
