@@ -7,6 +7,8 @@ var time_sync_lerp_factor: float = 0.15 ## how much influence new values have ov
 
 @export var tick_rate: int = 60 ## same as Godot physics process rate
 
+@onready var tick_rate_cvr := CVarRef.new("server.tick_rate", null, 60).with_linked_property(self, &"tick_rate")
+
 @export var server_time_msec: int:
 	get = _get_server_time_msec
 

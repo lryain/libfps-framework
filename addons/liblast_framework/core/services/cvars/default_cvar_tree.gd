@@ -174,8 +174,12 @@ func _init():
 
 	var balance = CVarDirectory.new(self, &"balance", "game balance configuration", UUID.new(PackedByteArray([3, 1])))
 	var weapons = CVarDirectory.new(self, &"weapons", "weapons balancing")
-	server.add(balance)
+
 	balance.add(weapons)
+	server.add(balance)
+
+	var tick_rate = CVar.new(&"tick_rate", 60, "server tick rate in Hertz", Variant.Type.TYPE_INT)
+	server.add(tick_rate)
 
 	var rl = CVarDirectory.new(self, &"rocket_launcher", "rocket launcher balance")
 	var ar = CVarDirectory.new(self, &"assault_rifle", "assault rifle balancing")

@@ -197,7 +197,7 @@ func _input(event):
 
 
 
-func _process(delta: float) -> void:
+func _process_frame(delta : float, tick : int, tick_msec: int):
 	if Engine.is_editor_hint():
 		return
 	var camera_new_fov = move_toward(camera.fov, camera_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_base_fov, delta * camera_zoom_speed)
@@ -223,7 +223,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return errs
 
 
-func _physics_process(delta: float) -> void:
+func _process_tick(delta : float, tick : int, tick_msec: int):
 	if Engine.is_editor_hint():
 		return
 	# if the mouse is not in captured mode, the character should not react to any inputs (like key strokes)
