@@ -124,7 +124,7 @@ func _process(delta: float) -> void:
 				var attribute_name = _entities_by_id[entity_id].state.attributes[attribute_id].name
 				var attribute_linked_property = _entities_by_id[entity_id].state.attributes[attribute_id].linked_property
 				var attribute_value = bytes_to_var(world_state[entity_id].attributes[attribute_id])
-				$Debug.append_text("#%d \"%s\" (%s) = %s\n" % [
+				$Debug.append_text("[b]#%d[/b] [color=#aaffaa]\"%s\"[/color] [i]([color=#ffddaa]%s[/color])[/i] = [b]%s[/b]\n" % [
 					attribute_id,
 					str(attribute_name),
 					str(attribute_linked_property),
@@ -150,6 +150,20 @@ func _process(delta: float) -> void:
 			# dispatch a thread that will parse the world state and write to log file.
 			debug_record_thread.start(_write_to_debug_record_file.bindv([server_tick, server_time_msec, world_state]), Thread.PRIORITY_LOW)
 
+
+func _physics_process(delta: float) -> void:
+	if not game_peer.game_ready and not get_tree().paused:
+		push_warning("Not paused and Game is processing but GamePeer says it's not ready!")
+		return
+
+	# don't process when the game is paused - this includes what happens behind the loading screen, affects flicker suppression etc.
+	if get_tree().paused:
+		return
+
+	# trigger processing of the game state in all entities
+	_process_tick(delta, server_tick, server_time_msec)
+
+#endregion
 
 ## Takes current time and woirld state, processes that and writes a new record to file
 ## This is supposed to run in a separate thread, as to not impact the game's framerate
@@ -258,19 +272,6 @@ func _process_frame(delta:float, tick:int, time_msec: int):
 		_set_world_state.rpc(var_to_bytes(world_state))
 
 
-func _physics_process(delta: float) -> void:
-	if not game_peer.game_ready and not get_tree().paused:
-		push_warning("Not paused and Game is processing but GamePeer says it's not ready!")
-		return
-
-	# don't process when the game is paused - this includes what happens behind the loading screen, affects flicker suppression etc.
-	if get_tree().paused:
-		return
-
-	# trigger processing of the game state in all entities
-	_process_tick(delta, server_tick, server_time_msec)
-
-
 func _ready():
 	tree_exiting.connect(_exiting_tree)
 	current_focus.setter = _on_current_focus_changed
@@ -294,7 +295,7 @@ func _ready():
 #
 	while not characters_root.is_node_ready():
 		await get_tree().process_frame
-#endregion
+
 
 
 

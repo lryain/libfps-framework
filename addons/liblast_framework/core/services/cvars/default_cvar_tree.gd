@@ -178,7 +178,7 @@ func _init():
 	balance.add(weapons)
 	server.add(balance)
 
-	var tick_rate = CVar.new(&"tick_rate", 60, "server tick rate in Hertz", Variant.Type.TYPE_INT)
+	var tick_rate = CVar.new(&"tick_rate", 10, "server tick rate in Hertz", Variant.Type.TYPE_INT)
 	server.add(tick_rate)
 
 	var rl = CVarDirectory.new(self, &"rocket_launcher", "rocket launcher balance")

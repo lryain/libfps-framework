@@ -5,9 +5,10 @@ extends Control
 var time_sync_rate: int = 3
 var time_sync_lerp_factor: float = 0.15 ## how much influence new values have over the existing offsets
 
-@export var tick_rate: int = 60 ## same as Godot physics process rate
+@export var tick_rate: int = 60: ## same as Godot physics process rate
+	set = _set_server_tick_rate
 
-@onready var tick_rate_cvr := CVarRef.new("server.tick_rate", null, 60).with_linked_property(self, &"tick_rate")
+@onready var tick_rate_cvr := CVarRef.new("server.tick_rate", null, 60).with_linked_property(self, &"tick_rate").with_setter(_set_server_tick_rate)
 
 @export var server_time_msec: int:
 	get = _get_server_time_msec
@@ -27,17 +28,19 @@ var debug: bool:
 		for child in get_children():
 			child.visible = value
 
-var debug_cvr: CVarRef
+var debug_cvr := CVarRef.new("debug.shared_time", null, false).with_linked_property(self, &"debug")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	debug_cvr = CVarRef.new("debug.shared_time", null, false)
-	debug_cvr.link_property(self, &"debug")
-
 	set_multiplayer_authority(1)
 	if multiplayer.is_server():
 		_server_time_msec_offset = 0
 		$OffsetDisplay.text = "n/a"
+
+
+func _set_server_tick_rate(value: int):
+	tick_rate = value
+	Engine.physics_ticks_per_second = tick_rate
 
 
 @rpc("authority","call_local","unreliable")
