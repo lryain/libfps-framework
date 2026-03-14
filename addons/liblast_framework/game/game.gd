@@ -158,15 +158,20 @@ func _write_to_debug_record_file(tick, time, world_state):
 
 	for eid in world_state.keys():
 		var _entity_state: Dictionary
-		for aid in world_state[eid].attributes.keys():
-			_entity_state[aid] = var_to_str(bytes_to_var(world_state[eid].attributes[aid]))
-		_world_state[eid] = _entity_state
+		if world_state[eid] is Entity.State:
+			for aid in world_state[eid].attributes.keys():
+				_entity_state[aid] = var_to_str(bytes_to_var(world_state[eid].attributes[aid]))
+			_world_state[eid] = _entity_state
+		elif world_state[eid] is Object:
+			_world_state[eid] = var_to_str(inst_to_dict(world_state[eid]))
+		else:
+			_world_state[eid] = var_to_str(world_state[eid])
 
 	var buf = var_to_str({
 				"server_tick" : tick,
 				"server_time_msec" : time,
 				"world_state" : _world_state})
-	debug_record_file.store_line("\n------------------------------------------------------------------")
+	debug_record_file.store_line("\nTICK BOUNDARY ------------------------------------------------------------------")
 	debug_record_file.store_string(buf)
 	return
 
@@ -217,7 +222,10 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 	#game_state_snapshot.elapsed_time_msec = time_msec
 
 	for entity_id in _entities_by_id.keys():
-		_entities_by_id[entity_id].state.update_attributes()
+		if _entities_by_id[entity_id].state is Entity.State:
+			_entities_by_id[entity_id].state.update_attributes()
+		else:
+			push_error("Game: failed to process Entity ID %d \"%s\" - state is %s" % [entity_id, _entities_by_id[entity_id].name, var_to_str(_entities_by_id[entity_id].state)])
 		# first process all components
 		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
 			var component = _entities_by_id[entity_id]._components_by_id[component_id]

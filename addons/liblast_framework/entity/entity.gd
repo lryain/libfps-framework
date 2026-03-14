@@ -43,11 +43,15 @@ func _init():
 
 
 func _ready() -> void:
-	host = get_parent()
+	#host = get_parent()
+	# wait until the entity is enlisted in Game
+	while id == -1:
+		await get_tree().process_frame
 	state = Entity.State.new(self)
 	state = _init_state(state)
 	var success = _verify_state(state)
 	assert(success, "Entity ID %d \"%s\" state verification failed" % [id, name])
+	ready.emit()
 	#for child in get_children(true):
 		#if child is EntityComponent:
 			#components.append(child)
@@ -74,7 +78,11 @@ func delist_component(entity: Entity):
 
 ## Put all attributes into a dict and ship
 func create_snapshot() -> Entity.State.Snapshot:
-	return state.create_snapshot()
+	if state:
+		return state.create_snapshot()
+	else:
+		push_error("Entity ID %d \"%s\": cannot create snapshot, state is %s" % [self.id, self.name, var_to_str(state)])
+		return null
 
 
 ## Get all attributes from a dict and apply
@@ -120,7 +128,7 @@ class State extends Resource:
 	var attributes: Array [Entity.Attribute]
 	func _init(instance: Entity):
 		self.instance = instance
-		self.attributes = attributes
+		#self.attributes = attributes
 
 
 	func add_attribute(attribute_name: String, linked_property: NodePath, type: Entity.Attribute.Type):

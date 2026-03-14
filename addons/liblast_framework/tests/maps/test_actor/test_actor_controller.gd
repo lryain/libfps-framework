@@ -1,5 +1,6 @@
 extends ActorController
 
+var last_input_time_msec: int = -1
 
 func _init_state(state: Entity.State) -> Entity.State:
 	if not Game.is_entity(host):
@@ -10,7 +11,7 @@ func _init_state(state: Entity.State) -> Entity.State:
 	if not result:
 		push_error("ActorController ID %d \"%s\" failed to attach to host ID %d \"%s\"" % [id, name, host.id, host.name])
 
-	state.add_attribute("")
+	state.add_attribute("lit", ^":last_input_time_msec", Entity.Attribute.Type.INTEGER)
 
 	return state
 

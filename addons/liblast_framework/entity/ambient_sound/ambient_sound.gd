@@ -44,9 +44,8 @@ var is_out_of_range: bool = true
 #
 
 func _init_state(state) -> Entity.State:
-	state.add_attribute("ply", "playing", Entity.Attribute.Type.BOOL)
+	state.add_attribute("plg", "playing", Entity.Attribute.Type.BOOL)
 	#state.add_attribute("vdb", "volume_db", Entity.Attribute.Type.FLOAT)
-
 	return state
 
 

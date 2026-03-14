@@ -141,13 +141,14 @@ collision_layer = 256
 collision_mask = 69911
 floor_constant_speed = true
 
-[node name="Entity" type="Node3D" parent="." unique_id=1841384511 node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio")]
+[node name="Entity" type="Node3D" parent="." unique_id=1841384511 node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio", "host")]
 script = ExtResource("1_ldby3")
 camera = NodePath("../HeadBoneAttachment/Head/Camera")
 camera_alt = NodePath("../HeadBoneAttachment/Head/CameraAltSpringArm/CameraAlt")
 head = NodePath("../HeadBoneAttachment/Head")
 collision = [NodePath("../BodyCollision"), NodePath("../FeetCollision")]
 feet_audio = NodePath("../FeetAudioComponent")
+host = NodePath("..")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=699924357]
 replication_config = SubResource("SceneReplicationConfig_8vqe5")

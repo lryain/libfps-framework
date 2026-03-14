@@ -53,7 +53,9 @@ func _init_state(state):
 
 func _ready():
 	super()
-	assert(host is CharacterBody3D, "Biped must be used as a child of CharacterBody3D")
+	if not is_node_ready():
+		await ready
+	assert(host is CharacterBody3D, "Biped must be used as a child of CharacterBody3D, not %s. Check if host is properly set in Biped \"%s\"" % [var_to_str(host), self.name])
 
 
 func _process_frame(delta : float, tick : int, tick_msec: int):
