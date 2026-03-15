@@ -74,7 +74,8 @@ class State extends Entity.State:
 
 	func apply_snapshot(snapshot: Snapshot) -> void:
 		assert(snapshot is EntityComponent.State.Snapshot, "Applying EntityComponent state snapshot, but it's of a wrong type!")
-		assert(snapshot.instance_id == instance.id, "EntityComponent state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
-
+		if not snapshot.instance_id == instance.id:
+			push_error("EntityComponent: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
+			return
 		for attribute_id in snapshot.attributes.keys():
 			attributes[attribute_id].decode_value(snapshot.attributes[attribute_id])

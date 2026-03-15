@@ -21,8 +21,8 @@ var id: int = -1 # unique ID of every instance of the Entity class, consistent a
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
 ## Concrete Entity classes must initialize their state in _init()
 var state: Entity.State
-var state_previous: Entity.State ## TODO implement state interpolation
-var state_previous_interpolation_factor: float = 0.0 ## 0.0 means we're on state, 1.0 means we're on state_previous. 0.5 is 50% interpolated
+var state_previous: Entity.State.Snapshot
+var state_next: Entity.State.Snapshot
 
 ## at runtime the Entity's children are filtered and components are listed here.
 ## This way EntityComponents can interact with one another and the parent entity
@@ -100,6 +100,16 @@ func apply_snapshot(entity_state_snapshot: Entity.State.Snapshot):
 ## processes entity state for a given tick. Process visuals, sound, interpolation
 
 
+func _interpolate_state(state_interpolation_fraction) -> void:
+	if state_previous:
+		if state_next:
+			apply_snapshot(state_previous.interpolate(state_next, state_interpolation_fraction))
+		else:
+			push_warning("Entity: skipping interpolation, state_next is %s" % var_to_str(state_next))
+	else:
+		push_warning("Entity: skipping interpolation, state_previous is %s" % var_to_str(state_previous))
+
+
 func _verify_state(state: Entity.State) -> bool:
 ## some consistency checks to make sure entity classes are initialize with sane states
 	if state == null:
@@ -124,8 +134,8 @@ func _verify_state(state: Entity.State) -> bool:
 
 ## Entity State - holds entity attributes and helps manage them
 class State extends Resource:
-	var instance: Entity
-	var attributes: Array [Entity.Attribute]
+	var instance: Entity ## unique entity instance that this state describes
+	var attributes: Array [Entity.Attribute] ## list of attributes that describe this entity type
 	func _init(instance: Entity):
 		self.instance = instance
 		#self.attributes = attributes
@@ -145,9 +155,29 @@ class State extends Resource:
 	class Snapshot extends Resource:
 		var instance_id: int ## entity instance_id
 		var server_tick: int ## when in server time this snaposhot was taken
-		var attributes: Dictionary [int, PackedByteArray]## encoded values for all attributes
+		var attributes: Dictionary [int, PackedByteArray] ## encoded values for all attributes
 		var components: Dictionary [int, EntityComponent.State.Snapshot] ## state snapshots for all components (if any)
 		#var debug: bool # should the snapshot be included in debug views?
+
+		func interpolate(target: Snapshot, weight: float) -> Snapshot:
+			var snapshot = Snapshot.new()
+
+			for attribute_id in range(attributes.size()):
+				var from = bytes_to_var(attributes[attribute_id])
+				var to = bytes_to_var(target.attributes[attribute_id])
+				# ask the state definition to interpolate the attribute - without knowing it's type we can't do it properly. BOOLs for example can't be interpolated
+				var result = Game._entities_by_id[instance_id].state.attributes[attribute_id].interpolate(to, weight)
+				snapshot.attributes[attribute_id] = var_to_bytes(result)
+
+			if components.is_empty():
+				return snapshot
+
+			for component_id in Game._entities_by_id[instance_id]._components_by_id.keys():
+				var component = components[component_id]
+				snapshot.components[component_id] = Game._entities_by_id[instance_id]._components_by_id[component_id].state.create_snapshot().interpolate(target, weight)
+
+			return snapshot
+
 
 
 	func create_snapshot() -> Snapshot:
@@ -169,7 +199,9 @@ class State extends Resource:
 
 	func apply_snapshot(snapshot: State.Snapshot) -> void:
 		assert(snapshot is Entity.State.Snapshot, "Applying Entity state snapshot, but it's of a wrong type!")
-		assert(snapshot.instance_id == instance.id, "Entity state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
+		if not snapshot.instance_id == instance.id:
+			push_error("Entity: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
+			return
 
 		for attribute_id in snapshot.attributes.keys():
 			attributes[attribute_id].decode_value(snapshot.attributes[attribute_id])
@@ -179,7 +211,7 @@ class State extends Resource:
 			return
 
 		for component_id in snapshot.components.keys():
-			instance.components[component_id].apply_snapshot(snapshot.components[component_id])
+			instance._components_by_id[component_id].apply_snapshot(snapshot.components[component_id])
 
 
 ## Attributes are the building blocks of Entity States
@@ -258,6 +290,26 @@ class Attribute:
 
 	func decode_value(buf: PackedByteArray):
 		self.value = bytes_to_var(buf)
+
+
+	func interpolate(target: Variant, weight: float) -> Variant:
+		if target == null:
+			push_warning("Entity::Attribute: interpolate failed, target is %s, going with existing value instead" % var_to_str(target))
+			return value
+		match type:
+			Attribute.Type.BOOL: # hold bools
+				return value
+			Attribute.Type.INTEGER: # lerp ints
+				return round(lerp(value, target, weight))
+			Attribute.Type.FLOAT: # lerp floats
+				return lerpf(value, target, weight)
+			Attribute.Type.VECTOR2:
+				return lerp(value, target, weight)
+			Attribute.Type.VECTOR3: # lerp floats
+				return lerp(value, target, weight)
+			_:
+				return value
+
 
 
 #class AttributeSnapshot:

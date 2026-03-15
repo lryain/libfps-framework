@@ -117,20 +117,28 @@ func _process(delta: float) -> void:
 					_entities_by_id[entity_id].get_script().get_global_name(),
 					_entities_by_id[entity_id].name,
 					])
-			for attribute_id in range(world_state[entity_id].attributes.size()):
-				#if bytes_to_var(world_state[entity_id].attributes[attribute_id]) == null:
-					#pass
-				#else:
-				var attribute_name = _entities_by_id[entity_id].state.attributes[attribute_id].name
-				var attribute_linked_property = _entities_by_id[entity_id].state.attributes[attribute_id].linked_property
-				var attribute_value = bytes_to_var(world_state[entity_id].attributes[attribute_id])
-				$Debug.append_text("[b]#%d[/b] [color=#aaffaa]\"%s\"[/color] [i]([color=#ffddaa]%s[/color])[/i] = [b]%s[/b]\n" % [
-					attribute_id,
-					str(attribute_name),
-					str(attribute_linked_property),
-					var_to_str(attribute_value),
-					])
-				#$Debug.newline()
+			if not world_state[entity_id]:
+				push_warning("Game: trying to print debug state of entityID %d \"%s\" but the state is %s" % [\
+						entity_id,\
+						_entities_by_id[entity_id].name,\
+						var_to_str(world_state[entity_id]),\
+						])
+				$Debug.append_text("[b][color=ff8888]invalid[/color][/b]\n")
+			else:
+				for attribute_id in range(world_state[entity_id].attributes.size()):
+					#if bytes_to_var(world_state[entity_id].attributes[attribute_id]) == null:
+						#pass
+					#else:
+					var attribute_name = _entities_by_id[entity_id].state.attributes[attribute_id].name
+					var attribute_linked_property = _entities_by_id[entity_id].state.attributes[attribute_id].linked_property
+					var attribute_value = bytes_to_var(world_state[entity_id].attributes[attribute_id])
+					$Debug.append_text("[b]#%d[/b] [color=#aaffaa]\"%s\"[/color] [i]([color=#ffddaa]%s[/color])[/i] = [b]%s[/b]\n" % [
+						attribute_id,
+						str(attribute_name),
+						str(attribute_linked_property),
+						var_to_str(attribute_value),
+						])
+					#$Debug.newline()
 
 	if is_multiplayer_authority():
 		# estimate how much network traffic or disk IO would be needed to stream full world state as is
@@ -176,10 +184,8 @@ func _write_to_debug_record_file(tick, time, world_state):
 			for aid in world_state[eid].attributes.keys():
 				_entity_state[aid] = var_to_str(bytes_to_var(world_state[eid].attributes[aid]))
 			_world_state[eid] = _entity_state
-		elif world_state[eid] is Object:
-			_world_state[eid] = var_to_str(inst_to_dict(world_state[eid]))
 		else:
-			_world_state[eid] = var_to_str(world_state[eid])
+			_world_state[eid] = "<invalid>"
 
 	var buf = var_to_str({
 				"server_tick" : tick,
@@ -246,7 +252,16 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 			component._process_tick(delta, tick, time_msec)
 		# then process host entity
 		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
-		world_state[entity_id] = _entities_by_id[entity_id].create_snapshot()
+		var previous_tick_snapshot: Entity.State.Snapshot
+		if world_state.keys().has(entity_id):
+			previous_tick_snapshot = world_state[entity_id]
+		else:
+			previous_tick_snapshot = _entities_by_id[entity_id].create_snapshot()
+		var next_tick_snapshot = _entities_by_id[entity_id].create_snapshot()
+		world_state[entity_id] = next_tick_snapshot
+
+		_entities_by_id[entity_id].state_previous = previous_tick_snapshot
+		_entities_by_id[entity_id].state_next = next_tick_snapshot
 
 
 	if multiplayer.is_server():
@@ -265,11 +280,14 @@ func _process_frame(delta:float, tick:int, time_msec: int):
 			component._process_frame(delta, tick, time_msec)
 		# then process host entity
 		_entities_by_id[entity_id]._process_frame(delta, tick, time_msec)
+
+		_entities_by_id[entity_id]._interpolate_state(Engine.get_physics_interpolation_fraction())
+
 		# after entity processed, let's check if it's state changed and pull that into the world state snapshot
 		#world_state[entity_id] = _entities_by_id[entity_id].create_snapshot()
 
-	if multiplayer.is_server():
-		_set_world_state.rpc(var_to_bytes(world_state))
+	#if multiplayer.is_server():
+		#_set_world_state.rpc(var_to_bytes(world_state))
 
 
 func _ready():

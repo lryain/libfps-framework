@@ -105,7 +105,7 @@ func _ready():
 		return
 	self.debug = true
 	super()
-	Log.log("CharacterEntit's host is %s" % [str(host)])
+	Log.log("CharacterEntity's host is %s" % [str(host)])
 	_start_aim_animation()
 	aim.x = host.rotation.y
 
@@ -114,7 +114,7 @@ func _ready():
 
 	hud_update_crosshair()
 
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	host.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	#if multiplayer.has_multiplayer_peer():
 		#if self.name == str(get_multiplayer_authority()):
 			#set_current(true)
@@ -196,10 +196,13 @@ func _input(event):
 		is_first_person = not is_first_person
 
 
-
 func _process_frame(delta : float, tick : int, tick_msec: int):
 	if Engine.is_editor_hint():
 		return
+
+	#Log.log("Character %d \"%s\" is_physics_interpolated_and_enabled: %s" % [self.id, host.name, host.is_physics_interpolated_and_enabled()], Log.Type.INFO)
+	#host.global_transform = host.get_global_transform_interpolated()
+
 	var camera_new_fov = move_toward(camera.fov, camera_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_base_fov, delta * camera_zoom_speed)
 
 	if is_equal_approx(camera.fov, camera_new_fov):
@@ -212,15 +215,6 @@ func _process_frame(delta : float, tick : int, tick_msec: int):
 	#aim_spread_angle_degrees = move_toward(aim_spread_angle_degrees, aim_base_spread_angle_degrees * camera_zoom_factor if Input.is_action_pressed("camera_zoom") else aim_base_spread_angle_degrees, delta * camera_zoom_speed)
 
 	hud_update_crosshair()
-
-
-func _get_configuration_warnings() -> PackedStringArray:
-	var errs: PackedStringArray
-	if not get_parent() is CharacterBody3D:
-		errs.append("Character Entity node must be a child of a CharacterBody3D node!")
-	if not self is Node3D:
-		errs.append("Character Entity script must reside on a Node3D")
-	return errs
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
@@ -292,6 +286,15 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 
 	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	look(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
+
+
+func _get_configuration_warnings() -> PackedStringArray:
+	var errs: PackedStringArray
+	if not get_parent() is CharacterBody3D:
+		errs.append("Character Entity node must be a child of a CharacterBody3D node!")
+	if not self is Node3D:
+		errs.append("Character Entity script must reside on a Node3D")
+	return errs
 
 
 func hud_update_crosshair():
