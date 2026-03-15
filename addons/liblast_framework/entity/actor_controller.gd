@@ -8,7 +8,7 @@
 ## AI logic, that are mean to present patternized behaviours pthat players cna learn to "dance"
 ## with the enemies and get into a satisfying combat rhythm with them (for example like in Quake 2)
 
-class_name ActorController
+@abstract class_name ActorController
 extends Entity
 
 var attached_actor_id: int:

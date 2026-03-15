@@ -3,6 +3,7 @@ extends ActorController
 var last_input_time_msec: int = -1
 
 func _init_state(state: Entity.State) -> Entity.State:
+	state = super(state)
 	if not Game.is_entity(host):
 		push_error("ActorController ID %d \"%s\" has invalid host attached" % [id, name])
 		return
@@ -22,3 +23,12 @@ func _process_frame(delta : float, tick : int, tick_msec: int):
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
 	pass
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	last_input_time_msec = Game.shared_time.server_time_msec
+	Log.log("Jump!", Log.Type.SUCCESS)
+	Game.get_entity_id(host).actuators[0].value = true
+	#if event is InputEventAction:
+		#match event.action:
+			#&"move_jump":

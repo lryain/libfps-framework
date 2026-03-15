@@ -52,12 +52,6 @@ func _ready() -> void:
 	var success = _verify_state(state)
 	assert(success, "Entity ID %d \"%s\" state verification failed" % [id, name])
 	ready.emit()
-	#for child in get_children(true):
-		#if child is EntityComponent:
-			#components.append(child)
-			#Log.log("Entity %s (%s), found component %s of type %s" % [self.name, self.script.get_global_name(), child.name, child.script.get_global_name()], Log.Type.INFO)
-	#if not components.is_empty():
-		#Log.log("Entity %s (%s), found %d components total" % [self.name, self.script.get_global_name(), components.size()], Log.Type.SUCCESS)
 
 
 func enlist_component(component: EntityComponent) -> int:
@@ -199,9 +193,9 @@ class State extends Resource:
 
 	func apply_snapshot(snapshot: State.Snapshot) -> void:
 		assert(snapshot is Entity.State.Snapshot, "Applying Entity state snapshot, but it's of a wrong type!")
-		if not snapshot.instance_id == instance.id:
-			push_error("Entity: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
-			return
+		if snapshot.instance_id != instance.id:
+			push_warning("Entity: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
+			#return
 
 		for attribute_id in snapshot.attributes.keys():
 			attributes[attribute_id].decode_value(snapshot.attributes[attribute_id])
@@ -305,7 +299,7 @@ class Attribute:
 				return lerpf(value, target, weight)
 			Attribute.Type.VECTOR2:
 				return lerp(value, target, weight)
-			Attribute.Type.VECTOR3: # lerp floats
+			Attribute.Type.VECTOR3:
 				return lerp(value, target, weight)
 			_:
 				return value

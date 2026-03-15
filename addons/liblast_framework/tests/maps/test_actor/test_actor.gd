@@ -1,10 +1,15 @@
 extends Actor
 
+var jump: bool:
+	set = _set_jump
 
-func _init_state(state: Entity.State) -> Entity.State:
+@export var jump_velocity: float = 20.0
+
+func _init_state(state: Actor.State) -> Actor.State:
 	while not is_instance_valid(host):
 		await get_tree().process_frame
-	state.add_attribute("pos", NodePath(str(host.get_path()) + ":global_position"), Entity.Attribute.Type.VECTOR3)
+	state.add_attribute("pos", ^":global_position", Actor.Attribute.Type.VECTOR3)
+	state.add_actuator("jmp", ^":jump", Actor.Attribute.Type.BOOL)
 	return state
 
 
@@ -19,3 +24,9 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 		host.velocity += Vector3.DOWN * 9.8 * delta
 		host.get_platform_velocity()
 		host.move_and_slide()
+
+
+func _set_jump(value):
+	jump = value
+	if jump:
+		(host as CharacterBody3D).velocity += Vector3.UP * jump_velocity

@@ -19,29 +19,43 @@ var spectators: Array[ActorController]
 # INLINE CLASSES
 
 ## special attribute - feedback from the actor's body to it's brain
-class Sensor extends Entity.Attribute:
+class Sensor extends Actor.Attribute:
 	pass
 	#var is_actor_output : bool = true
 
 ## special attribute - commands from actor's brain to it's body
-class Actuator extends Entity.Attribute:
+class Actuator extends Actor.Attribute:
 	pass
 	#var is_actor_input : bool = true
 
 
 class State extends Entity.State:
-	func add_actuator(attribute_id : String, linked_property : NodePath, type : Entity.Attribute.Type):
-		attributes.append(
-			Entity.Attribute.new(self.entity, attribute_id, linked_property, type)
-			)
+	func add_actuator(attribute_id: String, linked_property: NodePath, type: Actor.Attribute.Type):
+		var actuator = Actor.Actuator.new(self.instance, attribute_id, linked_property, type)
+		attributes.append(actuator)
+		instance.actuators.append(actuator)
 
-	func add_sensor(attribute_id : String, linked_property : NodePath, type : Entity.Attribute.Type):
-		attributes.append(
-			Entity.Attribute.new(self.entity, attribute_id, linked_property, type)
-			)
+
+	func add_sensor(attribute_id: String, linked_property: NodePath, type: Actor.Attribute.Type):
+		var sensor = Actor.Sensor.new(self.instance, attribute_id, linked_property, type)
+		attributes.append(sensor)
+		instance.attributes.append(sensor)
+
 
 ## Initiate actor's stte, actuators nad sensors. Virtual method, must be overriden by descentant classes
 @abstract func _init_state(state);
+
+## Override Entity's function
+func _ready() -> void:
+	#host = get_parent()
+	# wait until the entity is enlisted in Game
+	while id == -1:
+		await get_tree().process_frame
+	state = Actor.State.new(self)
+	state = _init_state(state)
+	var success = _verify_state(state)
+	assert(success, "Entity ID %d \"%s\" state verification failed" % [id, name])
+	ready.emit()
 
 
 func attach_controller(new_controller: ActorController) -> bool:
@@ -52,3 +66,7 @@ func attach_controller(new_controller: ActorController) -> bool:
 		controller = new_controller
 		Log.log("Actor ID %d \"%s\" attached controller ID %d \"\"" % [id, name, controller.id, controller.name])
 		return true
+
+
+func actuate(actuator_id: int, value: Variant):
+	actuators[actuator_id].value = value
