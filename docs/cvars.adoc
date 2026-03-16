@@ -1,110 +1,149 @@
-= Cvar System
+= CVar System
 Configuration variables - how they are supposed to work? | by unfa
 
-The word "Cvar" is usually defined as a "configuration variable", "console variable" or "client variable".
-As there is no consensus I decided I'm allowed to choose my favourite, so let me proclaim that in Liblast a *Cvar* is a **Configuration Variable**.
+The word "CVar" is usually defined as a "configuration variable", "console variable" or "client variable".
+As there is no consensus I decided I'm allowed to choose my favourite, so let me proclaim that in Liblast a *CVar* is a **Configuration Variable**.
 
-Cvar Tree is a hierarchical database of named and typed variables. These variables are read by the framework and game components to adjust their behaviour. The goal is to provide an easy way to edit, store, restore, test all game variables.
+CVar Tree is a hierarchical database of named and typed variables. These variables are read by the Framework and Game components to adjust their behaviour. The goal is to provide an easy way to edit, store, restore, test all game variables.
 
 Branches of the tree might have different permission levels. Some might be hidden, encrypted and accessible only by the game's core (encryption keys?), some could only be writable by the user (`user`, `telemetry`), and some could be overriden with mods (`balance`). There could also be profiles that override something like `rendering`.
 
-Example set of top level variable categories::
-* rendering
-* video
-* audio
-* input
-* networking
-* balance
-* client
-* server
-* user
-* telemetry
-* mods
-
-[NOTE]
-====
-Note that the first letter of every category is unique, allowing for sweet shorthands like `r.scaling.factor` and `u.name`...
-====
+Example set of top level CVar Directories::
+* *core* (special settings that affect everything, like logging, IP address binding etc.)
+* *client* (settings affecting game presentation, inputs, rendering etc.)
+* *server* (settings affecting the game logic)
+* *user* (infromation about user - display name etc.)
+* *other* (resident content-related CVars like mods, maps, campaigns - these could hold user campaign progress for example)
+* *runtime* (volatile CVars that can be used by levels, game modes, mods and servers to implement game logic
+* *debug* (switches used for development)
+* *telemetry* (stored in a separate tree, CVars that help game developers get an insight into how their games are played)
 
 Example subtree of a top level category::
 ....
--video
- |-display
- | |-resolution
- | `-refresh_rate
- `-window
-   |-size
-   |-borderless
-   |-fullscreen
-   `-vsync
+-client
+ |-accessibility
+ | |-flashing
+ | `-ui_scale
+ `-fidelity
+   |-render
+   |  |-scale
+   |  |-shadows
+   |  |-shaders
+   |  `-anti_aliasing
+   `-display
+      |-fullscreen
+      |-vsync
+      `-resolution
 ....
 
-The cvars should be addressable with a string like `rendering.scaling.factor`. However for brevity (especially when using the console) shortening should be possible as long as there's no ambiguity: `r.s.f` - this however only makes sense in the context of executing console commands at runtime. Such a shorthand could become ambiguous in the future should a mod add new Cvars.
+The CVars should be addressable with a string like `rendering.scaling.factor`. However for brevity (especially when using the console) shortening might be possible as long as there's no ambiguity: `cl.f.r.s.f == client.fidelity.rendering.scale.factor` this however is only a good idea in the context of executing console commands at runtime. Such a shorthand could become ambiguous in the future when the CVarTree structure changes or when 3rd party content is loaded that adds new CVars.
 
-The cvars need to be tightly integrated into the Godot editor using custom widgets to select and edit them in the Inspector.
+In practice CVars can be referenced by part of the path for example putting `scale.factor 0.25` into console will correctly update the `client.fidelity.rendering.scale.factor` CVar's value.
+To be more precise - the system witll create a user override CVar in the `user` CVarTree that is layered on top of the `base` CVarTree.
+This way the `user` CVarTree can change default values, without, messing with the baseline. It's similar to the concept of OverlayFS or immutable Linux distributions.
 
-Weapons shall use the cvar system to take their balancing numbers from:
-`balance.weapons.rocket_laucher.damage.direct_hit`
+The CVars could be integrated into the Godot editor using custom widgets to select and edit them in the Inspector, however so far the Framework's Default CVar Tree is defined entirely in code.
 
-This will make balancing the game actually feasible. What more - it allows for mods or mutators to be applied to alter the balancing variables, for example making the rocket_launcher deal much more splash damage, becoming hillariously overpowered etc.
+So far the access to the CVar system is non-interactive via code, and interactive via console and the GUI CVarEditor from the game.
 
-Mods should be able to define new weapons as well: `balance.weapons.ultimate_plasma_chainsaw`
+Weapons should use the CVar system to take their balancing numbers from:
+`server.balance.weapons.rocket_laucher.damage.direct_hit`
+
+This will make balancing the game feasible. What more - it allows for mods or mutators to be applied to alter the balancing variables, for example making the rocket_launcher deal much more splash damage, becoming hillariously overpowered etc.
+
+Mods should be able to define new weapons as well: `server.balance.weapons.ultimate_plasma_chainsaw`
 [IMPORTANT]
 ====
-In the gaming scene there exist so called "randomizer mods" that mix up the parameters of the game and often create hillarious results. However these mods can obviously be only as powerful as the game engine (framework) allows.
+In the gaming scene there exist so called "randomizer mods" that mix up the parameters of the game and often create hillarious results. However these mods can obviously be only as powerful as the game engine (framework) allows. Possible results of such mods (for example in Team Fortress 2) show how flexible a well designed weapon system can be.
 ====
 
-== Flexibility
+== Hard-code vs CVar?
 
-The more information is *hard-coded* in the weapon scenes and scripts, the less power such mods can have. On the other hand - storing information like what type of projectile does this weapon spawn, what kind of impact effect does the projectile spawn, what animation should the player hands play when this gun is reloaded etc... might be an overkill. There is a need to see how much modability is too much. The cvar system would also need to be crazy fast, or have some form of optimized cache, that'd make constant look-ups to a cvars addressed by strings not a bottleneck here. I suppose a hash table could do it.
+The more parameters are *hard-coded* in the weapon, characetr, vehicle, item Entites scenes and scripts, the less power CVars can have. On the other hand - storing information like what type of projectile does this weapon spawn, what kind of impact effect does the projectile spawn, what animation should the player hands play when this gun is reloaded etc... might be an overkill. There is a need to see how much modability is too much. The CVar system might to be very optimized if multiple hundreds of value lookups per tick would be to create a bottleneck here. So far individual CVars are usually accessed indirectly using a CVarRef class (CVar Reference).
 
-== Ease of use
+== Referencing CVars directly
 
-Ease of use will entirely depend on how the system is implemented. In the game files there exists an add-on called Liblast Tools that has a Cvar class defined.
+In some cases, when the code is run infrequently, maybe between games or on demand, it might be reasonable to reference a CVar directly like so:
 
-Editor plug-ins should allow to have a custom inspector widget for interacting with Cvars, that would allow to check their paths to ensure they are correct as well as communicate with the Cvar Tree.
+[source,Swift]
+----
+if CVars.get_cvar_from_path("runtime.game.is_active").value == true:
+	Log.log("Game is currently active", Log.Type.INFO)
+----
+
+In most cases however, it is recommended to instead use a CVarRef helper class instead...
+
+== CVarRef - referencing CVars indirectly
+
+CVarRef is a helper class that allows users to bind a CVar with a single line of code like this:
+
+[source,Swift]
+----
+class_name GameState
+
+var game_state
+
+# here's the single line that gives us access to a CVar
+@onready var debug = CVarRef.new("debug.game_state", null, false).with_setter(_set_debug)
+
+
+func _set_debug(value):
+    Log.log("Someone changed the GameState Debug CVar to %s!" % var_to_str(value), Log.Type.INFO)
+
+
+
+func _process_tick(delta: float, server_tick: int, server_time_msec: int):
+    if debug.value == true:
+        Log.log("GameState debug information: %s" % var_to_str(game_state), Log.Type.SUCCESS)
+
+----
+
+This recommendation stems from the fact that a CVarRef holds a cached copy of the source CVar's value to reduce number of calls to the CVars core service. This should ensure that even extreme amounts of CVar lookups shouldn't affect game performance, as long as they are done through CVarRef objects. CVarRef internally listens to changes in CVars and updates the cached value whenever needed, or updates source CVar if the CVarRef's `value` member is modified.
+If for whatever reason you choose not to use a CVarRef to access a CVar (which might be reasonable if the code is not run every tick, and is not performance-critical) you can instead access any CVar by path or UUID like shown in paragraphs above.
+
+== Creating new CVars
+
+To add a CVar to the Framework's default tree, modify the `/addons/liblast_framework/core/services/cvars/default_cvar_tree.gd` file, adding necessary CVarDirs and CVars. The file itself serves as a great example on how CVars can be created and organized from code.
+
+Default CVarTree is generated by the CVars core service before any game logic is loaded, so that if you place something there you can be sure that whatever code you reference that CVar in, it will be able to reach the source CVar. For the unlikely case the source CVar is temporarily not reachable for whatever reason, CVarRefs are best defined with a fallback default placeholder value:
+
+[source,Swift]
+----
+class_name CVarRef
+
+func _init(cvar_path: String, uuid = null, placeholder_value = null):
+----
+
+[source,Swift]
+----
+class_name MyEntity
+
+@onready var my_entity_size := CVarRef.new("other.mods.my_mod.my_entity.size", null, 64.0)
+----
+
+== UUIDs
+
+As you can see CVars can also be addressed by `UUID`, rather than path. By default the `UUID` is stubbed with a `null`.
+CVars are first looked up by path, and when that fails, the UUID is used as a fallback. In case both lookups fail the placeholder value from CVarRef is used instead. In any case a CVarRef should never return an unexpected null value as long as you provide a placeholder value when creating it.
+
+`UUID`s are fully functional, but they are rarely used, because they are "magic numbers" and are hard to reason about. In theory UUIDs can help us keep CVar references working even after CVars are renamed and moved, but in practice so far UUIDs remain unused outside of the base CVarTree's root directories which have sequential UUID numbers generated from a pre-defined PackedByteArray.
+
 
 == Performance
-The Cvar system needs to be either blazingly fast, or it needs a smart caching system so that a submachinegun doesn't need to look up 10 values from the Cvar tree every 5 frames, and then you have 10 of these in the level and the FPS takes a nosedive...
-Cvar as an object could cache it's value locally for immediate access, but respond to signals informing it of updates to the value coming from the Cvar tree when the user moves a slider in the UI or loads a mod or uses the dev console to tweak the balance.
 
-== Pseudocode
+CVarRefs keep a local cache of the CVar's value, removing the need to check CVars' system hash tables to resolve a CVar path or `UUID`.
+As such CVarRefs are a preferred way to access CVars, especially in code that might end up running every tick on multiple instances of an Entity.
 
-Example Cvar class files
+== Example Code
 
-[source,Python]
+Example CVar definition - taken from `default_cvar_tree.gd`:
+
+[source,Swift]
 ----
-class_name Cvar
+var server = CVarDirectory.new(self, &"server", "server cvars",UUID.new(PackedByteArray([3])))
 
-var name: String
-var description: String
-var origin: String
+var tick_rate = CVar.new(&"tick_rate", 60, "server tick rate in Hertz", Variant.Type.TYPE_INT)
 
-func set(value) -> bool: # override per subclass
-    pass
-
-
-func get() -> void: # override per subclass
-    pass
+server.add(tick_rate) # Full CVar path becomes "server.tick_rate"
 ----
 
-[source,Python]
-----
-class_name CvarInt extends Cvar
-
-var value: int
-var default_value: int
-var min_value: int
-var max_value: int
-
-func set(value: int) -> bool: # override per subclass
-    if min_value <= value <= max_value:
-        self.value = value
-        return true
-    else:
-        return false
-
-
-func get() -> int: # override per subclass
-    return value
-----
