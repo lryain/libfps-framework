@@ -84,6 +84,12 @@ static func delist_entity(entity : Entity):
 	_entities_by_id.erase(entity.id)
 	entity.queue_free()
 
+
+## Add a game event to the queue. This is an endpoint for affectign anything in the game world. Entities are not allowed to modify game state directly.
+func queue_event(event: GameEvent):
+	pass
+
+
 #region LIFECYCLE
 
 

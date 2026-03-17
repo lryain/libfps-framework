@@ -1,4 +1,4 @@
-## CVar lightweight reference. Survives renaming and moving the source
+## CVar lightweight reference. Caches value to speed up reads
 @tool
 class_name CVarRef extends Resource
 signal ready
