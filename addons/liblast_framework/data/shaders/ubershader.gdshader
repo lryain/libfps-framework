@@ -549,8 +549,8 @@ void fragment() {
 	}
 
 	MASK_EDGE = clamp(0.0, 1.0, MASK_EDGE);
-	MASK_EDGE += edge_wear_mask_bias;
 	MASK_EDGE = pow(MASK_EDGE, edge_wear_mask_power);
+	MASK_EDGE += edge_wear_mask_bias;
 	MASK_EDGE = smoothstep(-0.05, 1.0, MASK_EDGE);
 
 	//preview = vec3(MASK_EDGE);
