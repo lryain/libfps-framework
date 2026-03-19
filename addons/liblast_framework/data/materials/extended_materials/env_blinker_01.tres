@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" format=3 uid="uid://dxw6jd7hawrch"]
+
+[ext_resource type="Resource" uid="uid://diopxuft778ft" path="res://addons/liblast_framework/data/materials/physical_materials/metal_01.tres" id="1_ll058"]
+[ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_3tu7b"]
+[ext_resource type="Shader" uid="uid://dv7kh3g8iuyr7" path="res://addons/liblast_framework/data/shaders/blinker_shader.gdshader" id="3_tnmvu"]
+[ext_resource type="Texture2D" uid="uid://de3ahg2dwxpb4" path="res://addons/liblast_framework/data/textures/effects/blinking_patterns_01.png" id="4_3tu7b"]
+[ext_resource type="Texture2D" uid="uid://b8mlkbjaweegc" path="res://addons/liblast_framework/data/textures/effects/blinking_masks_01.png" id="5_gcv48"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8nrwi"]
+friction = 0.7
+rough = true
+bounce = 0.1
+
+[resource]
+render_priority = 0
+shader = ExtResource("3_tnmvu")
+shader_parameter/emission_mask = ExtResource("5_gcv48")
+shader_parameter/blinking_paterns = ExtResource("4_3tu7b")
+shader_parameter/blinking_smoothness = 0.01099999982398
+shader_parameter/emission_strength = 8.0
+shader_parameter/time_denominator = 256.0
+shader_parameter/pattern_channel = 0
+script = ExtResource("2_3tu7b")
+physical_material = ExtResource("1_ll058")
+physics_material = SubResource("PhysicsMaterial_8nrwi")
+metadata/_custom_type_script = "uid://bqrnb1vde804v"

@@ -13,5 +13,5 @@ extends ShaderMaterial
 
 @export var physics_material : PhysicsMaterial
 
-func _init() -> void:
-	shader = preload("res://addons/liblast_framework/data/shaders/ubershader.gdshader")
+#func _init() -> void:
+	#shader = preload("res://addons/liblast_framework/data/shaders/ubershader.gdshader")

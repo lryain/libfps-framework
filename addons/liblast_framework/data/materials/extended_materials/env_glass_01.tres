@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" script_class="ExtendedMaterial" format=3 uid="uid://chhrmuh6wbmgr"]
+
+[ext_resource type="Resource" uid="uid://dtpyfd8j314mu" path="res://addons/liblast_framework/data/sound_effects/placeholder_physical_material.tres" id="1_jt6ig"]
+[ext_resource type="Script" uid="uid://bqrnb1vde804v" path="res://addons/liblast_framework/material/extended_material.gd" id="2_4hk5k"]
+[ext_resource type="Shader" uid="uid://b0v16xwjxjeyq" path="res://addons/liblast_framework/data/shaders/glass_shader.tres" id="3_jt6ig"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8nrwi"]
+friction = 0.7
+rough = true
+bounce = 0.1
+
+[resource]
+render_priority = 0
+shader = ExtResource("3_jt6ig")
+script = ExtResource("2_4hk5k")
+physical_material = ExtResource("1_jt6ig")
+physics_material = SubResource("PhysicsMaterial_8nrwi")
+metadata/_custom_type_script = "uid://bqrnb1vde804v"
