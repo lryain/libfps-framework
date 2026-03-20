@@ -32,7 +32,6 @@ shader_parameter/emission_energy_min = 0.0
 shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_scale = 7.599999989338357e-07
-shader_parameter/normal_curvature_correction = false
 shader_parameter/edge_effects = false
 shader_parameter/texture_edge_effects_uv_channel = 2
 shader_parameter/texture_effect_masks = ExtResource("4_j25yc")
