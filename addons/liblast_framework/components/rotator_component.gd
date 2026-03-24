@@ -22,6 +22,8 @@ func _init_state(state):
 	state.add_attribute("phd", "playhead", Entity.Attribute.Type.FLOAT)
 	if host as Node3D:
 		_initial_rotation = host.rotation
+	
+	return state
 
 
 func _process_frame(delta : float, tick : int, tick_msec: int):
