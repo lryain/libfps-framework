@@ -2,7 +2,7 @@
 // Thanks to Yo Soy Freeman for bringing me a lot of inspiration and helping prototype this thing.
 
 shader_type spatial;
-render_mode blend_mix, cull_back, diffuse_burley, specular_schlick_ggx, alpha_to_coverage_and_one;
+render_mode blend_mix, cull_back, diffuse_burley, specular_schlick_ggx; //, alpha_to_coverage_and_one;
 
 group_uniforms BaseMaterial.Textures;
 uniform lowp int texture_base_uv_channel : hint_range(0,5) = 0;

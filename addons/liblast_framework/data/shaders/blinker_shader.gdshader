@@ -1,3 +1,19 @@
+// Liblast Blinker shader. Used to render complexly animated large arrays of emissive elements
+// that feature natural power fluctionations or on/off switch timings such as control panel lights,
+// candle flames (?), skyscraper windows etc.
+
+// The shader always draws in additive blending, os it should be used as overlay to another (usually) dark background solid material
+// The blinking effect depends on a special texture containing patterns (blinking_patterns)
+// The texture is made up of 64 rows, 256 8-bit values each with 4 independent banks encoded in RGBA channels.
+// This gives us 256 different blinking patters, mostly divided into groups of 16 similar patterns
+// To make a face of a model use this shader it must:
+// Assign a material that uses the Blinker shader
+// Map UV1 to an emissive shape mask texture (emission_mask) usually selectiung one of the shapes provided
+// Map UV3 vertical component (V) to select a pattern row
+// Map UV3 horizontal component (U) to determine playback speed (leftmost, U=0 means no animation, rightmost U=1 is 100% animation speed etc.)
+// Use Vertex Colors to determine the emission color
+// Use per-material shader uniforms to tweak animation speed, select which bank (RGBA channel) to use and how bright the emmision should be.
+
 shader_type spatial;
 
 render_mode unshaded, blend_add;
