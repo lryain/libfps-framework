@@ -215,9 +215,12 @@ func _set_debug_record(value: bool):
 			[filename, error_string(debug_record_file.get_error()) ], Log.Type.PANIC)
 			debug_record.value = false
 	else:
-		if debug_record_file.is_open():
-			debug_record_file.close()
-			Log.log("GameState: finished recording game state to file \"%s\"" % debug_record_file.get_path(), Log.Type.INFO)
+		if debug_record_file:
+			if debug_record_file.is_open():
+				debug_record_file.close()
+				Log.log("GameState: finished recording game state to file \"%s\"" % debug_record_file.get_path(), Log.Type.INFO)
+			else:
+				pass
 		else:
 			pass
 
