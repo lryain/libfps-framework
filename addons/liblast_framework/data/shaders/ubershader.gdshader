@@ -488,12 +488,17 @@ void fragment() {
 	}
 
 	AO_LIGHT_AFFECT = 1.0;
-	//ALBEDO = COLOR.rgb; //vec3(UV3, 1); //vec3(0.18);0.125
-	//ROUGHNESS = 0.5;
-	//METALLIC = 0.0;
-	//ALPHA_ANTIALIASING_EDGE = 0.5;
 
 	lowp float CURVATURE = sample_cxhy[0] * 2.0 - 1.0; // negative is cavity, positive is edge
+	
+	// HACK
+	// for whatever reason in GL_Compatibility renderer, the AO channel seems to be very trashy and
+	// it bleeds into albedo completely breaking the scene. This is a workaround that reduces visual impact.
+	#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+		AO = 1.0;
+	#endif
+	// HACK
+	
 
 	// VertexColor-encoded GEOMETRY Curvature
 	CURVATURE += pow(COLOR.b, 1.0) * 2.0 - 1.0;
