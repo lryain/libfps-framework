@@ -73,8 +73,16 @@ func _init() -> void:
 
 	print_rich("[b]Liblast Framework[/b] (%s)" % [lf_ver])
 	print_rich("[b]%s[/b] (%s)" % [game_name, game_ver])
+	var os_string = "OS: %s (%s) · %s · %s (%s)" %[
+		OS.get_name(),
+		OS.get_distribution_name(),
+		DisplayServer.get_name(),
+		RenderingServer.get_video_adapter_name(),
+		RenderingServer.get_current_rendering_driver_name(),
+	]
+	print_rich(os_string)
+	
 	Log.log("loading core services...", Log.Type.INFO)
-
 
 	var errors : int = 0
 
@@ -137,8 +145,9 @@ func _init() -> void:
 				push_error("Core: cannot save version_string: %s" % error_string(version_file.get_error()))
 
 
-	%VersionLabel.text = version_string
-
+	%VersionLabel.text = version_string + " · " + os_string
+	
+	
 	#endregion
 
 	update_mouse_cursor()
