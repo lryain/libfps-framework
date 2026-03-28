@@ -4,6 +4,9 @@
 [ext_resource type="Material" uid="uid://5ei16e0a58g1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_extended_material.tres" id="1_tpe03"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="2_lnc1x"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_83bys"]
+viewport_path = NodePath("SubViewport")
+
 [sub_resource type="GDScript" id="GDScript_5cvxx"]
 script/source = "@tool
 extends Node3D
@@ -33,7 +36,6 @@ ambient_light_color = Color(1, 1, 1, 1)
 reflected_light_source = 2
 tonemap_mode = 4
 ssr_enabled = true
-ssr_max_steps = 128
 glow_enabled = true
 glow_levels/1 = 0.47
 glow_levels/2 = 1.17
@@ -46,9 +48,16 @@ glow_intensity = 1.0
 glow_strength = 0.5
 glow_hdr_threshold = 4.0
 fog_enabled = true
-fog_light_color = Color(0.40480876, 0.5713501, 0.60784316, 1)
-fog_sun_scatter = 0.1
+fog_light_color = Color(0.63648885, 0.60265964, 0.57857764, 1)
+fog_sun_scatter = 1.0
+fog_density = 0.0
 volumetric_fog_density = 0.01
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_3nnx8"]
+dof_blur_far_distance = 5.0
+dof_blur_far_transition = 3.0
+dof_blur_near_distance = 1.3
+dof_blur_amount = 0.5
 
 [sub_resource type="Curve" id="Curve_3nnx8"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(0.73236006, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -285,14 +294,6 @@ roughness = 0.21
 material = SubResource("StandardMaterial3D_pvagf")
 size = Vector2(8, 8)
 
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_3nnx8"]
-dof_blur_far_enabled = true
-dof_blur_far_distance = 5.0
-dof_blur_far_transition = 3.0
-dof_blur_near_enabled = true
-dof_blur_near_distance = 1.3
-dof_blur_amount = 0.5
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m7krl"]
 albedo_color = Color(0.08203125, 0.08203125, 0.08203125, 1)
 metallic_specular = 0.16
@@ -312,13 +313,16 @@ albedo_color = Color(0.75, 0.75, 0.75, 1)
 metallic = 1.0
 roughness = 0.26
 
-[node name="PhotoBooth" type="SubViewportContainer" unique_id=1622107688 node_paths=PackedStringArray("sub_viewport")]
+[node name="PhotoBooth" type="TextureRect" unique_id=1238073651 node_paths=PackedStringArray("sub_viewport")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = SubResource("ViewportTexture_83bys")
+expand_mode = 1
 script = ExtResource("1_83bys")
+settle_frames = 6
 sub_viewport = NodePath("SubViewport")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1207582826]
@@ -326,8 +330,7 @@ handle_input_locally = false
 msaa_3d = 1
 screen_space_aa = 2
 use_debanding = true
-size = Vector2i(1920, 1080)
-render_target_clear_mode = 2
+size = Vector2i(3840, 2160)
 render_target_update_mode = 4
 
 [node name="Scene" type="Node3D" parent="SubViewport" unique_id=1208780311]
@@ -335,6 +338,15 @@ script = SubResource("GDScript_5cvxx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport/Scene" unique_id=1143647474]
 environment = SubResource("Environment_gx445")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport/Scene" unique_id=1078117833]
+transform = Transform3D(0.8325199, 0.05356454, 0.5513996, 0.005625043, 0.99444616, -0.10509621, -0.55396664, 0.09059633, 0.82759494, 2.0513515, 0.8599514, 3.6005886)
+attributes = SubResource("CameraAttributesPractical_3nnx8")
+current = true
+fov = 16.0
+size = 0.78
+near = 0.005
+far = 200.0
 
 [node name="Sparks" type="GPUParticles3D" parent="SubViewport/Scene" unique_id=1999148449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8907131, -0.95020103, -3.7796113)
@@ -405,15 +417,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 5.9152683e-13, 0, 1, -0.4813838, -1.91
 visible = false
 size = Vector3(7.002075, 3.4613037, 0.3428955)
 
-[node name="Camera3D" type="Camera3D" parent="SubViewport/Scene" unique_id=1078117833]
-transform = Transform3D(0.83252, 0.053564537, 0.55139965, 0.0056250435, 0.99444604, -0.10509622, -0.5539667, 0.090596326, 0.8275949, 2.0513515, 0.8599514, 3.6005886)
-attributes = SubResource("CameraAttributesPractical_3nnx8")
-current = true
-fov = 16.0
-size = 0.78
-near = 0.005
-far = 200.0
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport/Scene" unique_id=1872540154]
 transform = Transform3D(0.25151628, -0.96627754, 0.05520013, -0.6585932, -0.12907726, 0.7413461, -0.7092213, -0.222815, -0.6688489, 0.155, 0, -0.56)
 layers = 1048575
@@ -424,7 +427,7 @@ shadow_enabled = true
 directional_shadow_mode = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewport/Scene" unique_id=671475446]
-transform = Transform3D(-0.10986711, 1.0389686, 0.13554165, -2.0680723, -0.0551956, -0.0072007, 0, -0.118910365, 1.1876254, -7.1226006, 1.9362198, 0)
+transform = Transform3D(-0.10986711, 1.0389686, 0.13554165, -2.0680723, -0.0551956, -0.0072007, 0, -0.118910365, 1.1876254, -8.642, 1.931, 0.001)
 layers = 424733
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_ucl3r")
@@ -437,16 +440,19 @@ mesh = SubResource("PlaneMesh_ucl3r")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="SubViewport/Scene" unique_id=725281190]
 transform = Transform3D(-10.582755, 0.5492225, -0.13540916, -0.83283836, 0.009939006, 2.1836743, 6.528445, 0.89157003, 0.059071455, -40.133644, -3.0861053, -50.930885)
+visible = false
 layers = 424733
 mesh = SubResource("PlaneMesh_ucl3r")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="SubViewport/Scene" unique_id=659339149]
 transform = Transform3D(-10.582755, 0.5492225, -0.13540916, -0.83283836, 0.009939006, 2.1836743, 6.528445, 0.89157003, 0.059071455, -8.000089, -8.311465, -1.0212431)
+visible = false
 layers = 424733
 mesh = SubResource("PlaneMesh_ucl3r")
 
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="SubViewport/Scene" unique_id=2108124967]
 transform = Transform3D(-10.582755, 0.5492225, -0.13540916, -0.83283836, 0.009939006, 2.1836743, 6.528445, 0.89157003, 0.059071455, -16.06762, 13.766132, -9.769456)
+visible = false
 layers = 424733
 cast_shadow = 2
 mesh = SubResource("PlaneMesh_ucl3r")
@@ -466,6 +472,7 @@ transform = Transform3D(0.16558284, -0.18505186, -0.9686786, 0.98532635, -0.0101
 light_color = Color(1, 0.23393738, 0, 1)
 light_energy = 5.0
 light_size = 0.1
+shadow_enabled = true
 spot_range = 5.65
 spot_angle = 80.0
 spot_angle_attenuation = 0.04268902
@@ -477,6 +484,7 @@ light_energy = 2.0
 light_size = 0.25
 light_specular = 0.1
 light_bake_mode = 0
+shadow_enabled = true
 shadow_blur = 2.0
 spot_range = 4.289
 spot_angle = 60.0
@@ -496,7 +504,18 @@ visible = false
 material_override = SubResource("StandardMaterial3D_puc55")
 mesh = SubResource("SphereMesh_bedpe")
 
+[node name="EyeLight" type="OmniLight3D" parent="SubViewport/Scene" unique_id=988932916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.944, 3.493, 3.34)
+light_energy = 0.06
+light_size = 0.431
+light_specular = 8.0
+shadow_enabled = true
+omni_range = 7.0
+
 [node name="biped" parent="SubViewport/Scene" unique_id=538852364 instance=ExtResource("2_lnc1x")]
+
+[node name="WorldModel" parent="SubViewport/Scene/biped/Rig" parent_id_path=PackedInt32Array(538852364, 1581342978) index="0" unique_id=1384170595]
+visible = false
 
 [node name="WorldModel" parent="SubViewport/Scene/biped/Rig/Skeleton3D" parent_id_path=PackedInt32Array(538852364, 934759207) index="0" unique_id=2030646347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012921095, 0, 0.00067698956)
@@ -516,5 +535,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31187344, 0)
 visible = false
 strength = 0.097515434
 radius = 32.0
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1443792053]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 21.0
+offset_top = 15.0
+offset_right = 478.0
+offset_bottom = 618.0
+text = "RENDERING..."
 
 [editable path="SubViewport/Scene/biped"]
