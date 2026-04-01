@@ -2,12 +2,23 @@
 class_name Core
 extends Node
 
-## Liblast Framework version
-const LF_VERSION = {
-	&"major" : 0,
-	&"minor" : 1,
-	&"patch" : 0,
-}
+## Liblast Framework version format
+class LiblastVersion:
+	var major: int
+	var minor: int
+	var patch: int 
+	
+	func _init(major: int, minor: int, patch: int):
+		self.major = major
+		self.minor = minor
+		self.patch = patch
+
+## Current Liblast Framework version
+static var lf_version = LiblastVersion.new(
+	0, # major
+	1, # minor
+	0, # patch
+)
 
 var services_path = "res://addons/liblast_framework/core/services/"
 
@@ -60,9 +71,9 @@ func _init() -> void:
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_HIDDEN)
 
 	var lf_ver : String = "%d.%d.%d" % [
-		LF_VERSION.major,
-		LF_VERSION.minor,
-		LF_VERSION.patch,
+		lf_version.major,
+		lf_version.minor,
+		lf_version.patch,
 		]
 
 	var game_ver: String = ProjectSettings.get_setting_with_override("application/config/version")

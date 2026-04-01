@@ -7,3 +7,4 @@ extends Resource
 @export var authors : PackedStringArray ## list of authors and contributors
 @export var license : String ## simple text multiline
 @export var description : String ## RichText, multiline
+@export var name : String ## regular string

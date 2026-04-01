@@ -25,8 +25,8 @@ const METADATA_BLOCK_START_MARKER = "META"
 enum LiblastPackageType {
 	UPDATE, # game update package: impacts game version
 	OVERLAY, # game overlay package: should only replace files - eg. hd texture packs etc.
-	MAP, # package that adds a single map
-	MOD, #
+	MAP, # package that adds a single map (can only write to user://data/maps)
+	MOD, # package that can add multiple maps  and other files
 	OTHER,
 }
 
@@ -54,60 +54,47 @@ enum LiblastPackageType {
 
 class LiblastPackageHeader:
 	# stuff needed to read the data this metadata corresponds to
-	var is_compressed : bool # is this a compressed or uncompressed package file?
-	var compression_mode : int
-	var data_offset : int
-	var data_compressed_size : int
-	var data_uncompressed_size : int
-	var metadata_compressed_size : int
-	var metadata_uncompressed_size : int
-	var metadata_buf_sha256 : PackedByteArray
-	var is_signed : bool
-	var metadata_buf_signature : PackedByteArray
+	var is_compressed: bool # is this a compressed or uncompressed package file?
+	var compression_mode: int
+	var data_offset: int
+	var data_compressed_size: int
+	var data_uncompressed_size: int
+	var metadata_compressed_size: int
+	var metadata_uncompressed_size: int
+	var metadata_buf_sha256: PackedByteArray
+	var is_signed: bool
+	var metadata_buf_signature: PackedByteArray
 
 # information needed to locate, fetch and verify a package
 class LiblastPackageReference:
-	var package_uid : String = "" # kept the same for all package versions
-	var package_release_version : int # incremented with each package release
-	var package_data_size : int # used to display download progress and ETA
-	var package_data_sha256 : PackedByteArray # unique for each package version, used to verify data integrity
+	var uuid: UUID # kept the same for all future package versions
+	var release_version: int # incremented with each package release
+	var data_size: int # used to display download progress and ETA
+	var data_sha256: PackedByteArray # unique for each package version, used to verify data integrity
 
 # all metadata describing a Liblast package and the file storing it
 class LiblastPackageMetadata:
-	var header : LiblastPackageHeader
+	var header: LiblastPackageHeader
 	# package metadata
-	var package_reference #: LiblastPackageReference
-	var minimum_liblast_version #: Globals.LiblastVersionNumber # this also means what version this was package made for/with
-	var maximum_liblast_version #: Globals.LiblastVersionNumber # the package isn't valid for game versions later than this one
-	var package_dependancies : Array#[LiblastPackageReference] # all packages needed for this one to work
-	var package_name : String # same fro all package versions
-	var package_type : LiblastPackageType
-	var package_description : String # description of the package contents to display
-	var package_author : String # author name to display
-	var package_author_uses_auth : bool # does the author have a Liblast account?
-	var package_author_account_uid : String # reference to author's Liblast account
-	var package_first_release_unix_time_utc : int # when was the first version published?
-	var package_release_unix_time_utc : int # when was current version published?
-	var package_release_notes : String # additional information: a changelog, shoutouts, author website link etc.
-	var preview_image_webp_data : PackedByteArray # a cover image that will be displayed to identify the package
-#	var package_signature_key : String # what key was this signed with?
-#	var is_signed : bool = false
-#	var data_signature : PackedByteArray
-#	var metadata_signature : PackedByteArray
-
-
-static func generate_package_uid() -> String:
-	var crypto = Crypto.new()
-	var uid : String
-	var time : PackedByteArray
-
-	uid = Marshalls.raw_to_base64(crypto.generate_random_bytes(6))
-	time.resize(6)
-	time.encode_u32(0, Time.get_unix_time_from_system() * ( 1 << 28))
-	uid += "-" + Marshalls.raw_to_base64(time).left(4)
-
-	print("Generated UID ", uid)
-	return uid
+	var reference#: LiblastPackageReference
+	var minimum_liblast_version#: Core.LiblastVersion #: Globals.LiblastVersionNumber # this also means what version this was package made for/with
+	var maximum_liblast_version#: Core.LiblastVersion #: Globals.LiblastVersionNumber # the package isn't valid for game versions later than this one
+	var dependancies#: Array[LiblastPackageReference] # all packages needed for this one to work
+	var name: String # same for all package versions
+	var type: LiblastPackageType
+	var description: String # description of the package contents to display
+	var authors: PackedStringArray # author name to display
+	var license: String
+	#var author_uses_auth: bool # does the author have a Liblast account?
+	#var package_author_account_uid: UUID # reference to author's Liblast account
+	var first_release_unix_time_utc: int # when was the first version published?
+	var release_unix_time_utc: int # when was current version published?
+	var release_notes: PackedStringArray # additional information: a changelog, shoutouts, author website link etc.
+	var preview_image_webp_data: PackedByteArray # a cover image that will be displayed to identify the package
+#	var package_signature_key: String # what key was this signed with?
+#	var is_signed: bool = false
+#	var data_signature: PackedByteArray
+#	var metadata_signature: PackedByteArray
 
 
 # decode the Image resource from WEBP block stored in the metadata object
@@ -118,7 +105,7 @@ static func get_preview_image_from_metadata(metadata: LiblastPackageMetadata):
 
 
 # fetch metadata from a file
-static func load_metadata_from_file(filename : String, crypto_key : CryptoKey):
+static func load_metadata_from_file(filename: String, crypto_key: CryptoKey):
 	var header = LiblastPackageHeader.new()
 
 	# always first check for uncompressed files - they should take precedence
@@ -148,7 +135,7 @@ static func load_metadata_from_file(filename : String, crypto_key : CryptoKey):
 	var file = FileAccess.open(filename, FileAccess.READ)
 
 	# read the file type marker
-	var buf : PackedByteArray = file.get_buffer(4)
+	var buf: PackedByteArray = file.get_buffer(4)
 
 	match buf.get_string_from_ascii():
 		FILE_FORMAT_MARKER_COMPRESSED:
@@ -207,7 +194,7 @@ static func load_metadata_from_file(filename : String, crypto_key : CryptoKey):
 		print("Cannot open Liblast Package file - metadata block start marker not found")
 		return ERR_FILE_CORRUPT
 	print("OK")
-	var metadata_buf : PackedByteArray
+	var metadata_buf: PackedByteArray
 	print("Reading metadata at pos ", file.get_position())
 	metadata_buf = file.get_buffer(header.metadata_compressed_size if header.is_compressed else header.metadata_uncompressed_size)
 	print("Finished reading metadata at pos ", file.get_position())
@@ -233,7 +220,7 @@ static func load_metadata_from_file(filename : String, crypto_key : CryptoKey):
 		else:
 			print("OK")
 
-	var metadata : LiblastPackageMetadata
+	var metadata: LiblastPackageMetadata
 
 	if header.is_compressed:
 		metadata = dict_to_inst(bytes_to_var(metadata_buf.decompress(header.metadata_uncompressed_size, header.compression_mode)))
@@ -241,7 +228,7 @@ static func load_metadata_from_file(filename : String, crypto_key : CryptoKey):
 		metadata = dict_to_inst(bytes_to_var(metadata_buf))
 
 	# deserializing reference object
-	metadata.package_reference = dict_to_inst(metadata.package_reference)
+	metadata.reference = dict_to_inst(metadata.reference)
 
 	# deserializing Liblast version objects
 	if metadata.maximum_liblast_version is Dictionary:
@@ -254,7 +241,7 @@ static func load_metadata_from_file(filename : String, crypto_key : CryptoKey):
 		return ERR_FILE_CORRUPT
 
 	file.seek_end(-4)
-	var footer : PackedByteArray = file.get_buffer(4)
+	var footer: PackedByteArray = file.get_buffer(4)
 	footer.reverse()
 	if not footer in [FILE_FORMAT_MARKER_COMPRESSED.to_ascii_buffer(),\
 	FILE_FORMAT_MARKER_UNCOMPRESSED.to_ascii_buffer()]:
@@ -270,7 +257,7 @@ static func write_metadata_to_file(file: FileAccess, metadata: LiblastPackageMet
 
 
 
-#static func decompress_file(filename : String, metadata: LiblastPackageMetadata):
+#static func decompress_file(filename: String, metadata: LiblastPackageMetadata):
 #	assert(metadata.header.is_compressed, "Attempting to decompress an uncompressed package file!")
 #
 #	# read the compressed data
@@ -292,7 +279,7 @@ static func write_metadata_to_file(file: FileAccess, metadata: LiblastPackageMet
 #		return ERR_FILE_CORRUPT
 #
 #	# decompress data
-#	var pack_data : PackedByteArray
+#	var pack_data: PackedByteArray
 #	pack_data = pack_data_compressed.decompress(metadata.header.data_uncompresssed_size, metadata.header.compression_mode)
 #
 #	# now create a new decompressed file
@@ -304,34 +291,58 @@ static func write_metadata_to_file(file: FileAccess, metadata: LiblastPackageMet
 
 
 # extract the PCK part of the Liblast Package and load it into the game
-static func load_data_from_file(filename : String, metadata: LiblastPackageMetadata):
-	pass
+static func load_data_from_file(filename: String, metadata: LiblastPackageMetadata):
 	# first let's check if the file's data is compressd or not
 	# pick file name based on metadata
-#	var package_filename = filename + '.' + FILE_NAME_EXTENSION_COMPRESSED if metadata.header.is_compressed\
-#	else FILE_NAME_EXTENSION_COMPRESSED
-#	if FileAccess.file_exists(filename + '.' + FILE_NAME_EXTENSION_COMPRESSED):
-#		package_filename = filename + '.' + FILE_NAME_EXTENSION_COMPRESSED
-#		print("File's extension indicates compressed package")
-#	elif FileAccess.file_exists(filename + '.' + FILE_NAME_EXTENSION_UNCOMPRESSED):
-#		print("File's extension indicates uncompressed package")
+	var package_filename  # + '.' + FILE_NAME_EXTENSION_COMPRESSED if metadata.header.is_compressed\
+	#else FILE_NAME_EXTENSION_COMPRESSED
+	if FileAccess.file_exists(filename):
+		package_filename = filename
+		print("File %s exists" % filename)
+	if FileAccess.file_exists(filename + '.' + FILE_NAME_EXTENSION_COMPRESSED):
+		package_filename = filename + '.' + FILE_NAME_EXTENSION_COMPRESSED
+		print("File's extension indicates compressed package")
+	elif FileAccess.file_exists(filename + '.' + FILE_NAME_EXTENSION_UNCOMPRESSED):
+		package_filename = filename + '.' + FILE_NAME_EXTENSION_UNCOMPRESSED
+		print("File's extension indicates uncompressed package")
+	else:
+		push_error("Can't find package file \"%s\"" % package_filename)
+		return
+	
+	var package_filename_temp = package_filename + ".temp.pck"
+	var file = FileAccess.open(package_filename, FileAccess.WRITE)
+	var err: int
+	err = file.get_error()
+	if err != OK:
+		printerr("Failed to open package file ", filename, ". Error: ", error_string(err))
+		return err
 
-#	var package_filename_temp = package_filename + ".temp"
-#	var file = FileAccess.open(package_filename, FileAccess.READ)
-#	var err : int
-#	err = file.get_error()
-#	if err != OK:
-#		printerr("Failed to open package file ", filename, ". Error: ", error_string(err))
-#		return err
-#
-#	file.seek(metadata.header.data_offset)
-#	err = file.get_error()
-#	if err != OK:
-#		printerr("Failed to open package file ", filename, ". Error: ", error_string(err))
-#		return err
-#
-#	var pack_data_compressed = file.get_buffer(metadata.header.data_compresssed_size)
-#	file.close()
+	file.seek(metadata.header.data_offset)
+	err = file.get_error()
+	if err != OK:
+		printerr("Failed to open package file ", filename, ". Error: ", error_string(err))
+		return err
+	
+	if metadata.header.is_compressed:
+		var pack_data_compressed = file.get_buffer(metadata.header.data_compresssed_size)
+		var pack_data_uncompressed = pack_data_compressed.decompress(metadata.header.data_uncompressed_size, metadata.header.compression_mode)
+		var uncompressed_data_file = FileAccess.open(package_filename_temp + ".raw.pck", FileAccess.WRITE)
+		uncompressed_data_file.store_buffer(pack_data_uncompressed)
+		uncompressed_data_file.close()
+		print("Loading extracted uncompressed resource pack: %s" % [package_filename_temp])
+		ProjectSettings.load_resource_pack(package_filename_temp + ".raw.pck")
+		file.close()
+		return
+	else:
+		var pack_data = file.get_buffer(metadata.header.data_uncompressed_size)
+		var data_file = FileAccess.open(package_filename_temp + ".raw.pck", FileAccess.WRITE)
+		data_file.store_buffer(pack_data)
+		data_file.close()
+		print("Loading raw resource pack: %s" % [package_filename_temp])
+		ProjectSettings.load_resource_pack(package_filename_temp + ".raw.pck")
+		file.close()
+		return
+		
 #
 #	var data_ctx = HashingContext.new()
 #	data_ctx.start(HashingContext.HASH_SHA256)
@@ -343,7 +354,7 @@ static func load_data_from_file(filename : String, metadata: LiblastPackageMetad
 #		print("Expected checksum: ", metadata.package_reference.package_data_sha256)
 #		return ERR_FILE_CORRUPT
 #
-#	var pack_data : PackedByteArray
+#	var pack_data: PackedByteArray
 #	if metadata.header.is_compressed:
 #		pack_data = pack_data_compressed.decompress(metadata.header.data_uncompressed_size, metadata.header.compression_mode)
 #	else: # no compression was used
@@ -356,7 +367,7 @@ static func load_data_from_file(filename : String, metadata: LiblastPackageMetad
 #	ProjectSettings.load_resource_pack(data_package_filename)
 
 
-static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pack_data: PackedByteArray, crypto_key : CryptoKey):
+static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pack_data: PackedByteArray, crypto_key: CryptoKey):
 	var package_filename = filename + '.' + (FILE_NAME_EXTENSION_COMPRESSED if metadata.header.is_compressed else FILE_NAME_EXTENSION_UNCOMPRESSED)
 
 	var file = FileAccess.open(package_filename, FileAccess.WRITE)
@@ -373,7 +384,7 @@ static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pac
 	# should we expect a cryptographic signature as part of the header?
 	file.store_8(metadata.header.is_signed)
 
-	var pack_data_buf : PackedByteArray
+	var pack_data_buf: PackedByteArray
 	if metadata.header.is_compressed:
 		pack_data_buf = pack_data.compress(CURRENT_COMPRESSION_MODE)
 	else:
@@ -384,18 +395,20 @@ static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pac
 	data_ctx.update(pack_data_buf)
 	var data_buf_sha256 = data_ctx.finish()
 
-	metadata.package_reference.package_data_size = pack_data_buf.size()
-	metadata.package_reference.package_data_sha256 = data_buf_sha256
+	metadata.reference.data_size = pack_data_buf.size()
+	metadata.reference.data_sha256 = data_buf_sha256
 
 	# SERIALIZATION
 	# reference object
-	metadata.package_reference = inst_to_dict(metadata.package_reference)
+	metadata.reference = inst_to_dict(metadata.reference)
 
 	# dependancies
 	var deps_serialized = []
-	for i in metadata.package_dependancies:
-		deps_serialized.append(inst_to_dict(i))
-	metadata.package_dependancies = deps_serialized
+	if metadata.dependancies:
+		for i in metadata.dependancies:
+			deps_serialized.append(inst_to_dict(i))
+	metadata.dependancies = deps_serialized
+
 
 	# Liblast versions
 	if is_instance_valid(metadata.maximum_liblast_version):
@@ -403,7 +416,7 @@ static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pac
 	if is_instance_valid(metadata.minimum_liblast_version):
 		metadata.minimum_liblast_version = inst_to_dict(metadata.minimum_liblast_version)
 
-	var metadata_buf : PackedByteArray
+	var metadata_buf: PackedByteArray
 
 	# take the header out of the metadata block so we can create the signature
 #	var metadata_header = metadata.header
@@ -424,7 +437,7 @@ static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pac
 
 	print("Metadata buffer size:\n", metadata_buf.size())
 
-	var data_offset : int = file.get_position()
+	var data_offset: int = file.get_position()
 	if metadata.header.is_compressed:
 		data_offset += (64 / 8) * 2 # compressed sizes of metadata and data blocks
 
@@ -439,8 +452,8 @@ static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pac
 	file.store_64(data_offset)
 
 	if metadata.header.is_compressed:
-		print("Writing (compressed) data size: ", metadata.package_reference.package_data_size)
-		file.store_64(metadata.package_reference.package_data_size)
+		print("Writing (compressed) data size: ", metadata.reference.data_size)
+		file.store_64(metadata.reference.data_size)
 	print("Writing uncompressed data size: ", pack_data.size())
 	file.store_64(pack_data.size())
 
@@ -489,7 +502,7 @@ static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pac
 	print("Finished writing data at file pos ", file.get_position())
 
 	# store reverse file marker to signify the file end - this allows quickly checking if the file wasn't truncated
-	var footer : PackedByteArray = (FILE_FORMAT_MARKER_COMPRESSED if metadata.header.is_compressed else FILE_FORMAT_MARKER_UNCOMPRESSED).to_ascii_buffer()
+	var footer: PackedByteArray = (FILE_FORMAT_MARKER_COMPRESSED if metadata.header.is_compressed else FILE_FORMAT_MARKER_UNCOMPRESSED).to_ascii_buffer()
 	footer.reverse()
 	file.store_buffer(footer)
 
@@ -499,13 +512,13 @@ static func save_to_file(filename: String, metadata: LiblastPackageMetadata, pac
 #	ProjectSettings.load_resource_pack()
 
 
-#@export var pkg_name : String
-#@export var pkg_release_version : int
-#@export var pkg_scene_md5 : String
-#@export var pkg_scene_filename : String
-#@export var pkg_package_size : int # map package size in KB
-#var pkg_dependancies : Array[LiblastPackage.LiblastPackageMetadata]
-#@export var pkg_description : String
-#@export var pkg_author : String
-#@export var pkg_credits : String
-#@export var pkg_thumbnail : Image
+#@export var pkg_name: String
+#@export var pkg_release_version: int
+#@export var pkg_scene_md5: String
+#@export var pkg_scene_filename: String
+#@export var pkg_package_size: int # map package size in KB
+#var pkg_dependancies: Array[LiblastPackage.LiblastPackageMetadata]
+#@export var pkg_description: String
+#@export var pkg_author: String
+#@export var pkg_credits: String
+#@export var pkg_thumbnail: Image

@@ -4,7 +4,7 @@ extends CoreService
 static var map_scene_files: Dictionary # name : file_path
 static var map_search_paths = [
 	"res://addons/liblast_framework/data/maps",
-	"res://addons/liblast_framework/tests/maps/",
+	"res://addons/liblast_framework/tests/maps",
 	"res://data/maps",
 	"user://data/maps",
 ]
@@ -33,10 +33,11 @@ static func find_map(searched_map_name : String):
 	return map_scene_files[best_match_map]
 
 
-func discover_maps():
+static func discover_maps():
 	for path in map_search_paths:
 		if not DirAccess.dir_exists_absolute(path):
-			Log.log("Path %s does not exist" % path, Log.Type.WARNING)
+			Log.log("Path %s does not exist - creating" % path, Log.Type.WARNING)
+			DirAccess.make_dir_recursive_absolute(path)
 			continue
 		for file in ResourceLoader.list_directory(path):
 			if file.ends_with(".tscn"):

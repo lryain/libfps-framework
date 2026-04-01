@@ -108,6 +108,8 @@ func _on_tools_index_pressed(selection) -> void:
 		Commands.run_command(&"console", [])
 	if selection == 1:
 		%CVarEditor.show()
+	if selection == 2:
+		%PackageTools.show()
 
 
 func _on_network_index_pressed(index: int) -> void:
