@@ -40,7 +40,7 @@ var character_res_path: String = "res://addons/liblast_framework/entity/characte
 
 @onready var debug := CVarRef.new("debug.game_state.enabled", null, false).with_setter(_set_debug)
 @onready var debug_update_freq := CVarRef.new("debug.game_state.frequency", null, 1)
-@onready var debug_record := CVarRef.new("debug.game_state.record", null, true).with_setter(_set_debug_record)
+@onready var debug_record := CVarRef.new("debug.game_state.record", null, false).with_setter(_set_debug_record)
 
 var debug_record_file: FileAccess
 var debug_record_thread: Thread
@@ -254,7 +254,8 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 		if _entities_by_id[entity_id].state is Entity.State:
 			_entities_by_id[entity_id].state.update_attributes()
 		else:
-			push_error("Game: failed to process Entity ID %d \"%s\" - state is %s" % [entity_id, _entities_by_id[entity_id].name, var_to_str(_entities_by_id[entity_id].state)])
+			continue # state is null of invalid, skip it
+			#push_warning("Game: failed to process Entity ID %d \"%s\" - state is %s" % [entity_id, _entities_by_id[entity_id].name, var_to_str(_entities_by_id[entity_id].state)])
 		# first process all components
 		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
 			var component = _entities_by_id[entity_id]._components_by_id[component_id]

@@ -75,7 +75,7 @@ func create_snapshot() -> Entity.State.Snapshot:
 	if state:
 		return state.create_snapshot()
 	else:
-		push_error("Entity ID %d \"%s\": cannot create snapshot, state is %s" % [self.id, self.name, var_to_str(state)])
+		#push_warning("Entity ID %d \"%s\": cannot create snapshot, state is %s" % [self.id, self.name, var_to_str(state)])
 		return null
 
 
@@ -99,9 +99,11 @@ func _interpolate_state(state_interpolation_fraction) -> void:
 		if state_next:
 			apply_snapshot(state_previous.interpolate(state_next, state_interpolation_fraction))
 		else:
-			push_warning("Entity: skipping interpolation, state_next is %s" % var_to_str(state_next))
+			pass
+			#push_warning("Entity: skipping interpolation, state_next is %s" % var_to_str(state_next))
 	else:
-		push_warning("Entity: skipping interpolation, state_previous is %s" % var_to_str(state_previous))
+		pass
+		#push_warning("Entity: skipping interpolation, state_previous is %s" % var_to_str(state_previous))
 
 
 func _verify_state(state: Entity.State) -> bool:
@@ -194,8 +196,8 @@ class State extends Resource:
 	func apply_snapshot(snapshot: State.Snapshot) -> void:
 		assert(snapshot is Entity.State.Snapshot, "Applying Entity state snapshot, but it's of a wrong type!")
 		if snapshot.instance_id != instance.id:
-			push_warning("Entity: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
-			#return
+			#push_warning("Entity: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
+			return
 
 		for attribute_id in snapshot.attributes.keys():
 			attributes[attribute_id].decode_value(snapshot.attributes[attribute_id])
@@ -288,7 +290,7 @@ class Attribute:
 
 	func interpolate(target: Variant, weight: float) -> Variant:
 		if target == null:
-			push_warning("Entity::Attribute: interpolate failed, target is %s, going with existing value instead" % var_to_str(target))
+			#push_warning("Entity::Attribute: interpolate failed, target is %s, going with existing value instead" % var_to_str(target))
 			return value
 		match type:
 			Attribute.Type.BOOL: # hold bools

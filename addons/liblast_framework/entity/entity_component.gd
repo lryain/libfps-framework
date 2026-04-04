@@ -13,14 +13,17 @@ extends Entity
 
 func _init() -> void:
 	pass
+	#id = await (host as Entity).enlist_component(self)
 
 
 func find_host() -> void:
 	# find first parent Enitty
-	var candidate = self
+	var candidate = self 
 	while Game.is_entity(candidate):
 		candidate = candidate.get_parent()
-
+	
+	host = candidate
+	
 	#var parent = get_parent()
 	#if Game.is_entity(parent):
 		#host = parent
@@ -41,7 +44,10 @@ func find_host() -> void:
 
 
 func _ready() -> void:
-	find_host()
+	while not host:
+		await get_tree().process_frame
+		find_host()
+		
 	if Game.is_entity(host):
 		id = await host.enlist_component(self)
 		state = EntityComponent.State.new(self)
@@ -75,7 +81,7 @@ class State extends Entity.State:
 	func apply_snapshot(snapshot: Snapshot) -> void:
 		assert(snapshot is EntityComponent.State.Snapshot, "Applying EntityComponent state snapshot, but it's of a wrong type!")
 		if not snapshot.instance_id == instance.id:
-			push_error("EntityComponent: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
+			#push_warning("EntityComponent: state snapshot instance_id mismatch. Expected: %d, got: %d" % [instance.id, snapshot.instance_id])
 			return
 		for attribute_id in snapshot.attributes.keys():
 			attributes[attribute_id].decode_value(snapshot.attributes[attribute_id])
