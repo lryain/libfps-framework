@@ -41,12 +41,22 @@ uniform lowp float height_offset : hint_range(-1,1) = 0.0;
 uniform lowp float normal_scale : hint_range(-16,16) = 1.0;
 group_uniforms;
 
-group_uniforms EdgeEffects;
+group_uniforms Geometry;
+group_uniforms Geometry.VertexColors;
+uniform lowp float vertex_color_r_to_ao : hint_range(0.0, 1.0, 0.05) = 1.0;
+uniform lowp float vertex_color_g_to_ao : hint_range(0.0, 1.0, 0.05) = 1.0;
+uniform lowp float vertex_color_b_to_curvature : hint_range(0.0, 1.0, 0.05) = 1.0;
+group_uniforms Geometry.Curvature;
+uniform bool normal_scale_with_curvature = true;
+uniform lowp float normal_scale_with_curvature_factor : hint_range(0.0 ,4.0) = 2.0; // I used to use 1.75 in here, but maybe 2.0 will work better (- unfa 2026-04-08)
+group_uniforms;
+
+group_uniforms Detail;
 // this is used for fake bevels and various "geometric" detail provided by a hybrid hotspot atlas
 // texture in CXOY channel layout (Curvature, Normal X, Occlusion, Normal Y)
-uniform bool edge_effects = false;
-uniform mediump sampler2D texture_edge_effects_cxoy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform lowp int texture_edge_effects_uv_channel : hint_range(0,5) = 2;
+uniform bool detail_enabled = false;
+uniform mediump sampler2D texture_detail_cxhy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
+uniform lowp int texture_detail_uv_channel : hint_range(0,5) = 2;
 group_uniforms;
 
 group_uniforms ProceduralMasks;
@@ -329,9 +339,9 @@ void fragment() {
 
 	lowp vec4 sample_world_noise;
 
-	lowp vec4 sample_edge_effects_cxoy;
-	if (edge_effects) {
-		sample_edge_effects_cxoy = texture(texture_edge_effects_cxoy, uvs[texture_edge_effects_uv_channel]);
+	lowp vec4 sample_detail_cxhy;
+	if (detail_enabled) {
+		sample_detail_cxhy = texture(texture_detail_cxhy, uvs[texture_detail_uv_channel]);
 	}
 
 	if (world_noise_enabled && lod < 9.0) {
@@ -407,8 +417,10 @@ void fragment() {
 	//if (texture_base_use_single_map == false ) {
 	METALLIC = remap(sample_ormd[2], metallic_min, metallic_max);
 	ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
-
-	AO = clamp(remap(sample_ormd[0] * pow(COLOR.g, 1.0 / 2.4), occlusion_min, occlusion_max), 0.0, 1.0);
+	
+	lowp float vertex_color_ao_component = mix(1.0, COLOR.r, vertex_color_r_to_ao) * mix(1.0, COLOR.g, vertex_color_g_to_ao);
+	
+	AO = clamp(remap(sample_ormd[0] * pow(vertex_color_ao_component, 1.0 / 2.4), occlusion_min, occlusion_max), 0.0, 1.0);
 	//} else { // but some simpler materials can use only a CXOY map
 		//METALLIC = metallic_max;
 		//ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
@@ -487,7 +499,7 @@ void fragment() {
 		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
 	}
 
-	AO_LIGHT_AFFECT = 1.0;
+	//AO_LIGHT_AFFECT = 1.0;
 
 	lowp float CURVATURE = sample_cxhy[0] * 2.0 - 1.0; // negative is cavity, positive is edge
 	
@@ -501,24 +513,28 @@ void fragment() {
 	
 
 	// VertexColor-encoded GEOMETRY Curvature
-	CURVATURE += pow(COLOR.b, 1.0) * 2.0 - 1.0;
+	CURVATURE += mix(1.0, pow(COLOR.b, 1.0) * 2.0 - 1.0, vertex_color_b_to_curvature);
 
-	if (edge_effects) {
-		CURVATURE += sample_edge_effects_cxoy[0] * 2.0 - 1.0;
+	if (detail_enabled) {
+		CURVATURE += sample_detail_cxhy[0] * 2.0 - 1.0;
 		//AO *= min(sample_edge_effects_cxoy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
 	}
 
 	 //NORMAL MAP OVERLAY
-	lowp vec3 nor_overlay;
+	lowp vec3 nor_detail;
 	// Mesh Curvature as stored in Vertex Colors is remapped to a fece edge ANGLE
 	// This is used to modulate the strength of fake bevels.
 	// Otherwise edges joining in at non-right angles don't look seamless
-	lowp float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
-	if (edge_effects) {
+	lowp float ANGLE = remap(COLOR.b, -normal_scale_with_curvature_factor, normal_scale_with_curvature_factor); //pow(COLOR.b, 2.4);
+	if (detail_enabled) {
 		// reconstruct overlay normal map from CXOY texture
-		nor_overlay = vec3(1.0 - sample_edge_effects_cxoy[1], sample_edge_effects_cxoy[3], 1.0);
-		//nor_overlay = mix(normal_map, nor_overlay, ANGLE);
-		normal_map = nor_overlay;
+		
+		nor_detail = vec3(1.0 - sample_detail_cxhy[1], sample_detail_cxhy[3], 1.0);
+		normal_map = nor_detail;
+	}
+
+	if (normal_scale_with_curvature) {
+		NORMAL_MAP_DEPTH *= ANGLE;
 	}
 
 	//NORMAL_MAP = nor_overlay;
@@ -541,8 +557,8 @@ void fragment() {
 	MASK_EDGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), edge_wear_mask_mesh_occlusion_power);
 
 	// edge effects curvature
-	if (edge_effects) {
-		MASK_EDGE += pow(clamp(0.0, 1.0, sample_edge_effects_cxoy[0] * 2.0 - 1.0), edge_wear_mask_edge_effects_power);
+	if (detail_enabled) {
+		MASK_EDGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), edge_wear_mask_edge_effects_power);
 	}
 
 	// scratches
