@@ -22,13 +22,16 @@ func _process_frame(delta : float, tick : int, tick_msec: int):
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
-	pass
+	%IsOnFloorIndicator.button_pressed = Game.get_entity(host).is_on_floor
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	last_input_time_msec = Game.shared_time.server_time_msec
-	Log.log("Actuate!", Log.Type.SUCCESS)
-	Game.get_entity(host).actuate(0, true)
+#func _unhandled_input(event: InputEvent) -> void:
+	#last_input_time_msec = Game.shared_time.server_time_msec
+	#Log.log("Actuate!", Log.Type.SUCCESS)
 	#if event is InputEventAction:
 		#match event.action:
 			#&"move_jump":
+
+
+func _on_jump_trigger_pressed() -> void:
+	Game.get_entity(host).jump = true

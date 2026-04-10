@@ -5,6 +5,13 @@
 [ext_resource type="Script" uid="uid://vy3pbvvx00jc" path="res://addons/liblast_framework/tests/maps/test_actor/test_actor_controller.gd" id="3_fwjw0"]
 [ext_resource type="Script" uid="uid://cmi8qy4ix70i" path="res://addons/liblast_framework/tests/maps/test_actor/test_actor.gd" id="3_lieib"]
 
+[sub_resource type="InputEventAction" id="InputEventAction_fwjw0"]
+action = &"move_jump"
+pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_5cqpi"]
+events = [SubResource("InputEventAction_fwjw0")]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82d6m"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fwjw0"]
@@ -70,6 +77,38 @@ script = ExtResource("3_fwjw0")
 host = NodePath("../TestActorRootNode")
 debug = true
 
+[node name="IsOnFloorIndicator" type="Button" parent="World/TestActorController" index="0" unique_id=306882113]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 401.0
+offset_top = 543.0
+offset_right = -554.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_pressed_color = Color(0.48206902, 1, 0, 1)
+toggle_mode = true
+button_mask = 0
+text = "IS ON FLOOR"
+
+[node name="JumpTrigger" type="Button" parent="World/TestActorController" index="1" unique_id=780354858]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 607.0
+offset_top = 543.0
+offset_right = -348.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_pressed_color = Color(0.48206902, 1, 0, 1)
+button_mask = 0
+shortcut = SubResource("Shortcut_5cqpi")
+text = "JUMP!"
+
 [node name="TestActorRootNode" type="CharacterBody3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="6" unique_id=1487379218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
@@ -85,3 +124,5 @@ skeleton = NodePath("../CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/TestActorRootNode" index="2" unique_id=1336685469]
 shape = SubResource("CylinderShape3D_5cqpi")
+
+[connection signal="pressed" from="World/TestActorController/JumpTrigger" to="World/TestActorController" method="_on_jump_trigger_pressed"]
