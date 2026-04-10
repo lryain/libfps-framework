@@ -67,20 +67,21 @@ size = Vector3(1, 4, 14)
 [node name="TestActorController" type="Node3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="5" unique_id=779710489 node_paths=PackedStringArray("host")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 script = ExtResource("3_fwjw0")
-host = NodePath("../TestActor")
+host = NodePath("../TestActorRootNode")
 debug = true
 
-[node name="TestActor" type="CharacterBody3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="6" unique_id=1487379218]
+[node name="TestActorRootNode" type="CharacterBody3D" parent="World" parent_id_path=PackedInt32Array(1774709798) index="6" unique_id=1487379218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
-[node name="TestActorEntity" type="Node3D" parent="World/TestActor" index="0" unique_id=971256776 node_paths=PackedStringArray("host")]
+[node name="TestActorEntityNode" type="Node3D" parent="World/TestActorRootNode" index="0" unique_id=971256776 node_paths=PackedStringArray("host")]
 script = ExtResource("3_lieib")
+jump_velocity = 0.1
 host = NodePath("..")
 debug = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/TestActor" index="1" unique_id=794558270]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/TestActorRootNode" index="1" unique_id=794558270]
 mesh = SubResource("CylinderMesh_fwjw0")
 skeleton = NodePath("../CollisionShape3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/TestActor" index="2" unique_id=1336685469]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/TestActorRootNode" index="2" unique_id=1336685469]
 shape = SubResource("CylinderShape3D_5cqpi")

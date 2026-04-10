@@ -470,31 +470,47 @@ func destroy_character(owner_pid: int):
 	char.queue_free()
 
 
-static func is_entity(node: Node) -> bool:
+#static func is_entity(node: Node) -> bool:
+	#if node == null:
+		#return false
+	#elif node is Entity: # 1st degree Entity
+		#return true
+	#elif node.get_child_count() > 0:
+		#if node.get_child(0) is Entity: # 2nd degree Entity
+			#return true
+	## not an Entity
+	#return false
+
+
+## Finds the Entity that controls a given node
+## For 1st degree entities it returns the node itself,
+## For 2nd degree entities it returns the child entity node
+static func get_entity(node: Node) -> Entity:
 	if node == null:
-		return false
+		return null
 	elif node is Entity: # 1st degree Entity
-		return true
+		return node
 	elif node.get_child_count() > 0:
-		if node.get_child(0) is Entity: # 2nd degree Entity
-			return true
+		var child = node.get_child(0) as Entity # 2nd degree Entity
+		if child:
+			return child
 	# not an Entity
-	return false
+	return null
 
 
-static func get_entity_state(node: Node):
-	if not is_entity(node):
-		return null
-	elif node is Entity: # 1st degree Entity
-		return node.state
-	else: # 2nd degree Entity
-		return node.get_child(0).state
+#static func get_entity_state(node: Node):
+	#if not is_entity(node):
+		#return null
+	#elif node is Entity: # 1st degree Entity
+		#return node.state
+	#else: # 2nd degree Entity
+		#return node.get_child(0).state
 
 
-static func get_entity_id(node: Node):
-	if not is_entity(node):
-		return null
-	elif node is Entity: # 1st degree Entity
-		return node.id
-	else: # 2nd degree Entity
-		return node.get_child(0).id
+#static func get_entity_id(node: Node):
+	#if not is_entity(node):
+		#return null
+	#elif node is Entity: # 1st degree Entity
+		#return node.id
+	#else: # 2nd degree Entity
+		#return node.get_child(0).id
