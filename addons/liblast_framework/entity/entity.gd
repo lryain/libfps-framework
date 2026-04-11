@@ -54,6 +54,11 @@ func _ready() -> void:
 	ready.emit()
 
 
+#func _exit_tree() -> void:
+	#if host:
+		#host.queue_free()
+
+
 func enlist_component(component: EntityComponent) -> int:
 	#enlist_lock.wait()
 	var id = _next_component_id
@@ -269,7 +274,7 @@ class Attribute:
 
 	func _set_value(_value : Variant) -> void:
 		value = _value
-		instance.set_indexed(linked_property, value)
+		instance.get_node_and_resource(linked_property)[2] = value
 
 
 	func _get_value() -> Variant:
@@ -277,7 +282,7 @@ class Attribute:
 
 
 	func _update_value_from_linked_property() -> void:\
-		self.value = instance.get_indexed(linked_property)
+		self.value = instance.get_node_and_resource(linked_property)[2]
 
 
 	func encode_value() -> PackedByteArray:
@@ -289,6 +294,9 @@ class Attribute:
 
 
 	func interpolate(target: Variant, weight: float) -> Variant:
+		return value
+		# TODO - interpolation is disabled for now		
+		
 		if target == null:
 			#push_warning("Entity::Attribute: interpolate failed, target is %s, going with existing value instead" % var_to_str(target))
 			return value

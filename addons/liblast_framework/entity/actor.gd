@@ -70,7 +70,7 @@ func attach_controller(new_controller: ActorController) -> bool:
 		return false
 	else:
 		controller = new_controller
-		Log.log("Actor ID %d \"%s\" attached controller ID %d \"\"" % [id, name, controller.id, controller.name])
+		Log.log("Actor ID %d \"%s\" attached controller ID %d \"%s\"" % [id, name, controller.id, controller.name])
 		return true
 
 
