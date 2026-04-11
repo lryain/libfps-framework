@@ -10,8 +10,8 @@ extends Entity
 ## "Controls" would be confusing with nodes. Input and Output isn't really descriptive enough,
 ## As it would require to know from what perspective we're talking. Actuiators and Sensors
 ## Describe the direction of data flow between "brain" and "body"  (- unfa, 2026-01-18)
-var actuators: Array [Actuator] ## Commands sent from ActorController to Actor
-var sensors: Array [Sensor] ## Feedback from Actor to Actor COntroller
+#var actuators: Array [Actuator] ## Commands sent from ActorController to Actor
+#var sensors: Array [Sensor] ## Feedback from Actor to Actor COntroller
 
 var controller: ActorController
 var spectators: Array[ActorController]
@@ -30,27 +30,32 @@ class Actuator extends Actor.Attribute:
 
 
 class State extends Entity.State:
-	func add_actuator(attribute_id: String, linked_property: NodePath, type: Actor.Attribute.Type):
+	func add_actuator(attribute_id: String, linked_property: NodePath, type: Actor.Actuator.Type):
 		var actuator = Actor.Actuator.new(self.instance, attribute_id, linked_property, type)
 		attributes.append(actuator)
-		instance.actuators.append(actuator)
+		#instance.actuators.append(actuator)
 
 
-	func add_sensor(attribute_id: String, linked_property: NodePath, type: Actor.Attribute.Type):
+	func add_sensor(attribute_id: String, linked_property: NodePath, type: Actor.Sensor.Type):
 		var sensor = Actor.Sensor.new(self.instance, attribute_id, linked_property, type)
 		attributes.append(sensor)
-		instance.attributes.append(sensor)
+		#instance.attributes.append(sensor)
 
 
-## Initiate actor's stte, actuators nad sensors. Virtual method, must be overriden by descentant classes
+## Initiate Actor's state, actuators and sensors. Virtual method, must be overriden by descendant classes
 @abstract func _init_state(state);
 
 ## Override Entity's function
 func _ready() -> void:
 	#host = get_parent()
 	# wait until the entity is enlisted in Game
+	var tries = 10
 	while id == -1:
+		tries -= 1
 		await get_tree().process_frame
+		if tries == 0:
+			push_error("Actor %s never got assigned an Entity ID!" % name)
+			return
 	state = Actor.State.new(self)
 	state = _init_state(state)
 	var success = _verify_state(state)
@@ -58,15 +63,24 @@ func _ready() -> void:
 	ready.emit()
 
 
+## Attaches an ActorCoontroller to this Actor
 func attach_controller(new_controller: ActorController) -> bool:
 	if is_instance_valid(controller):
 		push_error("Actor ID %d \"%s\" failed to attach controller ID %d \"\". Another controller ID %d \"%s\" is already connected!" % [id, name, new_controller.id, new_controller.name, controller.id, controller.name])
 		return false
 	else:
 		controller = new_controller
-		Log.log("Actor ID %d \"%s\" attached controller ID %d \"\"" % [id, name, controller.id, controller.name])
+		Log.log("Actor ID %d \"%s\" attached controller ID %d \"%s\"" % [id, name, controller.id, controller.name])
 		return true
 
 
-func actuate(actuator_id: int, value: Variant):
-	actuators[actuator_id].value = value
+## Write value to a given actuator
+#func actuate(actuator_id: int, value: Variant) -> void:
+	#assert(actuators.size() >= actuator_id, "Actor %s tried to use non-existent actuator_id %d!" % [name, actuator_id])
+	#actuators[actuator_id].value = value
+
+
+## Read value from a given sensor
+#func sense(sensor_id: int) -> Variant:
+	#assert(sensors.size() >= sensor_id, "Actor %s tried to use non-existent sensor_id %d!" % [name, sensor_id])
+	#return sensors[sensor_id].value

@@ -48,7 +48,7 @@ mouse_cursor/tooltip_position_offset=Vector2(34, 0)
 
 [editor]
 
-run/main_run_args="--play drill --cvar debug.indicators true --cvar debug.game_state.enabled true --cvar debug.fast_load true --cvar game_state.record true --cvar debug.performance_monitor true --cvar server.tick_rate 10"
+run/main_run_args="--play test_actor --cvar debug.indicators true --cvar debug.game_state.enabled true --cvar debug.fast_load true --cvar game_state.record false --cvar debug.performance_monitor true --cvar server.tick_rate 5"
 
 [editor_plugins]
 

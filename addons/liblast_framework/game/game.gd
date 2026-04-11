@@ -68,7 +68,7 @@ func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
 
 
 ## Add an entity instance to the game
-static func enlist_entity(entity : Entity) -> int:
+static func enlist_entity(entity: Entity) -> int:
 	#enlist_lock.wait()
 	var id = _next_entity_id
 	_next_entity_id += 1
@@ -80,10 +80,16 @@ static func enlist_entity(entity : Entity) -> int:
 
 
 ## Remove an entity instance from the game
-static func delist_entity(entity : Entity):
+static func delist_entity(entity: Entity):
+	Log.log("Game: Delisting entity %s (ID %d)" % [entity, entity.id], Log.Type.SUCCESS)
 	_entities_by_id.erase(entity.id)
 	entity.queue_free()
 
+
+static func delist_entity_by_id(entity_id: int):
+	Log.log("Game: Delisting entity by ID %d" % [entity_id], Log.Type.SUCCESS)
+	_entities_by_id[entity_id].queue_free()
+	_entities_by_id.erase(entity_id)
 
 ## Add a game event to the queue. This is an endpoint for affectign anything in the game world. Entities are not allowed to modify game state directly.
 func queue_event(event: GameEvent):
@@ -300,8 +306,16 @@ func _process_frame(delta:float, tick:int, time_msec: int):
 		#_set_world_state.rpc(var_to_bytes(world_state))
 
 
+func command_list_entities():
+	Log.log(JSON.stringify(_entities_by_id, "\t"), Log.Type.INFO)
+
+
 func _ready():
-	tree_exiting.connect(_exiting_tree)
+	Commands.add_command(&"list_entities", command_list_entities, [], 0, "prints out internal dictionary holding references to all exising entity instances in the currently running game")
+	
+	assert(_entities_by_id.is_empty(), "Instancing new game, but _entities_by_id Dictionary si not empty!")
+	
+	#tree_exiting.connect(_exiting_tree)
 	current_focus.setter = _on_current_focus_changed
 	debug_record.setter.call(debug_record.value) # ensure recording is started if requested before the game was spawned
 	debug.setter.call(debug.value) # ensure debug richtext is shown or hidden
@@ -329,13 +343,21 @@ func _ready():
 
 #region WORLD STATE MANAGEMENT
 
-func _exiting_tree() -> void:
+func _exit_tree() -> void:
 	## We must clean up static variables when freeing the game,
 	## otherwise newly spawned game will have to deal with previously freed entities
-	for entity_id in _entities_by_id.keys():
-		delist_entity(_entities_by_id[entity_id])
+	#for entity_id in _entities_by_id.keys(): # iterating over Dictionary keys, (not over dictionary entries!)
+		## clean up any unfreed enlisted entities
+		#Log.log("Game: Attempting to delist entity ID %d (\"%s\"))" % [entity_id, _entities_by_id[entity_id].name], Log.Type.INFO) 
+		#if is_instance_valid(_entities_by_id[entity_id]):
+			#delist_entity(_entities_by_id[entity_id])
+	# wait for all queue_free() calls to take effect
+	#await get_tree().process_frame
+	#if not _entities_by_id.is_empty():
+		#push_warning("Game: orphaned entitity references left after delisting all valid entitiy instances: %s" % str(_entities_by_id))
+	# clear anything left
+	Commands.remove_command(&"list_entities")
 	_entities_by_id.clear() # without this any 2nd loaded game crashes trying to process entities that no longer exist
-
 
 #func get_world_state_snapshot() -> Dictionary:
 	#var buf = {}
@@ -470,31 +492,47 @@ func destroy_character(owner_pid: int):
 	char.queue_free()
 
 
-static func is_entity(node: Node) -> bool:
+#static func is_entity(node: Node) -> bool:
+	#if node == null:
+		#return false
+	#elif node is Entity: # 1st degree Entity
+		#return true
+	#elif node.get_child_count() > 0:
+		#if node.get_child(0) is Entity: # 2nd degree Entity
+			#return true
+	## not an Entity
+	#return false
+
+
+## Finds the Entity that controls a given node
+## For 1st degree entities it returns the node itself,
+## For 2nd degree entities it returns the child entity node
+static func get_entity(node: Node) -> Entity:
 	if node == null:
-		return false
+		return null
 	elif node is Entity: # 1st degree Entity
-		return true
+		return node
 	elif node.get_child_count() > 0:
-		if node.get_child(0) is Entity: # 2nd degree Entity
-			return true
+		var child = node.get_child(0) as Entity # 2nd degree Entity
+		if child:
+			return child
 	# not an Entity
-	return false
+	return null
 
 
-static func get_entity_state(node: Node):
-	if not is_entity(node):
-		return null
-	elif node is Entity: # 1st degree Entity
-		return node.state
-	else: # 2nd degree Entity
-		return node.get_child(0).state
+#static func get_entity_state(node: Node):
+	#if not is_entity(node):
+		#return null
+	#elif node is Entity: # 1st degree Entity
+		#return node.state
+	#else: # 2nd degree Entity
+		#return node.get_child(0).state
 
 
-static func get_entity_id(node: Node):
-	if not is_entity(node):
-		return null
-	elif node is Entity: # 1st degree Entity
-		return node.id
-	else: # 2nd degree Entity
-		return node.get_child(0).id
+#static func get_entity_id(node: Node):
+	#if not is_entity(node):
+		#return null
+	#elif node is Entity: # 1st degree Entity
+		#return node.id
+	#else: # 2nd degree Entity
+		#return node.get_child(0).id

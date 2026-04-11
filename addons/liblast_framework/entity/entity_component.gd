@@ -19,7 +19,7 @@ func _init() -> void:
 func find_host() -> void:
 	# find first parent Enitty
 	var candidate = self 
-	while Game.is_entity(candidate):
+	while Game.get_entity(candidate):
 		candidate = candidate.get_parent()
 	
 	host = candidate
@@ -48,12 +48,11 @@ func _ready() -> void:
 		await get_tree().process_frame
 		find_host()
 		
-	if Game.is_entity(host):
-		id = await host.enlist_component(self)
-		state = EntityComponent.State.new(self)
-		_init_state(state)
-		var success = _verify_state(state)
-		assert(success)
+	id = await host.enlist_component(self)
+	state = EntityComponent.State.new(self)
+	_init_state(state)
+	var success = _verify_state(state)
+	assert(success)
 
 
 ## in case we're not child of an entity and we're not gonna be called to _process_tick we need to self-drive this thing.
