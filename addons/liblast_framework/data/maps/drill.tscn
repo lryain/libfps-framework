@@ -89,8 +89,8 @@ adjustment_saturation = 1.15
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_3krlf"]
 auto_exposure_enabled = true
 auto_exposure_speed = 0.25
-auto_exposure_min_sensitivity = 250.0
-auto_exposure_max_sensitivity = 1500.0
+auto_exposure_min_sensitivity = 100.0
+auto_exposure_max_sensitivity = 500.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3krlf"]
 size = Vector3(3.9951794, 2.1614075, 1.8283683)
@@ -407,6 +407,7 @@ metadata/_edit_lock_ = true
 layers = 1048575
 quality = 2
 supersampling = true
+directional = true
 shadowmask_mode = 2
 denoiser_strength = 0.3
 denoiser_range = 15
