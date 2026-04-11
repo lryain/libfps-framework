@@ -44,11 +44,11 @@ func find_host() -> void:
 
 
 func _ready() -> void:
-	while not host:
+	while not Game.get_entity(host):
 		await get_tree().process_frame
 		find_host()
 		
-	id = await host.enlist_component(self)
+	id = await Game.get_entity(host).enlist_component(self)
 	state = EntityComponent.State.new(self)
 	_init_state(state)
 	var success = _verify_state(state)
