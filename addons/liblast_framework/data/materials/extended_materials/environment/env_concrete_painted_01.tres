@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://iw52xxhxmbb2" path="res://addons/liblast_framework/data/textures/materials/environment/env_concrete_rough_01_cxhy.png" id="4_vgtv7"]
 [ext_resource type="Texture2D" uid="uid://duvq5s7yldv5l" path="res://addons/liblast_framework/data/textures/materials/environment/env_concrete_rough_01_ormd.png" id="5_whg6s"]
 [ext_resource type="Texture2D" uid="uid://c2qldvw258w1y" path="res://addons/liblast_framework/data/textures/materials/environment/env_concrete_rough_01_rgba.png" id="6_s5q2w"]
-[ext_resource type="Texture2D" uid="uid://dlrnixo1atv6s" path="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_cxhy.png" id="7_5pk77"]
 [ext_resource type="Texture2D" uid="uid://ct16kgdupg0aw" path="res://addons/liblast_framework/data/textures/materials/distress_masks/distress_masks_01.png" id="8_djajv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jl0hs"]
@@ -37,9 +36,13 @@ shader_parameter/emission_energy_min = 0.0
 shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 4.7499999933364734e-08
 shader_parameter/normal_scale = 1.0
-shader_parameter/edge_effects = false
-shader_parameter/texture_edge_effects_cxoy = ExtResource("7_5pk77")
-shader_parameter/texture_edge_effects_uv_channel = 0
+shader_parameter/vertex_color_r_to_ao = 1.0
+shader_parameter/vertex_color_g_to_ao = 1.0
+shader_parameter/vertex_color_b_to_curvature = 1.0
+shader_parameter/normal_scale_with_curvature = true
+shader_parameter/normal_scale_with_curvature_factor = 2.0
+shader_parameter/detail_enabled = false
+shader_parameter/texture_detail_uv_channel = 2
 shader_parameter/texture_effect_masks = ExtResource("8_djajv")
 shader_parameter/texture_effect_masks_uv_channel = 0
 shader_parameter/texture_effect_masks_uv_scale = 0.25000001117647996
