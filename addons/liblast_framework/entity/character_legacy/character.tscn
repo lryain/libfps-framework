@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pt54ve18wk65" path="res://addons/liblast_framework/entity/character_legacy/character.gd" id="1_ldby3"]
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
-[ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon.gd" id="2_ixyd0"]
+[ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon_wielder.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
 [ext_resource type="PackedScene" uid="uid://b18inlrfbojjo" path="res://addons/liblast_framework/data/models/weapons/assault_rifle.tscn" id="4_4hqjc"]
 [ext_resource type="Resource" uid="uid://d0kns4ndtcf7k" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/assault_rifle.tres" id="5_kaloc"]
@@ -141,12 +141,14 @@ collision_layer = 256
 collision_mask = 69911
 floor_constant_speed = true
 
-[node name="Entity" type="Node3D" parent="." unique_id=1841384511 node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "feet_audio", "host")]
+[node name="Entity" type="Node3D" parent="." unique_id=1841384511 node_paths=PackedStringArray("camera", "camera_alt", "head", "collision", "world_model_animation_player", "world_model_animation_tree", "feet_audio", "host")]
 script = ExtResource("1_ldby3")
 camera = NodePath("../HeadBoneAttachment/Head/Camera")
 camera_alt = NodePath("../HeadBoneAttachment/Head/CameraAltSpringArm/CameraAlt")
 head = NodePath("../HeadBoneAttachment/Head")
 collision = [NodePath("../BodyCollision"), NodePath("../FeetCollision")]
+world_model_animation_player = NodePath("../WorldModel/bot01/AnimationPlayer")
+world_model_animation_tree = NodePath("../WorldModel/AnimationTree")
 feet_audio = NodePath("../FeetAudioComponent")
 host = NodePath("..")
 
@@ -233,6 +235,7 @@ draw_pass_1 = SubResource("RibbonTrailMesh_6fb7k")
 
 [node name="AssaultRifle" parent="HeadBoneAttachment/Head/WeaponWeildRight" unique_id=1306946396 instance=ExtResource("4_4hqjc")]
 transform = Transform3D(-1.74569, 0.0001539061, -0.020354964, 0.00013613858, 1.7555203, 0.0014632478, 0.020326188, 0.0014677802, -1.7481915, -0.15952596, -0.08215449, 0.4738535)
+visible = false
 metadata/_edit_group_ = true
 
 [node name="weapon_biped_assault_rifle" parent="HeadBoneAttachment/Head/WeaponWeildRight/AssaultRifle" index="0" unique_id=1663158173]
@@ -261,7 +264,6 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.009323906, -0.028922891, 0
 
 [node name="WeaponRight" type="Node3D" parent="HeadBoneAttachment/Head" unique_id=980519729 node_paths=PackedStringArray("character_entity", "head", "hitscan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.333, 0.09524894, -0.103434086, -0.23213488)
-visible = false
 script = ExtResource("2_ixyd0")
 character_entity = NodePath("../../../Entity")
 head = NodePath("..")
@@ -290,11 +292,14 @@ script = ExtResource("5_t0v7t")
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
 
-[node name="AnimationTree" type="AnimationTree" parent="WorldModel" unique_id=1778243572]
+[node name="AnimationTree" type="AnimationTree" parent="WorldModel" unique_id=1527853982]
+root_node = NodePath("../bot01")
+anim_player = NodePath("../bot01/AnimationPlayer")
 
-[node name="bot01" parent="WorldModel" unique_id=1413853762 instance=ExtResource("6_ocwt8")]
+[node name="bot01" parent="WorldModel" unique_id=1208606633 instance=ExtResource("6_ocwt8")]
 
-[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 934759207) index="0" unique_id=491916426]
+[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 44747972) index="0" unique_id=491916426]
+unique_name_in_owner = true
 transform = Transform3D(-1.7425363, 0.16321555, 0.013338772, 0.13356562, 1.7127697, 0.034561038, -0.00038529115, 0.11648383, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 10
 angular_delta_limit = 3.141592653589793
@@ -316,7 +321,8 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 934759207) index="1" unique_id=1915754606]
+[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 44747972) index="1" unique_id=1915754606]
+unique_name_in_owner = true
 transform = Transform3D(-1.6066666, -0.6485405, 0.013338772, -0.6875037, 1.5942065, 0.034561038, -0.015280128, 0.10811509, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 8
 angular_delta_limit = 3.141592653589793
@@ -340,10 +346,7 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1413853762, 934759207) index="2" unique_id=2030646347]
-instance_shader_parameters/lod = 0.0
-
-[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=1583220495]
+[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=1359190266]
 autoplay = &"run_forward_rocket_act"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=371073685]

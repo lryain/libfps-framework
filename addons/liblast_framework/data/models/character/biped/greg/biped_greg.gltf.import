@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/biped_greg.gltf-f1d56daa5c3c8e24b1d10a45a5285
 
 [params]
 
-nodes/root_type="CharacterBody3D"
+nodes/root_type="Node3D"
 nodes/root_name=""
 nodes/root_script=null
 nodes/apply_root_scale=false

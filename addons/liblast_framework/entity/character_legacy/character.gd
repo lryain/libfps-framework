@@ -33,7 +33,13 @@ signal landed(y_velocity_loss : float)
 @export var step_depth := 0.3
 @export var footstep_frequency_bpm: float = 130
 
-@export var feet_audio : Node
+@onready var left_hand_ik: CCDIK3D = %LeftHandIK
+@onready var right_hand_ik: CCDIK3D = %RightHandIK
+
+@export var world_model_animation_player: AnimationPlayer = %WorldModel/bot01/AnimationPlayer
+@export var world_model_animation_tree: AnimationTree = %WorldModel/AnimationTree
+
+@export var feet_audio: Node
 
 @export var aim_spread_angle_degrees: float = 5
 #@export var aim_base_spread_angle_degrees: float = 5
@@ -49,9 +55,9 @@ var aim: Vector2:
 		if not host:
 			return
 		host.rotation.y = aim.x
-		#head.rotation.x = aim.y
+		
 		_start_aim_animation()
-		host.get_node("%WorldModel/bot01/AnimationPlayer").seek(remap(aim.y, deg_to_rad(-89),deg_to_rad(89), 1, 0), true)
+		world_model_animation_player.seek(remap(aim.y, deg_to_rad(-89),deg_to_rad(89), 1, 0), true)
 
 
 var seated := false # the character is sitting in a Seat
@@ -95,9 +101,9 @@ func _init():
 
 
 func _start_aim_animation():
-	host.get_node("%WorldModel/bot01/AnimationPlayer").play("aim_vertical_act")
-	host.get_node("%WorldModel/bot01/AnimationPlayer").seek(0.5) ## aim horizontally
-	host.get_node("%WorldModel/bot01/AnimationPlayer").pause()
+	world_model_animation_player.play("aim_vertical_act")
+	world_model_animation_player.seek(0.5) ## aim horizontally
+	world_model_animation_player.pause()
 
 
 func _ready():
@@ -215,6 +221,11 @@ func _process_frame(delta : float, tick : int, tick_msec: int):
 	#aim_spread_angle_degrees = move_toward(aim_spread_angle_degrees, aim_base_spread_angle_degrees * camera_zoom_factor if Input.is_action_pressed("camera_zoom") else aim_base_spread_angle_degrees, delta * camera_zoom_speed)
 
 	hud_update_crosshair()
+	
+	if speedometer > 1: # if we're moving
+		world_model_animation_player.play("run_forward_rocket_act")
+	else:
+		world_model_animation_player.play("idle_rocket_act")
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
@@ -289,6 +300,7 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	if host.is_on_floor():
 		floor_plane = Plane(host.get_floor_normal())
 	speedometer = floor_plane.project(host.velocity).length()
+	
 	#if not seated:
 
 
@@ -315,10 +327,6 @@ func look(x: float, y: float):
 		aim.x + (x * mouse_sensitivity),
 		clamp(aim.y + y * mouse_sensitivity, deg_to_rad(-89), deg_to_rad(89))
 		)
-	#rotation.y += x * mouse_sensitivity
-	#$WorldModel/bot01/AnimationPlayer.play("AimVertically")
-	#$WorldModel/bot01/AnimationPlayer.seek(remap(aim.y, deg_to_rad(-89) ,deg_to_rad(89) , 0, 1), true)
-	#$WorldModel/bot01/AnimationPlayer.pause()
 
 
 func process_control_signals():
