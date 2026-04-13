@@ -451,6 +451,7 @@ smoothness = 30.0
 
 [node name="world " parent="World/drill" index="0" unique_id=1808743480]
 layers = 5
+metadata/_edit_lock_ = true
 
 [node name="LiftPlatform " parent="World/drill/world " index="0" unique_id=954159958]
 script = ExtResource("6_3krlf")
@@ -475,6 +476,9 @@ move_duration_seconds = 2.0
 [node name="TriggerCollisionShape" parent="World/drill/world /LiftPlatform2 /MoverComponent2/TriggerZone" parent_id_path=PackedInt32Array(1562768552, 1030615175) index="0" unique_id=921853001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12517834, 0)
 shape = SubResource("BoxShape3D_265ro")
+
+[node name="world _0" parent="World/drill/world " index="2" unique_id=2143823890]
+metadata/_edit_lock_ = true
 
 [node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(865809978, 43196884) index="0" unique_id=514132566]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
@@ -673,9 +677,11 @@ omni_range = 16.0
 
 [node name="world2 " parent="World/drill" index="106" unique_id=694648379]
 layers = 5
+metadata/_edit_lock_ = true
 
 [node name="world3 " parent="World/drill" index="107" unique_id=512354704]
 layers = 5
+metadata/_edit_lock_ = true
 
 [node name="CargoLift1 " parent="World/drill/world3 " index="0" unique_id=507566215]
 script = ExtResource("6_3krlf")
@@ -722,8 +728,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5150146, 0)
 shape = SubResource("CylinderShape3D_5e0ie")
 
 [node name="world4 " parent="World/drill" index="108" unique_id=756539211]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.279459, -10.259998, -9.492755)
 layers = 5
+metadata/_edit_lock_ = true
+
+[node name="world4 -col_001" parent="World/drill" index="109" unique_id=1637731001]
+metadata/_edit_lock_ = true
 
 [node name="Crank " parent="World/drill" index="186" unique_id=796550825]
 transform = Transform3D(0.93272305, 0, -0.36059383, 0, 1, 0, 0.36059383, 0, 0.93272305, -32, -35.13982, 0)
