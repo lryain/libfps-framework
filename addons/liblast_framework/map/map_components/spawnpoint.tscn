@@ -93,11 +93,12 @@ update_frequency = 1
 
 [node name="DebugIndicator3" parent="." unique_id=1912221361 instance=ExtResource("2_5u1gn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74925, 0)
-property_name = &"is_available"
+property_name = &"_is_available"
 
 [node name="DebugIndicator2" parent="." unique_id=1100215989 instance=ExtResource("2_5u1gn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32586, 0)
-property_name = &"number_of_bodies_in_perimeter"
+property_name = &"_number_of_bodies_in_perimeter"
+property_format_string = "%d"
 
 [node name="Perimeter" type="Area3D" parent="." unique_id=1120697519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
