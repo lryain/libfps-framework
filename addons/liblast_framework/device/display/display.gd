@@ -28,15 +28,17 @@ var _viewport_texture: ViewportTexture
 
 
 func _set_content(value):
-	if value == content:
-		return false
+	#if value == content:
+		#return false
 
 	# remove old content
 
 	for child in %Content.get_children():
 		child.queue_free()
+	
+	await get_tree().process_frame
 
-	if content is not PackedScene:
+	if value is not PackedScene:
 		content = content_missing_content
 
 	content = value
@@ -45,13 +47,15 @@ func _set_content(value):
 		%Content.add_child(content.instantiate())
 	%Content.show()
 	%Content.process_mode = Node.PROCESS_MODE_PAUSABLE
-
+	
+	await get_tree().process_frame
+	
 	_viewport_texture.viewport_path = $SubViewport.get_path()
 	$Mesh.mesh.material.set_shader_parameter("texture_emission", _viewport_texture)
 
 	var new_texture = ViewportTexture.new()
 	new_texture.viewport_path = $SubViewport.get_path()
-#
+
 	$Mesh.mesh.material.set_shader_parameter("texture_emission", new_texture)
 
 
@@ -60,10 +64,11 @@ func _set_video_signal(value: SubViewport):
 	if value == video_signal:
 		return false
 	
-	
 	if not value is SubViewport:
-		return false
-
+		%Content.show()
+		%Content.process_mode = Node.PROCESS_MODE_PAUSABLE
+		return
+	
 	%Content.hide()
 	%Content.process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -107,7 +112,7 @@ func _ready() -> void:
 
 	#_setup_vblank_timer()
 
-	content = content_no_connection.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	#content = content_no_connection
 
 	if connection is Computer:
 		connection.powered_on.connect(_on_computer_powered)
