@@ -30,5 +30,5 @@ func _on_boot_finished():
 
 	boot_into.show()
 
-	if boot_into.has_property(&"process_mode"):
+	if boot_into.get(&"process_mode"):
 		boot_into.process_mode = Node.PROCESS_MODE_PAUSABLE

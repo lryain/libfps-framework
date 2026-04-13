@@ -1,19 +1,19 @@
-## This is where you hold and operate a Weapon, it
+## This is where you hold and operate a Weapon
 
 class_name WeaponWielder
 extends Node3D
 
-@export var character_entity : Character
-@export var head : Node3D
-@export var hitscan : Hitscan
+@export var character_entity: Character
+@export var head: Node3D
+@export var hitscan: Hitscan
 
 # TODO change weapon logic/inventory
-@export var current_weapon : WeaponProfile # set = change_weapon
-@export_enum("RIGHT", "LEFT") var hand : int = 0
+@export var current_weapon: WeaponProfile # set = change_weapon
+@export_enum("RIGHT", "LEFT") var hand: int = 0
 
 var audio = AudioStreamPlayer3D.new()
-var current_model : Node3D
-var barrel_position : Vector3
+var current_model: Node3D
+var barrel_position: Vector3
 
 var rate_of_fire_timer = Timer.new()
 var reload_timer = Timer.new()
@@ -21,14 +21,14 @@ var reload_timer = Timer.new()
 var is_firing = false
 var is_reloading = false
 var is_iron_sights = false
-var weapon_origin : Vector3
+var weapon_origin: Vector3
 
-var footstep_frequency_bpm : float:
+var footstep_frequency_bpm: float:
 	get():
 		return character_entity.footstep_frequency_bpm
 
-var _initial_position : Vector3
-var _initial_rotation : Vector3
+var _initial_position: Vector3
+var _initial_rotation: Vector3
 
 
 func _ready():
@@ -110,7 +110,7 @@ func _on_fire_timer_timeout():
 	mesh.size = Vector3(0.1, 0.1, 0.1)
 	cube.mesh = mesh
 	cube.position = hitscan.get_collision_point()
-	character_entity.get_parent_node_3d().add_child(cube)
+	character_entity.get_parent_node_3d().get_parent().add_child(cube)
 
 
 func swing(time_msec):

@@ -40,7 +40,6 @@ mesh = SubResource("QuadMesh_itfuw")
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1206685168]
 disable_3d = true
 size = Vector2i(1280, 720)
-render_target_update_mode = 1
 
 [node name="Content" type="Control" parent="SubViewport" unique_id=153592219]
 unique_name_in_owner = true

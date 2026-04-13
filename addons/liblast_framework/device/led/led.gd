@@ -14,7 +14,6 @@ func _ready():
 	timer.wait_time = 0.1
 
 	if connection is Computer:
-		connection as Computer
 		connection.powered_on.connect(power_on)
 		connection.powered_off.connect(power_off)
 

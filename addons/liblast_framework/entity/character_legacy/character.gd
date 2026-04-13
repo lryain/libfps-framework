@@ -36,8 +36,8 @@ signal landed(y_velocity_loss : float)
 @onready var left_hand_ik: CCDIK3D = %LeftHandIK
 @onready var right_hand_ik: CCDIK3D = %RightHandIK
 
-@export var world_model_animation_player: AnimationPlayer = %WorldModel/bot01/AnimationPlayer
-@export var world_model_animation_tree: AnimationTree = %WorldModel/AnimationTree
+@export var world_model_animation_player: AnimationPlayer
+@export var world_model_animation_tree: AnimationTree
 
 @export var feet_audio: Node
 
@@ -79,9 +79,9 @@ var previous_velocity: Vector3
 
 var medium : Medium
 
+## FIXME these seem to not be needed at all?
 signal input_action(action_name: String)
-
-var control_signals : Array[String]
+var control_signals: Array[String]
 
 var interactor_target: Node3D
 
@@ -195,7 +195,7 @@ func _input(event):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
 		look(-event.screen_relative.x * mouse_sensitivity, -event.screen_relative.y * mouse_sensitivity)
 
-	#process_control_signals()
+	process_control_signals()
 
 	# if this character is currently viewed, react to camera switching
 	if is_current and Input.is_action_just_pressed("camera_switch"):
@@ -206,26 +206,12 @@ func _process_frame(delta : float, tick : int, tick_msec: int):
 	if Engine.is_editor_hint():
 		return
 
-	#Log.log("Character %d \"%s\" is_physics_interpolated_and_enabled: %s" % [self.id, host.name, host.is_physics_interpolated_and_enabled()], Log.Type.INFO)
-	#host.global_transform = host.get_global_transform_interpolated()
-
 	var camera_new_fov = move_toward(camera.fov, camera_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_base_fov, delta * camera_zoom_speed)
 
-	if is_equal_approx(camera.fov, camera_new_fov):
-		# no change
-		return
-
-	camera.fov = camera_new_fov
-	camera_alt.fov = move_toward(camera_alt.fov, camera_alt_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_alt_base_fov, delta * camera_zoom_speed)
-
-	#aim_spread_angle_degrees = move_toward(aim_spread_angle_degrees, aim_base_spread_angle_degrees * camera_zoom_factor if Input.is_action_pressed("camera_zoom") else aim_base_spread_angle_degrees, delta * camera_zoom_speed)
-
-	hud_update_crosshair()
-	
-	if speedometer > 1: # if we're moving
-		world_model_animation_player.play("run_forward_rocket_act")
-	else:
-		world_model_animation_player.play("idle_rocket_act")
+	if not is_equal_approx(camera.fov, camera_new_fov):
+		camera.fov = camera_new_fov
+		camera_alt.fov = move_toward(camera_alt.fov, camera_alt_base_fov / camera_zoom_factor if Input.is_action_pressed("camera_zoom") else camera_alt_base_fov, delta * camera_zoom_speed)
+		hud_update_crosshair()
 
 
 func _process_tick(delta : float, tick : int, tick_msec: int):
@@ -261,21 +247,13 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 			(host.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),\
 			delta * medium_accel[medium])
 	
-	#print("medium_accel: %0.2f" % medium_accel[medium])
-	#print("direction: %s" % str(direction))
-	
 	var vel_xz = Vector2(host.velocity.x, host.velocity.z)
 	vel_xz = vel_xz.move_toward(Vector2(direction.x, direction.z) * current_speed if direction else Vector2.ZERO, delta * medium_accel[medium])
 	host.velocity.x = vel_xz.x
 	host.velocity.z = vel_xz.y
-	
-	#print("vel_xz: %s" % str(vel_xz))
-	#velocity.z = move_toward(velocity.z, direction.z * current_speed, delta * medium_accel[medium])
-	#velocity.x = move_toward(velocity.x, 0, delta * medium_accel[medium])
-	#velocity.z = move_toward(velocity.z, 0, delta * medium_accel[medium])
 
 	if not jump_active:
-		pass#apply_floor_snap()
+		pass
 	
 	### STAIR CLIMBING
 	if direction.length() > Vector2(host.get_real_velocity().x, host.get_real_velocity().z).length():
@@ -302,7 +280,6 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	speedometer = floor_plane.project(host.velocity).length()
 	
 	#if not seated:
-
 
 	var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	look(look.x * joypad_look_sensitivity, look.y * joypad_look_sensitivity)
