@@ -60,12 +60,8 @@ background_mode = 2
 sky = SubResource("Sky_3krlf")
 tonemap_mode = 4
 ssr_enabled = true
-ssr_max_steps = 512
 ssr_fade_out = 0.13183159
-ssao_enabled = true
 ssao_radius = 2.0
-ssil_enabled = true
-sdfgi_enabled = true
 sdfgi_use_occlusion = true
 glow_enabled = true
 glow_levels/1 = 16.0
@@ -407,8 +403,7 @@ metadata/_edit_lock_ = true
 layers = 1048575
 quality = 2
 supersampling = true
-directional = true
-shadowmask_mode = 2
+shadowmask_mode = 1
 denoiser_strength = 0.3
 denoiser_range = 15
 light_data = ExtResource("2_1ndew")
@@ -447,13 +442,12 @@ script = ExtResource("4_yro2v")
 time_factor = 150.0
 smoothness = 30.0
 
-[node name="drill" parent="World" index="4" unique_id=865809978 instance=ExtResource("2_00cj4")]
+[node name="drill" parent="World" index="4" unique_id=2022578742 instance=ExtResource("2_00cj4")]
 
-[node name="world " parent="World/drill" index="0" unique_id=1808743480]
+[node name="world " parent="World/drill" index="0" unique_id=1494233305]
 layers = 5
-metadata/_edit_lock_ = true
 
-[node name="LiftPlatform " parent="World/drill/world " index="0" unique_id=954159958]
+[node name="LiftPlatform " parent="World/drill/world " index="0" unique_id=1864577464]
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world /LiftPlatform " index="0" unique_id=1799929835 instance=ExtResource("6_tj7jm")]
@@ -465,7 +459,7 @@ move_duration_seconds = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2667284, 0)
 shape = SubResource("BoxShape3D_3krlf")
 
-[node name="LiftPlatform2 " parent="World/drill/world " index="1" unique_id=129942197]
+[node name="LiftPlatform2 " parent="World/drill/world " index="1" unique_id=1720107581]
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent2" parent="World/drill/world /LiftPlatform2 " index="0" unique_id=1562768552 instance=ExtResource("6_tj7jm")]
@@ -477,17 +471,14 @@ move_duration_seconds = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12517834, 0)
 shape = SubResource("BoxShape3D_265ro")
 
-[node name="world _0" parent="World/drill/world " index="2" unique_id=2143823890]
-metadata/_edit_lock_ = true
-
-[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(865809978, 43196884) index="0" unique_id=514132566]
+[node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(2022578742, 1903528974) index="0" unique_id=266940853]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 64.0
 
-[node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(865809978, 2099030790) index="0" unique_id=1232961073]
+[node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(2022578742, 1004576588) index="0" unique_id=816326956]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
 light_size = 1.0
 shadow_enabled = true
@@ -498,19 +489,19 @@ script = ExtResource("6_3krlf")
 script = ExtResource("4_yro2v")
 smoothness = 8.0
 
-[node name="Point_002" parent="World/drill/LightFixtureTube01 _001" parent_id_path=PackedInt32Array(865809978, 1900527885) index="0" unique_id=1595524458]
+[node name="Point_002" parent="World/drill/LightFixtureTube01 _001" parent_id_path=PackedInt32Array(2022578742, 1066470439) index="0" unique_id=1114784321]
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Point_003" parent="World/drill/LightFixtureTube01_001 _001" parent_id_path=PackedInt32Array(865809978, 1260635519) index="0" unique_id=658170614]
+[node name="Point_003" parent="World/drill/LightFixtureTube01_001 _001" parent_id_path=PackedInt32Array(2022578742, 815627286) index="0" unique_id=478880840]
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Point_004" parent="World/drill/LightFixtureTube01 _002" parent_id_path=PackedInt32Array(865809978, 566152562) index="0" unique_id=318180674]
+[node name="Point_004" parent="World/drill/LightFixtureTube01 _002" parent_id_path=PackedInt32Array(2022578742, 896362647) index="0" unique_id=378204742]
 light_size = 0.5
 shadow_enabled = true
 omni_range = 16.0
@@ -522,106 +513,105 @@ playhead_offset = 600.0
 time_factor = 3.0
 smoothness = 0.0
 
-[node name="Point_005" parent="World/drill/LightFixtureTube01_001 _002" parent_id_path=PackedInt32Array(865809978, 1418798159) index="0" unique_id=1306130071]
+[node name="Point_005" parent="World/drill/LightFixtureTube01_001 _002" parent_id_path=PackedInt32Array(2022578742, 740467500) index="0" unique_id=1611321037]
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Point_006" parent="World/drill/LightFixtureTube01 _003" parent_id_path=PackedInt32Array(865809978, 2000934847) index="0" unique_id=826551726]
+[node name="Point_006" parent="World/drill/LightFixtureTube01 _003" parent_id_path=PackedInt32Array(2022578742, 1764281989) index="0" unique_id=696522252]
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Point_007" parent="World/drill/LightFixtureTube01_001 _003" parent_id_path=PackedInt32Array(865809978, 1187659805) index="0" unique_id=962350342]
+[node name="Point_007" parent="World/drill/LightFixtureTube01_001 _003" parent_id_path=PackedInt32Array(2022578742, 581297409) index="0" unique_id=796738404]
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Point_008" parent="World/drill/LightFixtureTube01 _004" parent_id_path=PackedInt32Array(865809978, 1960996998) index="0" unique_id=808902462]
+[node name="Point_008" parent="World/drill/LightFixtureTube01 _004" parent_id_path=PackedInt32Array(2022578742, 1175002526) index="0" unique_id=1987724357]
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Point_009" parent="World/drill/LightFixtureTube01_001 _004" parent_id_path=PackedInt32Array(865809978, 1539673224) index="0" unique_id=708617582]
+[node name="Point_009" parent="World/drill/LightFixtureTube01_001 _004" parent_id_path=PackedInt32Array(2022578742, 1836304910) index="0" unique_id=319975993]
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Point_010" parent="World/drill/LightFixtureTube01 _005" parent_id_path=PackedInt32Array(865809978, 1583265137) index="0" unique_id=1316358188]
+[node name="Point_010" parent="World/drill/LightFixtureTube01 _005" parent_id_path=PackedInt32Array(2022578742, 1473490402) index="0" unique_id=1054584226]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_011" parent="World/drill/LightFixtureTube01_001 _005" parent_id_path=PackedInt32Array(865809978, 1007345185) index="0" unique_id=808135853]
+[node name="Point_011" parent="World/drill/LightFixtureTube01_001 _005" parent_id_path=PackedInt32Array(2022578742, 279429817) index="0" unique_id=2123569104]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_012" parent="World/drill/LightFixtureTube01 _006" parent_id_path=PackedInt32Array(865809978, 190615195) index="0" unique_id=439385705]
+[node name="Point_012" parent="World/drill/LightFixtureTube01 _006" parent_id_path=PackedInt32Array(2022578742, 907431550) index="0" unique_id=2066937942]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_013" parent="World/drill/LightFixtureTube01_001 _006" parent_id_path=PackedInt32Array(865809978, 907567318) index="0" unique_id=962425355]
+[node name="Point_013" parent="World/drill/LightFixtureTube01_001 _006" parent_id_path=PackedInt32Array(2022578742, 890500114) index="0" unique_id=1882505704]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_014" parent="World/drill/LightFixtureTube01 _007" parent_id_path=PackedInt32Array(865809978, 1999551235) index="0" unique_id=416081160]
+[node name="Point_014" parent="World/drill/LightFixtureTube01 _007" parent_id_path=PackedInt32Array(2022578742, 1310202620) index="0" unique_id=567779392]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_015" parent="World/drill/LightFixtureTube01_001 _007" parent_id_path=PackedInt32Array(865809978, 1304172419) index="0" unique_id=1735432381]
+[node name="Point_015" parent="World/drill/LightFixtureTube01_001 _007" parent_id_path=PackedInt32Array(2022578742, 281652520) index="0" unique_id=2063713134]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Sun" parent="World/drill" index="65" unique_id=158857370]
+[node name="Sun" parent="World/drill" index="65" unique_id=1547863864]
 light_energy = 4.0
 shadow_enabled = true
-shadow_reverse_cull_face = true
-shadow_caster_mask = 4294343643
+shadow_caster_mask = 4294377467
 directional_shadow_split_1 = 0.066
 directional_shadow_split_2 = 0.15
 directional_shadow_split_3 = 0.333
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 64.0
 
-[node name="Point_016" parent="World/drill/LightFixtureTube01 _008" parent_id_path=PackedInt32Array(865809978, 123899548) index="0" unique_id=1917382878]
+[node name="Point_016" parent="World/drill/LightFixtureTube01 _008" parent_id_path=PackedInt32Array(2022578742, 1604906802) index="0" unique_id=804757718]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_017" parent="World/drill/LightFixtureTube01_001 _008" parent_id_path=PackedInt32Array(865809978, 47674308) index="0" unique_id=557553125]
+[node name="Point_017" parent="World/drill/LightFixtureTube01_001 _008" parent_id_path=PackedInt32Array(2022578742, 1891750338) index="0" unique_id=1774677931]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_018" parent="World/drill/LightFixtureTube01 _009" parent_id_path=PackedInt32Array(865809978, 1751023300) index="0" unique_id=517271312]
+[node name="Point_018" parent="World/drill/LightFixtureTube01 _009" parent_id_path=PackedInt32Array(2022578742, 1045745797) index="0" unique_id=748244954]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_019" parent="World/drill/LightFixtureTube01_001 _009" parent_id_path=PackedInt32Array(865809978, 1205009845) index="0" unique_id=1917625489]
+[node name="Point_019" parent="World/drill/LightFixtureTube01_001 _009" parent_id_path=PackedInt32Array(2022578742, 897130176) index="0" unique_id=985121970]
 light_color = Color(0.84000003, 0.93866664, 1, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_020" parent="World/drill/LightFixtureTube01 _010" parent_id_path=PackedInt32Array(865809978, 548422922) index="0" unique_id=1247644631]
+[node name="Point_020" parent="World/drill/LightFixtureTube01 _010" parent_id_path=PackedInt32Array(2022578742, 2143052607) index="0" unique_id=1037047377]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_021" parent="World/drill/LightFixtureTube01_001 _010" parent_id_path=PackedInt32Array(865809978, 357638660) index="0" unique_id=434913040]
+[node name="Point_021" parent="World/drill/LightFixtureTube01_001 _010" parent_id_path=PackedInt32Array(2022578742, 971551063) index="0" unique_id=1812373004]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_024" parent="World/drill/LightFixtureTube01 _012" parent_id_path=PackedInt32Array(865809978, 2088890395) index="0" unique_id=1105007206]
+[node name="Point_024" parent="World/drill/LightFixtureTube01 _012" parent_id_path=PackedInt32Array(2022578742, 2114957802) index="0" unique_id=2013727780]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_025" parent="World/drill/LightFixtureTube01_001 _012" parent_id_path=PackedInt32Array(865809978, 136532013) index="0" unique_id=954060640]
+[node name="Point_025" parent="World/drill/LightFixtureTube01_001 _012" parent_id_path=PackedInt32Array(2022578742, 1282127630) index="0" unique_id=596245771]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_028" parent="World/drill/LightFixtureTube01 _014" parent_id_path=PackedInt32Array(865809978, 1511888715) index="0" unique_id=526697990]
+[node name="Point_028" parent="World/drill/LightFixtureTube01 _014" parent_id_path=PackedInt32Array(2022578742, 102828504) index="0" unique_id=1024688761]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 shadow_enabled = true
 shadow_blur = 8.0
@@ -633,57 +623,55 @@ script = ExtResource("4_yro2v")
 playhead_offset = 400.0
 metadata/_custom_type_script = "uid://c8k1auuntvbgd"
 
-[node name="Point_029" parent="World/drill/LightFixtureTube01_001 _014" parent_id_path=PackedInt32Array(865809978, 1186379896) index="0" unique_id=1909447374]
+[node name="Point_029" parent="World/drill/LightFixtureTube01_001 _014" parent_id_path=PackedInt32Array(2022578742, 1983464211) index="0" unique_id=757083355]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_032" parent="World/drill/LightFixtureTube01 _016" parent_id_path=PackedInt32Array(865809978, 1713261329) index="0" unique_id=1545485674]
+[node name="Point_032" parent="World/drill/LightFixtureTube01 _016" parent_id_path=PackedInt32Array(2022578742, 1008967993) index="0" unique_id=1567036070]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_033" parent="World/drill/LightFixtureTube01_001 _016" parent_id_path=PackedInt32Array(865809978, 1987751396) index="0" unique_id=634344114]
+[node name="Point_033" parent="World/drill/LightFixtureTube01_001 _016" parent_id_path=PackedInt32Array(2022578742, 1871375055) index="0" unique_id=1279433585]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_036" parent="World/drill/LightFixtureTube01 _018" parent_id_path=PackedInt32Array(865809978, 1272341067) index="0" unique_id=1225454528]
+[node name="Point_036" parent="World/drill/LightFixtureTube01 _018" parent_id_path=PackedInt32Array(2022578742, 816254352) index="0" unique_id=903859249]
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_037" parent="World/drill/LightFixtureTube01_001 _018" parent_id_path=PackedInt32Array(865809978, 866395440) index="0" unique_id=1218052330]
+[node name="Point_037" parent="World/drill/LightFixtureTube01_001 _018" parent_id_path=PackedInt32Array(2022578742, 1764120465) index="0" unique_id=1813155823]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_040" parent="World/drill/LightFixtureTube01 _020" parent_id_path=PackedInt32Array(865809978, 1303487241) index="0" unique_id=1424894644]
+[node name="Point_040" parent="World/drill/LightFixtureTube01 _020" parent_id_path=PackedInt32Array(2022578742, 421181111) index="0" unique_id=418084492]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_041" parent="World/drill/LightFixtureTube01_001 _020" parent_id_path=PackedInt32Array(865809978, 243063294) index="0" unique_id=522603575]
+[node name="Point_041" parent="World/drill/LightFixtureTube01_001 _020" parent_id_path=PackedInt32Array(2022578742, 1698222783) index="0" unique_id=547444016]
 light_color = Color(1, 0.97783333, 0.81, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_042" parent="World/drill/LightFixtureTube01 _021" parent_id_path=PackedInt32Array(865809978, 2058701465) index="0" unique_id=1856888733]
+[node name="Point_042" parent="World/drill/LightFixtureTube01 _021" parent_id_path=PackedInt32Array(2022578742, 1716068366) index="0" unique_id=418135567]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_043" parent="World/drill/LightFixtureTube01_001 _021" parent_id_path=PackedInt32Array(865809978, 1856619855) index="0" unique_id=1062347854]
+[node name="Point_043" parent="World/drill/LightFixtureTube01_001 _021" parent_id_path=PackedInt32Array(2022578742, 1172912994) index="0" unique_id=1896824664]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="world2 " parent="World/drill" index="106" unique_id=694648379]
+[node name="world2 " parent="World/drill" index="106" unique_id=1973751660]
 layers = 5
-metadata/_edit_lock_ = true
 
-[node name="world3 " parent="World/drill" index="107" unique_id=512354704]
+[node name="world3 " parent="World/drill" index="107" unique_id=1859375916]
 layers = 5
-metadata/_edit_lock_ = true
 
-[node name="CargoLift1 " parent="World/drill/world3 " index="0" unique_id=507566215]
+[node name="CargoLift1 " parent="World/drill/world3 " index="0" unique_id=1057613474]
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /CargoLift1 " index="0" unique_id=1125906617 instance=ExtResource("6_tj7jm")]
@@ -694,7 +682,7 @@ move_duration_seconds = 15.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4299002, 0)
 shape = SubResource("CylinderShape3D_3krlf")
 
-[node name="CargoLift2 " parent="World/drill/world3 " index="1" unique_id=1747197479]
+[node name="CargoLift2 " parent="World/drill/world3 " index="1" unique_id=369146198]
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /CargoLift2 " index="0" unique_id=738556876 instance=ExtResource("6_tj7jm")]
@@ -705,7 +693,7 @@ move_duration_seconds = 15.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5051103, 0)
 shape = SubResource("CylinderShape3D_265ro")
 
-[node name="TurboLift " parent="World/drill/world3 " index="3" unique_id=885847105]
+[node name="TurboLift " parent="World/drill/world3 " index="3" unique_id=1558247788]
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /TurboLift " index="0" unique_id=817075299 instance=ExtResource("6_tj7jm")]
@@ -716,7 +704,7 @@ move_duration_seconds = 25.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2426558, 0)
 shape = SubResource("CylinderShape3D_cgd2x")
 
-[node name="TurboLift _001" parent="World/drill/world3 " index="4" unique_id=948268879]
+[node name="TurboLift _001" parent="World/drill/world3 " index="4" unique_id=1383294349]
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /TurboLift _001" index="0" unique_id=1615531253 instance=ExtResource("6_tj7jm")]
@@ -727,14 +715,16 @@ move_duration_seconds = 25.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5150146, 0)
 shape = SubResource("CylinderShape3D_5e0ie")
 
-[node name="world4 " parent="World/drill" index="108" unique_id=756539211]
+[node name="world4 " parent="World/drill" index="108" unique_id=1105765585]
 layers = 5
-metadata/_edit_lock_ = true
 
-[node name="world4 -col_001" parent="World/drill" index="109" unique_id=1637731001]
-metadata/_edit_lock_ = true
+[node name="BlackoutShadowcaster" parent="World/drill" index="186" unique_id=1904806025]
+gi_mode = 0
 
-[node name="Crank " parent="World/drill" index="186" unique_id=796550825]
+[node name="BlackoutShadowcasterRing" parent="World/drill" index="187" unique_id=748477998]
+gi_mode = 0
+
+[node name="Crank " parent="World/drill" index="188" unique_id=364363941]
 transform = Transform3D(0.93272305, 0, -0.36059383, 0, 1, 0, 0.36059383, 0, 0.93272305, -32, -35.13982, 0)
 gi_mode = 2
 script = ExtResource("6_3krlf")
@@ -745,13 +735,13 @@ script = ExtResource("12_5e0ie")
 speed = 0.25
 axis = Vector3(0, 1, 0)
 
-[node name="Crank2 " parent="World/drill/Crank " index="1" unique_id=859494086]
+[node name="Crank2 " parent="World/drill/Crank " index="1" unique_id=699367510]
 layers = 16
 
-[node name="CollisionShape3D" parent="World/drill/Crank /Fan Blades /StaticBody3D" parent_id_path=PackedInt32Array(865809978, 1603768841) index="0" unique_id=775537368]
+[node name="CollisionShape3D" parent="World/drill/Crank /Fan Blades /StaticBody3D" parent_id_path=PackedInt32Array(2022578742, 1794357770) index="0" unique_id=308749407]
 transform = Transform3D(0.9905621, 0, 0.13706425, 0, 1, 0, -0.13706425, 0, 0.9905621, 0, 0, 0)
 
-[node name="Rotor " parent="World/drill/Crank " index="10" unique_id=1810153923]
+[node name="Rotor " parent="World/drill/Crank " index="10" unique_id=1154730101]
 layers = 16
 gi_mode = 2
 
@@ -759,14 +749,14 @@ gi_mode = 2
 transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999999, 0, 4.904375, 0)
 stream = ExtResource("11_ubkyf")
 
-[node name="SPhere " parent="World/drill/Crank " index="11" unique_id=1546811707]
+[node name="SPhere " parent="World/drill/Crank " index="11" unique_id=1118773015]
 gi_mode = 2
 
 [node name="AmbientSound2" parent="World/drill/Crank /SPhere " index="0" unique_id=1722167955 instance=ExtResource("10_5e0ie")]
 transform = Transform3D(0.76604563, 0, -0.6427859, 0, 1, 0, 0.6427859, 0, 0.76604563, -9.536743e-06, 7.659733, -1.9073486e-05)
 stream = ExtResource("12_tej5v")
 
-[node name="DomeInside " parent="World/drill/DomeOutside " parent_id_path=PackedInt32Array(865809978, 12674161) index="0" unique_id=189354650]
+[node name="DomeInside " parent="World/drill/DomeOutside " parent_id_path=PackedInt32Array(2022578742, 287047756) index="0" unique_id=1582498449]
 layers = 16
 
 [node name="ShootingRangeTargets" type="Node3D" parent="World" index="5" unique_id=2090938605]

@@ -14,8 +14,8 @@ rough = true
 [resource]
 render_priority = 0
 shader = ExtResource("3_0iriw")
-shader_parameter/texture_base_uv_channel = 1
-shader_parameter/texture_base_uv_scale = Vector2(24, 24)
+shader_parameter/texture_base_uv_channel = 0
+shader_parameter/texture_base_uv_scale = Vector2(0.25, 0.25)
 shader_parameter/texture_base_uv_offset = Vector2(0, 0)
 shader_parameter/texture_base_rgba = ExtResource("6_s5q2w")
 shader_parameter/texture_base_ormd = ExtResource("5_whg6s")
