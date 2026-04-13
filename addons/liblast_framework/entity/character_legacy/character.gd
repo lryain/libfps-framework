@@ -66,9 +66,9 @@ var jump_active: bool = false
 var previous_velocity: Vector3
 
 @export var medium_accel: Dictionary[Medium, float] = {
-	Medium.GROUND : 8.0,
-	Medium.AIR : 1.0,
-	Medium.WATER : 3.0,
+	Medium.GROUND : 50.0,
+	Medium.AIR : 20.0,
+	Medium.WATER : 35.0,
 }
 
 var medium : Medium
@@ -227,12 +227,13 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 	if not host.is_on_floor():
 		host.velocity += host.get_gravity() * gravity_factor * delta
 		medium = Medium.AIR
+	
 
 	elif host.is_on_floor() and medium == Medium.AIR:
 		# character lands on the ground
 		medium = Medium.GROUND
 		landed.emit(previous_velocity.y)
-
+	
 	if input_active:
 		if Input.is_action_just_pressed("move_jump") and host.is_on_floor():
 			jump_active = true
@@ -246,20 +247,26 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 		input_dir = Vector2.ZERO
 
 	direction = direction.move_toward(\
-			(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),\
+			(host.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),\
 			delta * medium_accel[medium])
-
+	
+	#print("medium_accel: %0.2f" % medium_accel[medium])
+	#print("direction: %s" % str(direction))
+	
 	var vel_xz = Vector2(host.velocity.x, host.velocity.z)
 	vel_xz = vel_xz.move_toward(Vector2(direction.x, direction.z) * current_speed if direction else Vector2.ZERO, delta * medium_accel[medium])
 	host.velocity.x = vel_xz.x
 	host.velocity.z = vel_xz.y
+	
+	#print("vel_xz: %s" % str(vel_xz))
 	#velocity.z = move_toward(velocity.z, direction.z * current_speed, delta * medium_accel[medium])
 	#velocity.x = move_toward(velocity.x, 0, delta * medium_accel[medium])
 	#velocity.z = move_toward(velocity.z, 0, delta * medium_accel[medium])
 
 	if not jump_active:
 		pass#apply_floor_snap()
-
+	
+	### STAIR CLIMBING
 	if direction.length() > Vector2(host.get_real_velocity().x, host.get_real_velocity().z).length():
 		#print(Engine.get_physics_frames())
 		#print("Move blocked")
@@ -276,6 +283,7 @@ func _process_tick(delta : float, tick : int, tick_msec: int):
 			else:
 				pass
 				#print("STEP TOO HIGH or TOO SHALLOW")
+	
 	previous_velocity = host.velocity
 	host.move_and_slide()
 	if host.is_on_floor():
