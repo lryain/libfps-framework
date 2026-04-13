@@ -1,11 +1,6 @@
-# weapon logic..
+## This is where you hold and operate a Weapon, it
 
-## TODO!
-## this class is probably better called Holster, or Arm? etc.
-## WeaponProfile is actually Weapon..
-## this is where you hold and operate it.
-
-class_name Weapon#??
+class_name WeaponWielder
 extends Node3D
 
 @export var character_entity : Character
@@ -35,6 +30,7 @@ var footstep_frequency_bpm : float:
 var _initial_position : Vector3
 var _initial_rotation : Vector3
 
+
 func _ready():
 	_initial_position = position
 	_initial_rotation = rotation
@@ -57,6 +53,18 @@ func _ready():
 		character_entity.connect(&"reload_pressed", reload)
 
 		weapon_origin = position
+		
+		### configure IK targets - weapon model specifices postitions for left and right hand using empties with specific names
+		### WARNING the IK target node names are HARD-CODED here and this convention MUST be followed in ALL weapon models for this to work
+		# first find the appropriate nodes from the weapon model
+		var left_hand_handle = current_model.find_child("HandleLeftHand")
+		var right_hand_handle = current_model.find_child("HandleRightHand")
+		# then assign them as targets for IK bone modifiers
+		# this must be doen as relative NodePath FROM the IK node to the target node
+		character_entity.left_hand_ik["settings/0/target_node"] = character_entity.left_hand_ik.get_path_to(left_hand_handle)
+		character_entity.right_hand_ik["settings/0/target_node"] = character_entity.left_hand_ik.get_path_to(right_hand_handle)
+		# now the hands should follow the model, including swing
+
 
 func reload():
 	is_reloading = true
@@ -65,9 +73,11 @@ func reload():
 	audio.play()
 	reload_timer.start()
 
+
 func finished_reloading():
 	is_reloading = false
 	audio.stream = current_weapon.sound_fire
+
 
 func fire_pressed():
 	if not is_firing or not is_reloading:
@@ -76,6 +86,7 @@ func fire_pressed():
 		# Start the timer to repeatedly call _on_fire_timer_timeout()
 		rate_of_fire_timer.start()
 		_on_fire_timer_timeout() # Fire immediately on press
+
 
 func fire_released():
 	is_firing = false
