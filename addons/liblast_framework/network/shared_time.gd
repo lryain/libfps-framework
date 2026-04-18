@@ -36,6 +36,8 @@ func _ready() -> void:
 	if multiplayer.is_server():
 		_server_time_msec_offset = 0
 		$OffsetDisplay.text = "n/a"
+	
+	visible = debug
 
 
 func _set_server_tick_rate(value: int):
@@ -79,7 +81,10 @@ func _physics_process(delta: float) -> void:
 	var time = server_time_msec
 
 	if not debug:
+		hide()
 		return
+	else:
+		show()
 
 	if Engine.get_frames_drawn() % 60 == 0:
 		if not multiplayer.is_server():
