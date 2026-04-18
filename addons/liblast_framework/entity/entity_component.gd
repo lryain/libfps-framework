@@ -64,8 +64,8 @@ func _ready() -> void:
 
 class State extends Entity.State:
 	func _init(instance: EntityComponent):
-		self.instance = instance
-		self.attributes = attributes
+		self.instance = instance ## index of component that this EntityComponent State describes
+		#self.attributes = attributes
 
 
 	func create_snapshot() -> Snapshot:
