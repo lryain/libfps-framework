@@ -117,7 +117,7 @@ func _verify_state(state: Entity.State) -> bool:
 		push_error("Entity has null state definition!")
 		return false
 
-	if state.attributes.size() == 0:
+	if state.attributes.is_empty():
 		push_warning("Entity ID %d (\"%s\")has empty state definition" % [state.instance.id, state.instance.name])
 		return true
 
@@ -126,6 +126,10 @@ func _verify_state(state: Entity.State) -> bool:
 	for a in state.attributes:
 		if attribute_short_names.has(a.name):
 			push_error("Entity class %s has a short name collisions (%s) in it's initial state"\
+					% [self.script.get_global_name(), a.name])
+			return false
+		if not a is Entity.Attribute:
+			push_error("Entity class %s has an invalid attribute: %s"\
 					% [self.script.get_global_name(), a.name])
 			return false
 	return true
@@ -159,23 +163,27 @@ class State extends Resource:
 		var attributes: Dictionary [int, PackedByteArray] ## encoded values for all attributes
 		var components: Dictionary [int, EntityComponent.State.Snapshot] ## state snapshots for all components (if any)
 		#var debug: bool # should the snapshot be included in debug views?
-
+		
+		## create a snapshot by interpolating between current and a target one by specified weight
 		func interpolate(target: Snapshot, weight: float) -> Snapshot:
 			var snapshot = Snapshot.new()
-
-			for attribute_id in range(attributes.size()):
-				var from = bytes_to_var(attributes[attribute_id])
-				var to = bytes_to_var(target.attributes[attribute_id])
-				# ask the state definition to interpolate the attribute - without knowing it's type we can't do it properly. BOOLs for example can't be interpolated
-				var result = Game._entities_by_id[instance_id].state.attributes[attribute_id].interpolate(to, weight)
-				snapshot.attributes[attribute_id] = var_to_bytes(result)
+			
+			if attributes.is_empty():
+				pass
+			else:
+				for attribute_id in range(attributes.size()):
+					var from = bytes_to_var(attributes[attribute_id])
+					var to = bytes_to_var(target.attributes[attribute_id])
+					# ask the state definition to interpolate the attribute - without knowing it's type we can't do it properly. BOOLs for example can't be interpolated
+					var result = from.interpolate(to, weight)
+					snapshot.attributes[attribute_id] = var_to_bytes(result)
 
 			if components.is_empty():
 				return snapshot
 
-			for component_id in Game._entities_by_id[instance_id]._components_by_id.keys():
+			for component_id in components.keys():
 				var component = components[component_id]
-				snapshot.components[component_id] = Game._entities_by_id[instance_id]._components_by_id[component_id].state.create_snapshot().interpolate(target, weight)
+				snapshot.components[component_id] = component.interpolate(target.components[component_id], weight)
 
 			return snapshot
 
