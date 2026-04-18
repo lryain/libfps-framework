@@ -36,6 +36,8 @@ func _ready() -> void:
 	if multiplayer.is_server():
 		_server_time_msec_offset = 0
 		$OffsetDisplay.text = "n/a"
+	
+	visible = debug
 
 
 func _set_server_tick_rate(value: int):
@@ -80,7 +82,7 @@ func _physics_process(delta: float) -> void:
 
 	if not debug:
 		return
-
+	
 	if Engine.get_frames_drawn() % 60 == 0:
 		if not multiplayer.is_server():
 			Log.log("Sv \t%d msec,\t %d tick,\t offset %d msec\t ping %d msec" % [server_time_msec, server_tick, _server_time_msec_offset, _ping], Log.Type.INFO)
