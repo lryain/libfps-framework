@@ -176,11 +176,11 @@ class State extends Resource:
 					var to = bytes_to_var(target.attributes[attribute_id])
 					# ask the state definition to interpolate the attribute - without knowing it's type we can't do it properly. BOOLs for example can't be interpolated
 					if from:
-						Log.log("Entity: interpolating attribute %d from value %s to %s" % [attribute_id, str(bytes_to_var(from.value)), str(bytes_to_var(to.value))], Log.Type.INFO)
+						#Log.log("Entity: interpolating attribute %d from value %s to %s" % [attribute_id, str(bytes_to_var(from.value)), str(bytes_to_var(to.value))], Log.Type.INFO)
 						var result = from.interpolate(to, weight)
 						snapshot.attributes[attribute_id] = var_to_bytes(result)
-					else:
-						Log.log("Entity: not interpolating attribute %d because it is %s" % [attribute_id, str(bytes_to_var(attributes[attribute_id]))], Log.Type.ERROR)
+					#else:
+						#Log.log("Entity: not interpolating attribute %d because it is %s" % [attribute_id, str(bytes_to_var(attributes[attribute_id]))], Log.Type.ERROR)
 
 			if components.is_empty():
 				return snapshot
