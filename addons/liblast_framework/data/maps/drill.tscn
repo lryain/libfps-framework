@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d0wu05qnk5yu4" path="res://addons/liblast_framework/data/maps/drill/drill.gltf" id="2_00cj4"]
 [ext_resource type="LightmapGIData" uid="uid://dqqu7br7mppw3" path="res://addons/liblast_framework/data/maps/drill/drill.lmbake" id="2_1ndew"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_6pnox"]
+[ext_resource type="Resource" path="res://addons/liblast_framework/data/maps/drill_metadata.res" id="2_27uw3"]
 [ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_tej5v"]
 [ext_resource type="ArrayOccluder3D" uid="uid://bm6mcmq45nvyn" path="res://addons/liblast_framework/data/maps/drill/drill.occ" id="4_0t80q"]
 [ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="4_yro2v"]
@@ -111,6 +112,7 @@ height = 5.679199
 radius = 3.3637695
 
 [node name="Map" unique_id=1359743981 instance=ExtResource("1_jxvxa")]
+content_metadata = ExtResource("2_27uw3")
 
 [node name="PreviewCamera" parent="." index="0" unique_id=1617373997]
 transform = Transform3D(0.26658675, 0.75240856, 0.60233957, 0, 0.6249562, -0.78065985, -0.963811, 0.20811357, 0.16660503, -22.249245, -38.763428, 7.732275)
@@ -571,11 +573,11 @@ omni_range = 16.0
 light_energy = 4.0
 shadow_enabled = true
 shadow_caster_mask = 4294377467
-directional_shadow_split_1 = 0.066
-directional_shadow_split_2 = 0.15
-directional_shadow_split_3 = 0.333
+directional_shadow_split_1 = 0.15
+directional_shadow_split_2 = 0.25
+directional_shadow_split_3 = 0.65
 directional_shadow_blend_splits = true
-directional_shadow_max_distance = 64.0
+directional_shadow_max_distance = 32.0
 
 [node name="Point_016" parent="World/drill/LightFixtureTube01 _008" parent_id_path=PackedInt32Array(2022578742, 1604906802) index="0" unique_id=804757718]
 light_bake_mode = 1
