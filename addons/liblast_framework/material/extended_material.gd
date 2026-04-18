@@ -13,5 +13,8 @@ extends ShaderMaterial
 
 @export var physics_material : PhysicsMaterial
 
-#func _init() -> void:
-	#shader = preload("res://addons/liblast_framework/data/shaders/ubershader.gdshader")
+func _init() -> void:
+	if not shader:
+		shader = preload("uid://bs0q5b4wiy0ar") # ubershader.gshader
+	if not get_shader_parameter(&"texture_distress_masks"):
+		set_shader_parameter(&"texture_distress_masks", preload("uid://ct16kgdupg0aw")) # distress_masks_01.png

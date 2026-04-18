@@ -59,12 +59,12 @@ uniform mediump sampler2D texture_detail_cxhy : hint_default_white, filter_linea
 uniform lowp int texture_detail_uv_channel : hint_range(0,5) = 2;
 group_uniforms;
 
-group_uniforms ProceduralMasks;
-group_uniforms ProceduralMasks.Textures;
-uniform lowp sampler2D texture_effect_masks : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform lowp int texture_effect_masks_uv_channel : hint_range(0,5) = 0;
-uniform lowp float texture_effect_masks_uv_scale : hint_range(0.01, 8.0) = 1.0;
-uniform lowp vec2 texture_effect_masks_uv_offset = vec2(0.0, 0.0);
+group_uniforms Distress;
+group_uniforms Distress.Textures;
+uniform lowp sampler2D texture_distress_masks : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
+uniform lowp int texture_distress_masks_uv_channel : hint_range(0,5) = 0;
+uniform lowp float texture_distress_masks_uv_scale : hint_range(0.01, 8.0) = 1.0;
+uniform lowp vec2 texture_distress_masks_uv_offset = vec2(0.0, 0.0);
 
 group_uniforms ProceduralMasks.WorldNoise;
 uniform bool world_noise_enabled = true;
@@ -96,26 +96,26 @@ uniform lowp ivec2 udim_variants_direction = ivec2(1,0);
 
 group_uniforms UdimVariants.Variant1;
 uniform lowp vec3  	  udim_variant_1_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_1_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  udim_variant_1_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  udim_variant_1_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_1_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_1_normal_map_strength_override : hint_range(0,4) = 1.0;
 group_uniforms;
 group_uniforms UdimVariants.Variant2;
 uniform lowp vec3  	  udim_variant_2_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_2_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  udim_variant_2_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  udim_variant_2_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_2_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_2_normal_map_strength_override : hint_range(0,4) = 1.0;
 group_uniforms;
 group_uniforms UdimVariants.Variant3;
 uniform lowp vec3 	  udim_variant_3_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_3_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  udim_variant_3_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  udim_variant_3_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_3_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_3_normal_map_strength_override : hint_range(0,4) = 1.0;
 group_uniforms;
 group_uniforms UdimVariants.Variant4;
 uniform lowp vec3	  udim_variant_4_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_4_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  udim_variant_4_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  udim_variant_4_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_4_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_4_normal_map_strength_override : hint_range(0,4) = 1.0;
 group_uniforms;
 
@@ -132,60 +132,60 @@ uniform lowp int  overlay_layers_active : hint_range(0,3) = 0;
 group_uniforms OverlayLayers.Layer1;
 uniform lowp sampler2D overlay_layer_1_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_1_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform lowp int			  overlay_layer_1_uv_channel : hint_range(0,5) = 2;
+uniform lowp int	  overlay_layer_1_uv_channel : hint_range(0,5) = 2;
 uniform lowp float	  overlay_layer_1_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_1_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3	  overlay_layer_1_tint : source_color = vec3(1.0);
-uniform lowp float	  overlay_layer_1_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  overlay_layer_1_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  overlay_layer_1_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  overlay_layer_1_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  overlay_layer_1_normal_map_strength_override : hint_range(0,4) = 1.0;
 uniform bool		  overlay_layer_1_vertex_color_mask = false;
-uniform lowp int			  overlay_layer_1_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int	  overlay_layer_1_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float	  overlay_layer_1_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
 
 group_uniforms;
 group_uniforms OverlayLayers.Layer2;
 uniform lowp sampler2D overlay_layer_2_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_2_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform lowp int			  overlay_layer_2_uv_channel : hint_range(0,5) = 3;
+uniform lowp int	  overlay_layer_2_uv_channel : hint_range(0,5) = 3;
 uniform lowp float	  overlay_layer_2_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_2_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3  	  overlay_layer_2_tint : source_color = vec3(1.0);
-uniform lowp float	  overlay_layer_2_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  overlay_layer_2_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  overlay_layer_2_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  overlay_layer_2_metallic : hint_range(0,1) = 0.0;
 uniform bool		  overlay_layer_2_is_eraser = false;
 uniform bool		  overlay_layer_2_vertex_color_mask = false;
-uniform lowp int			  overlay_layer_2_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int	  overlay_layer_2_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float	  overlay_layer_2_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
 
 group_uniforms;
 group_uniforms OverlayLayers.Layer3;
 uniform lowp sampler2D overlay_layer_3_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_3_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform lowp int			  overlay_layer_3_uv_channel : hint_range(0,5) = 4;
+uniform lowp int	  overlay_layer_3_uv_channel : hint_range(0,5) = 4;
 uniform lowp float	  overlay_layer_3_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_3_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3  	  overlay_layer_3_tint : source_color = vec3(1.0);
-uniform lowp float	  overlay_layer_3_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  overlay_layer_3_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  overlay_layer_3_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  overlay_layer_3_metallic : hint_range(0,1) = 0.0;
 uniform bool		  overlay_layer_3_is_eraser = false;
 uniform bool		  overlay_layer_3_vertex_color_mask = false;
-uniform lowp int			  overlay_layer_3_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int	  overlay_layer_3_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float	  overlay_layer_3_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
 
 group_uniforms;
 group_uniforms OverlayLayers.Layer4;
 uniform lowp sampler2D overlay_layer_4_rgba : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
 uniform lowp sampler2D overlay_layer_4_ormd : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform lowp int			  overlay_layer_4_uv_channel : hint_range(0,5) = 5;
+uniform lowp int	  overlay_layer_4_uv_channel : hint_range(0,5) = 5;
 uniform lowp float	  overlay_layer_4_alpha_range : hint_range(0.01, 2.0, 0.01) = 1.0;
 uniform lowp float	  overlay_layer_4_alpha_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
 uniform lowp vec3	  overlay_layer_4_tint : source_color = vec3(1.0);
-uniform lowp float	  overlay_layer_4_roughness_power : hint_range(0,4) = 1.0;
-uniform lowp float	  overlay_layer_4_metallic_override : hint_range(0,1) = 1.0;
+uniform lowp float	  overlay_layer_4_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  overlay_layer_4_metallic : hint_range(0,1) = 0.0;
 uniform bool		  overlay_layer_4_is_eraser = false;
 uniform bool		  overlay_layer_4_vertex_color_mask = false;
-uniform lowp int			  overlay_layer_4_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
+uniform lowp int	  overlay_layer_4_vertex_color_mask_channel : hint_range(0, 3, 1) = 0;
 uniform lowp float    overlay_layer_4_vertex_color_mask_amount : hint_range(0.05, 4, 0.05) = 1.0;
 group_uniforms;
 
@@ -332,10 +332,10 @@ void fragment() {
 	lowp vec4 sample_cxhy = texture(texture_base_cxhy, base_uv);
 	//}
 	// select UV channel
-	lowp vec2 effect_masks_uv = (uvs[texture_effect_masks_uv_channel] + texture_effect_masks_uv_offset) * texture_effect_masks_uv_scale;
+	lowp vec2 distress_masks_uv = (uvs[texture_distress_masks_uv_channel] + texture_distress_masks_uv_offset) * texture_distress_masks_uv_scale;
 
-	effect_masks_uv -= (NODE_POSITION_WORLD.xy * 3.33) + (NODE_POSITION_WORLD.zz * vec2(1.77, 0.88));
-	lowp vec4 sample_effect_masks = texture(texture_effect_masks,  effect_masks_uv);
+	distress_masks_uv -= (NODE_POSITION_WORLD.xy * 3.33) + (NODE_POSITION_WORLD.zz * vec2(1.77, 0.88));
+	lowp vec4 sample_distress_masks = texture(texture_distress_masks,  distress_masks_uv);
 
 	lowp vec4 sample_world_noise;
 
@@ -439,21 +439,21 @@ void fragment() {
 	// Applying UDIM variants
 	if (udim_variants) {
 		lowp vec3 	udim_variants_base_color_override[5];
-		lowp float	udim_variants_roughness_power[5];
-		lowp float	udim_variants_metallic_override[5];
+		lowp float	udim_variants_roughness[5];
+		lowp float	udim_variants_metallic[5];
 		lowp float	udim_variants_normal_map_strength_override[5];
 
 			udim_variants_base_color_override[0] = ALBEDO;
-			udim_variants_roughness_power[0] = 1.0;
-			udim_variants_metallic_override[0] = METALLIC;
+			udim_variants_roughness[0] = 1.0;
+			udim_variants_metallic[0] = METALLIC;
 			udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
 		//if (udim_variants_active >= 0) {
 			udim_variants_base_color_override[1] = udim_variant_1_base_color_override;
 			if (instance_udim_variant_1_base_color_override.a > 0.0){
 				udim_variants_base_color_override[1] = mix(udim_variants_base_color_override[1], instance_udim_variant_1_base_color_override.rgb, instance_udim_variant_1_base_color_override.a);
 			}
-			udim_variants_roughness_power[1] = udim_variant_1_roughness_power;
-			udim_variants_metallic_override[1] = udim_variant_1_metallic_override;
+			udim_variants_roughness[1] = udim_variant_1_roughness;
+			udim_variants_metallic[1] = udim_variant_1_metallic;
 		 	udim_variants_normal_map_strength_override[1] = udim_variant_1_normal_map_strength_override;
 		//}
 		if (udim_variants_active >= 1) {
@@ -462,8 +462,8 @@ void fragment() {
 			if (instance_udim_variant_2_base_color_override.a > 0.0){
 				udim_variants_base_color_override[2] = mix(udim_variants_base_color_override[2], instance_udim_variant_2_base_color_override.rgb, instance_udim_variant_2_base_color_override.a);
 			}
-			udim_variants_roughness_power[2] = udim_variant_2_roughness_power;
-			udim_variants_metallic_override[2] = udim_variant_2_metallic_override;
+			udim_variants_roughness[2] = udim_variant_2_roughness;
+			udim_variants_metallic[2] = udim_variant_2_metallic;
 		 	udim_variants_normal_map_strength_override[2] = udim_variant_2_normal_map_strength_override;
 		}
 		if (udim_variants_active >= 2) {
@@ -472,8 +472,8 @@ void fragment() {
 			if (instance_udim_variant_3_base_color_override.a > 0.0){
 				udim_variants_base_color_override[3] = mix(udim_variants_base_color_override[3], instance_udim_variant_3_base_color_override.rgb, instance_udim_variant_3_base_color_override.a);
 			}
-			udim_variants_roughness_power[3] = udim_variant_3_roughness_power;
-			udim_variants_metallic_override[3] = udim_variant_3_metallic_override;
+			udim_variants_roughness[3] = udim_variant_3_roughness;
+			udim_variants_metallic[3] = udim_variant_3_metallic;
 			udim_variants_normal_map_strength_override[3] = udim_variant_3_normal_map_strength_override;
 		}
 		if (udim_variants_active >= 3) {
@@ -481,8 +481,8 @@ void fragment() {
 			if (instance_udim_variant_4_base_color_override.a > 0.0){
 				udim_variants_base_color_override[4] = mix(udim_variants_base_color_override[4], instance_udim_variant_4_base_color_override.rgb, instance_udim_variant_4_base_color_override.a);
 			}
-			udim_variants_roughness_power[4] = udim_variant_4_roughness_power;
-			udim_variants_metallic_override[4] = udim_variant_4_metallic_override;
+			udim_variants_roughness[4] = udim_variant_4_roughness;
+			udim_variants_metallic[4] = udim_variant_4_metallic;
 			udim_variants_normal_map_strength_override[4] = udim_variant_4_normal_map_strength_override;
 		}
 
@@ -494,8 +494,8 @@ void fragment() {
 		}
 
 		ALBEDO = udim_variants_base_color_override[udim];
-		ROUGHNESS = pow(ROUGHNESS, udim_variants_roughness_power[udim]);
-		METALLIC *= udim_variants_metallic_override[udim];
+		ROUGHNESS = pow(ROUGHNESS, udim_variants_roughness[udim]);
+		METALLIC *= udim_variants_metallic[udim];
 		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
 	}
 
@@ -540,7 +540,8 @@ void fragment() {
 	//NORMAL_MAP = nor_overlay;
 
 	//ROUGHNESS = clamp(ROUGHNESS - (CURVATURE),0,1);
-
+	
+	//// DISTRESS EFFECT MASKS
 	lowp float MASK_EDGE = 0.0;
 	lowp float MASK_WEAR = 0.0;
 	lowp float MASK_DIRT = 0.0;
@@ -562,7 +563,7 @@ void fragment() {
 	}
 
 	// scratches
-	MASK_EDGE += sample_effect_masks[1] * edge_wear_mask_scratches_amount;
+	MASK_EDGE += sample_distress_masks[1] * edge_wear_mask_scratches_amount;
 
 	// world noise
 	if (world_noise_enabled) {
@@ -591,6 +592,8 @@ void fragment() {
 		lowp float layer_1_alpha = sample_overlay_layers_rgba[0].a + overlay_layer_1_alpha_bias - MASK_EDGE;
 		layer_1_alpha = clamp(smoothstep(0.5 - (overlay_layer_1_alpha_range / 2.0), 0.5 + (overlay_layer_1_alpha_range / 2.0), layer_1_alpha), 0, 1);
 		ALBEDO = mix(ALBEDO, sample_overlay_layers_rgba[0].rgb * overlay_layer_1_tint, layer_1_alpha);
+		METALLIC = mix(METALLIC, sample_overlay_layers_ormd[0].b * overlay_layer_1_metallic, layer_1_alpha);
+		ROUGHNESS = mix(ROUGHNESS, sample_overlay_layers_ormd[0].g * overlay_layer_1_roughness, layer_1_alpha);
 
 		if (overlay_layers_active >= 1) {
 			sample_overlay_layers_rgba[1] = texture(overlay_layer_2_rgba, uvs[overlay_layer_2_uv_channel]);
@@ -693,7 +696,7 @@ void fragment() {
 		// ---
 		} else {
 			// ANIMATED GREEN/FUSHSIA PATTERN
-			debug = pow(mix(vec3(1,0,1), vec3(0,1,0), smoothstep(0.3, 0.7, sin(TIME * 4.0 + (SCREEN_UV.y - 0.1 / (FRAGCOORD.z * 16.0)) * 16.0 ) /2.0 + 0.5)), vec3(0.5));
+			debug = pow(mix(vec3(1,0,1), vec3(0,1,0), smoothstep(0.3, 0.7, sin(TIME * 4.0 + (SCREEN_UV.y - 0.1 / (FRAGCOORD.z * 16.0)) * 16.0 ) /2.0 + 0.5)), vec3(0.5)) * 1.1;
 		}
 	}
 
