@@ -114,6 +114,16 @@ uniform lowp int edge_wear_mask_distress_channel : hint_range(0, 3, 1) = 1;
 uniform lowp float edge_wear_mask_world_noise_amount : hint_range(-4.0, 4.0, 0.05) = 2.0;
 uniform lowp int edge_wear_mask_world_noise_channel : hint_range(0,2,1) = 0;
 
+group_uniforms ProceduralEffects.Dirt;
+uniform lowp float dirt_amount : hint_range(-1.0, 2.0) = 0.5;
+uniform lowp float dirt_softness : hint_range(0.0, 2.0) = 0.5;
+uniform lowp vec3 dirt_color : source_color = vec3(0.18);
+
+group_uniforms ProceduralEffects.Dust;
+uniform lowp float dust_amount : hint_range(-1.0, 2.0) = 0.5;
+uniform lowp float dust_softness : hint_range(0.0, 2.0) = 1.0;
+uniform lowp vec3 dust_color : source_color = vec3(0.5);
+
 group_uniforms ProceduralEffects.EdgeWearParameters;
 uniform lowp float edge_wear_roughness_amount : hint_range(-2.0, 2.0) = 0.5;
 uniform lowp float edge_wear_metallic_amount : hint_range(-2.0, 2.0) = 0.0;
@@ -453,10 +463,6 @@ void fragment() {
 	METALLIC = remap(sample_ormd[2], metallic_min, metallic_max);
 	ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
 	
-	if (detail_enabled) {
-		METALLIC += remap(sample_detail_ormd[2], detail_metallic_min, detail_metallic_max);
-		ROUGHNESS += remap(sample_detail_ormd[1], detail_roughness_min, detail_roughness_max);
-	}
 	
 	lowp float vertex_color_ao_component = mix(1.0, COLOR.r, vertex_color_r_to_ao) * mix(1.0, COLOR.g, vertex_color_g_to_ao);
 	
@@ -539,6 +545,10 @@ void fragment() {
 		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
 	}
 
+	if (detail_enabled) {
+		METALLIC += remap(sample_detail_ormd[2], detail_metallic_min, detail_metallic_max);
+		ROUGHNESS += remap(sample_detail_ormd[1], detail_roughness_min, detail_roughness_max);
+	}
 	//AO_LIGHT_AFFECT = 1.0;
 
 	lowp float CURVATURE = sample_cxhy[0] * 2.0 - 1.0; // negative is cavity, positive is edge
@@ -603,8 +613,8 @@ void fragment() {
 		MASK_EDGE += remap(sample_detail_ormd[3], detail_grunge_min, detail_grunge_max);
 	}
 
-	// scratches
-	MASK_EDGE += sample_distress_masks[edge_wear_mask_distress_channel] * edge_wear_mask_distress_amount;
+	// distress
+	MASK_EDGE += remap(sample_distress_masks[edge_wear_mask_distress_channel], -1, 1) * edge_wear_mask_distress_amount;
 
 	// world noise
 	if (world_noise_enabled) {
@@ -615,6 +625,34 @@ void fragment() {
 	MASK_EDGE = pow(MASK_EDGE, edge_wear_mask_power);
 	MASK_EDGE += edge_wear_mask_bias;
 	MASK_EDGE = smoothstep(-0.05, 1.0, MASK_EDGE);
+
+
+	MASK_WEAR += pow(remap(CURVATURE, -1, 1), 0.5);
+	MASK_WEAR *= remap(AO, 0.5, 1.0);
+	MASK_WEAR *= remap(sample_distress_masks[1], 0, 1);
+	MASK_WEAR *= sample_world_noise[1];
+	MASK_WEAR = smoothstep(0.15, 0.75, MASK_WEAR);
+	
+	MASK_DIRT += 1.0 - AO;
+	MASK_DIRT -= pow(1.0 - CURVATURE, 2.0) / 2.0;
+	MASK_DIRT *= remap(sample_distress_masks[2], 0, 1);
+	MASK_DIRT *= sample_world_noise[2];
+	MASK_DIRT += remap(dirt_amount, -1, 1);
+	MASK_DIRT = smoothstep(0.5 - dirt_softness / 2.0, 0.5 + dirt_softness / 2.0, MASK_DIRT + dirt_amount);
+	
+	MASK_DUST += 1.0 - COLOR.r;
+	MASK_DUST -= 0.75 - COLOR.g;
+	// world-space normal pointing UP. Dust settles with gravity, slides off of sloped surfaces more
+	MASK_DUST += dot((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, vec3(0, 1, 0));
+	// a bit of high-frequency world-noise
+	MASK_DUST *= mix(1.0, sample_world_noise[2], 0.25);
+	// distress component
+	MASK_DUST *= mix(1.0, sample_distress_masks[0], 0.1);
+	// pointy bits are usually smoothed out and won't catch as much dust, plus dust can be easily wiped/worn off
+	MASK_DUST -= mix(0.0, CURVATURE, 0.5);
+	// appllying contrast/gain
+	MASK_DUST = smoothstep(0.5 - dust_softness / 2.0, 0.5 + dust_softness / 2.0, MASK_DUST + dust_amount);
+	
 
 	//preview = vec3(MASK_EDGE);
 	//preview = sample_world_noise.rgb;
@@ -667,8 +705,10 @@ void fragment() {
 	// APPLYING MASK-BASED EFFECTS
 
 	// EDGE WEAR
-	ROUGHNESS = clamp(0.0, 1.0, ROUGHNESS + MASK_EDGE * edge_wear_roughness_amount);
-	METALLIC = clamp(0.0, 1.0, METALLIC + MASK_EDGE * edge_wear_metallic_amount);
+	ROUGHNESS = clamp(ROUGHNESS + (MASK_WEAR * edge_wear_roughness_amount) + (MASK_DIRT * dirt_amount) + (MASK_DUST * dust_amount), 0.0, 1.0);
+	METALLIC = clamp(METALLIC - (MASK_DIRT) -  (MASK_DUST * dust_amount * 2.0), 0.0, 1.0);
+	ALBEDO = mix(ALBEDO, dirt_color, MASK_DIRT);
+	ALBEDO = mix(ALBEDO, dust_color, MASK_DUST);
 
 	if (debug_enabled) {
 

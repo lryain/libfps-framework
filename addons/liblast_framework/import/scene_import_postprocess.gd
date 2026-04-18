@@ -120,6 +120,5 @@ func iterate(node):
 				mat = MISSING_MATERIAL
 				mesh_instance.mesh.surface_set_material(i, mat)
 
-
 	for child in node.get_children():
 		iterate(child)

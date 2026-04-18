@@ -278,3 +278,31 @@ world_noise={
 "type": "sampler3D",
 "value": "res://addons/liblast_framework/data/textures/environment/world_noise.tres"
 }
+use_detail={
+"type": "bool",
+"value": true
+}
+use_distress={
+"type": "bool",
+"value": true
+}
+use_world_noise={
+"type": "bool",
+"value": true
+}
+min_lod={
+"type": "int",
+"value": 0
+}
+use_height_mapping={
+"type": "bool",
+"value": true
+}
+use_normal_mapping={
+"type": "bool",
+"value": true
+}
+use_minimum_complexity={
+"type": "bool",
+"value": false
+}
