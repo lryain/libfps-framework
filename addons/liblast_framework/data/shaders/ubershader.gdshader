@@ -4,7 +4,9 @@
 shader_type spatial;
 render_mode blend_mix, cull_back, diffuse_burley, specular_schlick_ggx; //, alpha_to_coverage_and_one;
 
-group_uniforms BaseMaterial.Textures;
+group_uniforms Base;
+// Base material. This defines the most
+group_uniforms Base.Textures;
 uniform lowp int texture_base_uv_channel : hint_range(0,5) = 0;
 uniform lowp vec2 texture_base_uv_scale = vec2(1.0, 1.0);
 uniform lowp vec2 texture_base_uv_offset = vec2(0.0, 0.0);
@@ -16,7 +18,7 @@ uniform mediump sampler2D texture_base_cxhy : 				hint_default_white, filter_lin
 //uniform mediump sampler2D texture_base_cxoy : 				hint_default_white, filter_linear_mipmap_anisotropic,	repeat_enable;
 group_uniforms;
 
-group_uniforms BaseMaterial.Parameters;
+group_uniforms Base.Parameters;
 uniform lowp vec4 albedo : source_color = vec4(1.0);
 
 uniform bool alpha_blend = false;
@@ -41,6 +43,42 @@ uniform lowp float height_offset : hint_range(-1,1) = 0.0;
 uniform lowp float normal_scale : hint_range(-16,16) = 1.0;
 group_uniforms;
 
+group_uniforms Detail;
+// This is a 2nd material that is overlaid atop Base. The two can be used to mix a tiling material like concrete, diamond plate, rock etc with a fake bevel atlas
+// Note that detail layer can be overriden and disabled with a global uniform to reduce rendering cost.
+// As such, you must decide which material (Base or Detail) is more important to preserve for low-end hardware
+group_uniforms Detail.Textures;
+uniform bool detail_enabled = false;
+uniform lowp int texture_detail_uv_channel : hint_range(0,5) = 2;
+uniform lowp vec2 texture_detail_uv_scale = vec2(1.0, 1.0);
+uniform lowp vec2 texture_detail_uv_offset = vec2(0.0, 0.0);
+uniform mediump sampler2D texture_detail_rgba : source_color, 	hint_default_white, filter_linear_mipmap,			repeat_enable;
+uniform mediump sampler2D texture_detail_ormd : 				hint_default_white, filter_linear_mipmap,			repeat_enable;
+uniform mediump sampler2D texture_detail_cxhy : 				hint_default_white, filter_linear_mipmap_anisotropic,repeat_enable;
+group_uniforms;
+
+group_uniforms Detail.Parameters;
+
+uniform lowp float detail_roughness_min : hint_range(-1.0, 1.0) = -0.5;
+uniform lowp float detail_roughness_max : hint_range(-1.0, 1.0) = 0.5;
+
+uniform lowp float detail_metallic_min : hint_range(-1.0, 1.0) = -0.5;
+uniform lowp float detail_metallic_max : hint_range(-1.0, 1.0) = 0.5;
+
+uniform lowp float detail_occlusion_min : hint_range(-1.0, 1.0) = -0.5;
+uniform lowp float detail_occlusion_max : hint_range(-1.0, 1.0) = 0.5;
+
+uniform lowp float detail_emission_energy_max : hint_range(0.0, 16.0) = 0.0;
+uniform lowp float detail_emission_energy_min : hint_range(0.0, 16.0) = 0.0;
+
+uniform lowp float detail_grunge_min : hint_range(-1.0, 1.0) = -0.5;
+uniform lowp float detail_grunge_max : hint_range(-1.0, 1.0) = 0.5;
+
+//uniform lowp float detail_height_scale : hint_range(-16,16) = 1.0;
+//uniform lowp float detail_height_offset : hint_range(-1,1) = 0.0;
+//uniform lowp float detail_normal_scale : hint_range(-16,16) = 1.0;
+
+
 group_uniforms Geometry;
 group_uniforms Geometry.VertexColors;
 uniform lowp float vertex_color_r_to_ao : hint_range(0.0, 1.0, 0.05) = 1.0;
@@ -49,14 +87,6 @@ uniform lowp float vertex_color_b_to_curvature : hint_range(0.0, 1.0, 0.05) = 1.
 group_uniforms Geometry.Curvature;
 uniform bool normal_scale_with_curvature = true;
 uniform lowp float normal_scale_with_curvature_factor : hint_range(0.0 ,4.0) = 2.0; // I used to use 1.75 in here, but maybe 2.0 will work better (- unfa 2026-04-08)
-group_uniforms;
-
-group_uniforms Detail;
-// this is used for fake bevels and various "geometric" detail provided by a hybrid hotspot atlas
-// texture in CXOY channel layout (Curvature, Normal X, Occlusion, Normal Y)
-uniform bool detail_enabled = false;
-uniform mediump sampler2D texture_detail_cxhy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform lowp int texture_detail_uv_channel : hint_range(0,5) = 2;
 group_uniforms;
 
 group_uniforms Distress;
@@ -79,7 +109,8 @@ uniform lowp float edge_wear_mask_bias : hint_range(-1.0, 1.0) = 0.0;
 uniform lowp float edge_wear_mask_mesh_curvature_power : hint_range(0.0, 4.0) = 2.0;
 uniform lowp float edge_wear_mask_mesh_occlusion_power : hint_range(0.0, 4.0) = 1.5;
 uniform lowp float edge_wear_mask_edge_effects_power  : hint_range(0.0, 4.0) = 1.0;
-uniform lowp float edge_wear_mask_scratches_amount : hint_range(0.0, 4.0) = 0.75;
+uniform lowp float edge_wear_mask_distress_amount : hint_range(0.0, 4.0) = 1.0;
+uniform lowp int edge_wear_mask_distress_channel : hint_range(0, 3, 1) = 1;
 uniform lowp float edge_wear_mask_world_noise_amount : hint_range(-4.0, 4.0, 0.05) = 2.0;
 uniform lowp int edge_wear_mask_world_noise_channel : hint_range(0,2,1) = 0;
 
@@ -339,9 +370,13 @@ void fragment() {
 
 	lowp vec4 sample_world_noise;
 
+	lowp vec4 sample_detail_rgba;
+	lowp vec4 sample_detail_ormd;
 	lowp vec4 sample_detail_cxhy;
 	if (detail_enabled) {
-		sample_detail_cxhy = texture(texture_detail_cxhy, uvs[texture_detail_uv_channel]);
+		sample_detail_rgba = texture(texture_detail_rgba, (uvs[texture_detail_uv_channel] * texture_detail_uv_scale) + texture_detail_uv_offset);
+		sample_detail_ormd = texture(texture_detail_ormd, (uvs[texture_detail_uv_channel] * texture_detail_uv_scale) + texture_detail_uv_offset);
+		sample_detail_cxhy = texture(texture_detail_cxhy, (uvs[texture_detail_uv_channel] * texture_detail_uv_scale) + texture_detail_uv_offset);
 	}
 
 	if (world_noise_enabled && lod < 9.0) {
@@ -417,6 +452,11 @@ void fragment() {
 	//if (texture_base_use_single_map == false ) {
 	METALLIC = remap(sample_ormd[2], metallic_min, metallic_max);
 	ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
+	
+	if (detail_enabled) {
+		METALLIC += remap(sample_detail_ormd[2], detail_metallic_min, detail_metallic_max);
+		ROUGHNESS += remap(sample_detail_ormd[1], detail_roughness_min, detail_roughness_max);
+	}
 	
 	lowp float vertex_color_ao_component = mix(1.0, COLOR.r, vertex_color_r_to_ao) * mix(1.0, COLOR.g, vertex_color_g_to_ao);
 	
@@ -557,13 +597,14 @@ void fragment() {
 	// vcolor AO
 	MASK_EDGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), edge_wear_mask_mesh_occlusion_power);
 
-	// edge effects curvature
+	// detail curvature and grunge
 	if (detail_enabled) {
 		MASK_EDGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), edge_wear_mask_edge_effects_power);
+		MASK_EDGE += remap(sample_detail_ormd[3], detail_grunge_min, detail_grunge_max);
 	}
 
 	// scratches
-	MASK_EDGE += sample_distress_masks[1] * edge_wear_mask_scratches_amount;
+	MASK_EDGE += sample_distress_masks[edge_wear_mask_distress_channel] * edge_wear_mask_distress_amount;
 
 	// world noise
 	if (world_noise_enabled) {
