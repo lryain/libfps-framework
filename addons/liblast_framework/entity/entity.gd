@@ -175,8 +175,12 @@ class State extends Resource:
 					var from = bytes_to_var(attributes[attribute_id])
 					var to = bytes_to_var(target.attributes[attribute_id])
 					# ask the state definition to interpolate the attribute - without knowing it's type we can't do it properly. BOOLs for example can't be interpolated
-					var result = from.interpolate(to, weight)
-					snapshot.attributes[attribute_id] = var_to_bytes(result)
+					if from:
+						Log.log("Entity: interpolating attribute %d from value %s to %s" % [attribute_id, str(bytes_to_var(from.value)), str(bytes_to_var(to.value))], Log.Type.INFO)
+						var result = from.interpolate(to, weight)
+						snapshot.attributes[attribute_id] = var_to_bytes(result)
+					else:
+						Log.log("Entity: not interpolating attribute %d because it is %s" % [attribute_id, str(bytes_to_var(attributes[attribute_id]))], Log.Type.ERROR)
 
 			if components.is_empty():
 				return snapshot
@@ -282,7 +286,7 @@ class Attribute:
 
 	func _set_value(_value : Variant) -> void:
 		value = _value
-		instance.get_node_and_resource(linked_property)[2] = value
+		instance.get_node_and_resource(linked_property)[1] = value
 
 
 	func _get_value() -> Variant:
@@ -290,7 +294,7 @@ class Attribute:
 
 
 	func _update_value_from_linked_property() -> void:\
-		self.value = instance.get_node_and_resource(linked_property)[2]
+		self.value = instance.get_node_and_resource(linked_property)[1]
 
 
 	func encode_value() -> PackedByteArray:
