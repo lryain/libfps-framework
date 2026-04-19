@@ -42,7 +42,6 @@ uniform lowp float height_scale : hint_range(-16,16) = 1.0;
 uniform lowp float height_offset : hint_range(-1,1) = 0.0;
 uniform bool normal_enabled = true;
 uniform lowp float normal_scale : hint_range(-16,16) = 1.0;
-uniform bool normal_map_blending_old_code = true;
 group_uniforms;
 
 group_uniforms Detail;
@@ -480,13 +479,6 @@ void fragment() {
 	lowp float vertex_color_ao_component = mix(1.0, COLOR.r, vertex_color_r_to_ao) * mix(1.0, COLOR.g, vertex_color_g_to_ao);
 	
 	AO = clamp(remap(sample_ormd[0] * pow(vertex_color_ao_component, 1.0 / 2.4), occlusion_min, occlusion_max), 0.0, 1.0);
-		
-		
-	vec3 normal_map = vec3(0.5, 0.5, 1.0);
-	
-	if (normal_enabled) {
-		normal_map = vec3(sample_cxhy[1], sample_cxhy[3], 1.0);
-	}
 	
 	NORMAL_MAP_DEPTH = normal_scale;
 
@@ -583,14 +575,19 @@ void fragment() {
 	}
 
 	//////////////////////////////////////////////////////////////////////////////////
-	// NORMAL MAP OVERLAY VERSION 2
+	// NORMAL MAP
+	vec3 normal_map;
+	
+	if (normal_enabled) {
+		normal_map = vec3(sample_cxhy[1], sample_cxhy[3], 1.0);
+	}
 	
 	mediump vec3 nor_detail;
 	// Mesh Curvature as stored in Vertex Colors is remapped to a face edge ANGLE
 	// This is used to modulate the strength of fake bevels.
 	// Otherwise edges joining in at non-right angles don't look seamless, especailly the concave ones
 	//mediump float ANGLE = remap(COLOR.b, - base_normal_scale_with_curvature_factor, base_normal_scale_with_curvature_factor); //pow(COLOR.b, 2.4);
-	mediump float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
+	mediump float ANGLE = remap(COLOR.b, -base_normal_scale_with_curvature_factor, base_normal_scale_with_curvature_factor); //pow(COLOR.b, 2.4);
 	
 	if (base_normal_scale_with_curvature) {
 		//NORMAL_MAP_DEPTH *= ANGLE;
@@ -605,34 +602,14 @@ void fragment() {
 		}
 		normal_map += nor_detail;
 	}
-	NORMAL_MAP = normal_map;
-
-	//////////////////////////////////////////////////////////////////////////////////
 	
-	//////////////////////////////////////////////////////////////////////////////////
-	// NORMAL MAP OVERLAY VERSION 1
-	if (normal_map_blending_old_code){
-		vec3 nor_overlay;
-		
-		if (detail_enabled && detail_normal_scale > 0.0) {
-			nor_overlay = vec3(1.0 - sample_detail_cxhy[1], sample_detail_cxhy[3], 1.0);
-			NORMAL_MAP = normal_map_blend(nor_overlay, NORMAL_MAP, detail_normal_scale);
-		}
-		float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
-		if (detail_enabled) {
-			nor_overlay = vec3(1.0 - sample_detail_cxhy[1], sample_detail_cxhy[3], 0.0);
-			nor_overlay = mix(NORMAL_MAP, nor_overlay, ANGLE);
-			NORMAL_MAP = normal_map_blend(nor_overlay, NORMAL_MAP, detail_normal_scale);
-		}
+	if (normal_enabled || (detail_enabled && detail_normal_enabled)) {
+		NORMAL_MAP = normal_map;
 	}
-	
-	//////////////////////////////////////////////////////////////////////////////////
-	
-	
-	//NORMAL_MAP = nor_overlay;
 
-	//ROUGHNESS = clamp(ROUGHNESS - (CURVATURE),0,1);
-	
+	//////////////////////////////////////////////////////////////////////////////////
+
+
 	//// DISTRESS EFFECT MASKS
 	lowp float MASK_EDGE = 0.0;
 	lowp float MASK_WEAR = 0.0;
