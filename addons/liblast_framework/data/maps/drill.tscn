@@ -11,10 +11,14 @@
 [ext_resource type="Script" uid="uid://bi4ttx45woemr" path="res://addons/liblast_framework/entity/generic_entity.gd" id="6_3krlf"]
 [ext_resource type="PackedScene" uid="uid://cxoqtl1hbscd0" path="res://addons/liblast_framework/entity/geometry/mover_component.tscn" id="6_tj7jm"]
 [ext_resource type="PackedScene" uid="uid://ca381xximv1u8" path="res://addons/liblast_framework/entity/ambient_sound/ambient_sound.tscn" id="10_5e0ie"]
+[ext_resource type="Material" uid="uid://dajqd17o1j6no" path="res://addons/liblast_framework/data/materials/extended_materials/environment/env_concrete_01.tres" id="11_awbi6"]
 [ext_resource type="AudioStream" uid="uid://bnqrh2lxqngot" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_energy_loop_01.ogg" id="11_ubkyf"]
 [ext_resource type="Script" uid="uid://bq552kbxb4f72" path="res://addons/liblast_framework/components/rotator_component.gd" id="12_5e0ie"]
+[ext_resource type="Material" uid="uid://65sxu5y2otct" path="res://addons/liblast_framework/data/textures/materials/environment/detail_normal_mixing_test.tres" id="12_ngerk"]
 [ext_resource type="AudioStream" uid="uid://bta5l0pw87ob2" path="res://addons/liblast_framework/data/sound_effects/ambient/ambient_electric_buzz_loop_01.ogg" id="12_tej5v"]
+[ext_resource type="Material" uid="uid://qq84gulnwhjd" path="res://addons/liblast_framework/data/textures/materials/environment/detail_normal_mixing_prototype.tres" id="13_1n8yu"]
 [ext_resource type="PackedScene" uid="uid://b17eledi6ag7b" path="res://addons/liblast_framework/data/props/shooting_range_target.tscn" id="13_ubkyf"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="18_iwji1"]
 
 [sub_resource type="Gradient" id="Gradient_6pnox"]
 offsets = PackedFloat32Array(0.46402, 0.709677, 0.935484, 0.975186)
@@ -110,6 +114,8 @@ radius = 3.3637695
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5e0ie"]
 height = 5.679199
 radius = 3.3637695
+
+[sub_resource type="SphereMesh" id="SphereMesh_1n8yu"]
 
 [node name="Map" unique_id=1359743981 instance=ExtResource("1_jxvxa")]
 content_metadata = ExtResource("2_27uw3")
@@ -719,6 +725,23 @@ shape = SubResource("CylinderShape3D_5e0ie")
 
 [node name="world4 " parent="World/drill" index="108" unique_id=1105765585]
 layers = 5
+material_override = ExtResource("11_awbi6")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="World/drill/world4 /StaticBody3D/CollisionShape3D" parent_id_path=PackedInt32Array(2022578742, 18417061) index="0" unique_id=1240704902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.59646, 30.152426, 7.8283234)
+light_color = Color(1, 0, 0, 1)
+light_energy = 4.0
+omni_range = 15.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/drill/world4 " index="1" unique_id=526696298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.897514, 25.488697, 6.8334155)
+material_override = ExtResource("12_ngerk")
+mesh = SubResource("SphereMesh_1n8yu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="World/drill/world4 " index="2" unique_id=398239784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.897514, 25.488697, 7.8947)
+material_override = ExtResource("13_1n8yu")
+mesh = SubResource("SphereMesh_1n8yu")
 
 [node name="BlackoutShadowcaster" parent="World/drill" index="186" unique_id=1904806025]
 gi_mode = 0
@@ -761,6 +784,17 @@ stream = ExtResource("12_tej5v")
 [node name="DomeInside " parent="World/drill/DomeOutside " parent_id_path=PackedInt32Array(2022578742, 287047756) index="0" unique_id=1582498449]
 layers = 16
 
+[node name="OmniLight3D" type="OmniLight3D" parent="World/drill/ShippingContainer_002" parent_id_path=PackedInt32Array(2022578742, 538615606) index="1" unique_id=12469546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7603931, 0)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="biped_greg" parent="World/drill" index="210" unique_id=1208606633 instance=ExtResource("18_iwji1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.323463, 12.349762, -33.78724)
+
+[node name="AnimationPlayer" parent="World/drill/biped_greg" index="1" unique_id=1359190266]
+autoplay = &"idle_rocket_act"
+
 [node name="ShootingRangeTargets" type="Node3D" parent="World" index="5" unique_id=2090938605]
 
 [node name="ShootingRangeTarget" parent="World/ShootingRangeTargets" index="0" unique_id=2077319854 instance=ExtResource("13_ubkyf")]
@@ -785,3 +819,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.189144, -11.223753, 54.54
 [editable path="World/drill/world3 /CargoLift2 /MoverComponent"]
 [editable path="World/drill/world3 /TurboLift /MoverComponent"]
 [editable path="World/drill/world3 /TurboLift _001/MoverComponent"]
+[editable path="World/drill/biped_greg"]

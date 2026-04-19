@@ -6,20 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://dlrnixo1atv6s" path="res://addons/liblast_framework/data/textures/materials/hardsurface_atlas_01/hardsurface_atlas_01_cxhy.png" id="4_jo2yt"]
 [ext_resource type="Texture2D" uid="uid://cmd2kg2elvafh" path="res://addons/liblast_framework/data/textures/materials/paint_overlay_atlas_01/paint_overlay_atlas_01.png" id="4_qno8h"]
 [ext_resource type="Texture2D" uid="uid://ct16kgdupg0aw" path="res://addons/liblast_framework/data/textures/materials/distress_masks/distress_masks_01.png" id="5_o1xcp"]
-[ext_resource type="Texture2D" uid="uid://ccxjq86ucal48" path="res://addons/liblast_framework/data/textures/materials/environment/env_zinced_steel_01_ormd.webp" id="6_o2mx4"]
-[ext_resource type="Texture2D" uid="uid://curt85jdwcwlo" path="res://addons/liblast_framework/data/textures/materials/environment/env_zinced_steel_01_rgba.webp" id="7_bnuvl"]
+[ext_resource type="Texture2D" uid="uid://bedd72pfnxt8r" path="res://addons/liblast_framework/data/textures/materials/environment/env_metal_01_cxhy.png" id="6_bnuvl"]
+[ext_resource type="Texture2D" uid="uid://berf1bj3ul4jh" path="res://addons/liblast_framework/data/textures/materials/environment/env_metal_01_ormd.png" id="7_iji6j"]
+[ext_resource type="Texture2D" uid="uid://cyq6r4tnbki7k" path="res://addons/liblast_framework/data/textures/materials/environment/env_metal_01_rgba.png" id="8_u3fgb"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8nrwi"]
 friction = 0.7
 rough = true
 bounce = 0.1
-
-[sub_resource type="Gradient" id="Gradient_o2mx4"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.735357, 0.735357, 1, 0.5)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_bnuvl"]
-gradient = SubResource("Gradient_o2mx4")
 
 [resource]
 render_priority = 0
@@ -43,29 +37,35 @@ shader_parameter/emission_energy_max = 0.0
 shader_parameter/emission_energy_min = 0.0
 shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
+shader_parameter/normal_enabled = true
 shader_parameter/normal_scale = 1.0
-shader_parameter/detail_enabled = true
+shader_parameter/normal_map_blending_old_code = false
+shader_parameter/detail_enabled = false
 shader_parameter/texture_detail_uv_channel = 1
-shader_parameter/texture_detail_uv_scale = Vector2(36, 36)
+shader_parameter/texture_detail_uv_scale = Vector2(12, 12)
 shader_parameter/texture_detail_uv_offset = Vector2(0, 0)
-shader_parameter/texture_detail_rgba = ExtResource("7_bnuvl")
-shader_parameter/texture_detail_ormd = ExtResource("6_o2mx4")
-shader_parameter/texture_detail_cxhy = SubResource("GradientTexture1D_bnuvl")
+shader_parameter/texture_detail_rgba = ExtResource("8_u3fgb")
+shader_parameter/texture_detail_ormd = ExtResource("7_iji6j")
+shader_parameter/texture_detail_cxhy = ExtResource("6_bnuvl")
 shader_parameter/detail_roughness_min = -0.08199995639500002
 shader_parameter/detail_roughness_max = 0.00800004787999997
 shader_parameter/detail_metallic_min = -0.01599995326000003
-shader_parameter/detail_metallic_max = 0.04100004944750002
+shader_parameter/detail_metallic_max = 0.658000078755
 shader_parameter/detail_occlusion_min = -0.49999997625
 shader_parameter/detail_occlusion_max = 0.5
 shader_parameter/detail_emission_energy_max = 0.0
 shader_parameter/detail_emission_energy_min = 0.0
 shader_parameter/detail_grunge_min = -1.0
 shader_parameter/detail_grunge_max = 0.23000005842499993
+shader_parameter/detail_normal_enabled = false
+shader_parameter/detail_normal_scale = 1.000000807500001
 shader_parameter/vertex_color_r_to_ao = 1.0
 shader_parameter/vertex_color_g_to_ao = 1.0
 shader_parameter/vertex_color_b_to_curvature = 1.0
-shader_parameter/normal_scale_with_curvature = true
-shader_parameter/normal_scale_with_curvature_factor = 2.0
+shader_parameter/base_normal_scale_with_curvature = true
+shader_parameter/base_normal_scale_with_curvature_factor = 1.75
+shader_parameter/detail_normal_scale_with_curvature = false
+shader_parameter/detail_normal_scale_with_curvature_factor = 2.000000095
 shader_parameter/texture_distress_masks = ExtResource("5_o1xcp")
 shader_parameter/texture_distress_masks_uv_channel = 1
 shader_parameter/texture_distress_masks_uv_scale = 8.0
@@ -80,10 +80,10 @@ shader_parameter/edge_wear_mask_distress_amount = 0.3770000179075
 shader_parameter/edge_wear_mask_distress_channel = 3
 shader_parameter/edge_wear_mask_world_noise_amount = 2.5000000968578
 shader_parameter/edge_wear_mask_world_noise_channel = 1
-shader_parameter/dirt_amount = 0.4750000700624999
+shader_parameter/dirt_amount = -1.0
 shader_parameter/dirt_softness = 0.18000000855
 shader_parameter/dirt_color = Color(0.21099508, 0.14239293, 0.07792152, 1)
-shader_parameter/dust_amount = 4.7499999933364734e-08
+shader_parameter/dust_amount = -1.0
 shader_parameter/dust_softness = 2.0
 shader_parameter/dust_color = Color(0.75114185, 0.672037, 0.54487085, 1)
 shader_parameter/edge_wear_roughness_amount = 0.8160001337600002
@@ -122,7 +122,7 @@ shader_parameter/overlay_layer_1_vertex_color_mask_channel = 0
 shader_parameter/overlay_layer_1_vertex_color_mask_amount = 1.0
 shader_parameter/overlay_layer_2_rgba = ExtResource("4_qno8h")
 shader_parameter/overlay_layer_2_uv_channel = 2
-shader_parameter/overlay_layer_2_alpha_range = 0.29999999329439997
+shader_parameter/overlay_layer_2_alpha_range = 0.00999999977648
 shader_parameter/overlay_layer_2_alpha_bias = -0.20000001788160005
 shader_parameter/overlay_layer_2_tint = Color(0.7647059, 0.7647059, 0.7647059, 1)
 shader_parameter/overlay_layer_2_roughness = 0.5
@@ -159,7 +159,7 @@ shader_parameter/heightmap_flip = Vector2i(1, 1)
 shader_parameter/lod_min = 0.0
 shader_parameter/lod_max = 10.0
 shader_parameter/lod_bias = 0.0
-shader_parameter/debug_enabled = false
+shader_parameter/debug_enabled = true
 shader_parameter/debug_vertex_colors = false
 shader_parameter/debug_vertex_color_channel = -1
 shader_parameter/debug_uv = false
@@ -176,10 +176,11 @@ shader_parameter/debug_metallic = false
 shader_parameter/debug_roughness = false
 shader_parameter/debug_ambient_occlusion = false
 shader_parameter/debug_curvature = false
+shader_parameter/debug_angle = true
 shader_parameter/debug_edge_mask = false
 shader_parameter/debug_wear_mask = false
 shader_parameter/debug_dirt_mask = false
-shader_parameter/debug_dust_mask = true
+shader_parameter/debug_dust_mask = false
 script = ExtResource("2_o1xcp")
 physical_material = ExtResource("1_0v5rr")
 physics_material = SubResource("PhysicsMaterial_8nrwi")

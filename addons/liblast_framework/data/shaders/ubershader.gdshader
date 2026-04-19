@@ -40,7 +40,9 @@ uniform lowp float emission_energy_min : hint_range(0.0, 16.0) = 0.0;
 
 uniform lowp float height_scale : hint_range(-16,16) = 1.0;
 uniform lowp float height_offset : hint_range(-1,1) = 0.0;
+uniform bool normal_enabled = true;
 uniform lowp float normal_scale : hint_range(-16,16) = 1.0;
+uniform bool normal_map_blending_old_code = true;
 group_uniforms;
 
 group_uniforms Detail;
@@ -74,6 +76,9 @@ uniform lowp float detail_emission_energy_min : hint_range(0.0, 16.0) = 0.0;
 uniform lowp float detail_grunge_min : hint_range(-1.0, 1.0) = -0.5;
 uniform lowp float detail_grunge_max : hint_range(-1.0, 1.0) = 0.5;
 
+uniform bool detail_normal_enabled = false;
+uniform lowp float detail_normal_scale : hint_range(-16,16) = 1.0;
+
 //uniform lowp float detail_height_scale : hint_range(-16,16) = 1.0;
 //uniform lowp float detail_height_offset : hint_range(-1,1) = 0.0;
 //uniform lowp float detail_normal_scale : hint_range(-16,16) = 1.0;
@@ -85,8 +90,10 @@ uniform lowp float vertex_color_r_to_ao : hint_range(0.0, 1.0, 0.05) = 1.0;
 uniform lowp float vertex_color_g_to_ao : hint_range(0.0, 1.0, 0.05) = 1.0;
 uniform lowp float vertex_color_b_to_curvature : hint_range(0.0, 1.0, 0.05) = 1.0;
 group_uniforms Geometry.Curvature;
-uniform bool normal_scale_with_curvature = true;
-uniform lowp float normal_scale_with_curvature_factor : hint_range(0.0 ,4.0) = 2.0; // I used to use 1.75 in here, but maybe 2.0 will work better (- unfa 2026-04-08)
+uniform bool base_normal_scale_with_curvature = false;
+uniform lowp float base_normal_scale_with_curvature_factor : hint_range(0.0 ,4.0) = 1.75; // I used to use 1.75 in here, but maybe 2.0 will work better (- unfa 2026-04-08)
+uniform bool detail_normal_scale_with_curvature = true;
+uniform lowp float detail_normal_scale_with_curvature_factor : hint_range(0.0 ,4.0) = 1.75; // I used to use 1.75 in here, but maybe 2.0 will work better (- unfa 2026-04-08)
 group_uniforms;
 
 group_uniforms Distress;
@@ -264,6 +271,7 @@ uniform bool debug_metallic = false;
 uniform bool debug_roughness = false;
 uniform bool debug_ambient_occlusion = false;
 uniform bool debug_curvature = false;
+uniform bool debug_angle = false;
 //uniform bool debug_height = false;
 uniform bool debug_edge_mask = false;
 uniform bool debug_wear_mask = false;
@@ -331,24 +339,30 @@ void fragment() {
 
 	mediump vec2 base_uv = (uvs[texture_base_uv_channel] + texture_base_uv_offset) * texture_base_uv_scale;
 
-    if (height_mapping && lod < 3.0 ) { // Height Mapping Enabled
+    if (height_mapping && lod < 3.0) { // Height Mapping Enabled
 		vec3 view_dir = normalize(normalize(-VERTEX + EYE_OFFSET) * mat3(TANGENT * float(heightmap_flip.x), -BINORMAL * float(heightmap_flip.y), NORMAL));
-		if (deep_parallax && lod < 2.0 ) { // Height Deep Parallax Enabled
+		if (deep_parallax) { // Height Deep Parallax Enabled
 			float num_layers = mix(float(heightmap_max_layers), float(heightmap_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));
 			float layer_depth = 1.0 / num_layers;
+			float current_layer_depth = 0.0;
 			vec2 p = view_dir.xy * height_scale * 0.01;
 			vec2 delta = p / num_layers;
 			vec2 ofs = base_uv;
 
-			float depth = 1.0 - height_offset - sample_height_texture(ofs);
+			float depth = 1.0 - sample_height_texture(ofs);
 
-			float current_depth = height_offset;
+
+			//if (detail_enabled) {
+				//depth += 1.0 - texture(texture_detail_cxhy, ofs)[2];
+			//}
+			
+			float current_depth = 0.0;
 			while (current_depth < depth) {
 				ofs -= delta;
-				depth = height_offset - sample_height_texture(ofs);
-
+				depth = 1.0 - sample_height_texture(ofs);
 				current_depth += layer_depth;
 			}
+			
 			vec2 prev_ofs = ofs + delta;
 			float after_depth = depth - current_depth;
 			float before_depth = (1.0 - sample_height_texture(prev_ofs)) - current_depth + layer_depth;
@@ -456,30 +470,24 @@ void fragment() {
 		ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold; // setting this value enablea alpha clip
 	}
 
-	//EMISSION = ALBEDO * vec3(sample_ormd[3]);
+	if (emission_energy_max > 0.0) {
+		EMISSION = ALBEDO * vec3(remap(sample_ormd[3], emission_energy_min, emission_energy_max));
+	}
 
-	// standard materials use rgba + ormd + cxhy maps
-	//if (texture_base_use_single_map == false ) {
 	METALLIC = remap(sample_ormd[2], metallic_min, metallic_max);
 	ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
-	
 	
 	lowp float vertex_color_ao_component = mix(1.0, COLOR.r, vertex_color_r_to_ao) * mix(1.0, COLOR.g, vertex_color_g_to_ao);
 	
 	AO = clamp(remap(sample_ormd[0] * pow(vertex_color_ao_component, 1.0 / 2.4), occlusion_min, occlusion_max), 0.0, 1.0);
-	//} else { // but some simpler materials can use only a CXOY map
-		//METALLIC = metallic_max;
-		//ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
-		//AO = remap(sample_ormd[0] * pow(COLOR.r, 1.0 / 2.4) * sample_edge_effects_cxoy[2], occlusion_min, occlusion_max);
-	//}
-
-	mediump vec3 normal_map;
-
-	lowp vec3 nor_base = vec3(sample_cxhy[1], sample_cxhy[3], 0.5);
-
-	normal_map = nor_base;
-
-	NORMAL_MAP = normal_map;
+		
+		
+	vec3 normal_map = vec3(0.5, 0.5, 1.0);
+	
+	if (normal_enabled) {
+		normal_map = vec3(sample_cxhy[1], sample_cxhy[3], 1.0);
+	}
+	
 	NORMAL_MAP_DEPTH = normal_scale;
 
 	// Applying UDIM variants
@@ -567,26 +575,60 @@ void fragment() {
 
 	if (detail_enabled) {
 		CURVATURE += sample_detail_cxhy[0] * 2.0 - 1.0;
+		
+		if(detail_emission_energy_max > 0.0) {
+			EMISSION += ALBEDO * vec3(remap(sample_detail_ormd[3], detail_emission_energy_min, detail_emission_energy_max));
+		}
 		//AO *= min(sample_edge_effects_cxoy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
 	}
 
-	 //NORMAL MAP OVERLAY
-	lowp vec3 nor_detail;
-	// Mesh Curvature as stored in Vertex Colors is remapped to a fece edge ANGLE
+	//////////////////////////////////////////////////////////////////////////////////
+	// NORMAL MAP OVERLAY VERSION 2
+	
+	mediump vec3 nor_detail;
+	// Mesh Curvature as stored in Vertex Colors is remapped to a face edge ANGLE
 	// This is used to modulate the strength of fake bevels.
-	// Otherwise edges joining in at non-right angles don't look seamless
-	lowp float ANGLE = remap(COLOR.b, -normal_scale_with_curvature_factor, normal_scale_with_curvature_factor); //pow(COLOR.b, 2.4);
+	// Otherwise edges joining in at non-right angles don't look seamless, especailly the concave ones
+	//mediump float ANGLE = remap(COLOR.b, - base_normal_scale_with_curvature_factor, base_normal_scale_with_curvature_factor); //pow(COLOR.b, 2.4);
+	mediump float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
+	
+	if (base_normal_scale_with_curvature) {
+		//NORMAL_MAP_DEPTH *= ANGLE;
+		//normal_map = mix(normal_map, vec3(0.5), remap(ANGLE * base_normal_scale_with_curvature_factor, -1.0, 1.0));
+		normal_map = ((normal_map - vec3(0.5)) * ANGLE) + vec3(0.5);
+	}
 	if (detail_enabled) {
-		// reconstruct overlay normal map from CXOY texture
+		// reconstruct detail normal map from CXHY texture
+		nor_detail = vec3(sample_detail_cxhy[1], sample_detail_cxhy[3], 0.0);
+		if (detail_normal_scale_with_curvature){
+			nor_detail = mix(nor_detail, vec3(0.5), ANGLE * detail_normal_scale_with_curvature_factor);
+		}
+		normal_map += nor_detail;
+	}
+	NORMAL_MAP = normal_map;
+
+	//////////////////////////////////////////////////////////////////////////////////
+	
+	//////////////////////////////////////////////////////////////////////////////////
+	// NORMAL MAP OVERLAY VERSION 1
+	if (normal_map_blending_old_code){
+		vec3 nor_overlay;
 		
-		nor_detail = vec3(1.0 - sample_detail_cxhy[1], sample_detail_cxhy[3], 1.0);
-		normal_map = nor_detail;
+		if (detail_enabled && detail_normal_scale > 0.0) {
+			nor_overlay = vec3(1.0 - sample_detail_cxhy[1], sample_detail_cxhy[3], 1.0);
+			NORMAL_MAP = normal_map_blend(nor_overlay, NORMAL_MAP, detail_normal_scale);
+		}
+		float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
+		if (detail_enabled) {
+			nor_overlay = vec3(1.0 - sample_detail_cxhy[1], sample_detail_cxhy[3], 0.0);
+			nor_overlay = mix(NORMAL_MAP, nor_overlay, ANGLE);
+			NORMAL_MAP = normal_map_blend(nor_overlay, NORMAL_MAP, detail_normal_scale);
+		}
 	}
-
-	if (normal_scale_with_curvature) {
-		NORMAL_MAP_DEPTH *= ANGLE;
-	}
-
+	
+	//////////////////////////////////////////////////////////////////////////////////
+	
+	
 	//NORMAL_MAP = nor_overlay;
 
 	//ROUGHNESS = clamp(ROUGHNESS - (CURVATURE),0,1);
@@ -760,9 +802,10 @@ void fragment() {
 		} else if (debug_curvature) {
 			debug = vec3(CURVATURE / 2.0);
 		// ---
-		//} else if (debug_height) {
-			//debug = vec3(HEIGHT);
-		//// ---
+		} else if (debug_angle) {
+			vec3 angle_debug = vec3(abs(ANGLE), clamp(ANGLE, 0, 1), clamp(ANGLE, 0,1));
+			debug = angle_debug;
+		// ---
 		} else if (debug_edge_mask) {
 			debug = vec3(MASK_EDGE);
 		// ---
