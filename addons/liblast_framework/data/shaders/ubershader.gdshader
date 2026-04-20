@@ -104,21 +104,31 @@ uniform lowp vec2 texture_distress_masks_uv_offset = vec2(0.0, 0.0);
 
 group_uniforms ProceduralMasks.WorldNoise;
 uniform bool world_noise_enabled = true;
-instance uniform bool world_noise_dynamic_object = false; // enable for models that are supposed to move around
+instance uniform bool dynamic_object = false; // enable for models that are supposed to move around
 global uniform lowp sampler3D world_noise : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
 instance uniform lowp vec3 texture_world_noise_uvw_scale = vec3(0.1);
 instance uniform lowp vec3 texture_world_noise_uvw_offset = vec3(0.0);
-group_uniforms ProceduralEffects.EdgeWear;
-group_uniforms ProceduralEffects.EdgeWearMask;
-uniform lowp float edge_wear_mask_power : hint_range(0.0, 4.0) = 1.0;
-uniform lowp float edge_wear_mask_bias : hint_range(-1.0, 1.0) = 0.0;
-uniform lowp float edge_wear_mask_mesh_curvature_power : hint_range(0.0, 4.0) = 2.0;
-uniform lowp float edge_wear_mask_mesh_occlusion_power : hint_range(0.0, 4.0) = 1.5;
-uniform lowp float edge_wear_mask_edge_effects_power  : hint_range(0.0, 4.0) = 1.0;
-uniform lowp float edge_wear_mask_distress_amount : hint_range(0.0, 4.0) = 1.0;
-uniform lowp int edge_wear_mask_distress_channel : hint_range(0, 3, 1) = 1;
-uniform lowp float edge_wear_mask_world_noise_amount : hint_range(-4.0, 4.0, 0.05) = 2.0;
-uniform lowp int edge_wear_mask_world_noise_channel : hint_range(0,2,1) = 0;
+group_uniforms ProceduralEffects.Damage;
+group_uniforms ProceduralEffects.DamageMask;
+uniform lowp float damage_mask_power : hint_range(0.0, 4.0) = 1.0;
+uniform lowp float damage_mask_bias : hint_range(-1.0, 1.0) = 0.0;
+uniform lowp float damage_mask_mesh_curvature_power : hint_range(0.0, 4.0) = 2.0;
+uniform lowp float damage_mask_mesh_occlusion_power : hint_range(0.0, 4.0) = 1.5;
+uniform lowp float damage_MASK_DAMAGE_effects_power  : hint_range(0.0, 4.0) = 1.0;
+uniform lowp float damage_mask_distress_amount : hint_range(0.0, 4.0) = 1.0;
+uniform lowp int damage_mask_distress_channel : hint_range(0, 3, 1) = 1;
+uniform lowp float damage_mask_world_noise_amount : hint_range(-4.0, 4.0, 0.05) = 2.0;
+uniform lowp int damage_mask_world_noise_channel : hint_range(0,2,1) = 0;
+
+group_uniforms ProceduralEffects.Damage;
+uniform lowp float damage_amount : hint_range(-1.0, 2.0) = 0.5;
+//uniform lowp float damage_metallic_amount : hint_range(-2.0, 2.0) = 0.0;
+group_uniforms;
+
+group_uniforms ProceduralEffects.Wear;
+uniform lowp float wear_amount : hint_range(-2.0, 2.0) = 0.5;
+uniform lowp float wear_roughness_bias : hint_range(-2.0, 2.0) = 0.5;
+
 
 group_uniforms ProceduralEffects.Dirt;
 uniform lowp float dirt_amount : hint_range(-1.0, 2.0) = 0.5;
@@ -130,10 +140,8 @@ uniform lowp float dust_amount : hint_range(-1.0, 2.0) = 0.5;
 uniform lowp float dust_softness : hint_range(0.0, 2.0) = 1.0;
 uniform lowp vec3 dust_color : source_color = vec3(0.5);
 
-group_uniforms ProceduralEffects.EdgeWearParameters;
-uniform lowp float edge_wear_roughness_amount : hint_range(-2.0, 2.0) = 0.5;
-uniform lowp float edge_wear_metallic_amount : hint_range(-2.0, 2.0) = 0.0;
-group_uniforms;
+
+
 
 group_uniforms UdimVariants;
 uniform bool udim_variants = false;
@@ -379,16 +387,16 @@ void fragment() {
 
 	// sample all base material textures
 	lowp vec4 sample_rgba = texture(texture_base_rgba, base_uv);
-	//if (texture_base_use_single_map == true) {
-		//lowp vec4 sample_cxoy = texture(texture_base_cxoy, base_uv);
-	//} else {
 	lowp vec4 sample_ormd = texture(texture_base_ormd, base_uv);
 	lowp vec4 sample_cxhy = texture(texture_base_cxhy, base_uv);
-	//}
+
 	// select UV channel
 	lowp vec2 distress_masks_uv = (uvs[texture_distress_masks_uv_channel] + texture_distress_masks_uv_offset) * texture_distress_masks_uv_scale;
-
-	distress_masks_uv -= (NODE_POSITION_WORLD.xy * 3.33) + (NODE_POSITION_WORLD.zz * vec2(1.77, 0.88));
+	
+	// sample distress masks with WORLD-SPACE offset to break up repetition, but only for static meshes
+	if (! dynamic_object) {
+		distress_masks_uv -= (NODE_POSITION_WORLD.xy * 3.33) + (NODE_POSITION_WORLD.zz * vec2(1.77, 0.88));
+	}
 	lowp vec4 sample_distress_masks = texture(texture_distress_masks,  distress_masks_uv);
 
 	lowp vec4 sample_world_noise;
@@ -404,7 +412,7 @@ void fragment() {
 
 	if (world_noise_enabled && lod < 9.0) {
 		lowp vec3 uvw;
-		if (world_noise_dynamic_object) {
+		if (dynamic_object) {
 			uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 			uvw = vec3(UV.x, UV.y, (UV.x + UV.y)) * vec3(texture_base_uv_scale, 1.0) + texture_world_noise_uvw_offset;
 		} else {
@@ -611,39 +619,39 @@ void fragment() {
 
 
 	//// DISTRESS EFFECT MASKS
-	lowp float MASK_EDGE = 0.0;
+	lowp float MASK_DAMAGE = 0.0;
 	lowp float MASK_WEAR = 0.0;
 	lowp float MASK_DIRT = 0.0;
 	lowp float MASK_DUST = 0.0;
 
 	// EDGE MASK
 	// base_material curvature
-	MASK_EDGE += clamp(0.0,1.0, (sample_cxhy[0] - 0.5) * 2.0);
+	MASK_DAMAGE += clamp(0.0,1.0, (sample_cxhy[0] - 0.5) * 2.0);
 
 	// vcolor curvature
-	MASK_EDGE += pow(clamp(COLOR[1] - 0.5, 0.001, 1.0), edge_wear_mask_mesh_curvature_power);
+	MASK_DAMAGE += pow(clamp(COLOR[1] - 0.5, 0.001, 1.0), damage_mask_mesh_curvature_power);
 
 	// vcolor AO
-	MASK_EDGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), edge_wear_mask_mesh_occlusion_power);
+	MASK_DAMAGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), damage_mask_mesh_occlusion_power);
 
 	// detail curvature and grunge
 	if (detail_enabled) {
-		MASK_EDGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), edge_wear_mask_edge_effects_power);
-		MASK_EDGE += remap(sample_detail_ormd[3], detail_grunge_min, detail_grunge_max);
+		MASK_DAMAGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), damage_MASK_DAMAGE_effects_power);
+		MASK_DAMAGE += remap(sample_detail_ormd[3], detail_grunge_min, detail_grunge_max);
 	}
 
 	// distress
-	MASK_EDGE += remap(sample_distress_masks[edge_wear_mask_distress_channel], -1, 1) * edge_wear_mask_distress_amount;
+	MASK_DAMAGE += remap(sample_distress_masks[damage_mask_distress_channel], -1, 1) * damage_mask_distress_amount;
 
 	// world noise
 	if (world_noise_enabled) {
-		MASK_EDGE += remap(sample_world_noise[edge_wear_mask_world_noise_channel], -1, 1) * edge_wear_mask_world_noise_amount;
+		MASK_DAMAGE += remap(sample_world_noise[damage_mask_world_noise_channel], -1, 1) * damage_mask_world_noise_amount;
 	}
 
-	MASK_EDGE = clamp(0.0, 1.0, MASK_EDGE);
-	MASK_EDGE = pow(MASK_EDGE, edge_wear_mask_power);
-	MASK_EDGE += edge_wear_mask_bias;
-	MASK_EDGE = smoothstep(-0.05, 1.0, MASK_EDGE);
+	MASK_DAMAGE = clamp(0.0, 1.0, MASK_DAMAGE);
+	MASK_DAMAGE = pow(MASK_DAMAGE, damage_mask_power);
+	MASK_DAMAGE += damage_mask_bias;
+	MASK_DAMAGE = smoothstep(-0.05, 1.0, MASK_DAMAGE);
 
 
 	MASK_WEAR += pow(remap(CURVATURE, -1, 1), 0.5);
@@ -673,7 +681,7 @@ void fragment() {
 	MASK_DUST = smoothstep(0.5 - dust_softness / 2.0, 0.5 + dust_softness / 2.0, MASK_DUST + dust_amount);
 	
 
-	//preview = vec3(MASK_EDGE);
+	//preview = vec3(MASK_DAMAGE);
 	//preview = sample_world_noise.rgb;
 	//preview = ALBEDO;
 	//use_preview = true;
@@ -687,7 +695,7 @@ void fragment() {
 		sample_overlay_layers_rgba[0] = texture(overlay_layer_1_rgba, uvs[overlay_layer_1_uv_channel]);
 		sample_overlay_layers_ormd[0] = texture(overlay_layer_1_ormd, uvs[overlay_layer_1_uv_channel]);
 
-		lowp float layer_1_alpha = sample_overlay_layers_rgba[0].a + overlay_layer_1_alpha_bias - MASK_EDGE;
+		lowp float layer_1_alpha = sample_overlay_layers_rgba[0].a + overlay_layer_1_alpha_bias - MASK_DAMAGE;
 		layer_1_alpha = clamp(smoothstep(0.5 - (overlay_layer_1_alpha_range / 2.0), 0.5 + (overlay_layer_1_alpha_range / 2.0), layer_1_alpha), 0, 1);
 		ALBEDO = mix(ALBEDO, sample_overlay_layers_rgba[0].rgb * overlay_layer_1_tint, layer_1_alpha);
 		METALLIC = mix(METALLIC, sample_overlay_layers_ormd[0].b * overlay_layer_1_metallic, layer_1_alpha);
@@ -697,7 +705,7 @@ void fragment() {
 			sample_overlay_layers_rgba[1] = texture(overlay_layer_2_rgba, uvs[overlay_layer_2_uv_channel]);
 			sample_overlay_layers_ormd[1] = texture(overlay_layer_2_ormd, uvs[overlay_layer_2_uv_channel]);
 
-			lowp float layer_2_alpha = sample_overlay_layers_rgba[1].a + overlay_layer_2_alpha_bias - MASK_EDGE;
+			lowp float layer_2_alpha = sample_overlay_layers_rgba[1].a + overlay_layer_2_alpha_bias - MASK_DAMAGE;
 			layer_2_alpha = clamp(smoothstep(0.5 - (overlay_layer_2_alpha_range / 2.0), 0.5 + (overlay_layer_2_alpha_range / 2.0), layer_2_alpha), 0, 1);
 			ALBEDO = mix(ALBEDO, sample_overlay_layers_rgba[1].rgb * overlay_layer_2_tint, layer_2_alpha);
 		}
@@ -706,7 +714,7 @@ void fragment() {
 			sample_overlay_layers_rgba[2] = texture(overlay_layer_3_rgba, uvs[overlay_layer_3_uv_channel]);
 			sample_overlay_layers_ormd[2] = texture(overlay_layer_3_ormd, uvs[overlay_layer_3_uv_channel]);
 
-			lowp float layer_3_alpha = sample_overlay_layers_rgba[2].a + overlay_layer_3_alpha_bias - MASK_EDGE;
+			lowp float layer_3_alpha = sample_overlay_layers_rgba[2].a + overlay_layer_3_alpha_bias - MASK_DAMAGE;
 			layer_3_alpha = clamp(smoothstep(0.5 - (overlay_layer_3_alpha_range / 2.0), 0.5 + (overlay_layer_3_alpha_range / 2.0), layer_3_alpha), 0, 1);
 			ALBEDO = mix(ALBEDO, sample_overlay_layers_rgba[2].rgb * overlay_layer_3_tint, layer_3_alpha);
 		}
@@ -715,7 +723,7 @@ void fragment() {
 			sample_overlay_layers_rgba[3] = texture(overlay_layer_4_rgba, uvs[overlay_layer_4_uv_channel]);
 			sample_overlay_layers_ormd[3] = texture(overlay_layer_4_ormd, uvs[overlay_layer_4_uv_channel]);
 
-			lowp float layer_4_alpha = sample_overlay_layers_rgba[3].a + overlay_layer_4_alpha_bias - MASK_EDGE;
+			lowp float layer_4_alpha = sample_overlay_layers_rgba[3].a + overlay_layer_4_alpha_bias - MASK_DAMAGE;
 			layer_4_alpha = clamp(smoothstep(0.5 - (overlay_layer_4_alpha_range / 2.0), 0.5 + (overlay_layer_4_alpha_range / 2.0), layer_4_alpha), 0, 1);
 			ALBEDO = mix(ALBEDO, sample_overlay_layers_rgba[3].rgb * overlay_layer_4_tint, layer_4_alpha);
 		}
@@ -724,7 +732,7 @@ void fragment() {
 	// APPLYING MASK-BASED EFFECTS
 
 	// EDGE WEAR
-	ROUGHNESS = clamp(ROUGHNESS + (MASK_WEAR * edge_wear_roughness_amount) + (MASK_DIRT * dirt_amount) + (MASK_DUST * dust_amount), 0.0, 1.0);
+	ROUGHNESS = clamp(ROUGHNESS + (MASK_WEAR * wear_roughness_bias) + (MASK_DIRT) + (MASK_DUST), 0.0, 1.0);
 	METALLIC = clamp(METALLIC - (MASK_DIRT) -  (MASK_DUST * dust_amount * 2.0), 0.0, 1.0);
 	ALBEDO = mix(ALBEDO, dirt_color, MASK_DIRT);
 	ALBEDO = mix(ALBEDO, dust_color, MASK_DUST);
@@ -784,7 +792,7 @@ void fragment() {
 			debug = angle_debug;
 		// ---
 		} else if (debug_edge_mask) {
-			debug = vec3(MASK_EDGE);
+			debug = vec3(MASK_DAMAGE);
 		// ---
 		} else if (debug_wear_mask) {
 			debug = vec3(MASK_WEAR);
