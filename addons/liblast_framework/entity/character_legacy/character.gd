@@ -117,9 +117,20 @@ func _ready():
 
 	feet_audio.character_entity = self
 	feet_audio._ready()
-
+	
 	hud_update_crosshair()
-
+	
+	# set models as dynamic to avoid sliding textures
+	for model in (host.get_node("%WorldModel").find_children("", "MeshInstance3D") + host.get_node("%ViewModel").find_children("", "MeshInstance3D")):
+		if model is MeshInstance3D:
+			model.set_instance_shader_parameter(&"dynamic_object", true)
+			# randomize dynamic texture offset to break up repetition between instances of the same mesh
+			var random_vec3 = Vector3(
+				randf_range(-10, 10),
+				randf_range(-10, 10),
+				randf_range(-10, 10),
+			)
+			model.set_instance_shader_parameter(&"dynamic_object_texture_offset", random_vec3)
 	host.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	#if multiplayer.has_multiplayer_peer():
 		#if self.name == str(get_multiplayer_authority()):

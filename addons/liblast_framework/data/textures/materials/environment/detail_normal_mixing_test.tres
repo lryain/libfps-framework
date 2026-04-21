@@ -1,7 +1,5 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://65sxu5y2otct"]
 
-[ext_resource type="Texture2D" uid="uid://c2yf146vif2jk" path="res://addons/liblast_framework/data/textures/materials/environment/env_concrete_01_normal.png" id="1_00eq7"]
-
 [sub_resource type="Shader" id="Shader_ugqxj"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.6.2.stable's StandardMaterial3D.
 
@@ -88,7 +86,6 @@ shader_parameter/roughness = 0.39600001881
 shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
 shader_parameter/specular = 0.5
 shader_parameter/metallic = 0.999999977648
-shader_parameter/texture_normal = ExtResource("1_00eq7")
 shader_parameter/normal_scale = 1.000000807500001
 shader_parameter/texture_detail_mask = SubResource("GradientTexture1D_q0b4c")
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
