@@ -20,7 +20,7 @@ func find_host() -> void:
 	# find first parent Enitty
 	var candidate = self 
 	while Game.get_entity(candidate):
-		candidate = candidate.get_parent()
+		candidate = candidate.get_parent_node_3d()
 	
 	host = candidate
 	
