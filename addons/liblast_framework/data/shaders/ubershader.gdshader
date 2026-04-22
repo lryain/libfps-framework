@@ -159,24 +159,29 @@ uniform lowp vec3  	  udim_variant_1_base_color_override : source_color = vec3(1
 uniform lowp float	  udim_variant_1_roughness : hint_range(0,1) = 0.5;
 uniform lowp float	  udim_variant_1_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_1_normal_map_strength_override : hint_range(0,4) = 1.0;
+uniform bool		  udim_variant_1_detail_enabled = true;
 group_uniforms;
 group_uniforms UdimVariants.Variant2;
 uniform lowp vec3  	  udim_variant_2_base_color_override : source_color = vec3(1.0);
 uniform lowp float	  udim_variant_2_roughness : hint_range(0,1) = 0.5;
 uniform lowp float	  udim_variant_2_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_2_normal_map_strength_override : hint_range(0,4) = 1.0;
+uniform bool		  udim_variant_2_detail_enabled = true;
 group_uniforms;
 group_uniforms UdimVariants.Variant3;
 uniform lowp vec3 	  udim_variant_3_base_color_override : source_color = vec3(1.0);
 uniform lowp float	  udim_variant_3_roughness : hint_range(0,1) = 0.5;
 uniform lowp float	  udim_variant_3_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_3_normal_map_strength_override : hint_range(0,4) = 1.0;
+uniform bool		  udim_variant_3_detail_enabled = true;
 group_uniforms;
 group_uniforms UdimVariants.Variant4;
 uniform lowp vec3	  udim_variant_4_base_color_override : source_color = vec3(1.0);
 uniform lowp float	  udim_variant_4_roughness : hint_range(0,1) = 0.5;
 uniform lowp float	  udim_variant_4_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_4_normal_map_strength_override : hint_range(0,4) = 1.0;
+uniform bool		  udim_variant_4_detail_enabled = true;
+
 group_uniforms;
 
 group_uniforms InstanceVariantColorOverrides;
@@ -267,8 +272,8 @@ uniform lowp ivec2 heightmap_flip = ivec2(1,1);
 group_uniforms;
 
 group_uniforms LevelOfDetail_EXPERIMENTAL;
-uniform lowp float lod_min = 0.0;
-uniform lowp float lod_max = 10.0;
+//uniform lowp float lod_min = 0.0;
+//uniform lowp float lod_max = 10.0;
 uniform lowp float lod_bias = 0.0;
 instance uniform lowp float lod : hint_range(0.0, 10.0, 0.0125) = 0.0;
 group_uniforms;
@@ -356,6 +361,8 @@ float remap(float x, float min_, float max_) {
 
 
 void fragment() {
+	// global override can clamp shader LOD to never go lower than a certain value
+	lowp float current_lod = max(lod, float(min_lod));
 	vec3 debug; // debug view sink
 	float debug_gamma = 2.4; // crudely convert linear color to sRGB
 	mediump vec2 uvs[6];
@@ -376,7 +383,7 @@ void fragment() {
 		//ALPHA = sample_rgba.a;
 	//}
 
-    if (height_mapping && lod < 3.0) { // Height Mapping Enabled
+    if (height_mapping && current_lod < 3.0 && use_height_mapping) { // Height Mapping Enabled
 		vec3 view_dir = normalize(normalize(-VERTEX + EYE_OFFSET) * mat3(TANGENT * float(heightmap_flip.x), -BINORMAL * float(heightmap_flip.y), NORMAL));
 		if (deep_parallax) { // Height Deep Parallax Enabled
 			float num_layers = mix(float(heightmap_max_layers), float(heightmap_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));
@@ -436,14 +443,14 @@ void fragment() {
 	lowp vec4 sample_detail_rgba;
 	lowp vec4 sample_detail_ormd;
 	lowp vec4 sample_detail_cxhy;
-	if (detail_enabled) {
+	if (detail_enabled && use_detail) {
 		lowp vec2 detail_uv = (uvs[texture_detail_uv_channel] * texture_detail_uv_scale) + texture_detail_uv_offset;
 		sample_detail_rgba = texture(texture_detail_rgba, detail_uv);
 		sample_detail_ormd = texture(texture_detail_ormd, detail_uv);
 		sample_detail_cxhy = texture(texture_detail_cxhy, detail_uv);
 	}
 
-	if (world_noise_enabled && lod < 9.0) {
+	if (world_noise_enabled && current_lod < 9.0 && use_world_noise) {
 		lowp vec3 uvw;
 		if (dynamic_object) {
 			uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -467,30 +474,30 @@ void fragment() {
 		//if (lod >= 9.0) {
 			//sample_world_noise = vec4(0.5);
 		//}
-		if (lod < 9.0) {
+		if (current_lod < 9.0) {
 			lowp vec4 sample_world_noise_1 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.02351).zxy) * 	vec4(-0.3,	1.4,	0.2,	1.0);
 			sample_world_noise = sample_world_noise_1 * 5.0;
 		}
-		if (lod < 8.0) {
+		if (current_lod < 8.0) {
 			lowp vec4 sample_world_noise_2 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.1032).yzx) * 	vec4(1.3,	-2.0,	-1.0,	1.0);
 			sample_world_noise += sample_world_noise_2 * 1.0;
 		}
-		if (lod < 6.0) {
+		if (current_lod < 6.0) {
 			lowp vec4 sample_world_noise_3 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.53).xzy) * 		vec4(1.2,	1.75,	0.5,	1.0);
 			sample_world_noise += sample_world_noise_3 * 0.8;
 		}
-		if (lod < 4.0) {
+		if (current_lod < 4.0) {
 			lowp vec4 sample_world_noise_4 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 1.0).xyz) * 		vec4(1.0,	-.75,	2.2,	1.0);
 			lowp vec4 sample_world_noise_5 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 3.1).yxz) * 		vec4(0.7,	-1.5,	-1.0,	1.0);
 			sample_world_noise += sample_world_noise_4 * sample_world_noise_5 * 4.0;
 		}
-		if (lod < 2.0) {
+		if (current_lod < 2.0) {
 			lowp vec4 sample_world_noise_6 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 7.23).xzy) * 		vec4(-0.8,	0.75,	1.4,	1.0);
 			lowp vec4 sample_world_noise_7 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 9.821).zyx) * 		vec4(0.9,	-0.2,	-1.5,	1.0);
 
 			sample_world_noise += (sample_world_noise_6 * sample_world_noise_7 * 2.0) - 0.5;
 		}
-		if (lod < 9.0) {
+		if (current_lod < 9.0) {
 			sample_world_noise /= 3.0;
 			sample_world_noise += vec4(0.2, -0.5, 1.8, 0.0); // bias
 			sample_world_noise *= vec4(1.8, 0.65, 0.85, 1.0); // gain
@@ -522,26 +529,30 @@ void fragment() {
 	AO = clamp(remap(sample_ormd[0] * pow(vertex_color_ao_component, 1.0 / 2.4), occlusion_min, occlusion_max), 0.0, 1.0);
 	
 	NORMAL_MAP_DEPTH = normal_scale;
-
+	bool DETAIL = true;
+	
 	// Applying UDIM variants
 	if (udim_variants) {
 		lowp vec3 	udim_variants_base_color_override[5];
 		lowp float	udim_variants_roughness[5];
 		lowp float	udim_variants_metallic[5];
 		lowp float	udim_variants_normal_map_strength_override[5];
+		bool		udim_variants_detail_enabled[5];
 
-			udim_variants_base_color_override[0] = ALBEDO;
-			udim_variants_roughness[0] = 1.0;
-			udim_variants_metallic[0] = METALLIC;
-			udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
+		udim_variants_base_color_override[0] = ALBEDO;
+		udim_variants_roughness[0] = 1.0;
+		udim_variants_metallic[0] = METALLIC;
+		udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
+		udim_variants_detail_enabled[0] = use_detail;
 		//if (udim_variants_active >= 0) {
-			udim_variants_base_color_override[1] = udim_variant_1_base_color_override;
-			if (instance_udim_variant_1_base_color_override.a > 0.0){
-				udim_variants_base_color_override[1] = mix(udim_variants_base_color_override[1], instance_udim_variant_1_base_color_override.rgb, instance_udim_variant_1_base_color_override.a);
-			}
-			udim_variants_roughness[1] = udim_variant_1_roughness;
-			udim_variants_metallic[1] = udim_variant_1_metallic;
-		 	udim_variants_normal_map_strength_override[1] = udim_variant_1_normal_map_strength_override;
+		udim_variants_base_color_override[1] = udim_variant_1_base_color_override;
+		if (instance_udim_variant_1_base_color_override.a > 0.0){
+			udim_variants_base_color_override[1] = mix(udim_variants_base_color_override[1], instance_udim_variant_1_base_color_override.rgb, instance_udim_variant_1_base_color_override.a);
+		}
+		udim_variants_roughness[1] = udim_variant_1_roughness;
+		udim_variants_metallic[1] = udim_variant_1_metallic;
+	 	udim_variants_normal_map_strength_override[1] = udim_variant_1_normal_map_strength_override;
+		udim_variants_detail_enabled[1] = udim_variant_1_detail_enabled;
 		//}
 		if (udim_variants_active >= 1) {
 			udim_variants_base_color_override[2] = udim_variant_2_base_color_override;
@@ -552,6 +563,7 @@ void fragment() {
 			udim_variants_roughness[2] = udim_variant_2_roughness;
 			udim_variants_metallic[2] = udim_variant_2_metallic;
 		 	udim_variants_normal_map_strength_override[2] = udim_variant_2_normal_map_strength_override;
+			udim_variants_detail_enabled[2] = udim_variant_2_detail_enabled;
 		}
 		if (udim_variants_active >= 2) {
 			udim_variants_base_color_override[3] = udim_variant_3_base_color_override;
@@ -562,6 +574,7 @@ void fragment() {
 			udim_variants_roughness[3] = udim_variant_3_roughness;
 			udim_variants_metallic[3] = udim_variant_3_metallic;
 			udim_variants_normal_map_strength_override[3] = udim_variant_3_normal_map_strength_override;
+			udim_variants_detail_enabled[3] = udim_variant_3_detail_enabled;
 		}
 		if (udim_variants_active >= 3) {
 			udim_variants_base_color_override[4] = udim_variant_4_base_color_override;
@@ -571,6 +584,7 @@ void fragment() {
 			udim_variants_roughness[4] = udim_variant_4_roughness;
 			udim_variants_metallic[4] = udim_variant_4_metallic;
 			udim_variants_normal_map_strength_override[4] = udim_variant_4_normal_map_strength_override;
+			udim_variants_detail_enabled[4] = udim_variant_4_detail_enabled;
 		}
 
 		lowp vec2 udim_uv = uvs[udim_variants_uv_channel];
@@ -584,6 +598,8 @@ void fragment() {
 		ROUGHNESS = pow(ROUGHNESS, udim_variants_roughness[udim]);
 		METALLIC *= udim_variants_metallic[udim];
 		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
+		DETAIL = udim_variants_detail_enabled[udim];
+		
 	}
 
 	if (detail_enabled) {
@@ -606,7 +622,7 @@ void fragment() {
 	// VertexColor-encoded GEOMETRY Curvature
 	CURVATURE += mix(1.0, pow(COLOR.b, 1.0) * 2.0 - 1.0, vertex_color_b_to_curvature);
 
-	if (detail_enabled) {
+	if (detail_enabled && DETAIL) {
 		CURVATURE += sample_detail_cxhy[0] * 2.0 - 1.0;
 		
 		if(detail_emission_energy_max > 0.0) {
@@ -617,7 +633,7 @@ void fragment() {
 
 	//////////////////////////////////////////////////////////////////////////////////
 	// NORMAL MAP
-	vec3 normal_map;
+	vec3 normal_map = vec3(0.5);
 	
 	if (normal_enabled) {
 		normal_map = vec3(sample_cxhy[1], sample_cxhy[3], 1.0);
@@ -635,16 +651,18 @@ void fragment() {
 		//normal_map = mix(normal_map, vec3(0.5), remap(ANGLE * base_normal_scale_with_curvature_factor, -1.0, 1.0));
 		normal_map = ((normal_map - vec3(0.5)) * ANGLE) + vec3(0.5);
 	}
-	if (detail_enabled) {
+	if (detail_enabled && use_detail && DETAIL) {
 		// reconstruct detail normal map from CXHY texture
 		nor_detail = vec3(sample_detail_cxhy[1], sample_detail_cxhy[3], 0.0);
 		if (detail_normal_scale_with_curvature){
 			nor_detail = mix(nor_detail, vec3(0.5), ANGLE * detail_normal_scale_with_curvature_factor);
 		}
-		normal_map += nor_detail;
+		if (use_normal_mapping && detail_normal_enabled) {
+			normal_map += mix(vec3(0.0), nor_detail - vec3(0.5), detail_normal_scale);
+		}
 	}
 	
-	if (normal_enabled || (detail_enabled && detail_normal_enabled)) {
+	if ((normal_enabled && use_normal_mapping) || (detail_enabled && detail_normal_enabled)) {
 		NORMAL_MAP = normal_map;
 	}
 
@@ -659,68 +677,70 @@ void fragment() {
 
 	// EDGE MASK
 	// base_material curvature
-	MASK_DAMAGE += clamp(0.0,1.0, (sample_cxhy[0] - 0.5) * 2.0);
+	if (use_distress) {
+		MASK_DAMAGE += clamp(0.0,1.0, (sample_cxhy[0] - 0.5) * 2.0);
 
-	// vcolor curvature
-	MASK_DAMAGE += pow(clamp(COLOR[1] - 0.5, 0.001, 1.0), damage_mask_mesh_curvature_power);
+		// vcolor curvature
+		MASK_DAMAGE += pow(clamp(COLOR[1] - 0.5, 0.001, 1.0), damage_mask_mesh_curvature_power);
 
-	// vcolor AO
-	MASK_DAMAGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), damage_mask_mesh_occlusion_power);
+		// vcolor AO
+		MASK_DAMAGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), damage_mask_mesh_occlusion_power);
 
-	// detail curvature and grunge
-	if (detail_enabled) {
-		MASK_DAMAGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), damage_MASK_DAMAGE_effects_power);
-		MASK_DAMAGE += remap(sample_detail_ormd[3], detail_grunge_min, detail_grunge_max);
+		// detail curvature and grunge
+		if (detail_enabled) {
+			MASK_DAMAGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), damage_MASK_DAMAGE_effects_power);
+			MASK_DAMAGE += remap(sample_detail_ormd[3], detail_grunge_min, detail_grunge_max);
+		}
+
+		// distress
+		MASK_DAMAGE += remap(sample_distress_masks[damage_mask_distress_channel], -1, 1) * damage_mask_distress_amount;
+
+		// world noise
+		if (world_noise_enabled) {
+			MASK_DAMAGE += remap(sample_world_noise[damage_mask_world_noise_channel], -1, 1) * damage_mask_world_noise_amount;
+		}
+
+		MASK_DAMAGE = clamp(0.0, 1.0, MASK_DAMAGE);
+		MASK_DAMAGE = pow(MASK_DAMAGE, damage_mask_power);
+		MASK_DAMAGE += damage_mask_bias;
+		MASK_DAMAGE = smoothstep(-0.05, 1.0, MASK_DAMAGE);
+
+
+		MASK_WEAR += pow(remap(CURVATURE, -1, 1), 0.5);
+		MASK_WEAR *= remap(AO, 0.5, 1.0);
+		MASK_WEAR *= remap(sample_distress_masks[1], 0, 1);
+		MASK_WEAR *= sample_world_noise[1];
+		MASK_WEAR = smoothstep(0.15, 0.75, MASK_WEAR);
+		
+		MASK_DIRT += 1.0 - AO;
+		MASK_DIRT -= pow(1.0 - CURVATURE, 2.0) / 2.0;
+		MASK_DIRT *= remap(sample_distress_masks[2], 0, 1);
+		MASK_DIRT *= sample_world_noise[2];
+		MASK_DIRT = smoothstep(0.5 - dirt_softness / 2.0, 0.5 + dirt_softness / 2.0, MASK_DIRT + dirt_amount + dirt_amount_offset);
+		
+		MASK_DUST += 1.0 - COLOR.r;
+		MASK_DUST -= 0.75 - COLOR.g;
+		// world-space normal pointing UP. Dust settles with gravity, slides off of sloped surfaces more
+		if (! dynamic_object) { // disabled this for dynamic objects, because as they move the normal would change, causing
+			MASK_DUST += dot((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, vec3(0, 1, 0));
+		} else {
+			//MASK_DUST += dot(MODEL_NORMAL_MATRIX * NORMAL, vec3(0,1,0));
+		}
+		// a bit of high-frequency world-noise
+		MASK_DUST *= mix(1.0, sample_world_noise[2], 0.25);
+		// distress component
+		MASK_DUST *= mix(1.0, sample_distress_masks[0], 0.1);
+		// pointy bits are usually smoothed out and won't catch as much dust, plus dust can be easily wiped/worn off
+		MASK_DUST -= mix(0.0, CURVATURE, 0.5);
+		// appllying contrast/gain
+		MASK_DUST = smoothstep(0.5 - dust_softness / 2.0, 0.5 + dust_softness / 2.0, MASK_DUST + dust_amount + dust_amount_offset);
+		
+
+		//preview = vec3(MASK_DAMAGE);
+		//preview = sample_world_noise.rgb;
+		//preview = ALBEDO;
+		//use_preview = true;
 	}
-
-	// distress
-	MASK_DAMAGE += remap(sample_distress_masks[damage_mask_distress_channel], -1, 1) * damage_mask_distress_amount;
-
-	// world noise
-	if (world_noise_enabled) {
-		MASK_DAMAGE += remap(sample_world_noise[damage_mask_world_noise_channel], -1, 1) * damage_mask_world_noise_amount;
-	}
-
-	MASK_DAMAGE = clamp(0.0, 1.0, MASK_DAMAGE);
-	MASK_DAMAGE = pow(MASK_DAMAGE, damage_mask_power);
-	MASK_DAMAGE += damage_mask_bias;
-	MASK_DAMAGE = smoothstep(-0.05, 1.0, MASK_DAMAGE);
-
-
-	MASK_WEAR += pow(remap(CURVATURE, -1, 1), 0.5);
-	MASK_WEAR *= remap(AO, 0.5, 1.0);
-	MASK_WEAR *= remap(sample_distress_masks[1], 0, 1);
-	MASK_WEAR *= sample_world_noise[1];
-	MASK_WEAR = smoothstep(0.15, 0.75, MASK_WEAR);
-	
-	MASK_DIRT += 1.0 - AO;
-	MASK_DIRT -= pow(1.0 - CURVATURE, 2.0) / 2.0;
-	MASK_DIRT *= remap(sample_distress_masks[2], 0, 1);
-	MASK_DIRT *= sample_world_noise[2];
-	MASK_DIRT = smoothstep(0.5 - dirt_softness / 2.0, 0.5 + dirt_softness / 2.0, MASK_DIRT + dirt_amount + dirt_amount_offset);
-	
-	MASK_DUST += 1.0 - COLOR.r;
-	MASK_DUST -= 0.75 - COLOR.g;
-	// world-space normal pointing UP. Dust settles with gravity, slides off of sloped surfaces more
-	if (! dynamic_object) { // disabled this for dynamic objects, because as they move the normal would change, causing
-		MASK_DUST += dot((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, vec3(0, 1, 0));
-	} else {
-		//MASK_DUST += dot(MODEL_NORMAL_MATRIX * NORMAL, vec3(0,1,0));
-	}
-	// a bit of high-frequency world-noise
-	MASK_DUST *= mix(1.0, sample_world_noise[2], 0.25);
-	// distress component
-	MASK_DUST *= mix(1.0, sample_distress_masks[0], 0.1);
-	// pointy bits are usually smoothed out and won't catch as much dust, plus dust can be easily wiped/worn off
-	MASK_DUST -= mix(0.0, CURVATURE, 0.5);
-	// appllying contrast/gain
-	MASK_DUST = smoothstep(0.5 - dust_softness / 2.0, 0.5 + dust_softness / 2.0, MASK_DUST + dust_amount + dust_amount_offset);
-	
-
-	//preview = vec3(MASK_DAMAGE);
-	//preview = sample_world_noise.rgb;
-	//preview = ALBEDO;
-	//use_preview = true;
 
 	// APPLYING OVERLAY LAYERS
 	if ( overlay_layers ){
@@ -788,11 +808,13 @@ void fragment() {
 	// APPLYING MASK-BASED EFFECTS
 
 	// EDGE WEAR
-	ROUGHNESS = clamp(ROUGHNESS + (MASK_WEAR * wear_roughness_bias) + (MASK_DIRT) + (MASK_DUST), 0.0, 1.0);
-	METALLIC = clamp(METALLIC - (MASK_DIRT) -  (MASK_DUST * dust_amount * 2.0), 0.0, 1.0);
-	ALBEDO = mix(ALBEDO, mix(dirt_color, dirt_color_override.rgb, dirt_color_override.a), MASK_DIRT);
-	ALBEDO = mix(ALBEDO, mix(dust_color, dust_color_override.rgb, dust_color_override.a), MASK_DUST);
-
+	if (use_distress) {
+		ROUGHNESS = clamp(ROUGHNESS + (MASK_WEAR * wear_roughness_bias) + (MASK_DIRT) + (MASK_DUST), 0.0, 1.0);
+		METALLIC = clamp(METALLIC - (MASK_DIRT) -  (MASK_DUST * dust_amount * 2.0), 0.0, 1.0);
+		ALBEDO = mix(ALBEDO, mix(dirt_color, dirt_color_override.rgb, dirt_color_override.a), MASK_DIRT);
+		ALBEDO = mix(ALBEDO, mix(dust_color, dust_color_override.rgb, dust_color_override.a), MASK_DUST);
+	}
+	
 	if (debug_enabled) {
 
 		if (debug_vertex_colors){
