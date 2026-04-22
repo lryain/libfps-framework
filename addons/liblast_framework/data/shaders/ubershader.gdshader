@@ -274,7 +274,7 @@ group_uniforms;
 group_uniforms LevelOfDetail_EXPERIMENTAL;
 //uniform lowp float lod_min = 0.0;
 //uniform lowp float lod_max = 10.0;
-uniform lowp float lod_bias = 0.0;
+//uniform lowp float lod_bias = 0.0;
 instance uniform lowp float lod : hint_range(0.0, 10.0, 0.0125) = 0.0;
 group_uniforms;
 
@@ -704,7 +704,6 @@ void fragment() {
 		MASK_DAMAGE = pow(MASK_DAMAGE, damage_mask_power);
 		MASK_DAMAGE += damage_mask_bias;
 		MASK_DAMAGE = smoothstep(-0.05, 1.0, MASK_DAMAGE);
-
 
 		MASK_WEAR += pow(remap(CURVATURE, -1, 1), 0.5);
 		MASK_WEAR *= remap(AO, 0.5, 1.0);
