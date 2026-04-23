@@ -598,7 +598,7 @@ void fragment() {
 		}
 
 		lowp vec2 udim_uv = uvs[udim_variants_uv_channel];
-		lowp int udim = int(ceil(length(udim_uv * vec2(udim_variants_direction)) / 1.0)) - 1;
+		lowp int udim = clamp(int(ceil(length(udim_uv * vec2(udim_variants_direction)) / 1.0)) - 1, 0, 4);
 		// for udims that are out of usable range we sample the variant 0 (base material) instead
 		if (udim > udim_variants_active) {
 			udim = 0;
