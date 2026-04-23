@@ -606,7 +606,7 @@ void fragment() {
 
 		ALBEDO = udim_variants_base_color_override[udim];
 		ROUGHNESS = pow(ROUGHNESS, udim_variants_roughness[udim]);
-		METALLIC *= udim_variants_metallic[udim];
+		METALLIC = udim_variants_metallic[udim];	
 		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
 		DETAIL = udim_variants_detail_enabled[udim];
 		CLEAN = udim_variants_no_distress[udim];
