@@ -156,7 +156,7 @@ uniform lowp ivec2 udim_variants_direction = ivec2(1,0);
 
 group_uniforms UdimVariants.Variant1;
 uniform lowp vec3  	  udim_variant_1_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_1_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_1_roughness_bias : hint_range(-1,1) = 0.0;
 uniform lowp float	  udim_variant_1_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_1_normal_map_strength_override : hint_range(0,4) = 1.0;
 uniform bool		  udim_variant_1_detail_enabled = true;
@@ -164,7 +164,7 @@ uniform bool		  udim_variant_1_no_distress = false;
 group_uniforms;
 group_uniforms UdimVariants.Variant2;
 uniform lowp vec3  	  udim_variant_2_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_2_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_2_roughness_bias : hint_range(-1,1) = 0.0;
 uniform lowp float	  udim_variant_2_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_2_normal_map_strength_override : hint_range(0,4) = 1.0;
 uniform bool		  udim_variant_2_detail_enabled = true;
@@ -172,7 +172,7 @@ uniform bool		  udim_variant_2_no_distress = false;
 group_uniforms;
 group_uniforms UdimVariants.Variant3;
 uniform lowp vec3 	  udim_variant_3_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_3_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_3_roughness_bias : hint_range(-1,1) = 0.0;
 uniform lowp float	  udim_variant_3_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_3_normal_map_strength_override : hint_range(0,4) = 1.0;
 uniform bool		  udim_variant_3_detail_enabled = true;
@@ -180,7 +180,7 @@ uniform bool		  udim_variant_3_no_distress = false;
 group_uniforms;
 group_uniforms UdimVariants.Variant4;
 uniform lowp vec3	  udim_variant_4_base_color_override : source_color = vec3(1.0);
-uniform lowp float	  udim_variant_4_roughness : hint_range(0,1) = 0.5;
+uniform lowp float	  udim_variant_4_roughness_bias : hint_range(-1,1) = 0.0;
 uniform lowp float	  udim_variant_4_metallic : hint_range(0,1) = 0.0;
 uniform lowp float	  udim_variant_4_normal_map_strength_override : hint_range(0,4) = 1.0;
 uniform bool		  udim_variant_4_detail_enabled = true;
@@ -539,14 +539,14 @@ void fragment() {
 	// Applying UDIM variants
 	if (udim_variants) {
 		lowp vec3 	udim_variants_base_color_override[5];
-		lowp float	udim_variants_roughness[5];
+		lowp float	udim_variants_roughness_bias[5];
 		lowp float	udim_variants_metallic[5];
 		lowp float	udim_variants_normal_map_strength_override[5];
 		bool		udim_variants_detail_enabled[5];
 		bool		udim_variants_no_distress[5];
 
 		udim_variants_base_color_override[0] = ALBEDO;
-		udim_variants_roughness[0] = 1.0;
+		udim_variants_roughness_bias[0] = 0.0;
 		udim_variants_metallic[0] = METALLIC;
 		udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
 		udim_variants_detail_enabled[0] = use_detail;
@@ -556,7 +556,7 @@ void fragment() {
 		if (instance_udim_variant_1_base_color_override.a > 0.0){
 			udim_variants_base_color_override[1] = mix(udim_variants_base_color_override[1], instance_udim_variant_1_base_color_override.rgb, instance_udim_variant_1_base_color_override.a);
 		}
-		udim_variants_roughness[1] = udim_variant_1_roughness;
+		udim_variants_roughness_bias[1] = udim_variant_1_roughness_bias;
 		udim_variants_metallic[1] = udim_variant_1_metallic;
 	 	udim_variants_normal_map_strength_override[1] = udim_variant_1_normal_map_strength_override;
 		udim_variants_detail_enabled[1] = udim_variant_1_detail_enabled;
@@ -567,7 +567,7 @@ void fragment() {
 			if (instance_udim_variant_2_base_color_override.a > 0.0){
 				udim_variants_base_color_override[2] = mix(udim_variants_base_color_override[2], instance_udim_variant_2_base_color_override.rgb, instance_udim_variant_2_base_color_override.a);
 			}
-			udim_variants_roughness[2] = udim_variant_2_roughness;
+			udim_variants_roughness_bias[2] = udim_variant_2_roughness_bias;
 			udim_variants_metallic[2] = udim_variant_2_metallic;
 		 	udim_variants_normal_map_strength_override[2] = udim_variant_2_normal_map_strength_override;
 			udim_variants_detail_enabled[2] = udim_variant_2_detail_enabled;
@@ -579,7 +579,7 @@ void fragment() {
 			if (instance_udim_variant_3_base_color_override.a > 0.0){
 				udim_variants_base_color_override[3] = mix(udim_variants_base_color_override[3], instance_udim_variant_3_base_color_override.rgb, instance_udim_variant_3_base_color_override.a);
 			}
-			udim_variants_roughness[3] = udim_variant_3_roughness;
+			udim_variants_roughness_bias[3] = udim_variant_3_roughness_bias;
 			udim_variants_metallic[3] = udim_variant_3_metallic;
 			udim_variants_normal_map_strength_override[3] = udim_variant_3_normal_map_strength_override;
 			udim_variants_detail_enabled[3] = udim_variant_3_detail_enabled;
@@ -590,7 +590,7 @@ void fragment() {
 			if (instance_udim_variant_4_base_color_override.a > 0.0){
 				udim_variants_base_color_override[4] = mix(udim_variants_base_color_override[4], instance_udim_variant_4_base_color_override.rgb, instance_udim_variant_4_base_color_override.a);
 			}
-			udim_variants_roughness[4] = udim_variant_4_roughness;
+			udim_variants_roughness_bias[4] = udim_variant_4_roughness_bias;
 			udim_variants_metallic[4] = udim_variant_4_metallic;
 			udim_variants_normal_map_strength_override[4] = udim_variant_4_normal_map_strength_override;
 			udim_variants_detail_enabled[4] = udim_variant_4_detail_enabled;
@@ -605,7 +605,7 @@ void fragment() {
 		}
 
 		ALBEDO = udim_variants_base_color_override[udim];
-		ROUGHNESS = pow(ROUGHNESS, udim_variants_roughness[udim]);
+		ROUGHNESS += udim_variants_roughness_bias[udim];
 		METALLIC = udim_variants_metallic[udim];	
 		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
 		DETAIL = udim_variants_detail_enabled[udim];
