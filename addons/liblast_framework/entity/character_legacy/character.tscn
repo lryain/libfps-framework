@@ -271,7 +271,7 @@ anim_player = NodePath("../bot01/AnimationPlayer")
 
 [node name="bot01" parent="WorldModel" unique_id=1208606633 instance=ExtResource("6_ocwt8")]
 
-[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 44747972) index="0" unique_id=491916426]
+[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 1553450582) index="0" unique_id=491916426]
 unique_name_in_owner = true
 transform = Transform3D(-1.7425363, 0.16321555, 0.013338772, 0.13356562, 1.7127697, 0.034561038, -0.00038529115, 0.11648383, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 10
@@ -294,7 +294,7 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 44747972) index="1" unique_id=1915754606]
+[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 1553450582) index="1" unique_id=1915754606]
 unique_name_in_owner = true
 transform = Transform3D(-1.6066666, -0.6485405, 0.013338772, -0.6875037, 1.5942065, 0.034561038, -0.015280128, 0.10811509, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 8
@@ -319,7 +319,15 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=1359190266]
+[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 1553450582) index="2" unique_id=1655086778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0026747284, 0, 0.0012246821)
+instance_shader_parameters/dirt_amount_offset = -0.21899991540249997
+instance_shader_parameters/dust_amount_offset = -1.18399996124
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 0, 0)
+instance_shader_parameters/lod = 0.0
+
+[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=966310876]
 autoplay = &"run_forward_rocket_act"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=371073685]

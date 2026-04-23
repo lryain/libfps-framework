@@ -39,6 +39,9 @@ settings/gdscript/always_track_call_stacks=true
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
 window/size/sharp_corners=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_height"
@@ -48,7 +51,12 @@ mouse_cursor/tooltip_position_offset=Vector2(34, 0)
 
 [editor]
 
-run/main_run_args="--play drill --cvar debug.override.spawnpoint \"DJA\" --cvar debug.indicators false --cvar debug.game_state.enabled false --cvar debug.fast_load true --cvar game_state.record false --cvar debug.performance_monitor true  --cvar debug.shared_time false"
+movie_writer/video_quality=1.0
+movie_writer/ogv/audio_quality=-0.1
+movie_writer/ogv/encoding_speed=2
+movie_writer/movie_file="/home/unfa/Documents/Projects/LibreGraphicsMeeting2026/Presentation/assets/greg_03.avi"
+movie_writer/disable_vsync=true
+run/main_run_args="--play drill --cvar debug.override.spawnpoint \"PCA\" --cvar debug.indicators false --cvar debug.game_state.enabled false --cvar debug.fast_load true --cvar game_state.record false --cvar debug.performance_monitor false  --cvar debug.shared_time false --cvar scale.enavbled true --cvar scale.mode 2 --cvar scale.factor 0.25"
 
 [editor_plugins]
 
@@ -253,21 +261,22 @@ camera_zoom={
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
-lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/size=512
 lights_and_shadows/directional_shadow/size.mobile=1024
-lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=1
+shader_compiler/shader_cache/strip_debug=true
 camera/depth_of_field/depth_of_field_bokeh_quality=2
 camera/depth_of_field/depth_of_field_use_jitter=true
 environment/ssao/half_size=false
-anti_aliasing/quality/msaa_3d=2
 anti_aliasing/screen_space_roughness_limiter/amount=0.5
 anti_aliasing/screen_space_roughness_limiter/limit=0.15000000000000002
-environment/screen_space_reflection/half_size=false
+scaling_3d/mode=2
+scaling_3d/fsr_sharpness=0.0
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
-anti_aliasing/quality/screen_space_aa=2
 occlusion_culling/use_occlusion_culling=true
 mesh_lod/lod_change/threshold_pixels=2.0
-lights_and_shadows/positional_shadow/atlas_size=2048
+lights_and_shadows/positional_shadow/atlas_size=512
 lights_and_shadows/positional_shadow/atlas_size.mobile=1024
 lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=1
 environment/defaults/default_environment="uid://bufqxgi64hsiw"
