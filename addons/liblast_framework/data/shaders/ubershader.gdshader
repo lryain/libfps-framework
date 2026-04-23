@@ -308,7 +308,7 @@ uniform bool debug_ambient_occlusion = false;
 uniform bool debug_curvature = false;
 uniform bool debug_angle = false;
 //uniform bool debug_height = false;
-uniform bool debug_edge_mask = false;
+uniform bool debug_damage_mask = false;
 uniform bool debug_wear_mask = false;
 uniform bool debug_dirt_mask = false;
 uniform bool debug_dust_mask = false;
@@ -529,7 +529,7 @@ void fragment() {
 	AO = clamp(remap(sample_ormd[0] * pow(vertex_color_ao_component, 1.0 / 2.4), occlusion_min, occlusion_max), 0.0, 1.0);
 	
 	NORMAL_MAP_DEPTH = normal_scale;
-	bool DETAIL = true;
+	bool DETAIL = true; // used to mask out UDIM variants that skip detail effects
 	
 	// Applying UDIM variants
 	if (udim_variants) {
@@ -868,7 +868,7 @@ void fragment() {
 			vec3 angle_debug = vec3(abs(ANGLE), clamp(ANGLE, 0, 1), clamp(ANGLE, 0,1));
 			debug = angle_debug;
 		// ---
-		} else if (debug_edge_mask) {
+		} else if (debug_damage_mask) {
 			debug = vec3(MASK_DAMAGE);
 		// ---
 		} else if (debug_wear_mask) {
