@@ -48,8 +48,8 @@ group_uniforms Detail;
 // This is a 2nd material that is overlaid atop Base. The two can be used to mix a tiling material like concrete, diamond plate, rock etc with a fake bevel atlas
 // Note that detail layer can be overriden and disabled with a global uniform to reduce rendering cost.
 // As such, you must decide which material (Base or Detail) is more important to preserve for low-end hardware
-group_uniforms Detail.Textures;
 uniform bool detail_enabled = false;
+group_uniforms Detail.Textures;
 uniform lowp int texture_detail_uv_channel : hint_range(0,5) = 2;
 uniform lowp vec2 texture_detail_uv_scale = vec2(1.0, 1.0);
 uniform lowp vec2 texture_detail_uv_offset = vec2(0.0, 0.0);
@@ -60,8 +60,8 @@ group_uniforms;
 
 group_uniforms Detail.Parameters;
 
-uniform lowp float detail_roughness_min : hint_range(-1.0, 1.0) = -0.5;
-uniform lowp float detail_roughness_max : hint_range(-1.0, 1.0) = 0.5;
+uniform lowp float detail_roughness_amount : hint_range(-1.0, 1.0) = 0.5;
+uniform lowp float detail_roughness_power : hint_range(0.01, 10.0, 0.01) = 1.0;
 
 uniform lowp float detail_metallic_min : hint_range(-1.0, 1.0) = -0.5;
 uniform lowp float detail_metallic_max : hint_range(-1.0, 1.0) = 0.5;
@@ -72,11 +72,11 @@ uniform lowp float detail_occlusion_max : hint_range(-1.0, 1.0) = 0.5;
 uniform lowp float detail_emission_energy_max : hint_range(0.0, 16.0) = 0.0;
 uniform lowp float detail_emission_energy_min : hint_range(0.0, 16.0) = 0.0;
 
-uniform lowp float detail_grunge_min : hint_range(-1.0, 1.0) = -0.5;
-uniform lowp float detail_grunge_max : hint_range(-1.0, 1.0) = 0.5;
+uniform lowp float detail_data_distress_amount : hint_range(-1.0, 1.0) = -0.5; // how much does detail ORMD fourth channel affect distress masks
+uniform lowp float detail_data_distress_power : hint_range(0.01, 10.0, 0.01) = 1.0;
 
 uniform bool detail_normal_enabled = false;
-uniform lowp float detail_normal_scale : hint_range(-16,16) = 1.0;
+uniform lowp float detail_normal_scale : hint_range(-2,2, 0.01) = 1.0;
 
 //uniform lowp float detail_height_scale : hint_range(-16,16) = 1.0;
 //uniform lowp float detail_height_offset : hint_range(-1,1) = 0.0;
@@ -444,9 +444,9 @@ void fragment() {
 
 	lowp vec4 sample_world_noise;
 
-	lowp vec4 sample_detail_rgba;
-	lowp vec4 sample_detail_ormd;
-	lowp vec4 sample_detail_cxhy;
+	lowp vec4 sample_detail_rgba = vec4(0.5);
+	lowp vec4 sample_detail_ormd = vec4(0.5);
+	lowp vec4 sample_detail_cxhy = vec4(0.5);
 	if (detail_enabled && use_detail) {
 		lowp vec2 detail_uv = (uvs[texture_detail_uv_channel] * texture_detail_uv_scale) + texture_detail_uv_offset;
 		sample_detail_rgba = texture(texture_detail_rgba, detail_uv);
@@ -615,7 +615,7 @@ void fragment() {
 
 	if (detail_enabled && DETAIL) {
 		METALLIC += remap(sample_detail_ormd[2], detail_metallic_min, detail_metallic_max);
-		ROUGHNESS += remap(sample_detail_ormd[1], detail_roughness_min, detail_roughness_max);
+		ROUGHNESS += remap(sample_detail_ormd[1], -1, 1) * detail_roughness_amount;
 	}
 	//AO_LIGHT_AFFECT = 1.0;
 
@@ -699,8 +699,8 @@ void fragment() {
 
 		// detail curvature and grunge
 		if (detail_enabled) {
-			MASK_DAMAGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), damage_MASK_DAMAGE_effects_power);
-			MASK_DAMAGE += remap(sample_detail_ormd[3], detail_grunge_min, detail_grunge_max);
+			//MASK_DAMAGE += pow(clamp(0.0, 1.0, sample_detail_cxhy[0] * 2.0 - 1.0), damage_mask_power);
+			MASK_DAMAGE += remap(pow(sample_detail_ormd[3], detail_data_distress_power), -1, 1) * detail_data_distress_amount;
 		}
 
 		// distress
