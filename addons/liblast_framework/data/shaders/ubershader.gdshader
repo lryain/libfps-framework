@@ -63,14 +63,14 @@ group_uniforms Detail.Parameters;
 uniform lowp float detail_roughness_amount : hint_range(-1.0, 1.0) = 0.5;
 uniform lowp float detail_roughness_power : hint_range(0.01, 10.0, 0.01) = 1.0;
 
-uniform lowp float detail_metallic_min : hint_range(-1.0, 1.0) = -0.5;
-uniform lowp float detail_metallic_max : hint_range(-1.0, 1.0) = 0.5;
+uniform lowp float detail_metallic_amount : hint_range(-1.0, 1.0) = 0.5;
+uniform lowp float detail_metallic_power : hint_range(0.01, 10.0, 0.01) = 1.0;
 
-uniform lowp float detail_occlusion_min : hint_range(-1.0, 1.0) = -0.5;
-uniform lowp float detail_occlusion_max : hint_range(-1.0, 1.0) = 0.5;
+uniform lowp float detail_occlusion_amount : hint_range(0, 2.0, 0.01) = 0.5;
+//uniform lowp float detail_occlusion_max : hint_range(-1.0, 1.0) = 0.5;
 
-uniform lowp float detail_emission_energy_max : hint_range(0.0, 16.0) = 0.0;
 uniform lowp float detail_emission_energy_min : hint_range(0.0, 16.0) = 0.0;
+uniform lowp float detail_emission_energy_max : hint_range(0.0, 16.0) = 0.0;
 
 uniform lowp float detail_data_distress_amount : hint_range(-1.0, 1.0) = -0.5; // how much does detail ORMD fourth channel affect distress masks
 uniform lowp float detail_data_distress_power : hint_range(0.01, 10.0, 0.01) = 1.0;
@@ -550,7 +550,7 @@ void fragment() {
 		udim_variants_metallic[0] = METALLIC;
 		udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
 		udim_variants_detail_enabled[0] = use_detail;
-		udim_variants_no_distress[0] = use_distress;
+		udim_variants_no_distress[0] = false;
 		//if (udim_variants_active >= 0) {
 		udim_variants_base_color_override[1] = udim_variant_1_base_color_override;
 		if (instance_udim_variant_1_base_color_override.a > 0.0){
@@ -614,8 +614,8 @@ void fragment() {
 	}
 
 	if (detail_enabled && DETAIL) {
-		METALLIC += remap(sample_detail_ormd[2], detail_metallic_min, detail_metallic_max);
-		ROUGHNESS += remap(sample_detail_ormd[1], -1, 1) * detail_roughness_amount;
+		METALLIC += remap(pow(sample_detail_ormd[2], detail_metallic_power), -1, 1) * detail_metallic_amount;
+		ROUGHNESS += remap(pow(sample_detail_ormd[1], detail_roughness_power), -1, 1) * detail_roughness_amount;
 	}
 	//AO_LIGHT_AFFECT = 1.0;
 
@@ -671,6 +671,8 @@ void fragment() {
 		if (use_normal_mapping && detail_normal_enabled) {
 			normal_map += mix(vec3(0.0), nor_detail - vec3(0.5), detail_normal_scale);
 		}
+		// apply AO from detail
+		AO *= mix(1.0, sample_detail_ormd[0], detail_occlusion_amount);
 	}
 	
 	if ((normal_enabled && use_normal_mapping) || (detail_enabled && detail_normal_enabled)) {
