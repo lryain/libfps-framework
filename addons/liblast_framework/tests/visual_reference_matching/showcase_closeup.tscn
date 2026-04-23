@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dtfdl6liqfvg5"]
 
+[ext_resource type="Texture2D" uid="uid://pq4g7ly5r15g" path="res://addons/liblast_framework/data/textures/liblast_framework_logo/liblast-framework_logo_for_dark-bg.png" id="1_0tjy4"]
 [ext_resource type="Script" uid="uid://ck83iwo1ptes3" path="res://addons/liblast_framework/tests/visual_reference_matching/camera_3d_look_at.gd" id="1_k06o7"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="2_0tjy4"]
 [ext_resource type="Material" uid="uid://5ei16e0a58g1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_extended_material.tres" id="3_6yhxj"]
@@ -146,7 +147,7 @@ tracks/3/keys = {
 [sub_resource type="Animation" id="Animation_t3frd"]
 resource_name = "pan_vertical"
 length = 245.0
-loop_mode = 2
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -154,10 +155,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.8333334, 4.8984246, 27.607248, 43.807907, 67.44765, 78.192986, 89.1, 103.98179, 120, 124.25572, 140.27393, 155.15573, 166.06274, 176.80807, 200.44781, 216.64847, 239.3573),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.4894383, 1.5498879, 1.9666667, 3.6333332, 8.566667, 16.7, 33.266666, 59.833332, 72, 89.1, 103.98179, 120, 124.25572, 140.27393, 155.15573, 166.06274, 176.80807, 197.3, 219.8, 234.8, 237.96666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 2.302, 0), Vector3(0, 2.092, 0), Vector3(0, 1.941, 0), Vector3(0.046, 1.685, 0), Vector3(0.129, 1.443, 0), Vector3(-0.021, 1.09, 0), Vector3(0.028, 0.93, 0), Vector3(-0.1, 0.799, 0), Vector3(-0.33, 0.545, 0), Vector3(0, 0.30700004, 0), Vector3(0, 0.30700004, 0), Vector3(0.335, 0.545, 0), Vector3(0.3, 0.799, 0), Vector3(0.028, 0.93, 0), Vector3(-0.021, 1.09, 0), Vector3(-0.056, 1.443, 0), Vector3(-0.044, 1.685, 0), Vector3(0, 1.956, 0)]
+"values": [Vector3(0, 2.302, 0), Vector3(0, 2.302, 0), Vector3(0, 2.302, 0), Vector3(0, 2.302, 0), Vector3(0, 2.092, 0), Vector3(0, 1.941, 0), Vector3(0.003904928, 1.7883321, 0), Vector3(0.083, 1.513, 0), Vector3(-0.021, 1.09, 0), Vector3(0.028, 0.93, 0), Vector3(-0.1, 0.799, 0), Vector3(-0.33, 0.545, 0), Vector3(0, 0.30700004, 0), Vector3(0, 0.30700004, 0), Vector3(0.335, 0.545, 0), Vector3(0.3, 0.799, 0), Vector3(0.028, 0.93, 0), Vector3(-0.021, 1.09, 0), Vector3(-0.056, 1.443, 0), Vector3(-0.044, 1.685, 0), Vector3(0, 1.956, 0), Vector3(0, 1.956, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -166,7 +167,7 @@ tracks/1/path = NodePath("../Camera3D:fov")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.39999998),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [2.0]
@@ -176,9 +177,9 @@ tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("../biped:rotation")
 tracks/2/interp = 2
-tracks/2/loop_wrap = true
+tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(0.2, 2.1, 6.3333335, 120, 236.4, 244.47276),
+"times": PackedFloat32Array(2, 3.8999999, 8.133333, 120, 236.4, 244.47276),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 6.5013514, 0), Vector3(0, 6.2831855, 0), Vector3(0, 6.11855, 0), Vector3(0, 0, 0), Vector3(0, -6.0212398, 0), Vector3(0, -6.2831855, 0)]
@@ -447,8 +448,19 @@ movie_quit_on_finish = true
 [node name="CameraTarget" type="Marker3D" parent="." unique_id=1204570419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.932, 0)
 
+[node name="FrameworkLogo" type="Sprite3D" parent="." unique_id=761245357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 2.314, 0)
+layers = 32
+pixel_size = 0.00025
+billboard = 1
+alpha_cut = 1
+alpha_scissor_threshold = 0.0
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.5
+texture = ExtResource("1_0tjy4")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1078117833 node_paths=PackedStringArray("target")]
-transform = Transform3D(0.9808567, -0.004774705, 0.19467041, 0, 0.9996992, 0.024519753, -0.19472888, -0.02405037, 0.9805622, 1.406, 1.765, 6.676)
+transform = Transform3D(0.97997314, -0.003826735, 0.19909115, 0, 0.99981517, 0.019217474, -0.19912785, -0.01883261, 0.97979254, 1.406, 1.765, 6.676)
 cull_mask = 32
 attributes = SubResource("CameraAttributesPractical_badwf")
 current = true
@@ -464,10 +476,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31187344, 0)
 
 [node name="WorldModel" parent="biped/Rig/Skeleton3D" parent_id_path=PackedInt32Array(538852364, 1553450582) index="0" unique_id=1655086778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012510419, -0.0020956993, 0.0007442236)
-instance_shader_parameters/dirt_amount_offset = 0.0
-instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
-instance_shader_parameters/dust_amount_offset = 0.0
-instance_shader_parameters/dust_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dirt_amount_offset = 2.0
+instance_shader_parameters/dirt_color_override = Color(1, 1, 1, 1)
+instance_shader_parameters/dust_amount_offset = 1.3200001577
+instance_shader_parameters/dust_color_override = Color(1, 1, 1, 1)
 instance_shader_parameters/dynamic_object = true
 instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 0, 0)
 instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0)
@@ -542,7 +554,6 @@ layers = 33
 light_color = Color(0.9817478, 0.71119094, 0.4608732, 1)
 light_energy = 8.0
 light_size = 0.1
-shadow_enabled = true
 spot_range = 5.65
 spot_angle = 80.0
 spot_angle_attenuation = 0.04268902
@@ -555,7 +566,6 @@ light_energy = 3.655
 light_size = 0.25
 light_specular = 0.1
 light_bake_mode = 0
-shadow_enabled = true
 shadow_blur = 2.0
 spot_range = 4.289
 spot_angle = 60.0
