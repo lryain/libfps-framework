@@ -349,7 +349,7 @@ vec3 normal_map_blend(vec3 n1, vec3 n2, float opacity) {
 
 
 float sample_height_texture(vec2 uv) {
-	float height = texture(texture_base_cxhy, uv)[2];
+	float height = texture(texture_base_cxhy, uv)[2] + height_offset;
 	return height;
 }
 
