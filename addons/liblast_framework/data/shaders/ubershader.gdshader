@@ -42,6 +42,7 @@ uniform lowp float height_scale : hint_range(-16,16) = 1.0;
 uniform lowp float height_offset : hint_range(-1,1) = 0.0;
 uniform bool normal_enabled = true;
 uniform lowp float normal_scale : hint_range(-16,16) = 1.0;
+uniform bool no_distress = false;
 group_uniforms;
 
 group_uniforms Detail;
@@ -550,7 +551,7 @@ void fragment() {
 		udim_variants_metallic[0] = METALLIC;
 		udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
 		udim_variants_detail_enabled[0] = use_detail;
-		udim_variants_no_distress[0] = false;
+		udim_variants_no_distress[0] = no_distress;
 		//if (udim_variants_active >= 0) {
 		udim_variants_base_color_override[1] = udim_variant_1_base_color_override;
 		if (instance_udim_variant_1_base_color_override.a > 0.0){
@@ -560,6 +561,8 @@ void fragment() {
 		udim_variants_metallic[1] = udim_variant_1_metallic;
 	 	udim_variants_normal_map_strength_override[1] = udim_variant_1_normal_map_strength_override;
 		udim_variants_detail_enabled[1] = udim_variant_1_detail_enabled;
+		udim_variants_no_distress[1] = udim_variant_1_no_distress;
+
 		//}
 		if (udim_variants_active >= 1) {
 			udim_variants_base_color_override[2] = udim_variant_2_base_color_override;
@@ -646,7 +649,7 @@ void fragment() {
 	// NORMAL MAP
 	vec3 normal_map = vec3(0.5);
 	
-	if (normal_enabled) {
+	if (normal_enabled && use_normal_mapping) {
 		normal_map = vec3(sample_cxhy[1], sample_cxhy[3], 1.0);
 	}
 	
@@ -820,7 +823,7 @@ void fragment() {
 	// APPLYING MASK-BASED EFFECTS
 
 	// EDGE WEAR
-	if (use_distress && false) {
+	if (use_distress) {
 		ROUGHNESS = clamp(ROUGHNESS + (MASK_WEAR * wear_roughness_bias) + (MASK_DIRT) + (MASK_DUST), 0.0, 1.0);
 		METALLIC = clamp(METALLIC - (MASK_DIRT) -  (MASK_DUST * dust_amount * 2.0), 0.0, 1.0);
 		ALBEDO = mix(ALBEDO, mix(dirt_color, dirt_color_override.rgb, dirt_color_override.a), MASK_DIRT);

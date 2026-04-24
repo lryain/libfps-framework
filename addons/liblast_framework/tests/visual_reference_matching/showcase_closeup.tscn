@@ -460,7 +460,7 @@ alpha_antialiasing_edge = 0.5
 texture = ExtResource("1_0tjy4")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1078117833 node_paths=PackedStringArray("target")]
-transform = Transform3D(0.96783227, -0.043932848, 0.24772944, 0, 0.9846362, 0.17461747, -0.25159475, -0.16900045, 0.9529632, 1.406, 1.765, 6.676)
+transform = Transform3D(0.9789304, -0.0008339184, 0.20419085, 0, 0.9999915, 0.0040839813, -0.20419247, -0.003997934, 0.9789226, 1.406, 1.765, 6.676)
 cull_mask = 32
 attributes = SubResource("CameraAttributesPractical_badwf")
 current = true
@@ -476,10 +476,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31187344, 0)
 
 [node name="WorldModel" parent="biped/Rig/Skeleton3D" parent_id_path=PackedInt32Array(538852364, 1553450582) index="0" unique_id=1655086778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012510419, -0.0020956993, 0.0007442236)
-instance_shader_parameters/dirt_amount_offset = 2.0
-instance_shader_parameters/dirt_color_override = Color(1, 1, 1, 1)
-instance_shader_parameters/dust_amount_offset = 1.3200001577
-instance_shader_parameters/dust_color_override = Color(1, 1, 1, 1)
+instance_shader_parameters/dirt_amount_offset = 0.0
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.0
+instance_shader_parameters/dust_color_override = Color(0, 0, 0, 0)
 instance_shader_parameters/dynamic_object = true
 instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 0, 0)
 instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0)
