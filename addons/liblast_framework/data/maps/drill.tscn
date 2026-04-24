@@ -732,7 +732,7 @@ shape = SubResource("CylinderShape3D_5e0ie")
 
 [node name="world4 " parent="World/drill" index="108" unique_id=1731115321]
 layers = 5
-instance_shader_parameters/dirt_amount_offset = 0.9010001377974999
+instance_shader_parameters/dirt_amount_offset = 0.9010001377975
 instance_shader_parameters/dirt_color_override = Color(0.48235294, 0, 0, 0.10980392)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="World/drill/world4 /StaticBody3D/CollisionShape3D" parent_id_path=PackedInt32Array(1599869090, 414299774) index="0" unique_id=1240704902]

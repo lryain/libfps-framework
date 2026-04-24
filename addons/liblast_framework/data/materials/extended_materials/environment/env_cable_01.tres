@@ -33,6 +33,7 @@ shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_enabled = true
 shader_parameter/normal_scale = 7.599999989338357e-07
+shader_parameter/no_distress = false
 shader_parameter/detail_enabled = false
 shader_parameter/texture_detail_uv_channel = 2
 shader_parameter/texture_detail_uv_scale = Vector2(1, 1)
