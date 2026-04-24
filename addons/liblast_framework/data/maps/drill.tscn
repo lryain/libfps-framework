@@ -842,6 +842,12 @@ instance_shader_parameters/dust_color_override = Color(0.24663574, 0.11559201, 0
 instance_shader_parameters/dust_amount_offset = 1.200000152
 instance_shader_parameters/dust_color_override = Color(0.39151636, 0.28918967, 0, 1)
 
+[node name="Coil Assebmbly _008" parent="World/drill" index="219" unique_id=772302153]
+transform = Transform3D(-0.26130733, -0.44043565, 0.85891503, 5.9584915e-10, 0.8898317, 0.45628917, -0.9652558, 0.119231716, -0.23251958, -48.17932, 20.120905, 34.89367)
+instance_shader_parameters/dirt_amount_offset = -0.9059999480350001
+instance_shader_parameters/dust_amount_offset = 0.5160001195100001
+instance_shader_parameters/dust_color_override = Color(0.7793617, 0.46304107, 0.21060464, 0)
+
 [node name="ShootingRangeTargets" type="Node3D" parent="World" index="5" unique_id=2090938605]
 
 [node name="ShootingRangeTarget" parent="World/ShootingRangeTargets" index="0" unique_id=2077319854 instance=ExtResource("13_ubkyf")]
