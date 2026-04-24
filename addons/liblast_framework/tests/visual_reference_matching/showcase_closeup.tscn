@@ -222,10 +222,10 @@ albedo_color = Color(0.75, 0.75, 0.75, 1)
 metallic = 1.0
 roughness = 0.26
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_badwf"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_0tjy4"]
 viewport_path = NodePath("Display/SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_t3frd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6yhxj"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("5_mere5")
@@ -237,7 +237,7 @@ shader_parameter/texture_roughness = ExtResource("6_1ful4")
 shader_parameter/specular = 0.08999999798832
 shader_parameter/metallic = 0.0
 shader_parameter/pixelation_bias = -0.10000004246880012
-shader_parameter/texture_emission = SubResource("ViewportTexture_badwf")
+shader_parameter/texture_emission = SubResource("ViewportTexture_0tjy4")
 shader_parameter/emission = Color(1, 1, 1, 1)
 shader_parameter/emission_energy = 8.0
 shader_parameter/uv1_scale = Vector2(1, 1)
@@ -245,10 +245,10 @@ shader_parameter/uv1_offset = Vector2(0, 0)
 shader_parameter/uv2_scale = Vector2(0.955, 0.86)
 shader_parameter/uv2_offset = Vector2(0, 0)
 
-[sub_resource type="QuadMesh" id="QuadMesh_t5f6j"]
+[sub_resource type="QuadMesh" id="QuadMesh_5yoy5"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(29, 22)
-material = SubResource("ShaderMaterial_t3frd")
+material = SubResource("ShaderMaterial_6yhxj")
 add_uv2 = true
 size = Vector2(5.5, 4)
 
@@ -357,10 +357,10 @@ material = SubResource("ShaderMaterial_bx84m")
 add_uv2 = true
 size = Vector2(5.5, 4)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_g2xc1"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_mere5"]
 viewport_path = NodePath("Display2/SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mi0cl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ful4"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("5_mere5")
@@ -372,7 +372,7 @@ shader_parameter/texture_roughness = ExtResource("6_1ful4")
 shader_parameter/specular = 0.08999999798832
 shader_parameter/metallic = 0.0
 shader_parameter/pixelation_bias = -0.10000004246880012
-shader_parameter/texture_emission = SubResource("ViewportTexture_g2xc1")
+shader_parameter/texture_emission = SubResource("ViewportTexture_mere5")
 shader_parameter/emission = Color(1, 1, 1, 1)
 shader_parameter/emission_energy = 8.0
 shader_parameter/uv1_scale = Vector2(1, 1)
@@ -380,10 +380,10 @@ shader_parameter/uv1_offset = Vector2(0, 0)
 shader_parameter/uv2_scale = Vector2(0.955, 0.86)
 shader_parameter/uv2_offset = Vector2(0, 0)
 
-[sub_resource type="QuadMesh" id="QuadMesh_x16af"]
+[sub_resource type="QuadMesh" id="QuadMesh_t4kjn"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(22, 22)
-material = SubResource("ShaderMaterial_mi0cl")
+material = SubResource("ShaderMaterial_1ful4")
 add_uv2 = true
 size = Vector2(4, 4)
 
@@ -460,7 +460,7 @@ alpha_antialiasing_edge = 0.5
 texture = ExtResource("1_0tjy4")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1078117833 node_paths=PackedStringArray("target")]
-transform = Transform3D(0.97997314, -0.003826735, 0.19909115, 0, 0.99981517, 0.019217474, -0.19912785, -0.01883261, 0.97979254, 1.406, 1.765, 6.676)
+transform = Transform3D(0.96783227, -0.043932848, 0.24772944, 0, 0.9846362, 0.17461747, -0.25159475, -0.16900045, 0.9529632, 1.406, 1.765, 6.676)
 cull_mask = 32
 attributes = SubResource("CameraAttributesPractical_badwf")
 current = true
@@ -584,7 +584,7 @@ transform = Transform3D(-0.31564903, 0, 0.948876, 0, 0.99999994, 0, -0.948876, 0
 transform = Transform3D(1.0000006, 0, 5.9604645e-08, 0, 1.0000004, 0, -2.9802322e-08, 0, 1.0000007, 2.0695481, -0.30156204, 1.2333591)
 visible = false
 cast_shadow = 0
-mesh = SubResource("QuadMesh_t5f6j")
+mesh = SubResource("QuadMesh_5yoy5")
 
 [node name="SubViewport" parent="Display" index="1" unique_id=1206685168]
 process_mode = 4
@@ -658,11 +658,12 @@ mesh = SubResource("QuadMesh_1ooxb")
 
 [node name="Display2" parent="." unique_id=623527572 instance=ExtResource("4_5yoy5")]
 transform = Transform3D(0.89179766, 0, 0.45243478, 0, 0.99999994, 0, -0.45243478, 0, 0.89179766, -7.634, 4.39, -18.872)
+visible = false
 
 [node name="Mesh" parent="Display2" index="0" unique_id=1771051069]
 transform = Transform3D(1.0000006, 0, 5.9604645e-08, 0, 1.0000004, 0, -2.9802322e-08, 0, 1.0000007, 0, 0, 0)
 cast_shadow = 0
-mesh = SubResource("QuadMesh_x16af")
+mesh = SubResource("QuadMesh_t4kjn")
 
 [node name="SubViewport" parent="Display2" index="1" unique_id=1206685168]
 transparent_bg = true
