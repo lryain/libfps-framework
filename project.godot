@@ -56,7 +56,7 @@ movie_writer/ogv/audio_quality=-0.1
 movie_writer/ogv/encoding_speed=2
 movie_writer/movie_file="/home/unfa/Documents/Projects/LibreGraphicsMeeting2026/Presentation/assets/greg_03.avi"
 movie_writer/disable_vsync=true
-run/main_run_args="--play drill --cvar debug.override.spawnpoint \"PCA\" --cvar debug.indicators false --cvar debug.game_state.enabled false --cvar debug.fast_load true --cvar game_state.record false --cvar debug.performance_monitor false  --cvar debug.shared_time false --cvar scale.enavbled true --cvar scale.mode 2 --cvar scale.factor 0.25"
+run/main_run_args="--play drill --cvar debug.override.spawnpoint \"PCA\" --cvar debug.indicators false --cvar debug.game_state.enabled false --cvar debug.fast_load true --cvar game_state.record false --cvar debug.performance_monitor false  --cvar debug.shared_time false --cvar scale.enabled true --cvar scale.mode 0 --cvar scale.factor 0.25"
 
 [editor_plugins]
 

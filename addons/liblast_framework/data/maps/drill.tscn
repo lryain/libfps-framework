@@ -732,6 +732,8 @@ shape = SubResource("CylinderShape3D_5e0ie")
 
 [node name="world4 " parent="World/drill" index="108" unique_id=1731115321]
 layers = 5
+instance_shader_parameters/dirt_amount_offset = 0.9010001377974999
+instance_shader_parameters/dirt_color_override = Color(0.48235294, 0, 0, 0.10980392)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="World/drill/world4 /StaticBody3D/CollisionShape3D" parent_id_path=PackedInt32Array(1599869090, 414299774) index="0" unique_id=1240704902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.23191, 25.417728, 8.751115)
@@ -767,6 +769,9 @@ transform = Transform3D(0.9905621, 0, 0.13706425, 0, 1, 0, -0.13706425, 0, 0.990
 [node name="Rotor " parent="World/drill/Crank " index="10" unique_id=1139249840]
 layers = 16
 gi_mode = 2
+instance_shader_parameters/dirt_amount_offset = -0.581999932645
+instance_shader_parameters/dust_amount_offset = -0.8829999469425001
+instance_shader_parameters/dynamic_object = true
 
 [node name="AmbientSound" parent="World/drill/Crank /Rotor " index="0" unique_id=1268951846 instance=ExtResource("10_5e0ie")]
 transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999999, 0, 4.904375, 0)
@@ -778,6 +783,12 @@ gi_mode = 2
 [node name="AmbientSound2" parent="World/drill/Crank /SPhere " index="0" unique_id=1722167955 instance=ExtResource("10_5e0ie")]
 transform = Transform3D(0.76604563, 0, -0.6427859, 0, 1, 0, 0.6427859, 0, 0.76604563, -9.536743e-06, 7.659733, -1.9073486e-05)
 stream = ExtResource("12_tej5v")
+
+[node name="Coil Assebmbly " parent="World/drill" index="194" unique_id=1384106651]
+instance_shader_parameters/dirt_amount_offset = -0.713999938915
+instance_shader_parameters/dust_amount_offset = 1.0890001467275
+instance_shader_parameters/dust_color_override = Color(1, 0.5058824, 0, 1)
+instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0, 0, 0, 0)
 
 [node name="DomeInside " parent="World/drill/DomeOutside " parent_id_path=PackedInt32Array(1599869090, 1856166364) index="0" unique_id=1287217250]
 layers = 16
