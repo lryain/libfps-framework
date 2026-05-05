@@ -842,11 +842,9 @@ autoplay = &"cycle"
 
 [node name="WorldModel" parent="biped/Rig/Skeleton3D" parent_id_path=PackedInt32Array(538852364, 44747972) index="0" unique_id=2080359227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012921095, 0, 0.00067698956)
+instance_shader_parameters/dynamic_object = true
 instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0, 0, 0, 0)
 instance_shader_parameters/lod = 0.0
-instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(0, 0, 0)
-instance_shader_parameters/texture_world_noise_uvw_scale = Vector3(0.1, 0.1, 0.1)
-instance_shader_parameters/world_noise_dynamic_object = true
 
 [node name="GPUParticlesCollisionSphere3D" type="GPUParticlesCollisionSphere3D" parent="biped" unique_id=586600164]
 transform = Transform3D(0.89436984, 0, 0, 0, 2.6285634, 0, 0, 0, 0.86603737, 0, 0.7490527, -0.08182634)
@@ -863,14 +861,12 @@ transform = Transform3D(0.28956646, 0, 0.9571579, 0, 1, 0, -0.9571579, 0, 0.2895
 [node name="WorldModel" parent="biped2/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1578924009, 44747972) index="0" unique_id=2080359227]
 cast_shadow = 0
 lod_bias = 0.05
+instance_shader_parameters/dynamic_object = true
 instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0.17578125, 0.07720589, 0, 1)
 instance_shader_parameters/instance_udim_variant_2_base_color_override = Color(0.19921875, 0.17431639, 0.17431639, 1)
 instance_shader_parameters/instance_udim_variant_3_base_color_override = Color(0.1015625, 0.1015625, 0.1015625, 1)
 instance_shader_parameters/instance_udim_variant_4_base_color_override = Color(0, 0.5642834, 1, 1)
 instance_shader_parameters/lod = 0.0
-instance_shader_parameters/texture_world_noise_uvw_offset = Vector3(2.315, 0, 0)
-instance_shader_parameters/texture_world_noise_uvw_scale = Vector3(0.1, 0.1, 0.1)
-instance_shader_parameters/world_noise_dynamic_object = true
 
 [node name="GPUParticlesCollisionSphere3D" type="GPUParticlesCollisionSphere3D" parent="biped2" unique_id=2098443166]
 transform = Transform3D(1.2393414, 0, 0, 0, 1.5148184, 0, 0, 0, 0.86603737, 0, 0.7490527, -0.08182634)
