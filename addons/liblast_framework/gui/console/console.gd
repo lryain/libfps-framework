@@ -7,9 +7,6 @@ extends CoreService
 @export var console_output: RichTextLabel ## Handles printing text
 
 var visibility_parent: Node = null
-
-#var shell_current_path: String = "res://"
-
 var shell_dir_access: DirAccess
 
 
@@ -40,12 +37,9 @@ func _ready() -> void:
 		elif parent == null:
 			break
 
+	# if we failed to find anything suitable, last resort is using self
 	if not is_instance_valid(visibility_parent) or visibility_parent == get_tree().root:
 		visibility_parent = self
-
-	# if we failed to find anything suitable, last resort is using self
-
-	#print("console visibility parent: ", str(visibility_parent))
 
 	visibility_parent.hide() # start the console hidden
 
@@ -78,8 +72,6 @@ func update_console_visibility():
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed(&"console_toggle"):
 		toggle_console()
-
-
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -118,10 +110,6 @@ func _on_console_output_draw() -> void:
 	# update the animated background to seem like it's scrolling together with the text
 	%Background.material.set("shader_parameter/scroll",\
 			%ConsoleOutput.get_v_scroll_bar().value / (-35000.0 + 1.0))
-
-#
-#func console_set_visibility(visible: bool) -> void:
-	#visibility_parent.visible = visible
 
 
 func command_clear():

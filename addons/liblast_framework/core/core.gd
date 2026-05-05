@@ -1,4 +1,11 @@
-## Liblast Framework Core - internal class that acts as a starting point and glue between framework components
+## Liblast Framework Core
+## boots up
+## gathers information about OS, GPU, rendering driver and git repository
+## instantiates all core services
+## instantiates intro sequence
+## instantiates main menu (GUI)
+## instantiates Console
+## instantiates PerformanceMonitor
 class_name Core
 extends Node
 
@@ -46,16 +53,10 @@ var console: Console
 @export var entry_point_scene: PackedScene
 
 var cvar_overrides: Dictionary[String, Variant]
-
 var skip_intro_sequence: bool = false
-
 var command_text: String
-
 var default_bg_color: Color
-
-## Color that shows up after Splash Screen and from which the first fade-in is going to happen
-var blank_color := Color.BLACK
-
+var blank_color := Color.BLACK ## Color that shows up after Splash Screen and from which the first fade-in is going to happen
 
 func _init() -> void:
 	process_mode == ProcessMode.PROCESS_MODE_ALWAYS
@@ -155,26 +156,23 @@ func _init() -> void:
 			else:
 				push_error("Core: cannot save version_string: %s" % error_string(version_file.get_error()))
 
-
 	%VersionLabel.text = version_string + " · " + os_string
-	
-	
 	#endregion
 
-	update_mouse_cursor()
+	_update_mouse_cursor()
 
 	await get_tree().process_frame
 
-	command_text = await process_commandline_arguments()
+	command_text = await _process_commandline_arguments()
 
 	if not cvar_overrides.is_empty():
 		Log.log("applying CVar overrides...", Log.Type.INFO)
 		services.CVars.apply_cvar_overrides(cvar_overrides)
 
 	Log.log("instantiating console...", Log.Type.INFO)
-	spawn_console()
+	_spawn_console()
 	Log.log("instantiating performance monitor...", Log.Type.INFO)
-	spawn_perf_monitor()
+	_spawn_perf_monitor()
 
 	var fade_out
 
@@ -182,33 +180,21 @@ func _init() -> void:
 	if not skip_intro_sequence:
 		Log.log("instantiating intro sequence...", Log.Type.INFO)
 
-
 		ScreenFade.set_color(bg_color, "boot screen color")
 		ScreenFade.fade_out(1.0, bg_color, func(): pass, "transitioning into intro")
 		ScreenFade.fade_in(0.2, bg_color, func(): pass, "after boot screen")
 		var pause = ScreenFade.pause(0.01)
-		#await get_tree().process_frame
 		await pause.finished
 		ScreenFade.fade_in(0.1, bg_color)
-		#await get_tree().process_frame
 		await ScreenFade.pause(0.01)
-		#await get_tree().process_frame
-		ScreenFade.fade_in(0.1)# intro needs to start from an "open" state
-		await spawn_intro_sequence()
-		#await get_tree().process_frame
+		ScreenFade.fade_in(0.1) # intro needs to start from an "open" state
+		await _spawn_intro_sequence()
 		Log.log("intro sequence finished...", Log.Type.INFO)
-		#fade_out = ScreenFade.fade_out(1.0, bg_color) # necessary to prepare for an incoming fade out
 	else:
 		fade_out = ScreenFade.fade_out(1.0, bg_color) # necessary to prepare for an incoming fade out
-		#await get_tree().process_frame
-		#await fade_out.finished
-		#await get_tree().process_frame
 
 	%SplashScreen.queue_free()
-	spawn_gui()
-
-	#if not skip_intro_sequence:
-		# the color of this fade is not going to be applied anyway
+	_spawn_gui()
 
 	RenderingServer.set_default_clear_color(default_bg_color)
 
@@ -221,7 +207,6 @@ func _init() -> void:
 
 func _get_git_commit_string() -> String:
 	var dir_acc = DirAccess.open("res://.git")
-	dir_acc.include_hidden = true
 	if not dir_acc:
 		return "no git info"
 	var head = FileAccess.get_file_as_string("res://.git/HEAD")
@@ -239,7 +224,7 @@ func _get_git_commit_string() -> String:
 	return "%s : %s" % [branch, commit_hash.left(10)]
 
 
-func spawn_intro_sequence() -> void:
+func _spawn_intro_sequence() -> void:
 	var intro_sequence = ResourceLoader.load("res://addons/liblast_framework/gui/intro_sequence/intro_sequence.tscn").instantiate()
 	add_child(intro_sequence)
 	if not intro_sequence.is_node_ready():
@@ -249,7 +234,7 @@ func spawn_intro_sequence() -> void:
 
 
 ## renders mouse cursor at a desired scale
-func update_mouse_cursor():
+func _update_mouse_cursor():
 	var cursor_file_path = ProjectSettings.get_setting("display/mouse_cursor/custom_image")
 	if not cursor_file_path:
 		Log.log("No custom mouse cursor set", Log.Type.INFO)
@@ -259,42 +244,43 @@ func update_mouse_cursor():
 	var dpi = DisplayServer.screen_get_dpi(DisplayServer.window_get_current_screen())
 	var cursor_reference_dpi = 140
 	var dpi_ratio = float(dpi) / float(cursor_reference_dpi)
-	Log.log("Scren DPI: %d reference: %d, ratio: %2.2f" % [dpi, cursor_reference_dpi, dpi_ratio], Log.Type.INFO)
+	Log.log("Screen DPI: %d reference: %d, ratio: %2.2f" % [dpi, cursor_reference_dpi, dpi_ratio], Log.Type.INFO)
 	scale *= ProjectSettings.get_setting("display/window/stretch/scale")
 	scale *= ProjectSettings.get_setting("gui/theme/default_theme_scale")
 	scale *= dpi_ratio # scaling by relative DPI
-	Log.log("Compount cursor scale: %2.2f" % float(scale), Log.Type.INFO)
+	Log.log("Compound cursor scale: %2.2f" % float(scale), Log.Type.INFO)
 
+	## generate a scaled version of the mouse cursor to match the screen DPI
 	var cursor_tex = DPITexture.create_from_string(FileAccess.get_file_as_string(cursor_file_path), scale)
-	Log.log("Loaded custom cursor texture: %s" % str(cursor_tex))
+	Log.log("Loaded custom cursor texture: %s" % str(cursor_tex), Log.Type.INFO)
 
 	DisplayServer.cursor_set_custom_image(cursor_tex)
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 
 
-
 ## instantiates the main scene of the game under core
-func spawn_gui() -> void:
+func _spawn_gui() -> void:
 	var entry_point = entry_point_scene.instantiate()
 	add_child(entry_point)
 	Focus.change(Focus.Target.MENU)
 
 
-func spawn_console() -> void:
-	# TODO - mergin into the list of core servies spawned by core in a loop?
+func _spawn_console() -> void:
+	# TODO - consider turning Console into a CoreService and have it spawned by Core like all the rest
 	var console_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/console/console.tscn")
 	var console = console_scene.instantiate()
 	add_child(console)
 
 
-func spawn_perf_monitor() -> void:
-	# TODO - mergin into the list of core servies spawned by core in a loop?
+func _spawn_perf_monitor() -> void:
+	# TODO - consider turning Performance Monitor into a CoreService and have it spawned by Core like all the rest
 	var perf_monitor_scene: PackedScene = ResourceLoader.load("res://addons/liblast_framework/gui/widgets/performance monitor/perf_monitor.tscn")
 	var perf_monitor = perf_monitor_scene.instantiate()
 	add_child(perf_monitor)
 
 
-func process_commandline_arguments():
+## Parse all commandline options that user might have supplied
+func _process_commandline_arguments():
 	var args = OS.get_cmdline_args()
 
 	var pos: Vector2i
@@ -303,16 +289,7 @@ func process_commandline_arguments():
 	var command: String
 	var command_arg: String
 	var id: String
-
-	# for debug builds a standard set of debug CVars will be activated automatically
-	#if OS.has_feature(&"debug"):
-		#cvar_overrides["debug.performance_monitor"] = true
-		#cvar_overrides["debug.indicators"] = true
-		#cvar_overrides["debug.light_checker"] = true
-
 	var last_cvar_override_idx: int
-
-
 
 	for arg in args:
 		match arg:
@@ -373,7 +350,6 @@ func process_commandline_arguments():
 			_:
 				pass
 
-
 	# HACK trying to avoid the changes to Window position and size be reverted by Godot...
 	await get_tree().process_frame
 
@@ -387,8 +363,7 @@ func process_commandline_arguments():
 	var window_title = "Liblast Framework | %s%s" % \
 		[command.to_upper().replace("-", " "), "" if Log.instance_identifier.is_empty() else\
 		 " | id: " + Log.instance_identifier]
-
-
+	
 	while get_window().title != window_title:
 		await get_tree().process_frame
 		get_window().title = window_title
