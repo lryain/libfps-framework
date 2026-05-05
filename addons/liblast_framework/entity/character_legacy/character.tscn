@@ -187,6 +187,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.071, -0.072)
 fov = 90.0
+near = 0.075
 
 [node name="CameraAltSpringArm" type="SpringArm3D" parent="HeadBoneAttachment/Head" unique_id=379057734]
 transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0.049000025, -0.099999994)
