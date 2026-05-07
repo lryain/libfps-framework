@@ -7,14 +7,12 @@ const UUID_SIZE_BYTES = 18
 
 @export var uuid : PackedByteArray:
 	set(value):
-		if uuid.is_empty():
-			if value is not PackedByteArray:
-				return
-			if value.size() != UUID_SIZE_BYTES: # 128-bit
-				return
-			uuid = value
-		else:
-			push_warning("Cannot alter an existing UUID. Generate a new one or initialize passing an existing 128-bit value")
+		assert(uuid.is_empty(), "Cannot alter an existing UUID. Generate a new one or initialize passing an existing 128-bit value!")
+		if value is not PackedByteArray:
+			return
+		if value.size() != UUID_SIZE_BYTES: # 128-bit
+			return
+		uuid = value
 
 
 func _init(existing_uuid := PackedByteArray(), zero_out: bool = false):
