@@ -82,7 +82,7 @@ func map_name_from_path(path: String) -> String:
 func start(map_path: String):
 	_map_path = map_path
 	var role_str = str(GamePeer.Role.keys()[role]).capitalize()
-	loading_screen.set_destination_string(role_str + " · " + map_name_from_path(map_path))
+	loading_screen.set_destination_string(role_str)
 	loading_screen.set_loading_description_string("initializing")
 
 	await ScreenFade.fade_out(0.1, Color.BLACK, func(): loading_screen.visible = true, "fade out before loading starts")
@@ -109,14 +109,29 @@ func start(map_path: String):
 	ResourceLoader.load_threaded_request(_map_metadata_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
 	await get_tree().process_frame
 	_map_metadata = ResourceLoader.load_threaded_get(_map_metadata_path)
+	var map_name = map_name_from_path(map_path) # fallback
 	if _map_metadata:
 		_map_preview_texture_rect = loading_screen.get_node("%PreviewImage")
 		if is_instance_valid(_map_preview_texture_rect):
 			_map_preview_texture_rect.texture = ImageTexture.create_from_image(_map_metadata.preview_image)
+		if not _map_metadata.name.is_empty():
+			map_name = _map_metadata.name
 		Log.log("Map Loader: showing map preview image", Log.Type.SUCCESS)
 	else:
 		push_warning("Map Loader: failed to load map metadata!")
 	await get_tree().process_frame
+	
+	var authors
+	if _map_metadata.authors:
+		authors = _map_metadata.authors[0]
+		if _map_metadata.authors.size() >= 2:
+			authors = _map_metadata.authors[0]
+			for i in range(_map_metadata.authors.size() - 2):
+				authors += ", " + _map_metadata.authors[i + 1]
+			authors += " & " + _map_metadata.authors[_map_metadata.authors.size() - 1]
+	
+	loading_screen.set_destination_string(role_str + " [b]·[/b] [font size=28]" + map_name + "[/font]" + ("" if not authors else\
+	("\n[font size=12]by: " + str(authors) + "[/font]")))
 	loading_screen.set_loading_description_string("loading map scene")
 	ResourceLoader.load_threaded_request(map_path, "", false, ResourceLoader.CACHE_MODE_REUSE)
 	set_process(true) # stat updating the loading screen
