@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c4fl1l81c0m4k" path="res://addons/liblast_framework/core/debug/debug_indicator.tscn" id="2_5u1gn"]
 [ext_resource type="Material" uid="uid://dv1w0rc5c8imw" path="res://addons/liblast_framework/map/map_components/spawnpoint_pass2_material.tres" id="2_gue6c"]
 [ext_resource type="Material" uid="uid://dx7hje5x28pl" path="res://addons/liblast_framework/map/map_components/spawnpoint_material.tres" id="2_vl2li"]
-[ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation-Regular.woff2" id="3_5u1gn"]
+[ext_resource type="FontFile" uid="uid://8135y5abhtxq" path="res://addons/liblast_framework/data/fonts/GeneraleStation/GeneraleStation-Regular.woff2" id="3_5u1gn"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_gue6c"]
 viewport_path = NodePath("/root/@EditorNode@18065/@Panel@14/@VBoxContainer@15/DockHSplitMain/@VBoxContainer@28/DockVSplitCenter/@VSplitContainer@70/@VBoxContainer@71/@EditorMainScreen@125/MainScreen/@CanvasItemEditor@9318/@VSplitContainer@9101/@HSplitContainer@9103/@HSplitContainer@9105/@Control@9106/@SubViewportContainer@9107/@SubViewport@9108/Spawnpoint/CameraPreview/PreviewViewport")
@@ -39,7 +39,7 @@ preview_camera = NodePath("CameraPreview/PreviewViewport/SpawnpointPreviewCamera
 [node name="CameraPreview" type="Sprite3D" parent="." unique_id=658436760]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00877953, 2.82307, -0.00797415)
-pixel_size = 0.004
+pixel_size = 0.008
 billboard = 1
 double_sided = false
 texture = SubResource("ViewportTexture_gue6c")
@@ -57,11 +57,12 @@ remote_path = NodePath("../PreviewViewport/SpawnpointPreviewCamera")
 
 [node name="PreviewViewport" type="SubViewport" parent="CameraPreview" unique_id=569166766]
 unique_name_in_owner = true
-size = Vector2i(640, 380)
+size = Vector2i(320, 190)
 
 [node name="SpawnpointPreviewCamera" type="Camera3D" parent="CameraPreview/PreviewViewport" unique_id=1648039650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 top_level = true
+cull_mask = 524287
 fov = 90.0
 near = 0.5
 
