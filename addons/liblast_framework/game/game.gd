@@ -265,7 +265,11 @@ func _process_tick(delta:float, tick:int, time_msec: int):
 		# first process all components
 		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
 			var component = _entities_by_id[entity_id]._components_by_id[component_id]
-			component._process_tick(delta, tick, time_msec)
+			if is_instance_valid(component):
+				component._process_tick(delta, tick, time_msec)
+			else:
+				Log.log("Game: attempting to process tick on invalid entity (ID %d) component (ID %d): %s. ERASING!" % [entity_id, component_id, str(component)], Log.Type.PANIC)
+				_entities_by_id[entity_id]._components_by_id.erase(component_id)
 		# then process host entity
 		_entities_by_id[entity_id]._process_tick(delta, tick, time_msec)
 		var previous_tick_snapshot: Entity.State.Snapshot
@@ -293,7 +297,11 @@ func _process_frame(delta:float, tick:int, time_msec: int):
 		# first process all components
 		for component_id in _entities_by_id[entity_id]._components_by_id.keys():
 			var component = _entities_by_id[entity_id]._components_by_id[component_id]
-			component._process_frame(delta, tick, time_msec)
+			if is_instance_valid(component):
+				component._process_frame(delta, tick, time_msec)
+			else:
+				Log.log("Game: attempting to process frame on invalid entity (ID %d) component (ID %d): %s. ERASING!" % [entity_id, component_id, str(component)], Log.Type.PANIC)
+				_entities_by_id[entity_id]._components_by_id.erase(component_id)
 		# then process host entity
 		_entities_by_id[entity_id]._process_frame(delta, tick, time_msec)
 

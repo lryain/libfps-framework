@@ -205,7 +205,11 @@ class State extends Resource:
 
 		for component_id in instance._components_by_id.keys():
 			var component = instance._components_by_id[component_id]
-			snapshot.components[component.id] = component.state.create_snapshot()
+			if is_instance_valid(component):
+				snapshot.components[component.id] = component.state.create_snapshot()
+			else:
+				Log.log("Entity (ID %d): attempting to snapshot state of an invalid component (ID %d): %s. ERASING!" % [instance.id, component_id, str(component)], Log.Type.PANIC)
+				instance._components_by_id.erase(component_id)
 
 		return snapshot
 
