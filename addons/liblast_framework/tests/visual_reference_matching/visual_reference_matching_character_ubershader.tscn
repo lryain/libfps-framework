@@ -1,33 +1,31 @@
-[gd_scene load_steps=3 format=3 uid="uid://bqidp6b6gkvur"]
+[gd_scene format=3 uid="uid://bqidp6b6gkvur"]
 
-[ext_resource type="Texture2D" uid="uid://qk3dqjvxegej" path="res://addons/liblast_framework/tests/visual_reference_matching/Screenshot_20251214_174015.png" id="1_m7krl"]
-[ext_resource type="PackedScene" uid="uid://cyjcl6scdkka2" path="res://addons/liblast_framework/tests/visual_reference_matching/sub_viewport_scene.tscn" id="2_m7krl"]
+[ext_resource type="PackedScene" uid="uid://cyjcl6scdkka2" path="res://addons/liblast_framework/data/gui/gui_background.tscn" id="2_m7krl"]
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=605616617]
 
-[node name="HSplitContainer" type="HSplitContainer" parent="."]
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=688042557]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="HSplitContainer"]
+[node name="TextureRect" type="TextureRect" parent="HSplitContainer" unique_id=1362854072]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.12
-texture = ExtResource("1_m7krl")
 expand_mode = 4
 stretch_mode = 6
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="HSplitContainer"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HSplitContainer" unique_id=1620917318]
 texture_filter = 1
 texture_repeat = 1
 layout_mode = 2
 size_flags_horizontal = 3
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="HSplitContainer/SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="HSplitContainer/SubViewportContainer" unique_id=1824301152]
 handle_input_locally = false
 msaa_3d = 2
 screen_space_aa = 2
@@ -36,9 +34,8 @@ mesh_lod_threshold = 0.0
 scaling_3d_scale = 2.0
 texture_mipmap_bias = -0.5
 anisotropic_filtering_level = 3
-fsr_sharpness = 0.0
 size = Vector2i(538, 648)
 render_target_clear_mode = 2
-render_target_update_mode = 3
+render_target_update_mode = 4
 
-[node name="SubViewport" parent="HSplitContainer/SubViewportContainer/SubViewport" instance=ExtResource("2_m7krl")]
+[node name="SubViewport" parent="HSplitContainer/SubViewportContainer/SubViewport" unique_id=402215930 instance=ExtResource("2_m7krl")]

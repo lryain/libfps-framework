@@ -40,12 +40,16 @@ func _on_game_is_active_changed(value: bool):
 		Log.log("GUI: instantiating background scene")
 
 		_background_scene = ResourceLoader.load_threaded_get(background_scene_file_path)
-		if is_instance_valid(_background_scene):
-			var background_scene_instance = _background_scene.instantiate()
-			%Background.call_deferred("add_child", background_scene_instance)
-			Log.log(["GUI: instanited background scene: ", background_scene_instance])
-		else:
-			push_error("GUI: failed to instantiate background scene!")
+		if not is_instance_valid(_background_scene):
+			push_error("GUI: failed to load background scene! Falling back to simple load call...")
+			_background_scene = load(background_scene_file_path)
+		if not is_instance_valid(_background_scene):
+			push_error("GUI: fallback failed - can't load _background_scene from path \"%s\"" % background_scene_file_path)
+			return false
+		
+		var background_scene_instance = _background_scene.instantiate()
+		%Background.call_deferred("add_child", background_scene_instance)
+		Log.log(["GUI: instantiated background scene: ", background_scene_instance])
 
 
 func _ready():

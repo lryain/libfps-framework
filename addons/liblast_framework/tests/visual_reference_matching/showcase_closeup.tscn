@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtfdl6liqfvg5"]
 
 [ext_resource type="Texture2D" uid="uid://pq4g7ly5r15g" path="res://addons/liblast_framework/data/textures/liblast_framework_logo/liblast-framework_logo_for_dark-bg.png" id="1_0tjy4"]
-[ext_resource type="Script" uid="uid://ck83iwo1ptes3" path="res://addons/liblast_framework/tests/visual_reference_matching/camera_3d_look_at.gd" id="1_k06o7"]
+[ext_resource type="Script" uid="uid://ck83iwo1ptes3" path="res://addons/liblast_framework/data/gui/camera_3d_look_at.gd" id="1_k06o7"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="2_0tjy4"]
 [ext_resource type="Material" uid="uid://5ei16e0a58g1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_extended_material.tres" id="3_6yhxj"]
 [ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="4_5yoy5"]

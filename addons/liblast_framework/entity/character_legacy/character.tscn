@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bwfoh5rimhgbg" path="res://addons/liblast_framework/device/broadcast/radio.gd" id="2_170a7"]
 [ext_resource type="Script" uid="uid://cuivg8x5ka6dj" path="res://addons/liblast_framework/components/weapon/weapon_wielder.gd" id="2_ixyd0"]
 [ext_resource type="Script" uid="uid://n16xevvhpyvn" path="res://addons/liblast_framework/components/interaction.gd" id="2_xipcx"]
+[ext_resource type="Script" uid="uid://cxrc6v5lbg36g" path="res://addons/liblast_framework/map/map_loader.gd" id="4_4hqjc"]
 [ext_resource type="Resource" uid="uid://d0kns4ndtcf7k" path="res://addons/liblast_framework/components/weapon/weapon_profile/profiles/assault_rifle.tres" id="5_kaloc"]
 [ext_resource type="Script" uid="uid://c20cbah23lcij" path="res://addons/liblast_framework/components/weapon/hitscan.gd" id="5_t0v7t"]
 [ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="6_ocwt8"]
@@ -175,6 +176,7 @@ bone_name = "DEF-head"
 bone_idx = 4
 use_external_skeleton = true
 external_skeleton = NodePath("../WorldModel/bot01/Rig/Skeleton3D")
+script = ExtResource("4_4hqjc")
 
 [node name="Head" type="Node3D" parent="HeadBoneAttachment" unique_id=1720614561]
 unique_name_in_owner = true
@@ -272,7 +274,7 @@ anim_player = NodePath("../bot01/AnimationPlayer")
 
 [node name="bot01" parent="WorldModel" unique_id=1208606633 instance=ExtResource("6_ocwt8")]
 
-[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 1553450582) index="0" unique_id=491916426]
+[node name="LeftHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 44747972) index="0" unique_id=491916426]
 unique_name_in_owner = true
 transform = Transform3D(-1.7425363, 0.16321555, 0.013338772, 0.13356562, 1.7127697, 0.034561038, -0.00038529115, 0.11648383, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 10
@@ -295,7 +297,7 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 1553450582) index="1" unique_id=1915754606]
+[node name="RightHandIK" type="CCDIK3D" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 44747972) index="1" unique_id=1915754606]
 unique_name_in_owner = true
 transform = Transform3D(-1.6066666, -0.6485405, 0.013338772, -0.6875037, 1.5942065, 0.034561038, -0.015280128, 0.10811509, -1.7834821, -0.18618935, 1.052707, 0.045391485)
 max_iterations = 8
@@ -320,7 +322,7 @@ settings/0/joints/1/limitation = null
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
 
-[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 1553450582) index="2" unique_id=1655086778]
+[node name="WorldModel" parent="WorldModel/bot01/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1208606633, 44747972) index="2" unique_id=2080359227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0026747284, 0, 0.0012246821)
 instance_shader_parameters/dirt_amount_offset = -0.21899991540249997
 instance_shader_parameters/dust_amount_offset = -1.18399996124
@@ -328,7 +330,7 @@ instance_shader_parameters/dynamic_object = true
 instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 0, 0)
 instance_shader_parameters/lod = 0.0
 
-[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=966310876]
+[node name="AnimationPlayer" parent="WorldModel/bot01" index="1" unique_id=1359190266]
 autoplay = &"run_forward_rocket_act"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=371073685]

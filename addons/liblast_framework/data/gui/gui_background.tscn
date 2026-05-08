@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://cyjcl6scdkka2"]
 
-[ext_resource type="Material" uid="uid://5ei16e0a58g1" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_extended_material.tres" id="1_sllc5"]
-[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="1_ydu17"]
-[ext_resource type="Texture2D" uid="uid://ypem1xfrn2e4" path="res://docs/liblast-framework_logo.svg" id="7_d8fcg"]
-[ext_resource type="Texture2D" uid="uid://ct16kgdupg0aw" path="res://addons/liblast_framework/data/textures/materials/distress_masks/distress_masks_01.png" id="8_4y52s"]
-[ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="10_mkyvp"]
-[ext_resource type="Shader" uid="uid://bb0w1g5d5w7yp" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="11_l11ej"]
-[ext_resource type="FontFile" uid="uid://c3g015m6631s0" path="res://addons/liblast_framework/data/fonts/GeneraleStation-SemiExtended.woff2" id="12_l11ej"]
+[ext_resource type="Material" uid="uid://st32rch53bui" path="res://addons/liblast_framework/data/materials/extended_materials/environment/env_concrete_rough_01.tres" id="1_han3l"]
+[ext_resource type="PackedScene" uid="uid://d20lq060b8yfe" path="res://addons/liblast_framework/data/models/character/biped/greg/biped_greg.gltf" id="2_han3l"]
+[ext_resource type="Material" uid="uid://b4ckuiplldjau" path="res://addons/liblast_framework/data/materials/placeholder/placeholder_metal_02.tres" id="2_lvngw"]
+[ext_resource type="PackedScene" uid="uid://cf5cofusq5d2x" path="res://addons/liblast_framework/device/display/display.tscn" id="3_lvngw"]
+[ext_resource type="Shader" uid="uid://bb0w1g5d5w7yp" path="res://addons/liblast_framework/data/shaders/display.gdshader" id="4_epsft"]
+[ext_resource type="Texture2D" uid="uid://ct16kgdupg0aw" path="res://addons/liblast_framework/data/textures/materials/distress_masks/distress_masks_01.png" id="5_5lykp"]
+[ext_resource type="FontFile" uid="uid://c3g015m6631s0" path="res://addons/liblast_framework/data/fonts/GeneraleStation-SemiExtended.woff2" id="6_sdwn8"]
+[ext_resource type="Texture2D" uid="uid://ypem1xfrn2e4" path="res://docs/liblast-framework_logo.svg" id="7_6uk44"]
 
 [sub_resource type="GDScript" id="GDScript_5cvxx"]
 script/source = "@tool
@@ -284,12 +285,8 @@ stencil_outline_thickness = 0.05
 material = SubResource("StandardMaterial3D_rxlv2")
 size = Vector2(0.1, 0.1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pvagf"]
-albedo_color = Color(0.05859375, 0.05859375, 0.05859375, 1)
-roughness = 0.21
-
 [sub_resource type="QuadMesh" id="QuadMesh_2f17y"]
-material = SubResource("StandardMaterial3D_pvagf")
+material = ExtResource("1_han3l")
 size = Vector2(8, 8)
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_3nnx8"]
@@ -461,22 +458,22 @@ _data = {
 &"cycle": SubResource("Animation_6bwu5")
 }
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_d8fcg"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_lhkxy"]
 viewport_path = NodePath("Display/SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jpxgj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xn8iu"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("11_l11ej")
+shader = ExtResource("4_epsft")
 shader_parameter/albedo = Color(0.0234375, 0.0234375, 0.0234375, 1)
 shader_parameter/point_size = 0.10000000149012
 shader_parameter/roughness = 0.2110000100225
 shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
-shader_parameter/texture_roughness = ExtResource("8_4y52s")
+shader_parameter/texture_roughness = ExtResource("5_5lykp")
 shader_parameter/specular = 0.08999999798832
 shader_parameter/metallic = 0.0
 shader_parameter/pixelation_bias = -0.10000004246880012
-shader_parameter/texture_emission = SubResource("ViewportTexture_d8fcg")
+shader_parameter/texture_emission = SubResource("ViewportTexture_lhkxy")
 shader_parameter/emission = Color(1, 1, 1, 1)
 shader_parameter/emission_energy = 8.0
 shader_parameter/uv1_scale = Vector2(1, 1)
@@ -484,10 +481,10 @@ shader_parameter/uv1_offset = Vector2(0, 0)
 shader_parameter/uv2_scale = Vector2(0.955, 0.86)
 shader_parameter/uv2_offset = Vector2(0, 0)
 
-[sub_resource type="QuadMesh" id="QuadMesh_3nnx8"]
+[sub_resource type="QuadMesh" id="QuadMesh_knpj1"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(29, 22)
-material = SubResource("ShaderMaterial_jpxgj")
+material = SubResource("ShaderMaterial_xn8iu")
 add_uv2 = true
 size = Vector2(5.5, 4)
 
@@ -522,7 +519,7 @@ func _physics_process(delta: float) -> void:
 "
 
 [sub_resource type="FontVariation" id="FontVariation_rsqht"]
-base_font = ExtResource("12_l11ej")
+base_font = ExtResource("6_sdwn8")
 variation_embolden = -0.82
 opentype_features = {
 1633774708: 11,
@@ -572,12 +569,12 @@ viewport_path = NodePath("Display/SubViewport")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l2ja4"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("11_l11ej")
+shader = ExtResource("4_epsft")
 shader_parameter/albedo = Color(0.0234375, 0.0234375, 0.0234375, 1)
 shader_parameter/point_size = 0.10000000149012
 shader_parameter/roughness = 0.2110000100225
 shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
-shader_parameter/texture_roughness = ExtResource("8_4y52s")
+shader_parameter/texture_roughness = ExtResource("5_5lykp")
 shader_parameter/specular = 0.08999999798832
 shader_parameter/metallic = 0.0
 shader_parameter/pixelation_bias = -0.10000004246880012
@@ -596,22 +593,22 @@ material = SubResource("ShaderMaterial_l2ja4")
 add_uv2 = true
 size = Vector2(5.5, 4)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_hbna7"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_4p0yi"]
 viewport_path = NodePath("Display2/SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mkyvp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v1mb0"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("11_l11ej")
+shader = ExtResource("4_epsft")
 shader_parameter/albedo = Color(0.0234375, 0.0234375, 0.0234375, 1)
 shader_parameter/point_size = 0.10000000149012
 shader_parameter/roughness = 0.2110000100225
 shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
-shader_parameter/texture_roughness = ExtResource("8_4y52s")
+shader_parameter/texture_roughness = ExtResource("5_5lykp")
 shader_parameter/specular = 0.08999999798832
 shader_parameter/metallic = 0.0
 shader_parameter/pixelation_bias = -0.10000004246880012
-shader_parameter/texture_emission = SubResource("ViewportTexture_hbna7")
+shader_parameter/texture_emission = SubResource("ViewportTexture_4p0yi")
 shader_parameter/emission = Color(1, 1, 1, 1)
 shader_parameter/emission_energy = 8.0
 shader_parameter/uv1_scale = Vector2(1, 1)
@@ -619,10 +616,10 @@ shader_parameter/uv1_offset = Vector2(0, 0)
 shader_parameter/uv2_scale = Vector2(0.955, 0.86)
 shader_parameter/uv2_offset = Vector2(0, 0)
 
-[sub_resource type="QuadMesh" id="QuadMesh_l11ej"]
+[sub_resource type="QuadMesh" id="QuadMesh_3xsjc"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(22, 22)
-material = SubResource("ShaderMaterial_mkyvp")
+material = SubResource("ShaderMaterial_v1mb0")
 add_uv2 = true
 size = Vector2(4, 4)
 
@@ -649,12 +646,12 @@ viewport_path = NodePath("Display2/SubViewport")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fu1aj"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("11_l11ej")
+shader = ExtResource("4_epsft")
 shader_parameter/albedo = Color(0.0234375, 0.0234375, 0.0234375, 1)
 shader_parameter/point_size = 0.10000000149012
 shader_parameter/roughness = 0.2110000100225
 shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
-shader_parameter/texture_roughness = ExtResource("8_4y52s")
+shader_parameter/texture_roughness = ExtResource("5_5lykp")
 shader_parameter/specular = 0.08999999798832
 shader_parameter/metallic = 0.0
 shader_parameter/pixelation_bias = -0.10000004246880012
@@ -673,7 +670,7 @@ material = SubResource("ShaderMaterial_fu1aj")
 add_uv2 = true
 size = Vector2(4, 4)
 
-[node name="SubViewport" type="Node3D" unique_id=1208780311]
+[node name="GuiBackground" type="Node3D" unique_id=1208780311]
 script = SubResource("GDScript_5cvxx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1143647474]
@@ -733,7 +730,6 @@ draw_pass_1 = SubResource("QuadMesh_v5gwt")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=254407717]
 transform = Transform3D(0.94843435, -0.31697363, -1.3855357e-08, 0, -4.371139e-08, 1, -0.31697363, -0.94843435, -4.1457383e-08, 1.931695, -0.011512935, -2.0912824)
-material_override = ExtResource("1_sllc5")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_2f17y")
 skeleton = NodePath("../SparksStage3")
@@ -785,6 +781,7 @@ mesh = SubResource("PlaneMesh_ucl3r")
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=2108124967]
 transform = Transform3D(-10.582755, 0.5492225, -0.13540916, -0.83283836, 0.009939006, 2.1836743, 6.528445, 0.89157003, 0.059071455, -16.06762, 13.766132, -9.769456)
 layers = 424733
+material_override = ExtResource("2_lvngw")
 cast_shadow = 2
 mesh = SubResource("PlaneMesh_ucl3r")
 
@@ -838,7 +835,7 @@ root_node = NodePath("../biped/GPUParticlesAttractorSphere3D")
 libraries/ = SubResource("AnimationLibrary_rxlv2")
 autoplay = &"cycle"
 
-[node name="biped" parent="." unique_id=538852364 instance=ExtResource("1_ydu17")]
+[node name="biped" parent="." unique_id=538852364 instance=ExtResource("2_han3l")]
 
 [node name="WorldModel" parent="biped/Rig/Skeleton3D" parent_id_path=PackedInt32Array(538852364, 44747972) index="0" unique_id=2080359227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012921095, 0, 0.00067698956)
@@ -855,17 +852,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.047695, 0)
 strength = 64.0
 radius = 32.0
 
-[node name="biped2" parent="." unique_id=1578924009 instance=ExtResource("1_ydu17")]
+[node name="biped2" parent="." unique_id=1578924009 instance=ExtResource("2_han3l")]
 transform = Transform3D(0.28956646, 0, 0.9571579, 0, 1, 0, -0.9571579, 0, 0.28956646, -1.6680777, 0, -3.2416868)
 
 [node name="WorldModel" parent="biped2/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1578924009, 44747972) index="0" unique_id=2080359227]
 cast_shadow = 0
-lod_bias = 0.05
+lod_bias = 0.5
+instance_shader_parameters/dirt_amount_offset = -0.23099991597250003
+instance_shader_parameters/dust_amount_offset = -0.61999993445
 instance_shader_parameters/dynamic_object = true
-instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0.17578125, 0.07720589, 0, 1)
-instance_shader_parameters/instance_udim_variant_2_base_color_override = Color(0.19921875, 0.17431639, 0.17431639, 1)
-instance_shader_parameters/instance_udim_variant_3_base_color_override = Color(0.1015625, 0.1015625, 0.1015625, 1)
-instance_shader_parameters/instance_udim_variant_4_base_color_override = Color(0, 0.5642834, 1, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.4835899, 0.0030480241, 0.9562418, 1)
+instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0, 0.65150005, 1, 1)
+instance_shader_parameters/instance_udim_variant_2_base_color_override = Color(0.6785755, 0.17194504, 0, 1)
+instance_shader_parameters/instance_udim_variant_3_base_color_override = Color(0.21211818, 0.15790534, 0, 1)
+instance_shader_parameters/instance_udim_variant_4_base_color_override = Color(5.2913976, 12.9059925, 0, 1)
 instance_shader_parameters/lod = 0.0
 
 [node name="GPUParticlesCollisionSphere3D" type="GPUParticlesCollisionSphere3D" parent="biped2" unique_id=2098443166]
@@ -879,14 +879,14 @@ visible = false
 strength = 64.0
 radius = 32.0
 
-[node name="Display" parent="." unique_id=917134440 instance=ExtResource("10_mkyvp")]
+[node name="Display" parent="." unique_id=917134440 instance=ExtResource("3_lvngw")]
 transform = Transform3D(-0.31564903, 0, 0.948876, 0, 0.99999994, 0, -0.948876, 0, -0.31564903, -2.558612, 0.54544264, 0.6263956)
 
 [node name="Mesh" parent="Display" index="0" unique_id=1771051069]
 transform = Transform3D(1.0000006, 0, 5.9604645e-08, 0, 1.0000004, 0, -2.9802322e-08, 0, 1.0000007, 2.0695481, -0.30156204, 1.2333591)
 visible = false
 cast_shadow = 0
-mesh = SubResource("QuadMesh_3nnx8")
+mesh = SubResource("QuadMesh_knpj1")
 
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Display/Mesh" index="0" unique_id=536710081]
 transform = Transform3D(0.9999994, 0, -1.0728836e-06, 0, 0.99999976, 0, 5.364418e-07, 0, 0.99999946, -0.043365, 0.012908936, -0.24034429)
@@ -927,8 +927,8 @@ scroll_active = false
 scroll_following_visible_characters = true
 horizontal_alignment = 1
 vertical_alignment = 1
-visible_characters = 5622
-visible_ratio = 0.44200054
+visible_characters = 1799
+visible_ratio = 0.14144571
 script = SubResource("GDScript_mkyvp")
 
 [node name="ColorRect" type="ColorRect" parent="Display/SubViewport/Content/RichTextLabel" unique_id=969326862]
@@ -956,7 +956,7 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_u6v4g")
 
 [node name="Mesh2" type="MeshInstance3D" parent="Display" unique_id=1349565399]
-transform = Transform3D(-0.76724976, -1.6171632, 3.2363062, -0.512071, 3.3235178, 1.5393436, -3.5814354, -0.12875015, -0.91340697, -1.2000816, -0.62593615, 4.618519)
+transform = Transform3D(-0.76724976, -1.6171633, 3.2363064, -0.512071, 3.323518, 1.5393437, -3.581436, -0.12875015, -0.9134071, -1.2000816, -0.62593615, 4.61852)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_u6v4g")
 
@@ -964,14 +964,14 @@ mesh = SubResource("QuadMesh_u6v4g")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_u6v4g")
 
-[node name="Display2" parent="." unique_id=1619550690 instance=ExtResource("10_mkyvp")]
+[node name="Display2" parent="." unique_id=1619550690 instance=ExtResource("3_lvngw")]
 transform = Transform3D(0.89179766, 0, 0.45243478, 0, 0.99999994, 0, -0.45243478, 0, 0.89179766, -7.634, 4.39, -18.872)
 
 [node name="Mesh" parent="Display2" index="0" unique_id=1771051069]
 transform = Transform3D(1.0000006, 0, 5.9604645e-08, 0, 1.0000004, 0, -2.9802322e-08, 0, 1.0000007, 0, 0, 0)
 visible = false
 cast_shadow = 0
-mesh = SubResource("QuadMesh_l11ej")
+mesh = SubResource("QuadMesh_3xsjc")
 
 [node name="SubViewport" parent="Display2" index="1" unique_id=1206685168]
 transparent_bg = true
@@ -1000,7 +1000,7 @@ color = Color(0.5368274, 0.6901961, 0.66431594, 0.79607844)
 
 [node name="TextureRect" type="TextureRect" parent="Display2/SubViewport/Content/PanelContainer" unique_id=724518766]
 layout_mode = 2
-texture = ExtResource("7_d8fcg")
+texture = ExtResource("7_6uk44")
 expand_mode = 1
 stretch_mode = 5
 
