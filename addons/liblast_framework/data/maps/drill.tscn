@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d0wu05qnk5yu4" path="res://addons/liblast_framework/data/maps/drill/drill.gltf" id="2_00cj4"]
 [ext_resource type="LightmapGIData" uid="uid://dqqu7br7mppw3" path="res://addons/liblast_framework/data/maps/drill/drill.lmbake" id="2_1ndew"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_6pnox"]
-[ext_resource type="Resource" path="res://addons/liblast_framework/data/maps/drill_metadata.res" id="2_27uw3"]
+[ext_resource type="Resource" uid="uid://ue3yenf7pbam" path="res://addons/liblast_framework/data/maps/drill_metadata.res" id="2_27uw3"]
 [ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_tej5v"]
 [ext_resource type="ArrayOccluder3D" uid="uid://bm6mcmq45nvyn" path="res://addons/liblast_framework/data/maps/drill/drill.occ" id="4_0t80q"]
 [ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="4_yro2v"]
@@ -463,8 +463,16 @@ smoothness = 30.0
 
 [node name="world " parent="World/drill" index="0" unique_id=1429796991]
 layers = 5
+instance_shader_parameters/dirt_amount_offset = 0.47700011765750006
+instance_shader_parameters/dirt_color_override = Color(0.5370113, 0.5370113, 0.5370113, 1)
+instance_shader_parameters/dust_amount_offset = -0.625999934735
+instance_shader_parameters/dust_color_override = Color(0.4492039, 0.40863404, 0.32086813, 0.5)
 
 [node name="LiftPlatform " parent="World/drill/world " index="0" unique_id=339306964]
+instance_shader_parameters/dirt_amount_offset = -0.0869999091325
+instance_shader_parameters/dust_amount_offset = -0.37999992305
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(8.68, -1.61, 1.525)
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world /LiftPlatform " index="0" unique_id=1799929835 instance=ExtResource("6_tj7jm")]
@@ -476,7 +484,20 @@ move_duration_seconds = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2667284, 0)
 shape = SubResource("BoxShape3D_3krlf")
 
+[node name="LiftPiston " parent="World/drill/world /LiftPlatform " index="1" unique_id=1137865815]
+instance_shader_parameters/dynamic_object = true
+
+[node name="LiftPiston2 " parent="World/drill/world /LiftPlatform " index="2" unique_id=563541115]
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 1.03, 0)
+
 [node name="LiftPlatform2 " parent="World/drill/world " index="1" unique_id=511474989]
+instance_shader_parameters/dirt_amount_offset = -0.07199990842000004
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 1)
+instance_shader_parameters/dust_amount_offset = 0.5960001233100001
+instance_shader_parameters/dust_color_override = Color(0.55, 0.40076667, 0.14299999, 0.4392157)
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0.29, 1.185, 0.01)
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent2" parent="World/drill/world /LiftPlatform2 " index="0" unique_id=1562768552 instance=ExtResource("6_tj7jm")]
@@ -488,12 +509,72 @@ move_duration_seconds = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12517834, 0)
 shape = SubResource("BoxShape3D_265ro")
 
+[node name="LiftPiston3 " parent="World/drill/world /LiftPlatform2 " index="1" unique_id=1377788368]
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, -1.01, 0)
+
+[node name="LiftPiston4 " parent="World/drill/world /LiftPlatform2 " index="2" unique_id=1913621893]
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(1.12, 1.735, 0)
+
+[node name="world _0" parent="World/drill/world " index="2" unique_id=1711776444]
+instance_shader_parameters/dirt_amount_offset = 0.06500009808749985
+instance_shader_parameters/dirt_color_override = Color(0.30779532, 0.1921668, 0.1266886, 1)
+instance_shader_parameters/dust_amount_offset = -0.32799992057999994
+instance_shader_parameters/dust_color_override = Color(0.26657507, 0.26657525, 0.2665752, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.43772724, 0.15704039, 0.06944438, 1)
+
+[node name="Barrel-rigid" parent="World/drill/Barrel-rigid" parent_id_path=PackedInt32Array(1599869090, 124567795) index="0" unique_id=1371244735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.122014046)
+instance_shader_parameters/dirt_amount_offset = -1.3089999671775
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.5240001198900002
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+
 [node name="Point" parent="World/drill/LightFixtureTube01 " parent_id_path=PackedInt32Array(1599869090, 1023267172) index="0" unique_id=2128058817]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 omni_range = 64.0
+
+[node name="Barrel_001-rigid" parent="World/drill/Barrel_001-rigid" parent_id_path=PackedInt32Array(1599869090, 1165326354) index="0" unique_id=2069008977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.122014046)
+instance_shader_parameters/dirt_amount_offset = -0.02899990637749994
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0.8862745)
+instance_shader_parameters/dust_amount_offset = -0.27599991811000013
+instance_shader_parameters/dust_color_override = Color(0.2, 0.18633334, 0.11800001, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.31431612, 0.31431612, 0.3143161, 0.8627451)
+
+[node name="Barrel_002-rigid" parent="World/drill/Barrel_002-rigid" parent_id_path=PackedInt32Array(1599869090, 757284781) index="0" unique_id=963167615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.122014046)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0.51, 0.22100003, 0.5647059)
+
+[node name="Barrel_003-rigid" parent="World/drill/Barrel_003-rigid" parent_id_path=PackedInt32Array(1599869090, 170449629) index="0" unique_id=1715939102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.122014046)
+
+[node name="Barrel_004-rigid" parent="World/drill/Barrel_004-rigid" parent_id_path=PackedInt32Array(1599869090, 1496995291) index="0" unique_id=50505880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07560825)
+instance_shader_parameters/dirt_amount_offset = -1.3089999671775
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.5240001198900002
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0.51, 0.22100003, 0.5647059)
+
+[node name="Barrel_005-rigid" parent="World/drill/Barrel_005-rigid" parent_id_path=PackedInt32Array(1599869090, 32739345) index="0" unique_id=885642680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07560825)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.5686275)
+
+[node name="Barrel_006-rigid" parent="World/drill/Barrel_006-rigid" parent_id_path=PackedInt32Array(1599869090, 1171732114) index="0" unique_id=2128192346]
+instance_shader_parameters/dirt_amount_offset = -0.1309999112225
+instance_shader_parameters/dirt_color_override = Color(0.14767182, 0.14767179, 0.14767179, 1)
+instance_shader_parameters/dust_amount_offset = -0.799999943
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 1)
+
+[node name="Barrel_007-rigid" parent="World/drill/Barrel_007-rigid" parent_id_path=PackedInt32Array(1599869090, 1149903597) index="0" unique_id=348670372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07560825)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0.51, 0.22100003, 0.5647059)
 
 [node name="Point_001" parent="World/drill/LightFixtureTube01_001 " parent_id_path=PackedInt32Array(1599869090, 37292280) index="0" unique_id=76665967]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.89210606, 0)
@@ -505,6 +586,39 @@ script = ExtResource("6_3krlf")
 [node name="Flicker" type="Node3D" parent="World/drill/LightFixtureTube01_001 /Point_001" index="0" unique_id=1705955064]
 script = ExtResource("4_yro2v")
 smoothness = 8.0
+
+[node name="Barrel_001 -rigid" parent="World/drill/Barrel_001 -rigid" parent_id_path=PackedInt32Array(1599869090, 1548583443) index="0" unique_id=2081168427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009874344, 0, 0)
+instance_shader_parameters/dirt_amount_offset = -1.3089999671775
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.5240001198900002
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+
+[node name="Barrel_001_001 -rigid" parent="World/drill/Barrel_001_001 -rigid" parent_id_path=PackedInt32Array(1599869090, 2066747057) index="0" unique_id=1036195794]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.5686275)
+
+[node name="Barrel_002_001 -rigid" parent="World/drill/Barrel_002_001 -rigid" parent_id_path=PackedInt32Array(1599869090, 839241615) index="0" unique_id=2018423821]
+instance_shader_parameters/dirt_amount_offset = -0.20399991469
+instance_shader_parameters/dirt_color_override = Color(0.10854981, 0.0869303, 0.020693118, 1)
+instance_shader_parameters/dust_amount_offset = 0.5240001198900002
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.33977127, 0.636479, 0.7068931, 1)
+
+[node name="Barrel_003_001 -rigid" parent="World/drill/Barrel_003_001 -rigid" parent_id_path=PackedInt32Array(1599869090, 333849420) index="0" unique_id=1965561137]
+instance_shader_parameters/dirt_amount_offset = -1.3089999671775
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.5240001198900002
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0.51, 0.22100003, 0.5647059)
+
+[node name="Barrel_004_001 -rigid" parent="World/drill/Barrel_004_001 -rigid" parent_id_path=PackedInt32Array(1599869090, 39034083) index="0" unique_id=1366397790]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0.51, 0.22100003, 0.5647059)
+
+[node name="Barrel_005_001 -rigid" parent="World/drill/Barrel_005_001 -rigid" parent_id_path=PackedInt32Array(1599869090, 2122273883) index="0" unique_id=892087228]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.5686275)
+
+[node name="Barrel_007_001 -rigid" parent="World/drill/Barrel_007_001 -rigid" parent_id_path=PackedInt32Array(1599869090, 1075432049) index="0" unique_id=553120062]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.5686275)
 
 [node name="Point_002" parent="World/drill/LightFixtureTube01 _001" parent_id_path=PackedInt32Array(1599869090, 873790762) index="0" unique_id=30745110]
 light_size = 1.0
@@ -560,6 +674,82 @@ light_bake_mode = 1
 shadow_enabled = true
 omni_range = 16.0
 
+[node name="Barrel_0031-rigid" parent="World/drill/Barrel_0031-rigid" parent_id_path=PackedInt32Array(1599869090, 711487289) index="0" unique_id=442140490]
+transform = Transform3D(1, -1.4901161e-08, -2.9802322e-08, 0, 0.9999999, 0, -2.9802322e-08, 0, 0.99999994, -0.105134964, 0.14149094, 0.22556686)
+instance_shader_parameters/dirt_amount_offset = -1.3089999671775
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.5240001198900002
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+
+[node name="Barrel_004-rigid_001" parent="World/drill/@RigidBody3D@54207" parent_id_path=PackedInt32Array(1599869090, 1611689187) index="0" unique_id=2137125209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7736702, -0.06667137, -1.6212463e-05)
+instance_shader_parameters/dirt_amount_offset = -1.0649999555875
+instance_shader_parameters/dust_amount_offset = 0.5450001208874999
+instance_shader_parameters/dust_color_override = Color(0.69485116, 0.6897134, 0.6473152, 1)
+instance_shader_parameters/dynamic_object = false
+
+[node name="Barrel_005-rigid_001" parent="World/drill/@RigidBody3D@54208" parent_id_path=PackedInt32Array(1599869090, 1715308709) index="0" unique_id=446341685]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.22086197, 0.39246964, 0.32670292, 1)
+
+[node name="Barrel_006-rigid_001" parent="World/drill/@RigidBody3D@54209" parent_id_path=PackedInt32Array(1599869090, 188823801) index="0" unique_id=2035973779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.90626526, -0.107494354, 0.8664284)
+instance_shader_parameters/dirt_amount_offset = 0.02900009637750011
+instance_shader_parameters/dirt_color_override = Color(0.032000005, 0.2, 0.158, 0.6392157)
+
+[node name="Barrel_007-rigid_001" parent="World/drill/@RigidBody3D@54210" parent_id_path=PackedInt32Array(1599869090, 664853274) index="0" unique_id=1541216908]
+instance_shader_parameters/dust_amount_offset = -0.28399991848999995
+instance_shader_parameters/dust_color_override = Color(0.29, 0.28768, 0.2552, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.37413925, 0.37413928, 0.37413922, 1)
+
+[node name="Barrel_004-rigid_002" parent="World/drill/@RigidBody3D@54211" parent_id_path=PackedInt32Array(1599869090, 1937137131) index="0" unique_id=322909488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16357803, 0.031668663, -0.054068565)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.22086197, 0.39246964, 0.32670292, 1)
+
+[node name="Barrel_005-rigid_002" parent="World/drill/@RigidBody3D@54212" parent_id_path=PackedInt32Array(1599869090, 1334412473) index="0" unique_id=935746549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5484123, 0.07288933, 0.5754051)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.22086197, 0.39246964, 0.32670292, 1)
+
+[node name="Barrel_006-rigid_002" parent="World/drill/@RigidBody3D@54213" parent_id_path=PackedInt32Array(1599869090, 388688292) index="0" unique_id=930441321]
+instance_shader_parameters/dust_amount_offset = -0.28399991848999995
+instance_shader_parameters/dust_color_override = Color(0.29, 0.28768, 0.2552, 1)
+
+[node name="Barrel_007-rigid_002" parent="World/drill/@RigidBody3D@54214" parent_id_path=PackedInt32Array(1599869090, 1208471234) index="0" unique_id=935226671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63742447, 0, 9.536743e-07)
+instance_shader_parameters/dirt_amount_offset = 0.02900009637750011
+instance_shader_parameters/dirt_color_override = Color(0.032000005, 0.2, 0.158, 0.6392157)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.37413925, 0.37413928, 0.37413922, 1)
+
+[node name="Barrel_004-rigid_003" parent="World/drill/@RigidBody3D@54215" parent_id_path=PackedInt32Array(1599869090, 1196592726) index="0" unique_id=1005753934]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.65, 0.56333333, 0, 1)
+
+[node name="Barrel_005-rigid_003" parent="World/drill/@RigidBody3D@54216" parent_id_path=PackedInt32Array(1599869090, 1644839957) index="0" unique_id=1539022939]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.37413925, 0.37413928, 0.37413922, 1)
+
+[node name="Barrel_006-rigid_003" parent="World/drill/@RigidBody3D@54217" parent_id_path=PackedInt32Array(1599869090, 2086575234) index="0" unique_id=496019617]
+instance_shader_parameters/dirt_amount_offset = 0.02900009637750011
+instance_shader_parameters/dirt_color_override = Color(0.032000005, 0.2, 0.158, 0.6392157)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.37413925, 0.37413928, 0.37413922, 1)
+
+[node name="Barrel_004-rigid_004" parent="World/drill/@RigidBody3D@54219" parent_id_path=PackedInt32Array(1599869090, 1624391445) index="0" unique_id=814426741]
+instance_shader_parameters/dirt_amount_offset = 0.02900009637750011
+instance_shader_parameters/dirt_color_override = Color(0.032000005, 0.2, 0.158, 0.6392157)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.22086197, 0.39246964, 0.32670292, 1)
+
+[node name="Barrel_005-rigid_004" parent="World/drill/@RigidBody3D@54220" parent_id_path=PackedInt32Array(1599869090, 229179147) index="0" unique_id=432888895]
+instance_shader_parameters/dirt_amount_offset = 0.02900009637750011
+instance_shader_parameters/dirt_color_override = Color(0.032000005, 0.2, 0.158, 0.6392157)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 1)
+
+[node name="Barrel_006-rigid_004" parent="World/drill/@RigidBody3D@54221" parent_id_path=PackedInt32Array(1599869090, 914752544) index="0" unique_id=1237610220]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 1)
+
+[node name="Barrel_007-rigid_004" parent="World/drill/@RigidBody3D@54222" parent_id_path=PackedInt32Array(1599869090, 1652435644) index="0" unique_id=67347]
+instance_shader_parameters/dirt_amount_offset = 0.02900009637750011
+instance_shader_parameters/dirt_color_override = Color(0.032000005, 0.2, 0.158, 0.6392157)
+instance_shader_parameters/dust_amount_offset = -0.76399994129
+instance_shader_parameters/dust_color_override = Color(0.29, 0.28768, 0.2552, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.22086197, 0.39246964, 0.32670292, 1)
+
 [node name="Point_010" parent="World/drill/LightFixtureTube01 _005" parent_id_path=PackedInt32Array(1599869090, 467142179) index="0" unique_id=184447222]
 light_bake_mode = 1
 omni_range = 16.0
@@ -584,6 +774,16 @@ omni_range = 16.0
 light_bake_mode = 1
 omni_range = 16.0
 
+[node name="Barrel_006-rigid_005" parent="World/drill/@RigidBody3D@54223" parent_id_path=PackedInt32Array(1599869090, 442956009) index="0" unique_id=595628156]
+instance_shader_parameters/dirt_amount_offset = -1.3089999671775
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.5240001198900002
+instance_shader_parameters/dust_color_override = Color(0.12, 0.12, 0.12, 0.6039216)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0.51, 0.22100003, 0.5647059)
+
+[node name="Barrel_006-rigid_006" parent="World/drill/@RigidBody3D@54224" parent_id_path=PackedInt32Array(1599869090, 1763157123) index="0" unique_id=2118897340]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.5686275)
+
 [node name="Sun" parent="World/drill" index="65" unique_id=1002402736]
 light_energy = 4.0
 shadow_enabled = true
@@ -601,6 +801,16 @@ omni_range = 16.0
 [node name="Point_017" parent="World/drill/LightFixtureTube01_001 _008" parent_id_path=PackedInt32Array(1599869090, 740160764) index="0" unique_id=1074814121]
 light_bake_mode = 1
 omni_range = 16.0
+
+[node name="Vent_019" parent="World/drill" index="78" unique_id=1609877868]
+transform = Transform3D(0.00048607666, 0.99998164, 0.006034503, -0.0041316324, 0.006036462, -0.99997324, -0.9999913, 0.0004611178, 0.0041344925, -42.115158, -9.300663, 43.934654)
+instance_shader_parameters/dirt_amount_offset = -0.10199990984499996
+instance_shader_parameters/dirt_color_override = Color(0.20691255, 0.14152688, 0.11098135, 1)
+
+[node name="Vent_024" parent="World/drill" index="81" unique_id=1050033044]
+instance_shader_parameters/dirt_amount_offset = 0.26700010768250015
+instance_shader_parameters/dust_amount_offset = 1.018000143355
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.76, 0, 0, 1)
 
 [node name="Point_018" parent="World/drill/LightFixtureTube01 _009" parent_id_path=PackedInt32Array(1599869090, 111928525) index="0" unique_id=796771600]
 light_bake_mode = 1
@@ -628,7 +838,13 @@ omni_range = 16.0
 light_bake_mode = 1
 omni_range = 16.0
 
-[node name="Point_028" parent="World/drill/LightFixtureTube01 _014" parent_id_path=PackedInt32Array(1599869090, 2128579602) index="0" unique_id=1378139848]
+[node name="LightFixtureTube01 _014" parent="World/drill" index="90" unique_id=2128579602]
+instance_shader_parameters/dirt_amount_offset = -0.1529999122675001
+instance_shader_parameters/dirt_color_override = Color(0.3358783, 0.085521854, 0.0050175344, 1)
+instance_shader_parameters/dust_amount_offset = 1.6070001713325
+instance_shader_parameters/dust_color_override = Color(0.83378446, 0.5444055, 0.22474736, 1)
+
+[node name="Point_028" parent="World/drill/LightFixtureTube01 _014" index="0" unique_id=1378139848]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
 shadow_enabled = true
 shadow_blur = 8.0
@@ -643,6 +859,11 @@ metadata/_custom_type_script = "uid://c8k1auuntvbgd"
 [node name="Point_029" parent="World/drill/LightFixtureTube01_001 _014" parent_id_path=PackedInt32Array(1599869090, 1405058522) index="0" unique_id=1756104948]
 light_bake_mode = 1
 omni_range = 16.0
+
+[node name="Vent_036" parent="World/drill" index="95" unique_id=528075887]
+instance_shader_parameters/dirt_amount_offset = -0.15999991260000002
+instance_shader_parameters/dust_amount_offset = 0.8730001364674997
+instance_shader_parameters/dynamic_object = false
 
 [node name="Point_032" parent="World/drill/LightFixtureTube01 _016" parent_id_path=PackedInt32Array(1599869090, 1871074170) index="0" unique_id=639125900]
 light_color = Color(0.84000003, 0.99733335, 1, 1)
@@ -684,11 +905,26 @@ omni_range = 16.0
 
 [node name="world2 " parent="World/drill" index="106" unique_id=1774919491]
 layers = 5
+instance_shader_parameters/dirt_amount_offset = 0.21100010502249988
+instance_shader_parameters/dirt_color_override = Color(0.33, 0.31405002, 0.297, 1)
+instance_shader_parameters/dust_amount_offset = -0.7409999401975
+instance_shader_parameters/dust_color_override = Color(0.45, 0.43725, 0.40499997, 0.8509804)
+instance_shader_parameters/dynamic_object = false
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.65849364, 0.58569765, 0.35194695, 1)
 
 [node name="world3 " parent="World/drill" index="107" unique_id=897578889]
 layers = 5
+instance_shader_parameters/dirt_amount_offset = 0.40700011433249994
+instance_shader_parameters/dirt_color_override = Color(0.46618086, 0.4661808, 0.4661808, 1)
+instance_shader_parameters/dust_amount_offset = -0.24699991673249988
+instance_shader_parameters/dust_color_override = Color(0.48, 0.44976, 0.41279998, 0.7058824)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.9622765, 0, 0.20707774, 1)
 
 [node name="CargoLift1 " parent="World/drill/world3 " index="0" unique_id=1637185948]
+instance_shader_parameters/dirt_amount_offset = -0.21899991540249997
+instance_shader_parameters/dust_amount_offset = 0.8590001358024999
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 1.18, 0)
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /CargoLift1 " index="0" unique_id=1125906617 instance=ExtResource("6_tj7jm")]
@@ -700,6 +936,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4299002, 0)
 shape = SubResource("CylinderShape3D_3krlf")
 
 [node name="CargoLift2 " parent="World/drill/world3 " index="1" unique_id=66644935]
+instance_shader_parameters/dirt_amount_offset = -0.17499991331249998
+instance_shader_parameters/dust_amount_offset = -0.07299990846750015
+instance_shader_parameters/dynamic_object = true
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /CargoLift2 " index="0" unique_id=738556876 instance=ExtResource("6_tj7jm")]
@@ -711,6 +950,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5051103, 0)
 shape = SubResource("CylinderShape3D_265ro")
 
 [node name="TurboLift " parent="World/drill/world3 " index="3" unique_id=2134151683]
+instance_shader_parameters/dirt_amount_offset = -0.10099990979749984
+instance_shader_parameters/dirt_color_override = Color(0.45322567, 0.28375426, 1.92523e-07, 1)
+instance_shader_parameters/dust_amount_offset = 0.8580001357549998
+instance_shader_parameters/dust_color_override = Color(0, 0, 0, 1)
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(-1.535, 0.785, 10.365)
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /TurboLift " index="0" unique_id=817075299 instance=ExtResource("6_tj7jm")]
@@ -722,6 +967,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2426558, 0)
 shape = SubResource("CylinderShape3D_cgd2x")
 
 [node name="TurboLift _001" parent="World/drill/world3 " index="4" unique_id=812761873]
+instance_shader_parameters/dirt_amount_offset = -0.13799991155500013
+instance_shader_parameters/dust_amount_offset = 0.9250001389375
+instance_shader_parameters/dust_color_override = Color(0, 0, 0, 1)
+instance_shader_parameters/dynamic_object = true
 script = ExtResource("6_3krlf")
 
 [node name="MoverComponent" parent="World/drill/world3 /TurboLift _001" index="0" unique_id=1615531253 instance=ExtResource("6_tj7jm")]
@@ -734,8 +983,14 @@ shape = SubResource("CylinderShape3D_5e0ie")
 
 [node name="world4 " parent="World/drill" index="108" unique_id=2095693149]
 layers = 5
-instance_shader_parameters/dirt_amount_offset = 0.9010001377975
+instance_shader_parameters/dirt_amount_offset = 0.01400009566500015
 instance_shader_parameters/dirt_color_override = Color(0.48235294, 0, 0, 0.10980392)
+instance_shader_parameters/dust_amount_offset = -0.6109999340225001
+instance_shader_parameters/dust_color_override = Color(0.20549782, 0.21421392, 0.20549782, 0.337)
+instance_shader_parameters/dynamic_object = false
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 0, 0)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.26530257, 0.3334434, 0.33691666, 1)
+instance_shader_parameters/instance_overlay_2_tint_override = Color(0, 0, 0, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="World/drill/world4 /StaticBody3D/CollisionShape3D" parent_id_path=PackedInt32Array(1599869090, 2033563308) index="0" unique_id=1240704902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.23191, 25.417728, 8.751115)
@@ -744,6 +999,200 @@ light_energy = 4.0
 light_bake_mode = 1
 omni_range = 15.0
 omni_shadow_mode = 0
+
+[node name="Catwalk " parent="World/drill" index="118" unique_id=990104864]
+instance_shader_parameters/dirt_amount_offset = -0.3929999236674999
+instance_shader_parameters/dirt_color_override = Color(0.2827793, 0.06100855, 0, 0.512)
+instance_shader_parameters/dust_amount_offset = 0.3490001115774999
+instance_shader_parameters/dust_color_override = Color(0.3686088, 0.34824398, 0.3144745, 1)
+instance_shader_parameters/dynamic_object = false
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.19793716, 0.19793728, 0.19793719, 1)
+
+[node name="Cylinder_007Pipe" parent="World/drill" index="122" unique_id=1818239407]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.28337482, 0.13583636, 0.0023466388, 1)
+
+[node name="PipeBolts" parent="World/drill" index="123" unique_id=1379728535]
+instance_shader_parameters/dirt_amount_offset = -0.33499992091249986
+instance_shader_parameters/dust_amount_offset = -0.6249999346874999
+instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0, 0, 0, 0)
+
+[node name="Pipes" parent="World/drill" index="124" unique_id=982618751]
+instance_shader_parameters/dirt_amount_offset = 0.1450001018874998
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 1)
+instance_shader_parameters/dust_amount_offset = -0.18899991397750004
+instance_shader_parameters/dynamic_object = false
+
+[node name="Cylinder_033Pipe" parent="World/drill" index="125" unique_id=525302873]
+instance_shader_parameters/dirt_amount_offset = 0.10200009984500014
+instance_shader_parameters/dirt_color_override = Color(0.18153355, 0.087487645, 3.6098065e-08, 1)
+instance_shader_parameters/dust_amount_offset = -0.07199990842000004
+instance_shader_parameters/dust_color_override = Color(0.41215247, 0.41215247, 0.41215247, 1)
+instance_shader_parameters/dynamic_object = false
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.22680001, 0.22680001, 0.36, 1)
+
+[node name="Barrel_003-rigid_001" parent="World/drill/@RigidBody3D@54225" parent_id_path=PackedInt32Array(1599869090, 1348187161) index="0" unique_id=124979757]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.18707955, 0.36474955, 0.3582736, 1)
+
+[node name="Barrel_0031-rigid_001" parent="World/drill/@RigidBody3D@54226" parent_id_path=PackedInt32Array(1599869090, 164022963) index="0" unique_id=1177032274]
+instance_shader_parameters/dirt_amount_offset = 0.538000120555
+instance_shader_parameters/dust_amount_offset = -0.4069999243325
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.08468992, 0.08468994, 0.08468989, 1)
+
+[node name="Barrel_0031-rigid_002" parent="World/drill/@RigidBody3D@54228" parent_id_path=PackedInt32Array(1599869090, 1087222996) index="0" unique_id=1726038536]
+instance_shader_parameters/dirt_amount_offset = 0.7270001295325002
+instance_shader_parameters/dust_amount_offset = -1.381999970645
+
+[node name="Barrel_003-rigid_003" parent="World/drill/@RigidBody3D@54229" parent_id_path=PackedInt32Array(1599869090, 193837653) index="0" unique_id=1620475715]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.15170373, 0.1680183, 0, 0.94600004)
+
+[node name="Barrel_0031-rigid_003" parent="World/drill/@RigidBody3D@54230" parent_id_path=PackedInt32Array(1599869090, 273269190) index="0" unique_id=1586733316]
+instance_shader_parameters/dirt_amount_offset = -1.0329999540675
+instance_shader_parameters/dust_amount_offset = 0.902000137845
+instance_shader_parameters/dust_color_override = Color(0.23753929, 0.23753908, 0.23753908, 1)
+
+[node name="Barrel_003-rigid_004" parent="World/drill/@RigidBody3D@54231" parent_id_path=PackedInt32Array(1599869090, 382471378) index="0" unique_id=381783177]
+instance_shader_parameters/dirt_amount_offset = 0.05800009775499992
+instance_shader_parameters/dirt_color_override = Color(0.11119685, 0.11119685, 0.11119679, 1)
+instance_shader_parameters/dust_amount_offset = -0.7569999409574999
+instance_shader_parameters/dust_color_override = Color(0.5371018, 0.28486288, 1.92523e-07, 1)
+instance_shader_parameters/dynamic_object = false
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 0, 0)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.080783345, 0.080783345, 0.080783345, 1)
+
+[node name="Barrel_003-rigid_006" parent="World/drill/@RigidBody3D@54233" parent_id_path=PackedInt32Array(1599869090, 161508605) index="0" unique_id=731028831]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 1)
+
+[node name="Barrel_003-rigid_007" parent="World/drill/@RigidBody3D@54234" parent_id_path=PackedInt32Array(1599869090, 780816351) index="0" unique_id=1822545311]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0.20906562, 0, 1)
+
+[node name="Barrel_0031-rigid_005" parent="World/drill/@RigidBody3D@54237" parent_id_path=PackedInt32Array(1599869090, 476763596) index="0" unique_id=1832012548]
+instance_shader_parameters/dirt_amount_offset = 0.8580001357549998
+instance_shader_parameters/dust_amount_offset = 0.7200001291999998
+instance_shader_parameters/dust_color_override = Color(0.051970966, 0.051970966, 0.051970936, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0)
+
+[node name="Barrel_003-rigid_009" parent="World/drill/@RigidBody3D@54238" parent_id_path=PackedInt32Array(1599869090, 1380044065) index="0" unique_id=1809900500]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.49670067, 0.18631536, 0.33003333, 1)
+
+[node name="Barrel_0031-rigid_006" parent="World/drill/@RigidBody3D@54239" parent_id_path=PackedInt32Array(1599869090, 1317692950) index="0" unique_id=1686276921]
+instance_shader_parameters/dirt_amount_offset = 0.8150001337125001
+instance_shader_parameters/dirt_color_override = Color(0.14044744, 0.14044747, 0.14044738, 1)
+
+[node name="Barrel_003-rigid_010" parent="World/drill/@RigidBody3D@54240" parent_id_path=PackedInt32Array(1599869090, 1833923836) index="0" unique_id=467858185]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.35229704, 0.4157296, 0.27043134, 1)
+
+[node name="Barrel_0031-rigid_007" parent="World/drill/@RigidBody3D@54241" parent_id_path=PackedInt32Array(1599869090, 2053549760) index="0" unique_id=515631598]
+instance_shader_parameters/dirt_amount_offset = 0.5670001219324998
+instance_shader_parameters/dirt_color_override = Color(0.6204995, 0.38560182, 0.09985284, 1)
+instance_shader_parameters/dynamic_object = false
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.24450302, 0.45791167, 0.37940404, 1)
+
+[node name="Barrel_003-rigid_011" parent="World/drill/@RigidBody3D@54242" parent_id_path=PackedInt32Array(1599869090, 1038068567) index="0" unique_id=2044996535]
+instance_shader_parameters/dirt_amount_offset = 0.40700011433249994
+
+[node name="Barrel_003-rigid_013" parent="World/drill/@RigidBody3D@54244" parent_id_path=PackedInt32Array(1599869090, 1688135436) index="0" unique_id=1741458825]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.84906167, 0.5398952, 1.92523e-07, 1)
+
+[node name="Barrel_003-rigid_014" parent="World/drill/@RigidBody3D@54245" parent_id_path=PackedInt32Array(1599869090, 2061355191) index="0" unique_id=1608694247]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.11586774, 0.20572811, 0.2069054, 1)
+
+[node name="Barrel_003-rigid_015" parent="World/drill/@RigidBody3D@54247" parent_id_path=PackedInt32Array(1599869090, 1147862604) index="0" unique_id=541222332]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.27022192, 0.27022192, 0.2702219, 1)
+
+[node name="Barrel_0031-rigid_009" parent="World/drill/@RigidBody3D@54248" parent_id_path=PackedInt32Array(1599869090, 125323052) index="0" unique_id=1248744348]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.02308926, 0.22882816, 0.36240852, 1)
+
+[node name="Barrel_003-rigid_017" parent="World/drill/@RigidBody3D@54251" parent_id_path=PackedInt32Array(1599869090, 184746667) index="0" unique_id=139732546]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.86663747, 0.6681772, 0, 0.59000003)
+
+[node name="Barrel_0031-rigid_011" parent="World/drill/@RigidBody3D@54252" parent_id_path=PackedInt32Array(1599869090, 303922027) index="0" unique_id=1089432154]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.02308926, 0.22882816, 0.36240852, 1)
+
+[node name="Barrel_003-rigid_018" parent="World/drill/@RigidBody3D@54253" parent_id_path=PackedInt32Array(1599869090, 563832627) index="0" unique_id=1483166779]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.27022192, 0.27022192, 0.2702219, 1)
+
+[node name="Barrel_003-rigid_020" parent="World/drill/@RigidBody3D@54255" parent_id_path=PackedInt32Array(1599869090, 852313884) index="0" unique_id=673475131]
+instance_shader_parameters/dirt_amount_offset = 0.13100010122249994
+instance_shader_parameters/dirt_color_override = Color(0.1189157, 0.23548189, 0.19910261, 0.52400005)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.27022192, 0.27022192, 0.2702219, 1)
+
+[node name="Barrel_003-rigid_021" parent="World/drill/@RigidBody3D@54256" parent_id_path=PackedInt32Array(1599869090, 789505074) index="0" unique_id=2043867277]
+instance_shader_parameters/dirt_amount_offset = 0.13100010122249994
+instance_shader_parameters/dirt_color_override = Color(0.1189157, 0.23548189, 0.19910261, 0.52400005)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.86663747, 0.6681772, 0, 0.59000003)
+
+[node name="Barrel_0031-rigid_012" parent="World/drill/@RigidBody3D@54257" parent_id_path=PackedInt32Array(1599869090, 1599675043) index="0" unique_id=2094038412]
+instance_shader_parameters/dust_amount_offset = 0.01500009571249982
+instance_shader_parameters/dust_color_override = Color(0.74966514, 0.74966514, 0.74966514, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.02308926, 0.22882816, 0.36240852, 1)
+
+[node name="Barrel_003-rigid_022" parent="World/drill/@RigidBody3D@54258" parent_id_path=PackedInt32Array(1599869090, 1134494371) index="0" unique_id=286605507]
+instance_shader_parameters/dirt_amount_offset = -1.6729999844675
+instance_shader_parameters/dirt_color_override = Color(0.15170373, 0.07846785, 0.025840001, 0.669)
+instance_shader_parameters/dust_amount_offset = -1.5849999802875
+
+[node name="Barrel_0031-rigid_013" parent="World/drill/@RigidBody3D@54259" parent_id_path=PackedInt32Array(1599869090, 97350283) index="0" unique_id=1705736122]
+instance_shader_parameters/dirt_amount_offset = 0.8370001347575
+instance_shader_parameters/dirt_color_override = Color(0.14282146, 0.107437424, 1.2032688e-08, 0.837)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.8854879, 0.67631733, 0.25278953, 1)
+
+[node name="Barrel_0031-rigid_014" parent="World/drill/@RigidBody3D@54261" parent_id_path=PackedInt32Array(1599869090, 1055097133) index="0" unique_id=1950566695]
+instance_shader_parameters/dirt_amount_offset = 1.070000145825
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0.36200002)
+
+[node name="Barrel_003-rigid_024" parent="World/drill/@RigidBody3D@54262" parent_id_path=PackedInt32Array(1599869090, 2122699095) index="0" unique_id=2131408307]
+instance_shader_parameters/dirt_amount_offset = 0.27600010810999986
+
+[node name="Barrel_0031-rigid_015" parent="World/drill/@RigidBody3D@54263" parent_id_path=PackedInt32Array(1599869090, 1700777387) index="0" unique_id=482725517]
+instance_shader_parameters/dirt_color_override = Color(0.15170373, 0.07846785, 0.025840001, 0.669)
+instance_shader_parameters/dust_amount_offset = 1.062000145445
+instance_shader_parameters/dust_color_override = Color(0.47788018, 0.47788012, 0.47788012, 1)
+
+[node name="Barrel_003-rigid_025" parent="World/drill/@RigidBody3D@54264" parent_id_path=PackedInt32Array(1599869090, 1058363302) index="0" unique_id=151406279]
+instance_shader_parameters/dirt_amount_offset = 0.27600010810999986
+
+[node name="Barrel_003-rigid_026" parent="World/drill/@RigidBody3D@54265" parent_id_path=PackedInt32Array(1599869090, 1472298553) index="0" unique_id=32800641]
+instance_shader_parameters/dirt_color_override = Color(0.15170373, 0.07846785, 0.025840001, 0.669)
+
+[node name="Barrel_003-rigid_027" parent="World/drill/@RigidBody3D@54266" parent_id_path=PackedInt32Array(1599869090, 267637359) index="0" unique_id=1304622972]
+instance_shader_parameters/dirt_amount_offset = 0.27600010810999986
+
+[node name="Barrel_003-rigid_029" parent="World/drill/@RigidBody3D@54269" parent_id_path=PackedInt32Array(1599869090, 1659579325) index="0" unique_id=1549798707]
+instance_shader_parameters/dirt_amount_offset = -0.17499991331249998
+instance_shader_parameters/dust_amount_offset = 0.33500011091250004
+instance_shader_parameters/dust_color_override = Color(0.27022192, 0.27022192, 0.2702219, 1)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.72, 0.6168, 0.10079999, 1)
+
+[node name="Barrel_003-rigid_030" parent="World/drill/@RigidBody3D@54270" parent_id_path=PackedInt32Array(1599869090, 2087073014) index="0" unique_id=1039163901]
+instance_shader_parameters/dirt_amount_offset = 0.07300009846749989
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.6334544, 0.16409835, 0.012920001, 0.82500005)
+
+[node name="Barrel_0031-rigid_017" parent="World/drill/@RigidBody3D@54271" parent_id_path=PackedInt32Array(1599869090, 158052950) index="0" unique_id=982188691]
+instance_shader_parameters/dirt_amount_offset = 0.27600010810999986
+
+[node name="Barrel_003-rigid_031" parent="World/drill/@RigidBody3D@54272" parent_id_path=PackedInt32Array(1599869090, 2042777200) index="0" unique_id=1683996663]
+instance_shader_parameters/dirt_amount_offset = 0.13100010122249994
+instance_shader_parameters/dirt_color_override = Color(0.1189157, 0.23548189, 0.19910261, 0.52400005)
+
+[node name="Barrel_003-rigid_033" parent="World/drill/@RigidBody3D@54274" parent_id_path=PackedInt32Array(1599869090, 257561523) index="0" unique_id=1731926314]
+instance_shader_parameters/dirt_amount_offset = 0.13100010122249994
+instance_shader_parameters/dirt_color_override = Color(0.1189157, 0.23548189, 0.19910261, 0.52400005)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.86663747, 0.6681772, 0, 0.59000003)
+
+[node name="Barrel_003-rigid_035" parent="World/drill/@RigidBody3D@54276" parent_id_path=PackedInt32Array(1599869090, 214116170) index="0" unique_id=1812798357]
+instance_shader_parameters/dirt_amount_offset = -0.01499990571250009
+instance_shader_parameters/dirt_color_override = Color(0.53654784, 0.4498849, 0.49867207, 0.36862746)
+instance_shader_parameters/dust_amount_offset = -0.34899992157750015
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.717)
+
+[node name="Barrel_003-rigid_037" parent="World/drill/@RigidBody3D@54278" parent_id_path=PackedInt32Array(1599869090, 470850766) index="0" unique_id=1787794625]
+instance_shader_parameters/dirt_amount_offset = -0.14499991188750003
+instance_shader_parameters/dirt_color_override = Color(0.750307, 0.47079715, 0.21802102, 1)
+instance_shader_parameters/dust_amount_offset = -0.17499991331249998
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.28863177, 0.37319452, 0.25329062, 1)
+
+[node name="Barrel_003-rigid_038" parent="World/drill/@RigidBody3D@54279" parent_id_path=PackedInt32Array(1599869090, 1884416377) index="0" unique_id=2129950582]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.717)
 
 [node name="BlackoutShadowcaster" parent="World/drill" index="186" unique_id=1019784778]
 gi_mode = 0
@@ -771,8 +1220,9 @@ transform = Transform3D(0.9905621, 0, 0.13706425, 0, 1, 0, -0.13706425, 0, 0.990
 [node name="Rotor " parent="World/drill/Crank " index="10" unique_id=339619825]
 layers = 16
 gi_mode = 2
-instance_shader_parameters/dirt_amount_offset = -0.581999932645
-instance_shader_parameters/dust_amount_offset = -0.8829999469425001
+instance_shader_parameters/dirt_amount_offset = -0.4799999278
+instance_shader_parameters/dust_amount_offset = 1.110000147725
+instance_shader_parameters/dust_color_override = Color(0.15445045, 0.33075228, 0.20288327, 1)
 instance_shader_parameters/dynamic_object = true
 
 [node name="AmbientSound" parent="World/drill/Crank /Rotor " index="0" unique_id=1268951846 instance=ExtResource("10_5e0ie")]
@@ -787,13 +1237,31 @@ transform = Transform3D(0.76604563, 0, -0.6427859, 0, 1, 0, 0.6427859, 0, 0.7660
 stream = ExtResource("12_tej5v")
 
 [node name="Coil Assebmbly " parent="World/drill" index="194" unique_id=85166804]
-instance_shader_parameters/dirt_amount_offset = -0.713999938915
-instance_shader_parameters/dust_amount_offset = 1.0890001467275
+instance_shader_parameters/dirt_amount_offset = -0.6269999347824999
+instance_shader_parameters/dust_amount_offset = 0.2600001073499998
 instance_shader_parameters/dust_color_override = Color(1, 0.5058824, 0, 1)
 instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0, 0, 0, 0)
 
-[node name="DomeInside " parent="World/drill/DomeOutside " parent_id_path=PackedInt32Array(1599869090, 639645801) index="0" unique_id=466349130]
+[node name="Dome Pillars " parent="World/drill" index="197" unique_id=2119770148]
+instance_shader_parameters/dirt_amount_offset = 0.07300009846749989
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.07300009846749989
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0, 0.145, 0)
+
+[node name="DomeOutside " parent="World/drill" index="198" unique_id=639645801]
+instance_shader_parameters/dirt_amount_offset = 0.01400009566500015
+instance_shader_parameters/dirt_color_override = Color(0.53412783, 0.38109186, 0.21802102, 0.52400005)
+instance_shader_parameters/dust_amount_offset = 0.5670001219324998
+instance_shader_parameters/dust_color_override = Color(0.5731744, 0.40935338, 0.102086745, 0.84300005)
+
+[node name="DomeInside " parent="World/drill/DomeOutside " index="0" unique_id=466349130]
 layers = 16
+instance_shader_parameters/dirt_amount_offset = -0.23299991606750003
+instance_shader_parameters/dust_amount_offset = 1.018000143355
+instance_shader_parameters/dust_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dynamic_object = false
+instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/lod = 0.0
 
 [node name="ShippingContainer_002" parent="World/drill" index="202" unique_id=310800793]
 instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.86100006)
@@ -805,8 +1273,24 @@ light_energy = 2.0
 shadow_enabled = true
 
 [node name="ShippingContainer_003" parent="World/drill" index="203" unique_id=1814639674]
+instance_shader_parameters/dirt_amount_offset = 0.27600010810999986
+instance_shader_parameters/dust_amount_offset = -0.05799990775499997
 instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0.8627451)
 instance_shader_parameters/instance_overlay_2_tint_override = Color(0, 0, 0, 0.638)
+
+[node name="ShippingContainer2_001" parent="World/drill" index="204" unique_id=2063790518]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.33669832, 0.06979697, 0.2636359, 1)
+
+[node name="ShippingContainer2_002" parent="World/drill" index="205" unique_id=1495328991]
+instance_shader_parameters/dirt_color_override = Color(0, 0, 0, 0)
+instance_shader_parameters/dust_amount_offset = 0.08800009917999985
+instance_shader_parameters/dust_color_override = Color(0.20598418, 0.09985284, 0, 1)
+instance_shader_parameters/dynamic_object = true
+
+[node name="ShippingContainerLGM" parent="World/drill" index="209" unique_id=2091006324]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0.24780053, 0.24780053, 0.24780053, 0.814)
+instance_shader_parameters/instance_overlay_2_tint_override = Color(0.8112086, 0.7131886, 0.33183005, 0.223)
+instance_shader_parameters/instance_udim_variant_1_base_color_override = Color(0, 0, 0, 0)
 
 [node name="biped_greg" parent="World/drill" index="210" unique_id=1208606633 instance=ExtResource("18_iwji1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.323463, 12.349762, -33.78724)
@@ -828,6 +1312,9 @@ instance_shader_parameters/lod = 0.0
 
 [node name="AnimationPlayer" parent="World/drill/biped_greg" index="1" unique_id=1359190266]
 autoplay = &"run_forward_rocket_act"
+
+[node name="ShippingContainerLGM_001" parent="World/drill" index="211" unique_id=81512728]
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 1)
 
 [node name="Coil Assebmbly _002" parent="World/drill" index="213" unique_id=831356568]
 instance_shader_parameters/dirt_amount_offset = -0.15199991221999998
@@ -855,6 +1342,12 @@ instance_shader_parameters/dust_color_override = Color(0.7793617, 0.46304107, 0.
 [node name="ShootingRangeTarget" parent="World/ShootingRangeTargets" index="0" unique_id=2077319854 instance=ExtResource("13_ubkyf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.07046, -11.223753, 112.510635)
 
+[node name="ShootingRangeTarget" parent="World/ShootingRangeTargets/ShootingRangeTarget/Asset" parent_id_path=PackedInt32Array(2077319854, 1527147749) index="0" unique_id=2115156838]
+instance_shader_parameters/dirt_amount_offset = 0.12100010074750012
+instance_shader_parameters/dust_amount_offset = -0.33499992091249986
+instance_shader_parameters/dust_color_override = Color(0, 0, 0, 0.5176471)
+instance_shader_parameters/instance_overlay_1_tint_override = Color(0, 0, 0, 0)
+
 [node name="ShootingRangeTarget2" parent="World/ShootingRangeTargets" index="1" unique_id=346569948 instance=ExtResource("13_ubkyf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.286987, -11.223753, 95.94899)
 
@@ -867,6 +1360,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.042198, -11.223753, 66.23
 [node name="ShootingRangeTarget4" parent="World/ShootingRangeTargets" index="4" unique_id=308898255 instance=ExtResource("13_ubkyf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.189144, -11.223753, 54.54487)
 
+[node name="ShootingRangeTarget" parent="World/ShootingRangeTargets/ShootingRangeTarget4/Asset" parent_id_path=PackedInt32Array(308898255, 1527147749) index="0" unique_id=2115156838]
+instance_shader_parameters/dirt_amount_offset = -0.6549999361125001
+instance_shader_parameters/dust_amount_offset = -0.7419999402449999
+instance_shader_parameters/dynamic_object = true
+instance_shader_parameters/dynamic_object_texture_offset = Vector3(0.01, 0.1, -0.745)
+randomize_world_noise_uvw_offset = false
+
 [editable path="World/drill"]
 [editable path="World/drill/world /LiftPlatform /MoverComponent"]
 [editable path="World/drill/world /LiftPlatform2 /MoverComponent2"]
@@ -875,3 +1375,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.189144, -11.223753, 54.54
 [editable path="World/drill/world3 /TurboLift /MoverComponent"]
 [editable path="World/drill/world3 /TurboLift _001/MoverComponent"]
 [editable path="World/drill/biped_greg"]
+[editable path="World/ShootingRangeTargets/ShootingRangeTarget"]
+[editable path="World/ShootingRangeTargets/ShootingRangeTarget/Asset"]
+[editable path="World/ShootingRangeTargets/ShootingRangeTarget4"]
+[editable path="World/ShootingRangeTargets/ShootingRangeTarget4/Asset"]
