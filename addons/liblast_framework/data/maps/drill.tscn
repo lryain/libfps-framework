@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d0wu05qnk5yu4" path="res://addons/liblast_framework/data/maps/drill/drill.gltf" id="2_00cj4"]
 [ext_resource type="LightmapGIData" uid="uid://dqqu7br7mppw3" path="res://addons/liblast_framework/data/maps/drill/drill.lmbake" id="2_1ndew"]
 [ext_resource type="PackedScene" uid="uid://ue4idqh0g4n7" path="res://addons/liblast_framework/map/map_components/spawnpoint.tscn" id="2_6pnox"]
-[ext_resource type="Resource" uid="uid://d1t2qtwm8uof2" path="res://addons/liblast_framework/data/maps/drill_metadata.res" id="2_27uw3"]
+[ext_resource type="Resource" path="res://addons/liblast_framework/data/maps/drill_metadata.res" id="2_27uw3"]
 [ext_resource type="Script" uid="uid://bfi4365a5a8rm" path="res://addons/liblast_framework/map/preview_camera.gd" id="2_tej5v"]
 [ext_resource type="ArrayOccluder3D" uid="uid://bm6mcmq45nvyn" path="res://addons/liblast_framework/data/maps/drill/drill.occ" id="4_0t80q"]
 [ext_resource type="Script" uid="uid://c8k1auuntvbgd" path="res://addons/liblast_framework/components/flicker_component.gd" id="4_yro2v"]
