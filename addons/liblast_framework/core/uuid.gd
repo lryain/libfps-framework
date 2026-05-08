@@ -7,7 +7,11 @@ const UUID_SIZE_BYTES = 18
 
 @export var uuid : PackedByteArray:
 	set(value):
-		assert(uuid.is_empty(), "Cannot alter an existing UUID. Generate a new one or initialize passing an existing 128-bit value!")
+		if not uuid.is_empty():
+			var backtrace =  str(Engine.capture_script_backtraces(true))
+			push_warning("Overwriting an existing UUID %s to UUID %s.\
+You should generate a new one or initialize passing an existing 128-bit value instead! Backtrace: %s" %\
+				[self.to_string(), UUID.new(value).to_string(), backtrace])
 		if value is not PackedByteArray:
 			return
 		if value.size() != UUID_SIZE_BYTES: # 128-bit
