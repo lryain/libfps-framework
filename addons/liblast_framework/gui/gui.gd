@@ -27,8 +27,8 @@ var _background_scene: PackedScene
 
 func _on_game_is_active_changed(value: bool):
 	%play["item_0/disabled"] = value # play
-	%play["item_1/disabled"] = value # setup game
-	%play["item_2/disabled"] = not value # leave
+	#%play["item_1/disabled"] = value # setup game
+	%play["item_1/disabled"] = not value # leave
 	if value:
 		_free_background_scene()
 	else:
@@ -104,11 +104,11 @@ func _on_play_index_pressed(selection):
 	if selection == 0:
 		Commands.run_command(&"host", ["drill"])
 		mouse_captured = true;
+	#elif selection == 1:
+		#%Game.show()
 	elif selection == 1:
-		%Game.show()
-	elif selection == 2:
 		Commands.run_command(&"leave", ["user left the game"])
-	elif selection == 3:
+	elif selection == 2:
 		Commands.run_command(&"quit", ["-f"])
 
 
