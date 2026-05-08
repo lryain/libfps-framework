@@ -37,6 +37,9 @@ static func discover_maps():
 	for path in map_search_paths:
 		if not DirAccess.dir_exists_absolute(path):
 			Log.log("Path %s does not exist - creating" % path, Log.Type.WARNING)
+			if OS.has_feature("android"):
+				push_warning("MapDiscovery: saving files not supported on Android, can't create map directory \"%s\"" % path)
+				continue
 			DirAccess.make_dir_recursive_absolute(path)
 			continue
 		for file in ResourceLoader.list_directory(path):

@@ -30,26 +30,33 @@ func _on_game_is_active_changed(value: bool):
 	%play["item_1/disabled"] = value # setup game
 	%play["item_2/disabled"] = not value # leave
 	if value:
-		Log.log("GUI: freeing background scene")
-		var bg_scene = %Background.get_child(0)
-		if is_instance_valid(bg_scene):
-			bg_scene.queue_free()
-		else:
-			push_error("GUI: failed freeing background scene! Nothing to free!")
+		_free_background_scene()
 	else:
-		Log.log("GUI: instantiating background scene")
+		_instantiate_background_scene()
 
-		_background_scene = ResourceLoader.load_threaded_get(background_scene_file_path)
-		if not is_instance_valid(_background_scene):
-			push_error("GUI: failed to load background scene! Falling back to simple load call...")
-			_background_scene = load(background_scene_file_path)
-		if not is_instance_valid(_background_scene):
-			push_error("GUI: fallback failed - can't load _background_scene from path \"%s\"" % background_scene_file_path)
-			return false
-		
-		var background_scene_instance = _background_scene.instantiate()
-		%Background.call_deferred("add_child", background_scene_instance)
-		Log.log(["GUI: instantiated background scene: ", background_scene_instance])
+
+func _free_background_scene():
+	Log.log("GUI: freeing background scene")
+	var bg_scene = %Background.get_child(0)
+	if is_instance_valid(bg_scene):
+		bg_scene.queue_free()
+	else:
+		push_error("GUI: failed freeing background scene! Nothing to free!")
+
+
+func _instantiate_background_scene():
+	Log.log("GUI: instantiating background scene")
+	_background_scene = ResourceLoader.load_threaded_get(background_scene_file_path)
+	if not is_instance_valid(_background_scene):
+		push_error("GUI: failed to load background scene! Falling back to simple load call...")
+		_background_scene = load(background_scene_file_path)
+	if not is_instance_valid(_background_scene):
+		push_error("GUI: fallback failed - can't load _background_scene from path \"%s\"" % background_scene_file_path)
+		return false
+
+	var background_scene_instance = _background_scene.instantiate()
+	%Background.call_deferred("add_child", background_scene_instance)
+	Log.log(["GUI: instantiated background scene: ", background_scene_instance])
 
 
 func _ready():
@@ -57,6 +64,11 @@ func _ready():
 
 	game_is_active_cvr.setter = _on_game_is_active_changed
 	current_focus.setter = _on_current_focus_changed
+	
+	await get_tree().process_frame
+	
+	if not game_is_active_cvr.value:
+		_instantiate_background_scene()
 
 
 func _on_current_focus_changed(new_focus_target: Focus.Target) -> void:
