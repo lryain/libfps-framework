@@ -33,6 +33,7 @@ func get_spawn_transform(requirements: Variant = null) -> Transform3D:
 
 
 func _ready():
+	preview_camera.make_current()
 	#if Engine.is_editor_hint():
 	for spawnpoint in get_tree().get_nodes_in_group(&"spawnpoints"):
 		Log.log("Spawnpoint found: \"%s\" (%s)" % [spawnpoint.label, spawnpoint.name], Log.Type.INFO)
